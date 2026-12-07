@@ -499,3 +499,16 @@
 .q-tab::before { content: ""; position: absolute; left: 50%; top: -18px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--ink); transform: scale(0) translateY(6px); opacity: 0; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
 .q-tab.on::before { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .q-tab::before { transition: none; } }
+
+/* Tandom mock in Tandom's own brand palette: white surfaces, lavender tints, cobalt blue (#2b61e3) */
+.tw { --t-bg: #f7f4fe; --t-sur: #fff; --t-line: #e6e0f7; --t-ink: #1c1b29; --t-mute: #6f6c85; --t-blue: #2b61e3; --t-ok: #1a9a4b; }
+.tw-logo { background: var(--t-blue); color: #fff; }
+.tw-rail i { box-shadow: inset 0 0 0 1.5px #c3bde0; }
+.tw-me { background: linear-gradient(135deg, #f2c8d1, #9c96e5) !important; }
+.tw-gear { box-shadow: inset 0 0 0 1.5px #a9a4c6; }
+.tw-me-msg { background: #f2eaff; }
+.tw-think i { background: #9c96e5; }
+.tw-i, .tw-trig { background: #f0f4ff; box-shadow: inset 0 0 0 1px #cbd8fa; }
+.tw-ph { color: #a29fb8; }
+.tw-sk { background: #ece8f8; }
+.tw-trig b { color: var(--t-blue); }
