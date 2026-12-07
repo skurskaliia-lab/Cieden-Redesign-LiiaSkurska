@@ -258,7 +258,8 @@
     <div class="wrap">
       <div class="wb-head" data-q><h2 class="h2" id="wb-t">What makes complex <span class="q-dim">product design work</span></h2><p class="lead">See how these principles work in real client projects.</p></div>
       <div class="wb-grid" data-q>
-        <ol class="wb-list">
+        <div class="wb-left">
+        <ol class="wb-list" aria-live="polite">
           <li><button type="button" class="wb-tab on" data-i="0" aria-expanded="true"><span class="wb-n">01</span><span class="wb-tx"><b>Business goals come before interfaces</b><span class="wb-d"><span>Effective B2B software design starts with understanding your business model, operational processes, and product goals.</span></span></span></button></li>
           <li><button type="button" class="wb-tab" data-i="1" aria-expanded="false"><span class="wb-n">02</span><span class="wb-tx"><b>Good design starts with market understanding</b><span class="wb-d"><span>Industry knowledge, competitive research, and customer insights help anticipate market challenges and identify opportunities for your product.</span></span></span></button></li>
           <li><button type="button" class="wb-tab" data-i="2" aria-expanded="false"><span class="wb-n">03</span><span class="wb-tx"><b>Better products are built together</b><span class="wb-d"><span>An integrated design team works alongside your product managers and engineers, aligning design decisions with your roadmap and business priorities.</span></span></span></button></li>
@@ -266,7 +267,14 @@
           <li><button type="button" class="wb-tab" data-i="4" aria-expanded="false"><span class="wb-n">05</span><span class="wb-tx"><b>Speed starts with early validation</b><span class="wb-d"><span>Rapid prototyping and early testing help validate product hypotheses and reduce unnecessary design iterations.</span></span></span></button></li>
           <li><button type="button" class="wb-tab" data-i="5" aria-expanded="false"><span class="wb-n">06</span><span class="wb-tx"><b>Design systems should live in code</b><span class="wb-d"><span>Design systems in code give product teams reusable components to build new features, maintain UI consistency, and scale their software.</span></span></span></button></li>
         </ol>
-        <div class="wb-cards">
+        <div class="wb-pager">
+          <button type="button" class="wb-arr" data-d="-1" aria-label="Previous principle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 3.5 2.5 8 7 12.5"/></svg></button>
+          <span class="wb-count"><b class="wb-cur">01</b> / 06</span>
+          <button type="button" class="wb-arr" data-d="1" aria-label="Next principle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5 13.5 8 9 12.5"/></svg></button>
+          <span class="wb-track" aria-hidden="true"><i></i></span>
+        </div>
+        </div>
+        <div class="wb-cards" aria-label="Case examples, click to see the next one">
           <figure class="wb-card on" data-i="0">
             <div class="wb-card-h"><b>Interior Design</b><a class="lnk" href="https://cieden.com/interior-design-project-management-software" target="_blank" rel="noopener">Read the Case</a></div>
             <div class="wb-art"><div class="wbs wb-idp2">

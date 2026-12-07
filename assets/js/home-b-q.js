@@ -90,7 +90,7 @@
     const arm = () => { wbTabs.forEach(b => b.classList.remove('run')); const on = $('.wb-tab.on'); if (on && vis && !hold) { void on.offsetWidth; on.classList.add('run'); } };
     const next = () => { if (!vis || hold) return; k = (wbTabs.findIndex(b => b.classList.contains('on')) + 1) % wbTabs.length; wbTabs[k].click(); };
     sec.addEventListener('animationend', e => { if (e.animationName === 'wb-time') next(); });
-    sec.addEventListener('mouseenter', () => { hold = true; arm(); }); sec.addEventListener('mouseleave', () => { hold = false; arm(); });
+    const hov = $('#believe .wb-cards') || sec; hov.addEventListener('mouseenter', () => { hold = true; arm(); }); hov.addEventListener('mouseleave', () => { hold = false; arm(); });
     wbTabs.forEach(b => b.addEventListener('click', () => setTimeout(arm, 0)));
     new IntersectionObserver(([en]) => { vis = en.isIntersecting; arm(); }, { threshold: .35 }).observe(sec);
   }
@@ -131,4 +131,61 @@
     p.addEventListener('mouseenter', () => show(p)); p.addEventListener('focus', () => show(p));
     p.addEventListener('mouseleave', hide); p.addEventListener('blur', hide);
   });
+})();
+
+// What makes complex product design work: card swap (cards in a 3D stack, the front one drops and returns at the back)
+(() => {
+  const stage = document.querySelector('#believe .wb-cards'); if (!stage || !window.gsap) return;
+  const cards = [...stage.querySelectorAll('.wb-card')], tabs = [...document.querySelectorAll('#believe .wb-tab')];
+  const n = cards.length, cur = document.querySelector('#believe .wb-cur');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  stage.classList.add('swap');
+  let order = cards.map((_, i) => i), dx = 0, dy = 0, tl = null;
+  const slot = i => ({ x: i * dx, y: -i * dy, z: -i * dx * 1.5, skewY: 3, zIndex: n - i });
+  const layout = () => {
+    const W = stage.clientWidth, mob = W < 520;
+    dx = mob ? 12 : Math.round(W * .045); dy = mob ? 16 : 30;
+    const cw = W - dx * (n - 1);
+    cards.forEach(c => { c.style.width = cw + 'px'; c.style.height = 'auto'; c.style.bottom = '0px'; });
+    const h = Math.max(...cards.map(c => c.offsetHeight));
+    cards.forEach(c => c.style.height = h + 'px');
+    stage.style.height = (h + dy * (n - 1) + 24) + 'px';
+    if (tl && tl.isActive()) return;
+    order.forEach((ci, i) => gsap.set(cards[ci], { ...slot(i), force3D: true }));
+    // fit the stage to what the perspective actually draws: no empty band above, room for the skewed corners below
+    const sr = stage.getBoundingClientRect(), rs = cards.map(c => c.getBoundingClientRect());
+    const top = Math.min(...rs.map(r => r.top)) - sr.top, bot = Math.max(...rs.map(r => r.bottom)) - sr.top;
+    const H = Math.ceil(bot - top + 40);
+    stage.style.height = H + 'px';
+    cards.forEach(c => c.style.bottom = Math.round(H - sr.height + top) + 'px');
+  };
+  const D = reduced ? 0 : 1.25, ease = 'elastic.out(0.6,0.9)';
+  const swapNext = () => {
+    const [front, ...rest] = order; const el = cards[front];
+    tl = gsap.timeline();
+    tl.to(el, { y: '+=560', duration: D, ease: 'power2.in' });
+    tl.addLabel('promote', `-=${D * .7}`);
+    rest.forEach((ci, i) => { const s = slot(i); tl.set(cards[ci], { zIndex: s.zIndex }, 'promote'); tl.to(cards[ci], { x: s.x, y: s.y, z: s.z, duration: D * 1.3, ease }, `promote+=${i * .1}`); });
+    const back = slot(n - 1);
+    tl.addLabel('return', `promote+=${D * .25}`);
+    tl.call(() => gsap.set(el, { zIndex: back.zIndex }), null, 'return');
+    tl.to(el, { x: back.x, y: back.y, z: back.z, duration: D * 1.3, ease }, 'return');
+    order = [...rest, front];
+  };
+  const jump = i => {
+    if (tl) tl.progress(1);
+    order = cards.map((_, k) => (i + k) % n);
+    order.forEach((ci, k) => { const s = slot(k); gsap.set(cards[ci], { zIndex: s.zIndex }); gsap.to(cards[ci], { x: s.x, y: s.y, z: s.z, duration: reduced ? 0 : .7, ease: 'power3.out' }); });
+  };
+  const show = i => {
+    if (cur) cur.textContent = String(i + 1).padStart(2, '0');
+    if (order[0] === i) return;
+    if (order[1] === i) { if (tl) tl.progress(1); swapNext(); } else jump(i);
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  const go = d => { const k = tabs.findIndex(t => t.classList.contains('on')); tabs[(k + d + n) % n].click(); };
+  document.querySelectorAll('#believe .wb-arr').forEach(b => b.addEventListener('click', () => go(+b.dataset.d)));
+  stage.addEventListener('click', e => { if (e.target.closest('a')) return; go(1); });
+  new ResizeObserver(layout).observe(stage); layout();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
 })();
