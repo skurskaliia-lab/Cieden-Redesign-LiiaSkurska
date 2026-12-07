@@ -296,7 +296,7 @@
         <span>${esc(x.r)}</span></div>`;
     const card = x => x.v
       ? `<article class="rv rv-video" data-v="${x.v}" tabindex="0" aria-label="Video review from ${esc(x.n)}, ${esc(x.r)}">
-          <img class="rv-poster" src="assets/img/reviews/${x.id}-video.webp" alt="" loading="lazy">
+          <img class="rv-poster" src="assets/img/reviews/${x.id}-frame.webp" width="540" height="960" alt="" decoding="async">
           <span class="rv-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg></span>
           <span class="rv-name" aria-hidden="true">${esc(x.n)}</span>
           <button type="button" class="rv-sound" aria-pressed="false" aria-label="Turn sound on">
