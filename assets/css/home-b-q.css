@@ -490,3 +490,12 @@
 
 /* case name sits above the interface, on the right */
 .ip-case-top { display: block; align-self: flex-end; margin: 0 0 12px; font-size: var(--fs-small); color: var(--mute); }
+
+/* the dot sits above the switch, centred over the active tab (replaces the in-tab dot) */
+.q-tab::after { content: none; }
+.q-tab.on { gap: 0; }
+.q-tabs { overflow: visible; }
+.q-tab { position: relative; }
+.q-tab::before { content: ""; position: absolute; left: 50%; top: -18px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--ink); transform: scale(0) translateY(6px); opacity: 0; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease; }
+.q-tab.on::before { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .q-tab::before { transition: none; } }
