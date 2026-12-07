@@ -1084,3 +1084,8 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 
 /* A/B switch hidden (kept in the markup; remove this rule to show it again) */
 .variant { display: none !important; }
+
+/* navbar fully rounded, still concentric: pill 26 = button 22 + 4 gap */
+.hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 26px; }
+.hdr-cta, .burger { border-radius: 22px; }
+@media (max-width: 900px) { .hdr, .hdr-in { border-radius: 26px; } }
