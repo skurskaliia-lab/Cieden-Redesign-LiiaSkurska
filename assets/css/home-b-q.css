@@ -579,3 +579,7 @@
 .qv #practice .ip-shot .om { --om-bg: #e9e9e4; }
 .qv #practice .ip-shot:has(.tw) .ip-media { background: #f7f4fe; }
 .ip-media::after { display: none; }
+/* Tandom mock in a greyer tone so it reads against the white frame */
+.qv #practice .ip-shot .tw { --t-bg: #e3e3e8; --t-sur: #eeeef1; --t-line: #d6d6dd; }
+.qv #practice .ip-shot .tw .tw-in, .qv #practice .ip-shot .tw .tw-steps li { background: #fbfbfc; }
+.qv #practice .ip-shot:has(.tw) .ip-media { background: #e3e3e8; }
