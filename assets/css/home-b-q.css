@@ -532,13 +532,8 @@
 .wb-count b { font-weight: 600; color: var(--ink); }
 .wb-track { flex: 1; max-width: 160px; height: 1.5px; margin-left: 8px; border-radius: 2px; background: var(--grey-50); overflow: hidden; }
 .wb-track i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
-.wb-left:has(.wb-tab.run) .wb-track i { animation: wb-fill 7s linear forwards; }
 @keyframes wb-fill { to { transform: scaleX(1); } }
 
-.qv #believe .wb-cards { position: relative; top: auto; display: block; perspective: 1100px; perspective-origin: 30% 100%; }
-.qv #believe .wb-cards.swap .wb-card { position: absolute; left: 0; bottom: 0; opacity: 1; visibility: visible; transition: none; animation: none; transform-origin: 50% 50%; will-change: transform; cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 18px 40px rgba(28, 28, 31, .10); }
-.qv #believe .wb-cards.swap .wb-card .lnk { cursor: pointer; }
 @media (max-width: 900px) {
   .qv #believe .wb-grid { grid-template-columns: 1fr; }
   .wb-left { gap: 24px; }
@@ -548,3 +543,16 @@
   .qv #believe .wb-card-h b { font-size: 18px; }
   .qv #believe .wb-card-h .lnk { font-size: 14px; white-space: nowrap; }
 }
+
+/* CardSwap wired into "What makes complex product design work" (light theme, site type) */
+.wb-swap { height: 600px; min-width: 0; }
+.qv #believe .card-swap { font-family: var(--f-display); }
+.qv #believe .card-swap .wb-card { display: block; margin: 0; padding: 0; opacity: 1; visibility: visible; transform: none; transition: none; animation: none; background: var(--swap-tile); border-radius: inherit; box-shadow: none; }
+.qv #believe .card-swap-title { font-size: 15px; font-weight: 600; }
+.qv #believe .card-swap-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.qv #believe .card-swap-media .wb-art { position: absolute; inset: 0; aspect-ratio: auto; border-radius: inherit; background: #fff; box-shadow: none; }
+.qv #believe .card-swap:focus { outline: none; }
+.wb-case { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; }
+.wb-case-k { font-size: var(--fs-small); color: var(--mute); }
+.qv #believe .wb-case-go { font-size: 15px; color: var(--ink); }
+@media (max-width: 900px) { .wb-swap { height: auto; } }
