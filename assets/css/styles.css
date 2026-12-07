@@ -1089,3 +1089,9 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 26px; }
 .hdr-cta, .burger { border-radius: 22px; }
 @media (max-width: 900px) { .hdr, .hdr-in { border-radius: 26px; } }
+
+/* navbar: 8px breathing room around the button, corners stay concentric (30 = 22 + 8) */
+:root { --pill-h: 60px; }
+.hdr-in { padding-right: 8px; }
+.hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 30px; }
+@media (max-width: 900px) { :root { --pill-h: 60px; } .hdr, .hdr-in { border-radius: 30px; } .hdr-in { padding-right: 8px; } }
