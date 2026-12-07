@@ -58,40 +58,25 @@
   drawOm(false);
   $$('.om-bar i', list).forEach(b => { b.style.width = '0'; });
 
-  /* ---------- Tandom: real-time run tracking (each step runs, step 4 fails with its reason, Rerun fixes it) ---------- */
-  const tdr = $('.tdr', sec), steps = $('.tdr-steps', sec), tChip = $('.tdr-head .tdr-chip', sec), prog = $('.tdr-prog i', sec), tTime = $('.tdr-time', sec), rerun = $('.tdr-rerun', sec);
-  const STEPS = [
-    ['Search for relevant emails', 'Look through your inbox for emails that contain the word “invoice”'],
-    ['Retrieve existing invoice records', 'Read the “Invoice details” sheet in Google Sheets'],
-    ['Identify already logged invoices', 'Collect invoice numbers to avoid duplicates'],
-    ['Process each email for PDF invoices', 'Extract invoice number, due date, amounts and seller'],
-    ['Append new rows to the sheet', 'Write the extracted fields, flag anything missing'],
-  ];
-  const LABEL = { wait: 'Pending', run: 'In Progress', ok: 'Success', bad: 'Fail' };
-  steps.innerHTML = STEPS.map(([t, d], i) => `<li class="tdr-step" data-s="wait"><span class="tdr-n">${i + 1}</span><b>${t}</b><span class="tdr-chip" data-s="wait">Pending</span><small>${d}</small>${i === 3 ? '<div class="tdr-log">Fail reason: attachment “INV-2207.pdf” is password-protected. 2 of 3 emails processed.</div>' : ''}</li>`).join('');
-  const stepEls = $$('.tdr-step', steps);
-  const setStep = (i, s) => { const el = stepEls[i]; el.dataset.s = s; const c = $('.tdr-chip', el); c.dataset.s = s; c.textContent = LABEL[s]; };
-  const setRun = (s) => { tChip.dataset.s = s; tChip.textContent = LABEL[s]; tdr.classList.toggle('is-bad', s === 'bad'); tdr.classList.toggle('is-ok', s === 'ok'); };
-  let tdTimers = [], secs = 0, clock = 0, tdBusy = false;
-  const later = (fn, ms) => tdTimers.push(setTimeout(fn, ms));
-  const tick = (on) => { clearInterval(clock); if (on) clock = setInterval(() => { secs++; tTime.textContent = `${secs}s`; }, 400); };
-  const runFrom = (start, failAt) => {
-    tdTimers.forEach(clearTimeout); tdTimers = []; tdBusy = true; rerun.disabled = true;
-    if (start === 0) { secs = 0; tTime.textContent = '0s'; stepEls.forEach((_, i) => setStep(i, 'wait')); }
-    else for (let i = start; i < stepEls.length; i++) setStep(i, 'wait');
-    setRun('run'); tick(true);
-    let t = 250;
-    for (let i = start; i < stepEls.length; i++) {
-      later(() => { setStep(i, 'run'); prog.style.width = `${(i + .5) / stepEls.length * 100}%`; }, t);
-      t += reduced ? 0 : 1100;
-      if (i === failAt) { later(() => { setStep(i, 'bad'); setRun('bad'); tick(false); tdBusy = false; rerun.disabled = false; afterFail(); }, t); return; }
-      later(() => { setStep(i, 'ok'); prog.style.width = `${(i + 1) / stepEls.length * 100}%`; }, t);
-    }
-    later(() => { setRun('ok'); tick(false); tdBusy = false; rerun.disabled = false; afterOk(); }, t + 100);
+  /* ---------- Tandom · agent creation: type a task, the plan builds, integrations get connected ---------- */
+  const tw = $('.tw', sec), twTx = $('.tw-tx', sec), twSteps = $$('.tw-steps li', sec), twGo = $('.tw-go', sec);
+  const TASK = 'Every morning, find new emails with “invoice”, pull the PDF fields and log them in the “Invoice details” sheet.';
+  let twT = [], played = false;
+  const at = (ms, fn) => twT.push(setTimeout(fn, ms));
+  const beat = (b) => { tw.dataset.b = b; };
+  const play = () => {
+    twT.forEach(clearTimeout); twT = [];
+    beat('empty'); twTx.textContent = ''; twSteps.forEach(li => li.classList.remove('in'));
+    if (reduced) { beat('done'); twSteps.forEach(li => li.classList.add('in')); return; }
+    let t = 700;
+    for (let i = 1; i <= TASK.length; i++) { at(t, () => { twTx.textContent = TASK.slice(0, i); }); t += 22; }
+    t += 500; at(t, () => { twTx.textContent = ''; beat('sent'); });
+    t += 1400; at(t, () => beat('plan'));
+    twSteps.forEach((li, i) => at(t + 400 + i * 450, () => li.classList.add('in')));
+    t += 400 + twSteps.length * 450 + 300; at(t, () => beat('int'));
+    t += 600; at(t, () => demoTd());
   };
-  rerun.addEventListener('click', () => { if (!tdBusy) runFrom(tChip.dataset.s === 'bad' ? 3 : 0, -1); });
-  let played = false;
-  const play = () => runFrom(0, 3);
+  function finish() { beat('done'); at(5200, play); }
 
   /* ---------- one animated function per interface: a cursor shows it, stops as soon as the visitor takes over ---------- */
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -131,16 +116,14 @@
     omCur.hide(); omRunning = false;
   };
 
-  // Tandom: when a step fails, the cursor reads the reason and presses Rerun; after a clean run the story starts again
+  // Tandom: the cursor connects Gmail with Continue, the trigger appears; then the story starts again
   const tdCur = cursorFor(tdShot);
-  async function afterFail() {
-    if (tdUser || reduced) return;
-    await sleep(1400); if (tdUser) return;
-    await tdCur.to(stepEls[3], .55, .35, 700); await sleep(900); if (tdUser) return tdCur.hide();
-    await tdCur.to(rerun, .5, .55, 650); if (tdUser) return tdCur.hide();
-    await tdCur.tap(); rerun.click(); await sleep(400); tdCur.hide();
+  async function demoTd() {
+    if (tdUser) return finish();
+    await tdCur.to(twGo, .5, .55, 750); if (tdUser) { tdCur.hide(); return finish(); }
+    await tdCur.tap(); twGo.classList.add('press'); setTimeout(() => twGo.classList.remove('press'), 180);
+    finish(); await sleep(500); tdCur.hide();
   }
-  function afterOk() { if (!tdUser && !reduced) setTimeout(() => { if (!tdUser) play(); }, 3800); }
 
   if (reduced) { play(); }
   else new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; play(); drawOm(true); setTimeout(demoOm, 1200); } }, { threshold: .35 }).observe(sec);

@@ -5,26 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cieden — Product design and engineering for complex B2B software</title>
   <meta name="description" content="We design and build B2B products and internal systems, using AI-assisted design to make complex workflows easier to follow.">
-  <meta name="theme-color" content="#f1efea">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1c1c1f">
+  <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{var c=document.createElement("canvas");if(window.WebGL2RenderingContext&&c.getContext("webgl2"))document.documentElement.classList.add("has-3d")}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
   <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
   <link rel="stylesheet" href="assets/css/home-b.css">
-  <link rel="stylesheet" href="assets/css/final.css">
+  <link rel="stylesheet" href="assets/css/home-b-q.css">
 </head>
-<body>
+<body class="qv">
 <a class="skip" href="#main">Skip to content</a>
-
-<div class="q-loader" aria-hidden="true">
-  <div class="q-loader-mark"><span>/sai:den/</span></div>
-  <div class="q-loader-row"><span>Product design &amp; engineering<br>for complex B2B software</span><span class="q-loader-n">000</span><span>350+ projects<br>10 years of expertise</span></div>
-  <i class="q-loader-bar"></i>
-</div>
 
 <!-- ========== HEADER (same colour as the hero) ========== -->
 <header class="hdr" id="top">
@@ -99,7 +91,6 @@
 
     <div class="hero-in">
       <div class="hero-copy">
-        <p class="hero-meta"><span>AI-native design team</span>350+ projects delivered</p>
         <h1>Product design and engineering for complex B2B software</h1>
         <p class="hero-lead">We design and build B2B products and internal systems, using AI-assisted design to make complex workflows easier to follow.</p>
         <div class="hero-ctas">
@@ -133,48 +124,47 @@
     </div>
   </section>
 
-  <!-- ========== CHALLENGE (home-b) ========== -->
-  <section id="services" class="sec hb-ch">
+  <!-- ========== CHALLENGE (home-b / qoves) ========== -->
+  <section id="services" class="sec q-sec q-ch" aria-labelledby="q-ch-t">
     <div class="wrap">
-      <span class="hb-eyebrow">Choose your product challenge</span>
-      <h2 class="h2">What’s your product challenge?</h2>
-      <ul class="hb-ch-list">
-        <li><a class="hb-ch-row" href="#contact" data-situation="Product grew too complex"><span class="hb-ch-q">“We’ve added features, but users keep getting lost.”</span>
-          <span class="hb-ch-tags"><span>Complex B2B workflows</span><span>Navigation redesign</span><span>Design system in code</span></span></a></li>
-        <li><a class="hb-ch-row" href="#contact" data-situation="New platform"><span class="hb-ch-q">“The idea is ready. Now it needs to become a product.”</span>
-          <span class="hb-ch-tags"><span>Clickable prototype</span><span>AI-assisted design for the MVP</span><span>Phased build</span></span></a></li>
-        <li><a class="hb-ch-row" href="#contact" data-situation="Internal system"><span class="hb-ch-q">“Our business still runs on spreadsheets.”</span>
-          <span class="hb-ch-tags"><span>Process mapping</span><span>Full-system prototype</span><span>Design and development</span></span></a></li>
-      </ul>
+      <div class="q-head q-center" data-q><h2 class="h2" id="q-ch-t">What’s your <span class="q-dim">product challenge?</span></h2></div>
+      <div class="q-tabs q-center" role="tablist" data-q><button type="button" class="q-tab on" role="tab" aria-selected="true" data-i="0">Users keep getting lost</button><button type="button" class="q-tab" role="tab" aria-selected="false" data-i="1">The idea is ready</button><button type="button" class="q-tab" role="tab" aria-selected="false" data-i="2">Still on spreadsheets</button></div>
+      <div class="q-chps" data-q>
+        <div class="q-chp on" role="tabpanel" data-i="0">
+          <p class="q-chq">“We’ve added features, but users keep getting lost.”</p>
+          <div class="q-chc"><article class="q-card" style="--k:0"><span class="q-mono">01</span><h3>Complex B2B workflows</h3><p>Map roles and tasks, then redesign the paths people take every day.</p></article><article class="q-card" style="--k:1"><span class="q-mono">02</span><h3>Navigation redesign</h3><p>A structure that scales with new features instead of hiding them.</p></article><article class="q-card" style="--k:2"><span class="q-mono">03</span><h3>Design system in code</h3><p>Reusable components that keep every new screen consistent.</p></article></div>
+          <a class="lnk q-chl" href="#contact" data-situation="Product grew too complex">Discuss This Challenge</a>
+        </div>
+        <div class="q-chp" role="tabpanel" data-i="1">
+          <p class="q-chq">“The idea is ready. Now it needs to become a product.”</p>
+          <div class="q-chc"><article class="q-card" style="--k:0"><span class="q-mono">01</span><h3>Clickable prototype</h3><p>Show investors and first users how the product works before it is built.</p></article><article class="q-card" style="--k:1"><span class="q-mono">02</span><h3>AI-assisted design for the MVP</h3><p>Explore more flows in less time and test them with real users.</p></article><article class="q-card" style="--k:2"><span class="q-mono">03</span><h3>Phased build</h3><p>Launch the core first and fund the rest phase by phase.</p></article></div>
+          <a class="lnk q-chl" href="#contact" data-situation="New platform">Discuss This Challenge</a>
+        </div>
+        <div class="q-chp" role="tabpanel" data-i="2">
+          <p class="q-chq">“Our business still runs on spreadsheets.”</p>
+          <div class="q-chc"><article class="q-card" style="--k:0"><span class="q-mono">01</span><h3>Process mapping</h3><p>Turn the way your team really works into clear, shared workflows.</p></article><article class="q-card" style="--k:1"><span class="q-mono">02</span><h3>Full-system prototype</h3><p>Check every role and hand-off in a working prototype first.</p></article><article class="q-card" style="--k:2"><span class="q-mono">03</span><h3>Design and development</h3><p>One team designs and builds the internal tool you will run on.</p></article></div>
+          <a class="lnk q-chl" href="#contact" data-situation="Internal system">Discuss This Challenge</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ========== WHY CIEDEN (home-b) ========== -->
-  <section id="about" class="sec hb-why" aria-labelledby="hb-why-t">
-    <div class="wrap hb-why-in">
-      <div class="hb-why-head">
-        <span class="hb-eyebrow">Why Cieden</span>
-        <h2 class="h2" id="hb-why-t">Your AI-native product design and engineering team</h2>
-        <a class="lnk" href="https://cieden.com/about-us" target="_blank" rel="noopener">About Us</a>
-      </div>
-      <div class="hb-why-grid">
-        <div class="stat"><b class="stat-n" data-count="350">350+</b><h3>Projects delivered</h3><p>Experience in complex B2B software, SaaS products, and custom internal tools across multiple industries.</p></div>
-        <div class="stat"><b class="stat-n" data-count="100">100+</b><h3>Client reviews</h3><p>Clients highlight our expertise in AI-assisted design and our ability to simplify complex B2B workflows.</p></div>
-        <div class="stat"><b class="stat-n">10</b><h3>Years of product expertise</h3><p>A deep understanding of B2B software design, business processes, and evolving market needs.</p></div>
-        <div class="stat"><b class="stat-n" data-count="30">30+</b><h3>Design engineers</h3><p>Design and front-end engineering in one role, integrated into your existing product team.</p></div>
-      </div>
+  <!-- ========== WHY CIEDEN (home-b / qoves) ========== -->
+  <section id="about" class="sec q-sec q-why" aria-labelledby="q-why-t">
+    <div class="wrap q-why-in">
+      <div class="q-head" data-q><h2 class="h2" id="q-why-t">Your AI‑native product design <span class="q-dim">and engineering team</span></h2><a class="lnk" href="https://cieden.com/about-us" target="_blank" rel="noopener">About Us</a></div>
+      <div class="q-why-grid"><article class="q-stat" data-q style="--k:0"><span class="q-mono">Projects delivered</span><b class="q-num"><span data-to="350">0</span>+</b><span class="q-bar"><i style="--w:0.88"></i></span><p>Experience in complex B2B software, SaaS products, and custom internal tools across multiple industries.</p></article><article class="q-stat" data-q style="--k:1"><span class="q-mono">Client reviews</span><b class="q-num"><span data-to="100">0</span>+</b><span class="q-bar"><i style="--w:0.72"></i></span><p>Clients highlight our expertise in AI-assisted design and our ability to simplify complex B2B workflows.</p></article><article class="q-stat" data-q style="--k:2"><span class="q-mono">Years of product expertise</span><b class="q-num"><span data-to="10">0</span></b><span class="q-bar"><i style="--w:0.5"></i></span><p>A deep understanding of B2B software design, business processes, and evolving market needs.</p></article><article class="q-stat" data-q style="--k:3"><span class="q-mono">Design engineers</span><b class="q-num"><span data-to="30">0</span>+</b><span class="q-bar"><i style="--w:0.6"></i></span><p>Design and front-end engineering in one role, integrated into your existing product team.</p></article></div>
     </div>
   </section>
 
     <!-- ========== AI IN PRACTICE (home-b) ========== -->
-  <section id="practice" class="sec ip" aria-labelledby="ip-title">
+  <section id="practice" class="sec q-sec ip" aria-labelledby="ip-title">
     <div class="wrap">
-      <span class="hb-eyebrow">AI in practice</span>
-      <h2 class="h2 ip-h" id="ip-title">AI-native design for real product challenges</h2>
+      <div class="q-head q-center" data-q><h2 class="h2 ip-h" id="ip-title">AI‑native design <span class="q-dim">for real product challenges</span></h2></div>
       <div class="ip-grid">
 
         <!-- Omnilert -->
-        <article class="ip-col">
+        <article class="ip-col" data-q>
           <div class="ip-shot" data-w="760" data-h="520">
             <div class="ip-stage"><span class="ip-cur" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13 7l-4.6 1.4L6.6 13 2 1.5Z"/></svg></span>
               <div class="om" aria-label="Omnilert interface, locations list" role="img">
@@ -203,7 +193,7 @@
               </div>
             </div>
           </div>
-          <div class="ip-th"><h3 class="ip-t">AI-assisted design</h3><span class="hb-eyebrow ip-case-tag">Case · Omnilert</span></div>
+          <div class="ip-th"><h3 class="ip-t">AI-assisted design</h3><span class="q-eyebrow ip-case-tag">Case · Omnilert</span></div>
           <p class="ip-d">AI-powered design helps product teams explore more concepts, build functional prototypes, validate hypotheses earlier, and turn design decisions into working software.</p>
           <div class="ip-case">
             <span class="ip-case-k">In practice · Omnilert</span>
@@ -213,31 +203,42 @@
         </article>
 
         <!-- Tandom -->
-        <article class="ip-col">
+        <article class="ip-col" data-q>
           <div class="ip-shot" data-w="760" data-h="520">
             <div class="ip-stage"><span class="ip-cur" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13 7l-4.6 1.4L6.6 13 2 1.5Z"/></svg></span>
-              <div class="tdr" aria-label="Tandom interface, run details of an AI worker" role="img">
-                <aside class="tdr-rail" aria-hidden="true"><b class="tdr-logo">T</b><i></i><i class="on"></i><i></i><i></i></aside>
-                <div class="tdr-main">
-                  <div class="tdr-bar">
-                    <span class="tdr-seg"><span class="on">Step By Step</span><span>Run History</span></span>
-                    <span class="tdr-sp"></span>
-                    <button type="button" class="tdr-rerun"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/></svg>Rerun</button>
-                    <span class="tdr-run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z"/></svg>Run Now</span>
-                  </div>
-                  <div class="tdr-card">
-                    <div class="tdr-head">
-                      <div><b class="tdr-title">Run details</b><span class="tdr-id">#4294931 · Invoice Extractor Pro</span></div>
-                      <span class="tdr-chip" data-s="run">In Progress</span>
+              <div class="tw" aria-label="Tandom interface: describe a task in chat and the agent builds its plan" role="img">
+                <aside class="tw-rail" aria-hidden="true"><b class="tw-logo">T</b><i class="on"></i><i></i><i></i><i class="tw-me"></i></aside>
+                <div class="tw-chat">
+                  <div class="tw-h"><b>Worker</b><span class="tw-gear"></span></div>
+                  <div class="tw-msgs">
+                    <div class="tw-welcome"><span class="tw-ic">💬</span><b>Welcome to Tandom</b><span>Describe the task you’d like to accomplish, and I’ll help you set up your worker.</span></div>
+                    <div class="tw-me-msg">Every morning, find new emails with “invoice”, pull the PDF fields and log them in the “Invoice details” sheet.</div>
+                    <div class="tw-think"><i></i><i></i><i></i> Assistant is thinking</div>
+                    <div class="tw-int"><b>Recommended integrations:</b>
+                      <div class="tw-i"><i class="tw-cb"></i><span><b>Google Sheets</b><em>Read and update spreadsheets</em></span><s class="ok">Connected</s></div>
+                      <div class="tw-i tw-gmail"><i class="tw-cb"></i><span><b>Google Gmail</b><em>Send, draft and read emails</em></span><s class="tw-gst"><u>Disconnected</u><u>Connected</u></s></div>
+                      <div class="tw-btns"><span>Cancel</span><span class="tw-go">Continue</span></div>
                     </div>
-                    <ol class="tdr-steps"></ol>
-                    <div class="tdr-foot"><span class="tdr-prog"><i></i></span><span class="tdr-time">0s</span></div>
                   </div>
+                  <div class="tw-in"><span class="tw-plus">+</span><span class="tw-type"><span class="tw-ph">What task would you like to accomplish?</span><span class="tw-tx"></span></span><i class="tw-send"></i></div>
+                </div>
+                <div class="tw-plan">
+                  <div class="tw-h"><b>Task plan</b><span class="tw-run">▶ Run Now</span></div>
+                  <div class="tw-empty"><span class="tw-ic">📜</span>Once you provide your worker’s task, the plan steps will be shown here.</div>
+                  <div class="tw-ov"><b>Overview</b><span class="tw-sk"></span><span class="tw-sk" style="width:86%"></span><span class="tw-sk" style="width:62%"></span></div>
+                  <b class="tw-steps-h">Steps</b>
+                  <ol class="tw-steps">
+                    <li><b>1. Search for recent invoice emails</b><span class="tw-skills">Skills: <i class="tw-gm" aria-hidden="true"></i>Add label <i class="tw-gm" aria-hidden="true"></i>Mark as read</span></li>
+                    <li><b>2. Filter for PDF attachments</b></li>
+                    <li><b>3. Extract required invoice fields</b><span class="tw-skills">Skills: <i class="tw-gm" aria-hidden="true"></i>Read attachment</span></li>
+                    <li><b>4. Append rows to “Invoice details”</b></li>
+                  </ol>
+                  <div class="tw-trig"><span>Trigger</span><b>Scheduled · Every day, 08:00</b></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="ip-th"><h3 class="ip-t">Design for AI products</h3><span class="hb-eyebrow ip-case-tag">Case · Tandom</span></div>
+          <div class="ip-th"><h3 class="ip-t">Design for AI products</h3><span class="q-eyebrow ip-case-tag">Case · Tandom</span></div>
           <p class="ip-d">AI features should fit the way people work. Business processes, user needs, and market challenges shape AI interface design, agentic UX, and human-in-the-loop experiences.</p>
           <div class="ip-case">
             <span class="ip-case-k">In practice · Tandom</span>
@@ -251,11 +252,10 @@
   </section>
 
   <!-- ========== WHAT WE BELIEVE IN (home-b) ========== -->
-  <section id="believe" class="sec wb" aria-labelledby="wb-t">
+  <section id="believe" class="sec q-sec wb" aria-labelledby="wb-t">
     <div class="wrap">
-      <span class="hb-eyebrow">What we believe in</span>
-      <div class="wb-head"><h2 class="h2" id="wb-t">What makes complex product design work</h2><p class="lead">See how these principles work in real client projects.</p></div>
-      <div class="wb-grid">
+      <div class="wb-head" data-q><h2 class="h2" id="wb-t">What makes complex <span class="q-dim">product design work</span></h2><p class="lead">See how these principles work in real client projects.</p></div>
+      <div class="wb-grid" data-q>
         <ol class="wb-list">
           <li><button type="button" class="wb-tab on" data-i="0" aria-expanded="true"><span class="wb-n">01</span><span class="wb-tx"><b>Business goals come before interfaces</b><span class="wb-d"><span>Effective B2B software design starts with understanding your business model, operational processes, and product goals.</span></span></span></button></li>
           <li><button type="button" class="wb-tab" data-i="1" aria-expanded="false"><span class="wb-n">02</span><span class="wb-tx"><b>Good design starts with market understanding</b><span class="wb-d"><span>Industry knowledge, competitive research, and customer insights help anticipate market challenges and identify opportunities for your product.</span></span></span></button></li>
@@ -267,39 +267,85 @@
         <div class="wb-cards">
           <figure class="wb-card on" data-i="0">
             <div class="wb-card-h"><b>Interior Design</b><a class="lnk" href="https://cieden.com/interior-design-project-management-software" target="_blank" rel="noopener">Read the Case</a></div>
-            <div class="wb-art"><div class="wb-idp"><i class="wb-side"></i><div class="wb-idp-main"><div class="wb-kpis"><span><b>68%</b>Budget</span><span><b>Delivery</b>Week 6</span><span><b>Installation</b>Week 9</span><span><b>156</b>Items</span></div>
-   <div class="wb-sw"><i style="background:#6b4a3a"></i><i style="background:#b39a7c"></i><i style="background:#8a5a3c"></i></div>
-   <div class="wb-rows"><span><i style="background:#6b4a3a"></i><em></em><b class="ok">Approved</b></span><span><i style="background:#3d3d3f"></i><em></em><b class="ok">Approved</b></span><span><i style="background:#8a5a3c"></i><em></em><b>Approve</b></span></div></div></div></div>
+            <div class="wb-art"><div class="wbs wb-idp2">
+  <aside class="i-rail"><i class="i-logo"></i><i></i><i class="on"></i><i></i><i></i><i class="i-av">AM</i></aside>
+  <div class="i-main">
+    <div class="i-top"><div><b>Harbor View Residence</b><span>The Morrison Family</span></div><span class="i-room">🍳 Kitchen · 3 selections</span></div>
+    <div class="i-cards">
+      <div class="i-c" style="--n:0"><i class="i-ph" style="background:linear-gradient(135deg,#d9d2c5,#b9ad97)"></i><b>Kitchen Faucet</b><span>Purist Pull-Down</span><em class="i-st"><s>Client to review</s><s>Approved</s></em></div>
+      <div class="i-c" style="--n:1"><i class="i-ph" style="background:linear-gradient(135deg,#efe9df,#cfc3ae)"></i><b>Backsplash Tile</b><span>Handmade Subway</span><em class="i-st"><s>Client to review</s><s>Approved</s></em></div>
+      <div class="i-c" style="--n:2"><i class="i-ph" style="background:linear-gradient(135deg,#9a8a76,#5f5244)"></i><b>Pendant Light</b><span>Brass, 3 lights</span><em class="i-st"><s>Client to review</s><s>Approved</s></em></div>
+    </div>
+    <div class="i-prog"><div><b>Approval progress</b><span class="i-pc"><s>12%</s><s>42%</s><s>71%</s><s>100%</s></span></div><span class="i-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="i-tog">Auto-notify client <i></i></span></div>
+  </div>
+  <div class="i-toast"><i>✓</i> Kitchen Faucet approved by S. Morrison</div>
+</div></div>
             <figcaption><span>Business workflows and user roles</span><b>Designing a platform around real business processes, user roles, and operational needs.</b></figcaption>
           </figure>
           <figure class="wb-card" data-i="1">
             <div class="wb-card-h"><b>Enterprise EMR</b><a class="lnk" href="https://cieden.com/article-enterprise-emr" target="_blank" rel="noopener">Read the Case</a></div>
-            <div class="wb-art"><div class="wb-emr"><div class="wb-emr-top"><b>Flexibility<br>of system</b><span><i></i><i></i><i style="width:60%"></i></span></div>
-   <div class="wb-emr-app"><div class="wb-emr-nav"><i class="sq"></i><i></i><i></i><i></i><i class="g"></i><i></i></div><div class="wb-emr-chart"><b>Overview</b>
-   <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H300M0 70H300M0 110H300" stroke="#e3e3e3"/><path class="wb-line" d="M0 105C30 105 40 20 70 20S110 100 140 100 170 40 200 20"/></svg></div><div class="wb-emr-side"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+            <div class="wb-art"><div class="wbs wb-aff">
+  <div class="a-head"><b>AI-synthesized research insights</b><span class="a-live"><i></i>Affinity board · 24 interviews</span></div>
+  <div class="a-board"><div class="a-n a-g" style="--n:0">Doctors lose context switching between tabs</div><div class="a-n a-y" style="--n:1">Receptionists want billing and scheduling closer</div><div class="a-n a-b" style="--n:2">Finding a past chart takes too many clicks</div><div class="a-n a-g" style="--n:3">AI summaries are trusted, but need a quick review step</div><div class="a-n a-y" style="--n:4">Clinicians spend up to 15% of their time on notes</div><div class="a-n a-b" style="--n:5">Solo practitioners need a lighter flow</div></div>
+  <div class="a-ins"><span>Insight</span><b>Navigation is the main source of mental load for both roles.</b></div>
+</div></div>
             <figcaption><span>Industry research</span><b>Understanding the specific needs and challenges of healthcare software.</b></figcaption>
           </figure>
           <figure class="wb-card" data-i="2">
             <div class="wb-card-h"><b>Omnilert</b><a class="lnk" href="https://cieden.com/discover-our-work" target="_blank" rel="noopener">Read the Case</a></div>
-            <div class="wb-art"><div class="wb-team"><span class="wb-k">Omnilert · Integrated delivery</span><div class="wb-team-2"><div><svg viewBox="0 0 16 16"><path d="m10.5 2.5 3 3L6 13H3v-3l7.5-7.5Z"/></svg><b>Cieden</b><span>Product discovery</span><span>UX/UI design</span><span>Design-to-code</span></div>
-   <div><svg viewBox="0 0 16 16"><path d="m5.5 4-4 4 4 4M10.5 4l4 4-4 4"/></svg><b>Omnilert</b><span>Backend engineering</span><span>Product expertise</span></div></div>
-   <div class="wb-team-join"><i></i><b>One integrated product team</b></div><div class="wb-team-n"><b>12 weeks</b><span>From discovery to live application</span></div></div></div>
+            <div class="wb-art"><div class="wbs wb-team2">
+  <div class="t-row"><div class="t-who"><i class="t-ic">✎</i><b>Cieden</b><span>Discovery · UX/UI · Design-to-code</span></div><div class="t-who"><i class="t-ic">&lt;/&gt;</i><b>Omnilert</b><span>Backend · Product expertise</span></div></div>
+  <div class="t-track"><span class="t-week">Week <b class="t-num"><s>1</s><s>3</s><s>6</s><s>9</s><s>12</s></b> of 12</span><span class="t-bar"><i></i></span>
+    <ol class="t-steps"><li>Discovery</li><li>UX/UI</li><li>Design-to-code</li><li>Live</li></ol></div>
+  <div class="t-app"><div class="t-app-h"><b>Axis / Locations</b><span class="t-live">Live</span></div>
+    <div class="t-r"><b>AEC: NYC HQ</b><em class="ok">Active</em><span class="t-u"><i style="--w:.63"></i></span></div>
+    <div class="t-r"><b>AEC: Boston</b><em class="ok">Active</em><span class="t-u"><i style="--w:.59"></i></span></div>
+    <div class="t-r"><b>AEC: Dallas</b><em>Inactive</em><span class="t-u"><i style="--w:.06"></i></span></div>
+  </div>
+</div></div>
             <figcaption><span>Integrated product and engineering team</span><b>Two Cieden specialists worked alongside Omnilert’s backend engineers to deliver a complete customer-facing platform in 12 weeks.</b></figcaption>
           </figure>
           <figure class="wb-card" data-i="3">
             <div class="wb-card-h"><b>Enterprise EMR</b><a class="lnk" href="https://cieden.com/article-enterprise-emr" target="_blank" rel="noopener">Read the Case</a></div>
-            <div class="wb-art"><div class="wb-res"><b class="wb-res-h"></b><div class="wb-res-cols"><div><i class="y"></i><i class="g"></i><i class="y"></i><i class="g"></i><i class="g"></i></div><div><i class="b"></i><i class="y"></i><i class="g"></i><i class="b"></i></div><div><i class="g"></i><i class="g"></i><i class="y"></i><i class="g"></i><i class="g"></i><i class="b"></i></div><div><i class="y"></i><i class="b"></i><i class="g"></i><i class="y"></i></div><div><i class="g"></i><i class="y"></i><i class="b"></i><i class="b"></i><i class="g"></i></div><div><i class="b"></i><i class="g"></i><i class="g"></i><i class="y"></i></div><div><i class="g"></i><i class="b"></i><i class="y"></i></div></div></div></div>
+            <div class="wb-art"><div class="wbs wb-cm">
+  <div class="c-head"><div><b>Clinical Metrics</b><span>Elizabeth Mary Forrest · 46 y</span></div><span class="c-tabs"><s class="on">Vitals</s><s>Outcome measures</s></span></div>
+  <div class="c-kpis"><div><span>Blood pressure</span><b>128/82</b></div><div><span>Heart rate</span><b>72 <i>bpm</i></b></div><div><span>LEFS score</span><b>54 <i class="up">+9</i></b></div></div>
+  <div class="c-chart"><svg viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 37H460M0 75H460M0 113H460" stroke="#e6e8ee"/>
+    <path class="c-l c-l1" d="M10 110 L80 96 L150 102 L220 80 L290 72 L360 60 L450 44"/>
+    <path class="c-l c-l2" d="M10 70 L80 76 L150 66 L220 72 L290 64 L360 68 L450 62"/>
+    <g class="c-pts"><circle cx="80" cy="96" r="3.5"/><circle cx="150" cy="102" r="3.5"/><circle cx="220" cy="80" r="3.5"/><circle cx="290" cy="72" r="3.5"/><circle cx="360" cy="60" r="3.5"/><circle cx="450" cy="44" r="3.5"/></g>
+  </svg><span class="c-tip"><b>LEFS 54</b><i>Session 6 · ↑ 9 pts</i></span></div>
+  <div class="c-leg"><span><i class="l1"></i>Lower Extremity Functional Scale</span><span><i class="l2"></i>Pain level</span></div>
+</div></div>
             <figcaption><span>Research findings and user insights</span><b>Research-informed design decisions for complex healthcare interfaces.</b></figcaption>
           </figure>
           <figure class="wb-card" data-i="4">
             <div class="wb-card-h"><b>Way2B1</b><a class="lnk" href="https://cieden.com/wealth-management-ux-design" target="_blank" rel="noopener">Read the Case</a></div>
-            <div class="wb-art"><div class="wb-w2b"><div class="wb-w2b-win"><div class="wb-w2b-side"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="wb-w2b-main"><b>Decisions</b><div class="wb-w2b-tb"><span>All decisions</span><span>Filters</span><span>Search</span></div><div class="wb-w2b-r"><span>Staff training program</span><span>Budget</span><b class="p">In progress</b></div><div class="wb-w2b-r"><span>Investment management fees</span><span>Invoice</span><b class="ok">Approved</b></div><div class="wb-w2b-r"><span>Charitable fund sponsorship</span><span>Expense</span><b class="">Draft</b></div><div class="wb-w2b-r"><span>Technology equipment refresh</span><span>Expense</span><b class="p">In progress</b></div><div class="wb-w2b-r"><span>Legal advisory retainer</span><span>Bill</span><b class="">Draft</b></div><div class="wb-w2b-r"><span>Executive account hiring</span><span>Budget</span><b class="p">In progress</b></div><div class="wb-w2b-r"><span>Utility adjustment</span><span>Bill</span><b class="ok">Approved</b></div></div></div></div></div>
+            <div class="wb-art"><div class="wbs wb-dec">
+  <aside class="d-rail"><i class="d-logo"></i><i></i><i></i><i class="on"></i><i></i><i></i></aside>
+  <div class="d-main"><div class="d-top"><b>Decisions</b><span class="d-new">+ New decision</span></div>
+    <div class="d-row d-h"><span>Name</span><span>Status</span><span>Steps</span><span>Approver</span></div>
+    <div class="d-row d-live"><span>Staff Training Program</span><span class="d-st"><s class="dr">Draft</s><s class="ip">In progress</s><s class="ok">Approved</s></span><span class="d-steps"><em class="d-n"><s>0/5</s><s>2/5</s><s>4/5</s><s>5/5</s></em><i class="d-bar"><i></i></i></span><span class="d-av">SC</span></div>
+    <div class="d-row"><span>Investment Management Fees</span><span class="d-st"><s class="ok on">Approved</s></span><span class="d-steps"><em>5/5</em><i class="d-bar fix ok" style="--w:1"><i></i></i></span><span class="d-av">JS</span></div>
+    <div class="d-row"><span>Technology Equipment Refresh</span><span class="d-st"><s class="ip on">In progress</s></span><span class="d-steps"><em>2/4</em><i class="d-bar fix" style="--w:.5"><i></i></i></span><span class="d-av">KW</span></div>
+    <div class="d-row"><span>Security Guard Services</span><span class="d-st"><s class="no on">Declined</s></span><span class="d-steps"><em>3/5</em><i class="d-bar fix no" style="--w:.6"><i></i></i></span><span class="d-av">PB</span></div>
+    <div class="d-row"><span>Legal Advisory Retainer</span><span class="d-st"><s class="ip on">In progress</s></span><span class="d-steps"><em>3/5</em><i class="d-bar fix" style="--w:.6"><i></i></i></span><span class="d-av">DC</span></div>
+  </div>
+  <div class="d-ai"><b>✦ AI summary</b><span>Budget fits Q3 plan. Two approvers left.</span></div>
+</div></div>
             <figcaption><span>Functional product prototypes</span><b>Validating complex business logic through functional prototypes.</b></figcaption>
           </figure>
           <figure class="wb-card" data-i="5">
             <div class="wb-card-h"><b>Omnilert</b><a class="lnk" href="https://cieden.com/discover-our-work" target="_blank" rel="noopener">Read the Case</a></div>
-            <div class="wb-art"><div class="wb-ds"><div class="wb-ds-sb"><div class="wb-ds-nav"><b>Storybook</b><span>Foundations</span><span>Design tokens</span><span>Atoms</span><span class="on">Components</span><span>Templates</span></div><div class="wb-ds-lib"><b>Component library</b><i></i><i></i><i></i><i></i></div></div>
-   <div class="wb-ds-n"><span><b>100%</b>Figma-to-code parity</span><span><b>11/13</b>Page templates shipped as component wrappers</span></div></div></div>
+            <div class="wb-art"><div class="wbs wb-ds2">
+  <div class="s-cols">
+    <div class="s-col"><span class="s-k">Figma</span><div class="s-comp"><b>AEC: NYC HQ</b><em class="ok">Active</em><span class="s-u"><i></i></span><span class="s-btn">Export</span></div></div>
+    <div class="s-col s-code"><span class="s-k">Storybook · live app</span><div class="s-comp"><b>AEC: NYC HQ</b><em class="ok">Active</em><span class="s-u"><i></i></span><span class="s-btn">Export</span></div></div>
+  </div>
+  <ul class="s-checks"><li style="--n:0">Tokens: colour, type, spacing</li><li style="--n:1">Status chip · 3 states</li><li style="--n:2">Utilization bar</li><li style="--n:3">Buttons · focus states</li></ul>
+  <div class="s-n"><span><b class="s-pc"><s>82%</s><s>94%</s><s>100%</s></b>Figma-to-code parity</span><span><b>11/13</b>Page templates as component wrappers</span></div>
+</div></div>
             <figcaption><span>Figma-to-code implementation</span><b>A production-ready design system delivered through Storybook and integrated directly into the live application.</b></figcaption>
           </figure>
         </div>
@@ -308,24 +354,23 @@
   </section>
 
   <!-- ========== PROJECTS LIKE YOURS (home-b) ========== -->
-  <section id="work" class="sec hb-pl" aria-labelledby="hb-pl-t">
+  <section id="work" class="sec q-sec hb-pl" aria-labelledby="hb-pl-t">
     <div class="wrap">
-      <span class="hb-eyebrow">Selected work</span>
-      <div class="hb-pl-head"><h2 class="h2" id="hb-pl-t">Projects like yours</h2><a class="lnk" href="https://cieden.com/discover-our-work" target="_blank" rel="noopener">All 24 Case Studies</a></div>
+      <div class="hb-pl-head" data-q><h2 class="h2" id="hb-pl-t">Projects <span class="q-dim">like yours</span></h2><a class="lnk" href="https://cieden.com/discover-our-work" target="_blank" rel="noopener">All 24 Case Studies</a></div>
       <div class="hb-pl-grid">
-        <a class="hb-pl-card" href="https://cieden.com/sitenna-case-study" target="_blank" rel="noopener">
+        <a data-q class="hb-pl-card" href="https://cieden.com/sitenna-case-study" target="_blank" rel="noopener">
           <span class="hb-pl-img"><img src="assets/home-b/work/sitenna.webp" alt="Sitenna: +$5.1M in funding post-redesign" loading="lazy" decoding="async"></span>
           <span class="hb-pl-meta"><span class="hb-pl-k">Telecommunication</span><b>Sitenna</b><span>+$5.1M in funding post-redesign</span></span>
         </a>
-        <a class="hb-pl-card" href="https://cieden.com/lykon-case-study" target="_blank" rel="noopener">
+        <a data-q class="hb-pl-card" href="https://cieden.com/lykon-case-study" target="_blank" rel="noopener">
           <span class="hb-pl-img"><img src="assets/home-b/work/lykon.webp" alt="Lykon: 135% NPS growth" loading="lazy" decoding="async"></span>
           <span class="hb-pl-meta"><span class="hb-pl-k">Health and wellness</span><b>Lykon</b><span>135% NPS growth</span></span>
         </a>
-        <a class="hb-pl-card" href="https://cieden.com/foqal-case-study" target="_blank" rel="noopener">
+        <a data-q class="hb-pl-card" href="https://cieden.com/foqal-case-study" target="_blank" rel="noopener">
           <span class="hb-pl-img"><img src="assets/home-b/work/foqal.webp" alt="Foqal: Scaling Slack-first support" loading="lazy" decoding="async"></span>
           <span class="hb-pl-meta"><span class="hb-pl-k">Process management</span><b>Foqal</b><span>Scaling Slack-first support</span></span>
         </a>
-        <a class="hb-pl-card" href="https://cieden.com/wealth-management-ux-design" target="_blank" rel="noopener">
+        <a data-q class="hb-pl-card" href="https://cieden.com/wealth-management-ux-design" target="_blank" rel="noopener">
           <span class="hb-pl-img"><img src="assets/home-b/work/way2b1.webp" alt="Way2B1: Wealth management platform" loading="lazy" decoding="async"></span>
           <span class="hb-pl-meta"><span class="hb-pl-k">AI</span><b>Way2B1</b><span>Wealth management platform</span></span>
         </a>
@@ -334,22 +379,21 @@
   </section>
 
   <!-- ========== ENGAGEMENT MODELS (home-b) ========== -->
-  <section id="engage" class="sec hb-en" aria-labelledby="hb-en-t">
+  <section id="engage" class="sec q-sec hb-en" aria-labelledby="hb-en-t">
     <div class="wrap">
-      <span class="hb-eyebrow">Engagement models</span>
       <div class="hb-en-head">
-        <div><h2 class="h2" id="hb-en-t">Flexible ways to work together</h2><p class="lead">Choose the right setup for your team, product goals, and budget.</p></div>
+        <div data-q><h2 class="h2" id="hb-en-t">Flexible ways <span class="q-dim">to work together</span></h2><p class="lead">Choose the right setup for your team, product goals, and budget.</p></div>
         <div class="hb-en-cta"><a class="btn btn-dark" href="#contact">Discuss your project</a><a class="lnk" href="https://cieden.com" target="_blank" rel="noopener">See Plans &amp; Rates</a></div>
       </div>
       <div class="hb-en-grid">
-        <article class="hb-en-card">
+        <article class="hb-en-card" data-q>
           <span class="hb-en-k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17 14.3c2 .6 3.2 2.2 3.5 4.7"/></svg>For ongoing product development</span>
           <h3>Integrated design team</h3>
           <p>Dedicated design and engineering specialists working as part of your product team, aligned with your business priorities, roadmap, and development processes.</p>
           <span class="hb-en-sub">Best suited for</span>
           <ul class="hb-en-list hb-check"><li>Long-term product development</li><li>Scaling your design capabilities</li><li>Ongoing product improvements</li></ul>
         </article>
-        <article class="hb-en-card">
+        <article class="hb-en-card" data-q>
           <span class="hb-en-k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 3.5h6v3H9zM9 11h.01M12 11h3M9 15h.01M12 15h3"/></svg>For specific product goals</span>
           <h3>Project-based engagement</h3>
           <p>A project scope and cost estimate tailored to your business objectives, product complexity, and delivery requirements.</p>
@@ -363,25 +407,45 @@
     </div>
   </section>
 
-  <!-- ========== CLIENT REVIEWS ========== -->
-  <section id="reviews" class="sec sec-tint">
-    <div class="wrap rv-head">
-      <div>
-        <span class="hb-eyebrow">Client reviews</span>
-        <h2 class="h2">Hear it from our clients</h2>
+  <!-- ========== CLIENT REVIEWS (home-b / qoves) ========== -->
+  <section id="reviews" class="sec q-sec q-rv" aria-labelledby="q-rv-t">
+    <div class="wrap">
+      <div class="q-rv-head" data-q>
+        <div class="q-head"><h2 class="h2" id="q-rv-t">Hear it <span class="q-dim">from our clients</span></h2></div>
+        <a class="lnk" href="https://clutch.co/profile/cieden" target="_blank" rel="noopener">Read All Reviews On Clutch</a>
+      </div>
+      <div class="q-rv-tabs" role="tablist" data-q>
+        <button type="button" role="tab" class="q-rt on" data-p="video" aria-selected="true">Video reviews</button>
+        <button type="button" role="tab" class="q-rt" data-p="map" aria-selected="false">Clients worldwide</button>
+        <button type="button" role="tab" class="q-rt" data-p="topics" aria-selected="false">What clients mention</button>
+        <i class="q-rt-bar" aria-hidden="true"></i>
       </div>
     </div>
-    <div class="rv-loop" aria-label="Client reviews">
-      <div class="rv-track"></div>
+    <div class="q-rp on" data-p="video" role="tabpanel">
+      <div class="rv-loop" aria-label="Client reviews"><div class="rv-track"></div></div>
+    </div>
+    <div class="wrap">
+      <div class="q-rp" data-p="map" role="tabpanel" hidden>
+        <div class="q-map-in">
+          <div class="q-map"><img src="assets/home-b/world.svg" alt="" aria-hidden="true"><button type="button" class="q-pin" data-c="cal" data-r="0" aria-label="California, USA, 7 reviews" style="left:13.96%;top:47.35%;--d:15.3px"><i></i></button><button type="button" class="q-pin" data-c="van" data-r="7" aria-label="Canada, 2 reviews" style="left:11.99%;top:38.74%;--d:12.8px"><i></i></button><button type="button" class="q-pin" data-c="tx" data-r="9" aria-label="Texas, USA, 1 review" style="left:19.21%;top:47.68%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="msp" data-r="10" aria-label="Minneapolis, USA, 1 review" style="left:20.20%;top:41.06%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="mar" data-r="11" aria-label="Georgia, USA, 1 review" style="left:22.66%;top:47.02%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="mia" data-r="12" aria-label="Miami, USA, 1 review" style="left:23.97%;top:51.32%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="va" data-r="13" aria-label="Virginia, USA, 2 reviews" style="left:25.12%;top:46.03%;--d:12.8px"><i></i></button><button type="button" class="q-pin" data-c="bos" data-r="15" aria-label="Boston &amp; New York, USA, 2 reviews" style="left:27.26%;top:42.72%;--d:12.8px"><i></i></button><button type="button" class="q-pin" data-c="lon" data-r="17" aria-label="London, UK, 4 reviews" style="left:46.31%;top:37.42%;--d:14.0px"><i></i></button><button type="button" class="q-pin" data-c="nl" data-r="21" aria-label="Amsterdam, Netherlands, 1 review" style="left:48.44%;top:36.75%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="bdx" data-r="22" aria-label="Bordeaux, France, 1 review" style="left:47.29%;top:42.38%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="es" data-r="23" aria-label="Bilbao, Spain, 1 review" style="left:45.32%;top:45.36%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="de" data-r="24" aria-label="Berlin, Germany, 2 reviews" style="left:51.07%;top:38.41%;--d:12.8px"><i></i></button><button type="button" class="q-pin" data-c="fi" data-r="26" aria-label="Finland, 1 review" style="left:53.86%;top:33.44%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="bg" data-r="27" aria-label="Sofia, Bulgaria, 1 review" style="left:53.37%;top:43.05%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="kw" data-r="28" aria-label="Kuwait City, Kuwait, 1 review" style="left:60.43%;top:48.34%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="sa" data-r="29" aria-label="Riyadh, Saudi Arabia, 1 review" style="left:58.95%;top:53.64%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="dxb" data-r="30" aria-label="Dubai, UAE, 1 review" style="left:62.40%;top:51.99%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="ph" data-r="31" aria-label="Philippines, 1 review" style="left:80.62%;top:57.62%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="per" data-r="32" aria-label="Perth, Australia, 1 review" style="left:78.65%;top:83.11%;--d:12.0px"><i></i></button><button type="button" class="q-pin" data-c="syd" data-r="33" aria-label="Sydney, Australia, 1 review" style="left:89.00%;top:82.45%;--d:12.0px"><i></i></button></div>
+          <div class="q-qc" data-set="map"></div>
+        </div>
+      </div>
+      <div class="q-rp" data-p="topics" role="tabpanel" hidden>
+        <div class="q-map-in">
+          <div class="q-field"><span class="q-w" style="left:63.1%;top:10.4%;font-size:11.5px;opacity:0.55;--dl:-3.5s">Responsive</span><span class="q-w" style="left:11.8%;top:51.7%;font-size:12.5px;opacity:0.7;--dl:-3.8s">Proactive</span><span class="q-w" style="left:46.2%;top:74.7%;font-size:13.5px;opacity:0.55;--dl:-4.2s">Detail-oriented</span><span class="q-w" style="left:12.3%;top:65.6%;font-size:13.5px;opacity:0.7;--dl:-3.5s">Fast turnaround</span><span class="q-w" style="left:31.6%;top:66.2%;font-size:15px;opacity:0.55;--dl:-5.5s">Great UX</span><span class="q-w" style="left:40.8%;top:44.6%;font-size:15px;opacity:0.45;--dl:-1.1s">Reliable</span><span class="q-w" style="left:92.0%;top:41.2%;font-size:11.5px;opacity:0.55;--dl:-3.6s">Creative</span><span class="q-w" style="left:16.7%;top:45.2%;font-size:15px;opacity:0.55;--dl:-2.9s">Clear process</span><span class="q-w" style="left:36.4%;top:26.5%;font-size:12.5px;opacity:0.7;--dl:-0.1s">Deadlines</span><span class="q-w" style="left:91.5%;top:76.6%;font-size:13.5px;opacity:0.7;--dl:-2.2s">Usability</span><span class="q-w" style="left:9.1%;top:27.7%;font-size:13.5px;opacity:0.45;--dl:-4.2s">Prototypes</span><span class="q-w" style="left:89.4%;top:34.8%;font-size:12.5px;opacity:0.45;--dl:-1.4s">True partner</span><span class="q-w" style="left:91.6%;top:59.4%;font-size:13.5px;opacity:0.45;--dl:-3.3s">Attention to detail</span><span class="q-w" style="left:18.0%;top:5.5%;font-size:11.5px;opacity:0.7;--dl:-4.5s">Figma</span><span class="q-w" style="left:18.7%;top:87.0%;font-size:12.5px;opacity:0.45;--dl:-0.2s">Repeat business</span><span class="q-w" style="left:72.9%;top:31.6%;font-size:15px;opacity:0.45;--dl:-0.4s">Trust</span><span class="q-w" style="left:82.8%;top:15.2%;font-size:12.5px;opacity:0.7;--dl:-3.1s">Expertise</span><span class="q-w" style="left:11.6%;top:20.3%;font-size:11.5px;opacity:0.45;--dl:-3.0s">Workflow</span><span class="q-w" style="left:36.7%;top:5.8%;font-size:13.5px;opacity:0.45;--dl:-0.1s">Design system</span><span class="q-w" style="left:67.9%;top:57.6%;font-size:15px;opacity:0.55;--dl:-5.9s">Research</span><span class="q-w" style="left:79.2%;top:5.5%;font-size:13.5px;opacity:0.55;--dl:-1.0s">Collaboration</span><span class="q-w" style="left:91.0%;top:50.1%;font-size:12.5px;opacity:0.45;--dl:-5.8s">Quality</span><span class="q-w" style="left:1.8%;top:35.7%;width:6px;height:6px;background:#C3CAD3;--dl:-3.0s"></span><span class="q-w" style="left:21.1%;top:46.6%;width:3px;height:3px;background:#D3D8DF;--dl:-1.6s"></span><span class="q-w" style="left:5.7%;top:3.9%;width:5px;height:5px;background:#D3D8DF;--dl:-0.5s"></span><span class="q-w" style="left:94.2%;top:77.5%;width:4px;height:4px;background:#E1E5EA;--dl:-4.6s"></span><span class="q-w" style="left:5.7%;top:58.3%;width:3px;height:3px;background:#E1E5EA;--dl:-5.0s"></span><span class="q-w" style="left:55.7%;top:57.5%;width:8px;height:8px;background:#D3D8DF;--dl:-2.9s"></span><span class="q-w" style="left:2.0%;top:72.6%;width:8px;height:8px;background:#D3D8DF;--dl:-4.0s"></span><span class="q-w" style="left:8.1%;top:67.2%;width:5px;height:5px;background:#D3D8DF;--dl:-5.1s"></span><span class="q-w" style="left:24.4%;top:68.9%;width:4px;height:4px;background:#E1E5EA;--dl:-3.0s"></span><span class="q-w" style="left:38.6%;top:44.3%;width:5px;height:5px;background:#D3D8DF;--dl:-3.7s"></span><span class="q-w" style="left:15.9%;top:24.4%;width:5px;height:5px;background:#D3D8DF;--dl:-0.1s"></span><span class="q-w" style="left:51.6%;top:43.1%;width:6px;height:6px;background:#D3D8DF;--dl:-6.0s"></span><span class="q-w" style="left:10.0%;top:43.8%;width:5px;height:5px;background:#E1E5EA;--dl:-0.5s"></span><span class="q-w" style="left:97.8%;top:36.2%;width:4px;height:4px;background:#D3D8DF;--dl:-3.5s"></span><span class="q-w" style="left:15.4%;top:48.3%;width:5px;height:5px;background:#D3D8DF;--dl:-3.6s"></span><span class="q-w" style="left:93.5%;top:62.3%;width:6px;height:6px;background:#C3CAD3;--dl:-4.4s"></span><span class="q-w" style="left:20.6%;top:2.9%;width:5px;height:5px;background:#C3CAD3;--dl:-2.2s"></span><span class="q-w" style="left:58.6%;top:33.9%;width:6px;height:6px;background:#C3CAD3;--dl:-5.1s"></span><span class="q-w" style="left:65.7%;top:58.1%;width:4px;height:4px;background:#D3D8DF;--dl:-5.8s"></span><span class="q-w" style="left:43.0%;top:4.5%;width:6px;height:6px;background:#D3D8DF;--dl:-4.3s"></span><span class="q-w" style="left:45.2%;top:68.6%;width:5px;height:5px;background:#E1E5EA;--dl:-0.3s"></span><span class="q-w" style="left:91.3%;top:13.2%;width:6px;height:6px;background:#E1E5EA;--dl:-2.1s"></span><span class="q-w" style="left:96.0%;top:24.9%;width:4px;height:4px;background:#C3CAD3;--dl:-2.9s"></span><span class="q-w" style="left:66.3%;top:12.5%;width:4px;height:4px;background:#D3D8DF;--dl:-1.2s"></span><span class="q-w" style="left:89.2%;top:45.9%;width:4px;height:4px;background:#E1E5EA;--dl:-5.4s"></span><span class="q-w" style="left:98.0%;top:41.8%;width:4px;height:4px;background:#D3D8DF;--dl:-1.5s"></span><span class="q-w" style="left:18.6%;top:51.1%;width:5px;height:5px;background:#D3D8DF;--dl:-2.2s"></span><span class="q-w" style="left:3.6%;top:79.0%;width:6px;height:6px;background:#E1E5EA;--dl:-4.5s"></span><span class="q-w" style="left:22.0%;top:25.8%;width:3px;height:3px;background:#E1E5EA;--dl:-1.7s"></span><span class="q-w" style="left:95.2%;top:13.1%;width:8px;height:8px;background:#D3D8DF;--dl:-0.6s"></span><span class="q-w" style="left:42.8%;top:69.5%;width:6px;height:6px;background:#E1E5EA;--dl:-0.0s"></span><span class="q-w" style="left:12.2%;top:15.6%;width:8px;height:8px;background:#D3D8DF;--dl:-5.6s"></span><span class="q-w" style="left:71.4%;top:59.2%;width:6px;height:6px;background:#D3D8DF;--dl:-3.3s"></span><span class="q-w" style="left:5.5%;top:71.2%;width:4px;height:4px;background:#D3D8DF;--dl:-3.9s"></span><button type="button" class="q-chip" data-r="0" data-c="comm" style="left:31%;top:13%;--fs:19.0px;--dl:0.0s">Communicative<span>15</span></button><button type="button" class="q-chip" data-r="3" data-c="quality" style="left:67%;top:24%;--fs:19.0px;--dl:-0.7s">High-quality work<span>15</span></button><button type="button" class="q-chip" data-r="6" data-c="easy" style="left:28%;top:36%;--fs:17.0px;--dl:-1.4s">Easy to work with<span>11</span></button><button type="button" class="q-chip" data-r="9" data-c="timely" style="left:71%;top:46%;--fs:17.0px;--dl:-2.1s">Timely<span>11</span></button><button type="button" class="q-chip" data-r="12" data-c="pro" style="left:37%;top:57%;--fs:15.0px;--dl:-2.8s">Professional<span>7</span></button><button type="button" class="q-chip" data-r="15" data-c="feedback" style="left:68%;top:67%;--fs:14.5px;--dl:-3.5s">Open to feedback<span>6</span></button><button type="button" class="q-chip" data-r="18" data-c="flex" style="left:25%;top:77%;--fs:14.0px;--dl:-4.2s">Flexible<span>5</span></button><button type="button" class="q-chip" data-r="20" data-c="pm" style="left:60%;top:84%;--fs:14.0px;--dl:-4.9s">Great project management<span>5</span></button></div>
+          <div class="q-qc" data-set="topics"></div>
+        </div>
+        <p class="q-rate"><b>4.9</b> out of 5 · 46 verified reviews on Clutch</p>
+      </div>
     </div>
   </section>
 
   <!-- ========== FAQ ========== -->
-  <section id="faq" class="sec">
+  <section id="faq" class="sec q-sec">
     <div class="wrap g2">
-      <div class="g2-head">
-        <span class="hb-eyebrow">FAQ</span>
-        <h2 class="h2">Questions about AI-native product design and delivery</h2>
+      <div class="g2-head" data-q>
+        <h2 class="h2">Questions about AI‑native <span class="q-dim">product design and delivery</span></h2>
       </div>
       <div class="faq">
         <details>
@@ -479,14 +543,13 @@
 
 </div></div>
 
-<div class="q-index hide" aria-hidden="true"><span class="q-index-n">[01/09]</span><span class="q-index-t"></span><span class="q-index-p"><i></i></span></div>
 
 <script src="assets/vendor/gsap/gsap.min.js" defer></script>
 <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/gsap/ScrollSmoother.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/home-b.js" defer></script>
-<script src="assets/js/final.js" defer></script>
+<script src="assets/js/home-b-q.js" defer></script>
 <script type="module" src="assets/js/scene.js"></script>
 </body>
 </html>
