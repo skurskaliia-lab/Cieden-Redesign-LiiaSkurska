@@ -512,3 +512,6 @@
 .tw-ph { color: #a29fb8; }
 .tw-sk { background: #ece8f8; }
 .tw-trig b { color: var(--t-blue); }
+
+/* arrow buttons are circles across the site */
+.q-arr, .qv #practice .ip-case-go i { border-radius: 50%; }
