@@ -320,11 +320,22 @@
     // the strip moves on its own and can be dragged; hover/sound pauses the drift
     const setW = () => track.firstElementChild.offsetWidth;
     const speed = () => setW() / (reviews.length * 6.5);              // px per second
-    let rx = 0, last = performance.now(), drag = null, moved = 0;
+    // like the team orbit: the strip drifts in the last scroll direction (down = left, up = right)
+    // and speeds up while the page is scrolled
+    let rx = 0, last = performance.now(), drag = null, moved = 0, dir = 1, boost = 0, lastTop = null;
     const wrap = () => { const w = setW(); if (!w) return; rx = ((rx % w) - w) % w; };
     const frame = (now) => {
       const dt = Math.min(.05, (now - last) / 1000); last = now;
-      if (!drag && !loop.classList.contains('paused') && !reduced) rx -= speed() * dt;
+      const top = loop.getBoundingClientRect().top;
+      if (lastTop !== null && dt > 0) {
+        const v = (lastTop - top) / dt;                       // px/s, + scrolling down
+        if (Math.abs(v) > 30) dir = Math.sign(v);
+        const t = Math.max(-6, Math.min(6, v / 250));         // extra speed, in multiples of the base
+        if (Math.abs(t) > Math.abs(boost) || Math.sign(t) !== Math.sign(boost)) boost = t;
+      }
+      lastTop = top;
+      boost *= Math.pow(0.04, dt);
+      if (!drag && !loop.classList.contains('paused') && !reduced) rx -= speed() * (dir + boost) * dt;
       wrap();
       track.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`;
       requestAnimationFrame(frame);
