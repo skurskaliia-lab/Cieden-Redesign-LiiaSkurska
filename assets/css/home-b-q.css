@@ -618,3 +618,6 @@
 /* case blocks grow slightly on hover */
 .qv #practice .ip-case { transition: transform .5s ease-in-out; will-change: transform; }
 @media (hover: hover) { .qv #practice .ip-case:hover { transform: scale(1.025); } }
+
+/* believe stack: let the shadow and the swiped card breathe (clip only sideways) */
+.qv #believe { overflow-x: clip; overflow-y: visible; position: relative; z-index: 2; }

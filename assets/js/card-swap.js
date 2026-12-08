@@ -93,7 +93,11 @@
       const { el, shade } = card;
       el.style.transform = `translate3d(${card.x.toFixed(2)}px, ${card.y.toFixed(2)}px, ${card.z.toFixed(2)}px) rotate(${card.r.toFixed(3)}deg) skewY(${s.skew}deg)`;
       el.style.zIndex = String(layerOf(card));
-      const fade = clamp(s.visible - card.p, 0, 1);
+      let fade = clamp(s.visible - card.p, 0, 1);
+      if (opt.fadeOut && (card.phase === 'exit' || card.phase === 'drag')) {
+        const b0 = slot(0), d = Math.hypot(card.x - b0.x, card.y - b0.y);
+        fade *= clamp(1 - d / (clearance(card.dir || DOWN) * (card.phase === 'drag' ? 1.6 : 0.9)), 0, 1);
+      }
       el.style.opacity = fade < 1 ? fade.toFixed(3) : '';
       el.style.visibility = fade <= 0.001 ? 'hidden' : '';
       if (shade) shade.style.opacity = (s.dim * 0.62 * clamp(card.p / Math.max(1, s.visible - 1), 0, 1)).toFixed(3);
@@ -128,7 +132,10 @@
         integrate(card, target, moving ? exitOmega : restOmega, moving ? 1 : restZeta, dt);
         if (card.phase === 'exit') {
           const b = slot(0);
-          if ((card.x - b.x) * card.dir.x + (card.y - b.y) * card.dir.y >= clearance(card.dir)) { card.phase = 'rest'; card.top = 0; card.hold = 0; }
+          if ((card.x - b.x) * card.dir.x + (card.y - b.y) * card.dir.y >= clearance(card.dir) * (opt.fadeOut ? 0.9 : 1)) {
+            card.phase = 'rest'; card.top = 0; card.hold = 0;
+            if (opt.fadeOut) { Object.assign(card, slot(card.pos), { p: s.visible + 0.6, v: { x: 0, y: 0, z: 0, r: 0, p: 0 } }); card.y -= s.dy * 0.6; }
+          }
         } else if (card.phase === 'enter') {
           if (card.y - slot(0).y >= clearance(DOWN)) { card.phase = 'rest'; card.under = false; card.hold = 0; }
         }

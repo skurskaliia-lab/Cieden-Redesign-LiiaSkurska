@@ -128,7 +128,7 @@
   const cur = document.querySelector('#believe .wb-cur'), bar = document.querySelector('#believe .wb-track i');
   const api = window.CardSwap(root, {
     width: 520, height: 398, delay: 4000, theme: 'light', cardRadius: 18,
-    skewAmount: 0, cardDistance: 0, verticalDistance: 44, depth: 45, visibleCards: 6, hoverSpread: 0.15, parallax: 0,
+    skewAmount: 0, cardDistance: 0, verticalDistance: 44, depth: 45, visibleCards: 6, hoverSpread: 0.15, parallax: 0, fadeOut: true,
     onChange: i => { if (tabs[i]) tabs[i].click(); if (cur) cur.textContent = String(i + 1).padStart(2, '0'); },
     onTimer: ms => { if (!bar) return; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ms ? `wb-fill ${ms}ms linear forwards` : 'none'; }
   });
