@@ -1,5 +1,6 @@
 /* Team orbit: icons travel on an ellipse around the copy. Bottom of the ellipse is "front"
-   (large, sharp), top is "back" (small, blurred, faded). Rotation = slow time drift + scroll. */
+   (large, sharp), top is "back" (small, blurred, faded). The page scrolls normally (no pin);
+   the ring drifts slowly and speeds up briefly while the user scrolls. */
 (() => {
   const sec = document.querySelector('.orb');
   if (!sec) return;
@@ -7,37 +8,37 @@
   const icons = [...sec.querySelectorAll('.orb-ic')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = icons.length;
+  const BASE = 0.12;                      // rad/s idle drift
 
-  // With ScrollSmoother, CSS sticky can't work: pin the stage with ScrollTrigger instead.
-  const pinWith = () => {
-    if (window.ScrollTrigger && window.ScrollSmoother && ScrollSmoother.get()) {
-      stage.style.position = 'relative';
-      ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', pin: stage, pinSpacing: false });
-    }
-  };
-  if (document.readyState === 'complete') pinWith(); else addEventListener('load', pinWith);
-
-  let visible = false, t0 = performance.now();
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(frame); }, { rootMargin: '200px' }).observe(sec);
+  let visible = false, angle = 0, boost = 0, last = performance.now(), lastTop = null;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { last = performance.now(); lastTop = null; requestAnimationFrame(frame); }
+  }, { rootMargin: '200px' }).observe(sec);
 
   function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const r = sec.getBoundingClientRect(), vh = innerHeight;
-    const prog = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));          // 0..1 while pinned
-    const enter = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.8)));                    // copy fade-in on approach
+    if (lastTop !== null && dt > 0) {
+      const v = Math.abs(r.top - lastTop) / dt;            // px/s of scroll
+      boost = Math.max(boost, Math.min(1.4, v / 900));      // extra rad/s while scrolling
+    }
+    lastTop = r.top;
+    boost *= Math.pow(0.04, dt);                            // eases back to idle in ~1s
+    if (!reduce) angle += (BASE + boost) * dt;
+
+    const enter = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.8)));
     sec.style.setProperty('--orb-in', enter.toFixed(3));
 
     const w = stage.clientWidth, h = stage.clientHeight, mob = w < 700;
     const rx = Math.min(w * (mob ? 0.42 : 0.4), 640), ry = h * (mob ? 0.38 : 0.36);
-    const cx = w / 2, cy = h / 2;
-    const spin = reduce ? 0 : (now - t0) / 1000 * 0.12 + prog * Math.PI * 1.6;           // rad
-    const size = icons[0].offsetWidth;
+    const cx = w / 2, cy = h / 2, size = icons[0].offsetWidth;
 
     icons.forEach((el, i) => {
-      const a = spin + (i / N) * Math.PI * 2;
-      const s = Math.sin(a), d = (s + 1) / 2;                                              // depth 0 back .. 1 front
+      const a = angle + (i / N) * Math.PI * 2;
+      const s = Math.sin(a), d = (s + 1) / 2;
       const x = cx + Math.cos(a) * rx - size / 2, y = cy + s * ry - size / 2;
-      const sc = 0.55 + d * 0.6;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(0.55 + d * 0.6).toFixed(3)})`;
       el.style.filter = `blur(${((1 - d) * 7).toFixed(2)}px)`;
       el.style.opacity = ((mob ? 0.12 + Math.pow(d, 1.6) * 0.88 : 0.25 + d * 0.75) * enter).toFixed(3);
       el.style.zIndex = d > 0.5 ? 1 : 0;
@@ -45,5 +46,5 @@
     if (visible && !reduce) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  addEventListener('scroll', () => reduce && requestAnimationFrame(frame), { passive: true });
+  if (reduce) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
 })();
