@@ -640,21 +640,10 @@ body::after {
 .qv #work .hb-pl-meta > span { color: var(--ink-2); }
 .qv #work .hb-pl-meta .hb-pl-desc { margin-top: 4px; max-width: 46ch; font-size: 15px; line-height: 1.55; color: var(--mute); }
 
-/* challenge: data-flow line from the quote to the three cards (assets/js/q-flow.js) */
-.q-ch .q-chq { margin-bottom: 18px; }
-.q-flow { height: 96px; margin-bottom: 0; }
-.q-flow-svg { display: block; overflow: visible; }
-.q-flow-line { fill: none; stroke: #b8b8b8; stroke-width: 1; }
-.q-flow-node { fill: var(--ink); }
-.q-flow-end { fill: var(--q-bg, #fafafa); stroke: #8f8f8f; stroke-width: 1; }
-.q-flow-px { fill: var(--ink); }
-.q-chp .q-flow { opacity: 0; transition: opacity .6s var(--q-ease) .1s; }
-.q-chp.on .q-flow { opacity: 1; }
-
+/* mobile: challenge tabs stay in one row, all three visible; long labels wrap inside their tab */
 @media (max-width: 900px) {
-  .q-flow { height: 56px; }
-  /* challenge tabs stay on one line; scroll sideways if they don't fit */
-  .q-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .q-tabs::-webkit-scrollbar { display: none; }
-  .q-tab { flex: 0 0 auto; white-space: nowrap; padding: 10px 14px; font-size: 14px; }
+  .q-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; }
+  .q-tab { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 9px 6px; font-size: 13.5px; line-height: 1.25; text-align: center; white-space: normal; }
+  /* engagement CTA row was wider than the phone screen and caused sideways scrolling */
+  .hb-en-cta { flex-wrap: wrap; row-gap: 14px; max-width: 100%; }
 }
