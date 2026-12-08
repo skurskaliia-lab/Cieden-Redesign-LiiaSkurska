@@ -20,6 +20,7 @@
   chTabs.forEach((t, i) => t.addEventListener('click', () => {
     chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); });
     chPanes.forEach((x, n) => x.classList.toggle('on', n === i));
+    const bar = t.parentElement; bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' }); // keep the chosen tab in view on narrow screens
   }));
 
   /* ---------- why: numbers count up and bars fill once visible ---------- */
