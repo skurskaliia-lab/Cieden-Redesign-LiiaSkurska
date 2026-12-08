@@ -580,9 +580,9 @@
 .qv #practice .ip-shot:has(.tw) .ip-media { background: #f7f4fe; }
 .ip-media::after { display: none; }
 /* Tandom mock in a greyer tone so it reads against the white frame */
-.qv #practice .ip-shot .tw { --t-bg: #e3e3e8; --t-sur: #eeeef1; --t-line: #d6d6dd; }
-.qv #practice .ip-shot .tw .tw-in, .qv #practice .ip-shot .tw .tw-steps li { background: #fbfbfc; }
-.qv #practice .ip-shot:has(.tw) .ip-media { background: #e3e3e8; }
+.qv #practice .ip-shot .tw { --t-bg: #ebebeb; --t-sur: #f4f4f4; --t-line: #e0e0e0; }
+.qv #practice .ip-shot .tw .tw-in, .qv #practice .ip-shot .tw .tw-steps li { background: #fbfbfb; }
+.qv #practice .ip-shot:has(.tw) .ip-media { background: #ebebeb; }
 
 /* ---------- engagement cards: big white tiles, details revealed on hover (dapper-style) ---------- */
 .qv #engage .hb-en-grid { gap: 8px; }
@@ -614,3 +614,4 @@
 .dp-go { border-radius: 50%; }
 /* eyebrows removed: titles start the cards */
 .qv #engage .dp h3 { margin-top: 0; }
+.qv #practice .ip-shot .tw .tw-sk { background: #e4e4e4; }
