@@ -616,8 +616,14 @@
 .qv #engage .dp h3 { margin-top: 0; }
 .qv #practice .ip-shot .tw .tw-sk { background: #e4e4e4; }
 /* case blocks grow slightly on hover */
-.qv #practice .ip-case { transition: transform .5s ease-in-out; will-change: transform; }
-@media (hover: hover) { .qv #practice .ip-case:hover { transform: scale(1.025); } }
+/* case block: hover anywhere on the block scales it, turns the arrow black and tilts it */
+.qv #practice .ip-case { position: relative; transition: transform .32s cubic-bezier(.45, 0, .55, 1); will-change: transform; }
+.qv #practice .ip-case-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole block is the link */
+.qv #practice .ip-case-go i { transition: background-color .22s cubic-bezier(.45, 0, .55, 1), color .22s cubic-bezier(.45, 0, .55, 1), box-shadow .22s cubic-bezier(.45, 0, .55, 1), transform .22s cubic-bezier(.45, 0, .55, 1); }
+@media (hover: hover) {
+  .qv #practice .ip-case:hover { transform: scale(1.025); }
+  .qv #practice .ip-case:hover .ip-case-go i { background: var(--ink); color: var(--white); box-shadow: none; transform: rotate(45deg); }
+}
 
 /* believe stack: let the shadow and the swiped card breathe (clip only sideways) */
 .qv #believe { overflow-x: clip; overflow-y: visible; position: relative; z-index: 2; }
