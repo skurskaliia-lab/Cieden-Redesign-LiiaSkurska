@@ -1,6 +1,6 @@
 /* Team orbit: icons travel on an ellipse around the copy. Bottom of the ellipse is "front"
    (large, sharp), top is "back" (small, blurred, faded). The page scrolls normally (no pin);
-   the ring drifts slowly and speeds up briefly while the user scrolls. */
+   the ring drifts slowly, speeds up while the user scrolls and turns the way they scroll. */
 (() => {
   const sec = document.querySelector('.orb');
   if (!sec) return;
@@ -10,7 +10,7 @@
   const N = icons.length;
   const BASE = 0.12;                      // rad/s idle drift
 
-  let visible = false, angle = 0, boost = 0, last = performance.now(), lastTop = null;
+  let visible = false, angle = 0, boost = 0, dir = 1, last = performance.now(), lastTop = null;
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible) { last = performance.now(); lastTop = null; requestAnimationFrame(frame); }
@@ -20,12 +20,14 @@
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const r = sec.getBoundingClientRect(), vh = innerHeight;
     if (lastTop !== null && dt > 0) {
-      const v = Math.abs(r.top - lastTop) / dt;            // px/s of scroll
-      boost = Math.max(boost, Math.min(1.4, v / 900));      // extra rad/s while scrolling
+      const v = (lastTop - r.top) / dt;                     // px/s, + when scrolling down, - when up
+      if (Math.abs(v) > 30) dir = Math.sign(v);             // ring follows the scroll direction
+      const target = Math.max(-1.4, Math.min(1.4, v / 900)); // extra rad/s while scrolling
+      if (Math.abs(target) > Math.abs(boost) || Math.sign(target) !== Math.sign(boost)) boost = target;
     }
     lastTop = r.top;
     boost *= Math.pow(0.04, dt);                            // eases back to idle in ~1s
-    if (!reduce) angle += (BASE + boost) * dt;
+    if (!reduce) angle += (BASE * dir + boost) * dt;
 
     const enter = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.8)));
     sec.style.setProperty('--orb-in', enter.toFixed(3));
