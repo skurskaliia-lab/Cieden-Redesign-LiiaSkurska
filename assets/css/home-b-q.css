@@ -612,3 +612,5 @@
 }
 /* arrow buttons are always round */
 .dp-go { border-radius: 50%; }
+/* eyebrows removed: titles start the cards */
+.qv #engage .dp h3 { margin-top: 0; }
