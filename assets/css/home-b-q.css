@@ -615,3 +615,6 @@
 /* eyebrows removed: titles start the cards */
 .qv #engage .dp h3 { margin-top: 0; }
 .qv #practice .ip-shot .tw .tw-sk { background: #e4e4e4; }
+/* case blocks grow slightly on hover */
+.qv #practice .ip-case { transition: transform .5s ease-in-out; will-change: transform; }
+@media (hover: hover) { .qv #practice .ip-case:hover { transform: scale(1.025); } }
