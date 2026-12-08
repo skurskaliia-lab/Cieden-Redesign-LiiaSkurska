@@ -618,3 +618,7 @@
 /* case blocks grow slightly on hover */
 .qv #practice .ip-case { transition: transform .5s ease-in-out; will-change: transform; }
 @media (hover: hover) { .qv #practice .ip-case:hover { transform: scale(1.025); } }
+/* page background #EFEDED; case blocks white */
+body.qv, .qv .q-sec { background: #efeded; }
+.qv #practice .ip-case { background: #fff; }
+.qv #practice .ip-case-go i { background: #efeded; box-shadow: none; }
