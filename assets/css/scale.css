@@ -62,7 +62,7 @@ body { font-size: var(--fs-body); }
 p, li { line-height: 1.6; }
 
 /* ---------- controls: 3.5u tall, .5u radius, 1.25u label ---------- */
-.btn { height: var(--ctl-h); padding: 0 calc(1.25 * var(--u)); font-size: var(--fs-btn); border-radius: var(--r-ctl); }
+.btn, .hdr-cta { height: var(--ctl-h); padding: 0 calc(1.25 * var(--u)); font-size: var(--fs-btn); border-radius: var(--r-ctl); }
 .lnk { font-size: var(--fs-btn); }
 
 /* ---------- engagement tiles (dapper "growing tile" measurements) ---------- */
@@ -84,6 +84,3 @@ p, li { line-height: 1.6; }
   .q-rv-tabs::-webkit-scrollbar { display: none; }
   .q-rt { flex: none; white-space: nowrap; }
 }
-
-/* the navbar keeps its concentric pill: 44px button, 22px corners, 8px from the 30px pill edge */
-.hdr .hdr-cta { height: 44px; padding: 0 20px; font-size: 14.5px; border-radius: 22px; }
