@@ -1013,13 +1013,21 @@ body::after {
 .hs-all b .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--q-ease); }
 .hs-all:hover { background: var(--q-ink, #1c1c1f); color: #fff; }
 .hs-all:hover b .ic { transform: translateX(4px); }
-/* phones and tablets: a swipeable row instead of the pinned scroll */
+/* wide screens: the picture is sized by the screen height so the whole card, link included, fits on screen */
+@media (min-width: 901px) {
+  .hs-pin { gap: clamp(20px, 3vh, 40px); padding-top: calc(var(--pill-top, 12px) + var(--pill-h, 58px) + clamp(12px, 2.5vh, 28px)); padding-bottom: clamp(20px, 3.5vh, 40px); }
+  .hs-card { width: min(36vw, max(300px, (100svh - 540px) * 1.6)); }
+  .hs-card .fc-media { aspect-ratio: 16 / 10; }
+  .hs-k { margin-top: 16px; }
+  .hs-d { margin-top: 8px; }
+  .hs-go { margin-top: 12px; }
+}
+/* phones and tablets: the cases are stacked */
 @media (max-width: 900px) {
   .hs-pin { min-height: 0; padding: var(--sec-y, 72px) 0; }
-  .hs-view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .hs-view::-webkit-scrollbar { display: none; }
-  .hs-card, .hs-all { scroll-snap-align: start; scroll-margin-left: var(--hs-pad); }
-  .hs-card { width: min(82vw, 420px); }
-  .hs-all { width: 200px; }
-  .hs-arr { width: 44px; height: 44px; }
+  .hs-nav { display: none; }
+  .hs-track { flex-direction: column; align-items: stretch; width: auto; gap: 48px; padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); transform: none !important; }
+  .hs-card { width: 100%; }
+  .hs-all { width: 100%; min-height: 140px; gap: 24px; }
+}
 }
