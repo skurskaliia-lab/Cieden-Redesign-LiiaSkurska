@@ -25,8 +25,8 @@
   /* ---------- why: numbers count up and bars fill once visible ---------- */
   const nums = $$('.q-num [data-to]');
   const count = (el) => {
-    const to = +el.dataset.to, t0 = performance.now(), dur = 1400;
-    const step = (now) => { const k = Math.min(1, (now - t0) / dur), v = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * v); if (k < 1) requestAnimationFrame(step); };
+    const to = +el.dataset.to, from = +(el.dataset.from || 0), t0 = performance.now(), dur = 1400;
+    const step = (now) => { const k = Math.min(1, (now - t0) / dur), v = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * v); if (k < 1) requestAnimationFrame(step); };
     reduced ? (el.textContent = to) : requestAnimationFrame(step);
   };
   const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { count(en.target); en.target.closest('.q-stat').classList.add('q-go'); cio.unobserve(en.target); } }), { threshold: .6 });
