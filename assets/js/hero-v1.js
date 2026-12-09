@@ -210,12 +210,15 @@
     const mid = W / 2, clear = W * (W < 700 ? .14 : .31);
     // the light stays quieter right behind the headline and the text
     const hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
-    const qx0 = (cr.left - hr.left - 20) / cw, qx1 = (cr.right - hr.left + 20) / cw, qy0 = (cr.top - hr.top - 10) / cell, qy1 = (cr.bottom - hr.top + 10) / cell;
+    // a soft oval around the text, with no hard edge
+    const qcx = (cr.left + cr.width / 2 - hr.left) / cw, qcy = (cr.top + cr.height / 2 - hr.top) / cell;
+    const qrx = (cr.width / 2 + 40) / cw, qry = (cr.height / 2 + 40) / cell;
+    const quiet = (c, r) => { const d = Math.hypot((c - qcx) / qrx, (r - qcy) / qry), k = Math.min(1, Math.max(0, (d - .55) / .7)); return .45 + .55 * k * k * (3 - 2 * k); };
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const o = (r * cols + c) * 4, v = data[o];
       if (v < 24) {
         const b = data[o + 2]; if (b < 10) continue;
-        const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t)) * (c > qx0 && c < qx1 && r > qy0 && r < qy1 ? .45 : 1);
+        const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t)) * quiet(c, r);
         if (tv > 26) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
         continue;
       }
