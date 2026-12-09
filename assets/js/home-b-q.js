@@ -133,31 +133,47 @@
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
 })();
 
-/* ---------- featured cases: each full-screen card is pinned while the next one slides over it ---------- */
+/* ---------- cases: the section is pinned and scrolling moves the cards sideways ---------- */
 (() => {
-  const stack = document.querySelector('.fc-stack');
-  if (!stack || !window.gsap || !window.ScrollTrigger || !(window.ScrollSmoother && ScrollSmoother.get())) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cards = [...stack.querySelectorAll('.fc-card')];
-  ScrollTrigger.matchMedia({
-    '(min-width: 901px)': () => {
-      cards.forEach((card, i) => {
-        if (i === cards.length - 1) return;
-        ScrollTrigger.create({ trigger: card, start: 'top top', endTrigger: stack, end: 'bottom bottom', pin: true, pinSpacing: false });
-        // the covered card eases back as the next one arrives
-        gsap.to(card.querySelector('.fc-in'), {
-          scale: .94, opacity: .5, ease: 'none',
-          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top top', scrub: true }
+  const sec = document.querySelector('#work.hs'); if (!sec) return;
+  const view = sec.querySelector('.hs-view'), track = sec.querySelector('.hs-track');
+  const items = [...track.children], arrows = [...sec.querySelectorAll('.hs-arr')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let st = null;
+  const maxX = () => Math.max(0, track.scrollWidth - view.clientWidth);
+  const startPad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  // where each card sits when it is lined up with the heading
+  const stops = () => items.map(el => Math.min(maxX(), Math.max(0, el.offsetLeft - startPad())));
+  const current = () => st ? st.progress * maxX() : view.scrollLeft;
+  const sync = () => {
+    const x = current(), m = maxX();
+    arrows[0].disabled = x <= 2; arrows[1].disabled = x >= m - 2;
+  };
+  const go = (dir) => {
+    const x = current(), S = stops();
+    const target = dir > 0 ? (S.find(v => v > x + 4) ?? maxX()) : ([...S].reverse().find(v => v < x - 4) ?? 0);
+    if (st) {
+      const y = st.start + (target / (maxX() || 1)) * (st.end - st.start);
+      const sm = window.ScrollSmoother && ScrollSmoother.get();
+      if (sm) sm.scrollTo(y, true); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+    } else view.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  arrows.forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
+  view.addEventListener('scroll', sync, { passive: true });
+
+  if (window.gsap && window.ScrollTrigger && !reduced) {
+    ScrollTrigger.matchMedia({
+      '(min-width: 901px)': () => {
+        const tween = gsap.to(track, { x: () => -maxX(), ease: 'none' });
+        st = ScrollTrigger.create({
+          trigger: sec, start: 'top top', end: () => '+=' + maxX(), pin: true, scrub: true,
+          animation: tween, invalidateOnRefresh: true, onUpdate: sync
         });
-      });
-    }
-  });
-  // loading in: the image grows into place while the card rises, then the copy comes in line by line
-  cards.forEach(card => {
-    const media = card.querySelector('.fc-media');
-    gsap.fromTo(media, { scale: .78 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 15%', scrub: true } });
-    const bits = [card.querySelector('.fc-title'), card.querySelector('.fc-chips'), card.querySelector('.fc-res small'), ...card.querySelectorAll('.fc-res li'), card.querySelector('.fc-body .btn')].filter(Boolean);
-    gsap.from(bits, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: card, start: 'top 70%', once: true } });
-  });
-  addEventListener('load', () => ScrollTrigger.refresh());
+        sync();
+        return () => { st = null; gsap.set(track, { clearProps: 'transform' }); sync(); };
+      }
+    });
+    addEventListener('load', () => ScrollTrigger.refresh());
+  }
+  sync();
 })();
