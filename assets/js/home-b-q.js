@@ -137,43 +137,14 @@
 (() => {
   const sec = document.querySelector('#work.hs'); if (!sec) return;
   const view = sec.querySelector('.hs-view'), track = sec.querySelector('.hs-track');
-  const items = [...track.children], arrows = [...sec.querySelectorAll('.hs-arr')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let st = null;
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const maxX = () => Math.max(0, track.scrollWidth - view.clientWidth);
-  const startPad = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-  // where each card sits when it is lined up with the heading
-  const stops = () => items.map(el => Math.min(maxX(), Math.max(0, el.offsetLeft - startPad())));
-  const current = () => st ? st.progress * maxX() : view.scrollLeft;
-  const sync = () => {
-    const x = current(), m = maxX();
-    arrows[0].disabled = x <= 2; arrows[1].disabled = x >= m - 2;
-  };
-  const go = (dir) => {
-    const x = current(), S = stops();
-    const target = dir > 0 ? (S.find(v => v > x + 4) ?? maxX()) : ([...S].reverse().find(v => v < x - 4) ?? 0);
-    if (st) {
-      const y = st.start + (target / (maxX() || 1)) * (st.end - st.start);
-      const sm = window.ScrollSmoother && ScrollSmoother.get();
-      if (sm) sm.scrollTo(y, true); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
-    } else view.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
-  };
-  arrows.forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
-  view.addEventListener('scroll', sync, { passive: true });
-
-  if (window.gsap && window.ScrollTrigger && !reduced) {
-    ScrollTrigger.matchMedia({
-      '(min-width: 901px)': () => {
-        const tween = gsap.to(track, { x: () => -maxX(), ease: 'none' });
-        st = ScrollTrigger.create({
-          trigger: sec, start: 'top top', end: () => '+=' + maxX(), pin: true, scrub: true,
-          animation: tween, invalidateOnRefresh: true, onUpdate: sync
-        });
-        sync();
-        return () => { st = null; gsap.set(track, { clearProps: 'transform' }); sync(); };
-      }
-    });
-    addEventListener('load', () => ScrollTrigger.refresh());
-  }
-  sync();
+  ScrollTrigger.matchMedia({
+    '(min-width: 901px)': () => {
+      const tween = gsap.to(track, { x: () => -maxX(), ease: 'none' });
+      ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + maxX(), pin: true, scrub: true, animation: tween, invalidateOnRefresh: true });
+      return () => gsap.set(track, { clearProps: 'transform' });
+    }
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
 })();

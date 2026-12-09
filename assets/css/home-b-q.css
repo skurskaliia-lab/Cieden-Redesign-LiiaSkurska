@@ -1025,9 +1025,11 @@ body::after {
 /* phones and tablets: the cases are stacked */
 @media (max-width: 900px) {
   .hs-pin { min-height: 0; padding: var(--sec-y, 72px) 0; }
-  .hs-nav { display: none; }
   .hs-track { flex-direction: column; align-items: stretch; width: auto; gap: 48px; padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); transform: none !important; }
   .hs-card { width: 100%; }
-  .hs-all { width: 100%; min-height: 140px; gap: 24px; }
+  .hs-head { flex-wrap: wrap; align-items: center; }
 }
 }
+
+/* cases: See all work sits where the arrows were */
+.hs-allbtn { flex: none; }
