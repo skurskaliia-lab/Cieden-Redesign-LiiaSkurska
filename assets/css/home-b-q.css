@@ -813,3 +813,8 @@ body::after {
 .qv #engage .hb-en-card { position: relative; }
 .qv #engage .hb-en-ic { position: absolute; top: clamp(24px, 3vw, 40px); right: clamp(24px, 3vw, 40px); }
 
+
+/* nav dropdown: hover bridge over the gap between the pill and the panel */
+.dd { overflow: visible; }
+.dd > .dd-in { max-height: calc(100vh - var(--pill-top) - var(--pill-h) - 24px); overflow-y: auto; border-radius: inherit; }
+.dd::before { height: 20px; }

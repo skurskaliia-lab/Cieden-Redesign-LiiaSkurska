@@ -87,9 +87,23 @@
       if (e.pointerType === 'touch') return;
       clearTimeout(t); closeAll(btn); btn.setAttribute('aria-expanded', 'true');
     });
-    item.addEventListener('mouseleave', () => { t = setTimeout(() => btn.setAttribute('aria-expanded', 'false'), 120); });
+    item.addEventListener('mouseleave', e => {
+      // moving to another part of the header (pill padding, other items) or into the panel keeps the menu open
+      const to = e.relatedTarget;
+      if (to && (to.closest('.hdr-in') || to.closest('.dd'))) return;
+      t = setTimeout(() => btn.setAttribute('aria-expanded', 'false'), 250);
+    });
+    item.addEventListener('mouseenter', () => clearTimeout(t));
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nav-item')) closeAll(); });
+  const hdrIn = $('.hdr-in');
+  if (hdrIn) {
+    let ht;
+    const later = e => { const to = e.relatedTarget; if (to && (to.closest('.dd') || to.closest('.hdr-in'))) return; ht = setTimeout(() => closeAll(), 250); };
+    hdrIn.addEventListener('mouseleave', later);
+    hdrIn.addEventListener('mouseenter', () => clearTimeout(ht));
+    $$('.dd').forEach(d => { d.addEventListener('mouseenter', () => clearTimeout(ht)); d.addEventListener('mouseleave', later); });
+  }
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const open = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
