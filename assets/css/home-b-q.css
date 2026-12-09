@@ -736,7 +736,7 @@ body::after {
   transition-delay: 0s, 0s, 0s, calc(var(--d) * .25s), calc(var(--d) * .25s), calc(var(--d) * .25s); }
 .wb-col:not(.in) .wbt { opacity: 0; translate: 0 36px; scale: .94; }
 .wbt.hl { z-index: 3; }
-@media (hover: hover) { #believe .wb-grid:has(.wb-list:hover) .wbt:not(.hl) { filter: blur(4px) opacity(.45); } }
+@media (hover: hover) { #believe .wb-grid:has(.wb-list:hover) .wbt:not(.hl) { filter: opacity(.35); } }
 .wbt b { display: block; font-weight: 600; letter-spacing: -.015em; line-height: 1.12; }
 
 .wbt-goals { grid-column: 1; grid-row: 1 / 8; background: var(--ink); color: #f4f4f4; padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; }
