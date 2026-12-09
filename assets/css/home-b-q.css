@@ -851,3 +851,6 @@ body::after {
 .qv .ftr-col a:hover, .qv .ftr-bot > a:hover { color: var(--q-ink); }
 .qv .ftr .social a { color: var(--q-ink); }
 @media (max-width: 640px) { .qv main { padding-bottom: 0; } .qv .ftr { padding-top: 12px; } .qv .ftr > .wrap { padding-inline: 20px; } }
+
+/* form fields: flat underline, no rounded corners on focus */
+.fld input, .fld textarea, .fld input:focus-visible, .fld textarea:focus-visible { border-radius: 0; outline: none; }
