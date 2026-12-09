@@ -132,3 +132,25 @@
   };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
 })();
+
+/* ---------- featured cases: each full-screen card is pinned while the next one slides over it ---------- */
+(() => {
+  const stack = document.querySelector('.fc-stack');
+  if (!stack || !window.gsap || !window.ScrollTrigger || !(window.ScrollSmoother && ScrollSmoother.get())) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = [...stack.querySelectorAll('.fc-card')];
+  ScrollTrigger.matchMedia({
+    '(min-width: 901px)': () => {
+      cards.forEach((card, i) => {
+        if (i === cards.length - 1) return;
+        ScrollTrigger.create({ trigger: card, start: 'top top', endTrigger: stack, end: 'bottom bottom', pin: true, pinSpacing: false });
+        // the covered card eases back as the next one arrives
+        gsap.to(card.querySelector('.fc-in'), {
+          scale: .94, opacity: .5, ease: 'none',
+          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top top', scrub: true }
+        });
+      });
+    }
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
