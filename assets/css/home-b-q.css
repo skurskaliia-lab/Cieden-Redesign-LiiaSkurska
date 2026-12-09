@@ -1098,3 +1098,8 @@ body::after {
 /* engagement cards: hover shadow back, same as the AI practice mockups */
 .qv #engage .dp { box-shadow: 0 30px 60px -36px rgba(24,24,27,0); transition: box-shadow .5s cubic-bezier(.16,1,.3,1); }
 @media (hover: hover) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 30px 60px -36px rgba(24,24,27,.28); } }
+/* AI practice: title and text sit inside the white card, under the mockup */
+.qv #practice .ip-body { padding: clamp(18px, 2vw, 26px) clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 24px); }
+.qv #practice .ip-body .ip-th { margin-top: 0; }
+.qv #practice .ip-body .ip-d { margin-top: 10px; }
+.qv #practice .ip-col > .ip-case { margin-top: 16px; }
