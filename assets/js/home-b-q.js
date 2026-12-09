@@ -133,18 +133,4 @@
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
 })();
 
-/* ---------- cases: the section is pinned and scrolling moves the cards sideways ---------- */
-(() => {
-  const sec = document.querySelector('#work.hs'); if (!sec) return;
-  const view = sec.querySelector('.hs-view'), track = sec.querySelector('.hs-track');
-  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const maxX = () => Math.max(0, track.scrollWidth - view.clientWidth);
-  ScrollTrigger.matchMedia({
-    '(min-width: 901px)': () => {
-      const tween = gsap.to(track, { x: () => -maxX(), ease: 'none' });
-      ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + maxX(), pin: true, scrub: true, animation: tween, invalidateOnRefresh: true });
-      return () => gsap.set(track, { clearProps: 'transform' });
-    }
-  });
-  addEventListener('load', () => ScrollTrigger.refresh());
-})();
+/* cases: a plain vertical list now, no scroll script */

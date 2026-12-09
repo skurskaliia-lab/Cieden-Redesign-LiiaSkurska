@@ -1033,3 +1033,27 @@ body::after {
 
 /* cases: See all work sits where the arrows were */
 .hs-allbtn { flex: none; }
+
+/* cases v6: one case per row, full-width picture, text in two columns under it */
+.qv #work.hs { padding: var(--sec-y, 96px) 0; overflow: visible; }
+.hs-pin { min-height: 0; padding: 0; display: block; }
+.hs-head { margin-bottom: clamp(32px, 4vw, 56px); flex-wrap: wrap; align-items: center; }
+.hs-track { flex-direction: column; align-items: stretch; gap: clamp(56px, 7vw, 112px); padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); transform: none !important; will-change: auto; }
+.hs-card { width: 100% !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
+.hs-card .fc-media { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9 !important; margin-bottom: clamp(20px, 2.4vw, 32px); }
+.hs-card .hs-k { grid-column: 1; margin: 0; }
+.hs-card .hs-t { grid-column: 1; margin-top: 8px; font-size: clamp(26px, 2.4vw, 36px); }
+.hs-card .hs-d { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+.hs-card .hs-go { grid-column: 2; margin-top: 16px; justify-self: start; }
+.hs-card .fc-media .hb-ui { width: 80%; left: 10%; top: 10%; }
+@media (max-width: 900px) {
+  .hs-card { grid-template-columns: minmax(0, 1fr); }
+  .hs-card .fc-media { aspect-ratio: 4 / 3 !important; }
+  .hs-card .hs-d, .hs-card .hs-go { grid-column: 1; grid-row: auto; }
+  .hs-card .hs-d { margin-top: 10px; }
+  .hs-card .fc-media .hb-ui { width: 96%; left: var(--ux, 12%); top: var(--uy, 16%); }
+}
+@media (min-width: 901px) {
+  .hs-card .hs-d { grid-row: 2 / 4; align-self: start; margin-bottom: 52px; }
+  .hs-card .hs-go { grid-row: 2 / 4; align-self: end; margin-top: 0; }
+}
