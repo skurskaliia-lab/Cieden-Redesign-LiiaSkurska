@@ -867,7 +867,7 @@ body::after {
 /* believe mosaic: columns glide on scroll, outer ones one way, the middle one the other */
 @media (min-width: 901px) {
   .wbt { --pk: 1; transform: translate3d(0, calc(var(--py, 0) * var(--pk) * -56px + var(--lift, 0px)), 0) scale(var(--sc, 1)); }
-  .wbt-proto, .wbt-img { --pk: -1; }
+  .wbt-proto, .wbt-img { --pk: -.4; }
 }
 @media (max-width: 900px) { .wbt { transform: translate3d(0, var(--lift, 0px), 0) scale(var(--sc, 1)); } }
 
