@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home-b.css">
   <link rel="stylesheet" href="assets/css/card-swap.css">
+  <link rel="stylesheet" href="assets/css/case-anim.css">
   <link rel="stylesheet" href="assets/css/home-b-q.css">
   <style>
     .hero.hv { --hero-bg: #141416; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--pill-top) + var(--pill-h)) 0 0; background: radial-gradient(70% 60% at 50% 55%, #1f1f23 0, #141416 70%) #141416; overflow: hidden; }
@@ -308,7 +309,25 @@
       <div class="hs-view" aria-roledescription="carousel" aria-label="Recent projects">
         <div class="hs-track">
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/article-glucotrack" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/glucotrack.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/article-glucotrack" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-glu" aria-hidden="true">
+              <div class="glu-ph"><div class="glu-scr"><i class="glu-isl"></i>
+                <div class="glu-bar"><span>9:41</span><span>●●● ▮</span></div>
+                <div class="glu-logo">Glucotrack<i></i></div>
+                <div class="glu-cur"><div><small>Current Glucose Level</small><em><span class="sw glu-n "><s>In range</s><s>High</s></span></em></div>
+                  <div class="glu-ring"><div><b><span class="sw glu-n "><s>168</s><s>181 ↑</s></span></b><span>mg/dL</span></div></div></div>
+                <div class="glu-chart"><h6>24-Hour Glucose Trend</h6>
+                  <svg viewBox="0 0 100 60" preserveAspectRatio="none"><rect x="0" y="22" width="100" height="22" fill="#e9f7ec"/>
+                    <line x1="0" y1="14" x2="100" y2="14" stroke="#e66" stroke-width=".35" stroke-dasharray="1.5 1.5"/><line x1="0" y1="50" x2="100" y2="50" stroke="#e66" stroke-width=".35" stroke-dasharray="1.5 1.5"/>
+                    <polyline class="glu-line" pathLength="100" points="0,40 6,38 10,42 15,36 19,41 24,39 28,43 33,37 37,40 42,35 46,41 50,38 54,42 58,30 62,34 66,24 70,30 74,22 78,28 82,20 86,25 90,17 95,19 99,13"/>
+                    <circle class="glu-dot" cx="99" cy="13" r="1.6"/></svg></div>
+                <div class="glu-tabs"><span>Home</span><span>Reports</span><span>Events</span><span>Settings</span></div>
+              </div></div>
+              <div class="glu-toast"><i>!</i><div><b>High Glucose Alarm</b><small>Your glucose is above 180 mg/dL</small></div><span class="glu-tog"></span></div>
+              <div class="glu-ev"><h6>Today's Events</h6><ul>
+                <li><i>🍳</i><div>Food<small>Breakfast · 120 carb</small></div><em>7:32 am</em></li>
+                <li><i>💉</i><div>Insulin<small>Rapid-acting · 6 units</small></div><em>7:35 am</em></li>
+                <li><i>🏃</i><div>Exercise<small>Walk · 30 min</small></div><em>9:00 am</em></li></ul></div>
+            </div></a>
             <div class="hs-body">
               <p class="hs-k">Glucotrack · Digital health · MedTech</p>
               <h3 class="hs-t">A glucose monitoring app for different user needs</h3>
@@ -317,7 +336,30 @@
             </div>
           </article>
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/article-enterprise-emr" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/enterprise-emr.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/article-enterprise-emr" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-emr" aria-hidden="true"><div class="ca-dev"><div class="ca-scr">
+              <div class="emr-side"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="emr-main">
+                <div class="emr-tabs"><span>Calendar</span><span>Charlotte Dubois</span><span>Benjamin Wilson</span><span>Liam Anderson</span><span class="on">May Parker</span><span>Noah Bouchard</span></div>
+                <div class="emr-pt"><i>MP</i><b>May Parker</b><small>Mar 15, 1961 (56Y, F)</small><small>+1 (555) 555 55 55</small><span class="ca-pill">pacemaker</span></div>
+                <div class="emr-nav"><span>Summary</span><span>Appointments</span><span class="on">Records</span><span>Billing</span><span>Tasks</span><span>Notes/Alerts</span><span>Payment Profiles</span><span>Products</span></div>
+                <div class="emr-body">
+                  <div class="emr-rec"><h6>Records <span>Create</span></h6>
+                    <p>Pinned records</p><div>Exercise_Program_v2<small>Oct 10, 2024 · Dr John Doe</small></div>
+                    <p>Attachments (3)</p><div>x-ray_results_may_parker<small>Oct 10, 2024 · Dr Jack Dorsey</small></div>
+                    <p>Vitals (5)</p><div class="emr-crit">Vital Signs<small>Critical: High BP (132/86)</small></div></div>
+                  <div class="emr-vit"><h6>Vital Signs <span>+ Add Vital Signs</span></h6>
+                    <div class="emr-cards">
+                      <div class="emr-card"><b>Blood Pressure</b><svg viewBox="0 0 100 50">
+                        <text x="0" y="13">140</text><text x="0" y="29">120</text><text x="0" y="45">80</text>
+                        <polyline pathLength="100" class="emr-l emr-draw" stroke="#6c5ce7" points="8,26 28,27 48,24 68,22 90,12"/><polyline pathLength="100" class="emr-l emr-draw" stroke="#2fb47c" points="8,40 28,42 48,39 68,37 90,35"/>
+                        <circle class="emr-pt-dot" cx="90" cy="12" r="1.5" fill="#e5484d"/>
+                        <g class="emr-tag"><rect x="84" y="3" width="12" height="5.5" rx="1.5" fill="#fdecef"/><text x="86" y="7" style="fill:#d63757;font-weight:600">132</text></g></svg></div>
+                      <div class="emr-card"><b>Pulse Rate</b><svg viewBox="0 0 100 50">
+                        <text x="0" y="13">90</text><text x="0" y="29">80</text><text x="0" y="45">70</text>
+                        <polyline pathLength="100" class="emr-l emr-draw" stroke="#3b82f6" points="8,36 28,28 48,30 68,33 90,22"/></svg></div>
+                    </div></div>
+                </div></div>
+            </div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Enterprise EMR · Digital health · AI</p>
               <h3 class="hs-t">Modernizing a Canadian enterprise EMR platform</h3>
@@ -326,7 +368,18 @@
             </div>
           </article>
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/custom-crm-case-study" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/custom-crm.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/custom-crm-case-study" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-crm" aria-hidden="true"><div class="ca-dev"><div class="ca-scr">
+              <div class="crm-side"><div class="crm-brand"><i></i><div><b>Cieden CRM</b><small>Promotion Active</small></div></div><div class="crm-find"></div>
+                <p>MARKETING</p><span>Opportunities</span><span>Marketing</span><span>Content Funnel</span><span class="on">Analytics</span>
+                <p>FINANCE</p><span>Finance</span><span>Commissions</span><span>Proposals</span></div>
+              <div class="crm-main"><h5>Sales Opportunities</h5>
+                <div class="crm-tabs"><span class="on">Opportunities Flow</span><span>Financial Metrics</span><span>Channel Analytics</span><span>Win/Loss Analysis</span></div>
+                <div class="crm-kpi"><div><small>TOTAL WEIGHTED LTV</small><b><span class="sw crm-a "><s>$183,068</s><s>$186,240</s></span></b><em>+12%</em></div>
+                  <div><small>AVG OPPORTUNITY SIZE</small><b>$5,690</b><em>+8%</em></div>
+                  <div><small>WON OPPORTUNITIES</small><b><span class="sw crm-b "><s>1</s><s>2</s></span></b><em>+100%</em></div></div>
+                <svg class="crm-sk" viewBox="0 0 100 52"><path class="rb" d="M18,8.5 C31.0,8.5 31.0,10.5 44,10.5" stroke="#c9a77c" stroke-width="3"/><path class="fl" d="M18,8.5 C31.0,8.5 31.0,10.5 44,10.5" stroke-width="1.50"/><path class="rb" d="M18,21.5 C31.0,21.5 31.0,10.5 44,10.5" stroke="#8fc6cf" stroke-width="2.4"/><path class="fl" d="M18,21.5 C31.0,21.5 31.0,10.5 44,10.5" stroke-width="1.20"/><path class="rb" d="M18,21.5 C31.0,21.5 31.0,26.5 44,26.5" stroke="#8fc6cf" stroke-width="2"/><path class="fl" d="M18,21.5 C31.0,21.5 31.0,26.5 44,26.5" stroke-width="1.00"/><path class="rb" d="M18,34.5 C31.0,34.5 31.0,26.5 44,26.5" stroke="#d49aa6" stroke-width="3"/><path class="fl" d="M18,34.5 C31.0,34.5 31.0,26.5 44,26.5" stroke-width="1.50"/><path class="rb" d="M18,34.5 C31.0,34.5 31.0,42.5 44,42.5" stroke="#d49aa6" stroke-width="2"/><path class="fl" d="M18,34.5 C31.0,34.5 31.0,42.5 44,42.5" stroke-width="1.00"/><path class="rb" d="M18,47.5 C31.0,47.5 31.0,42.5 44,42.5" stroke="#9db7d9" stroke-width="2.6"/><path class="fl" d="M18,47.5 C31.0,47.5 31.0,42.5 44,42.5" stroke-width="1.30"/><path class="rb" d="M58,10.5 C70.0,10.5 70.0,10.5 82,10.5" stroke="#d9c47a" stroke-width="3.2"/><path class="fl" d="M58,10.5 C70.0,10.5 70.0,10.5 82,10.5" stroke-width="1.60"/><path class="rb" d="M58,10.5 C70.0,10.5 70.0,26.5 82,26.5" stroke="#d9c47a" stroke-width="1.8"/><path class="fl" d="M58,10.5 C70.0,10.5 70.0,26.5 82,26.5" stroke-width="0.90"/><path class="rb" d="M58,26.5 C70.0,26.5 70.0,42.5 82,42.5" stroke="#8fb77c" stroke-width="3"/><path class="fl" d="M58,26.5 C70.0,26.5 70.0,42.5 82,42.5" stroke-width="1.50"/><path class="rb" d="M58,26.5 C70.0,26.5 70.0,26.5 82,26.5" stroke="#8fb77c" stroke-width="1.6"/><path class="fl" d="M58,26.5 C70.0,26.5 70.0,26.5 82,26.5" stroke-width="0.80"/><path class="rb" d="M58,42.5 C70.0,42.5 70.0,42.5 82,42.5" stroke="#c8706f" stroke-width="2"/><path class="fl" d="M58,42.5 C70.0,42.5 70.0,42.5 82,42.5" stroke-width="1.00"/><path class="rb" d="M58,42.5 C70.0,42.5 70.0,26.5 82,26.5" stroke="#c8706f" stroke-width="2.2"/><path class="fl" d="M58,42.5 C70.0,42.5 70.0,26.5 82,26.5" stroke-width="1.10"/><rect x="4" y="4" width="14" height="9" rx="1.6" fill="#c9a77c"/><text x="5.4" y="7.6">Unknown</text><rect x="4" y="17" width="14" height="9" rx="1.6" fill="#8fc6cf"/><text x="5.4" y="20.6">Upwork</text><rect x="4" y="30" width="14" height="9" rx="1.6" fill="#d49aa6"/><text x="5.4" y="33.6">Website</text><rect x="4" y="43" width="14" height="9" rx="1.6" fill="#9db7d9"/><text x="5.4" y="46.6">Direct traffic</text><rect x="44" y="6" width="14" height="9" rx="1.6" fill="#d9c47a"/><text x="45.4" y="9.6">Discovery</text><rect x="44" y="22" width="14" height="9" rx="1.6" fill="#8fb77c"/><text x="45.4" y="25.6">Proposal</text><rect x="44" y="38" width="14" height="9" rx="1.6" fill="#c8706f"/><text x="45.4" y="41.6">Need Leader</text><rect x="82" y="6" width="14" height="9" rx="1.6" fill="#6f9fd6"/><text x="83.4" y="9.6">Active in Pipeline</text><rect x="82" y="22" width="14" height="9" rx="1.6" fill="#d96b6b"/><text x="83.4" y="25.6">Closed Lost</text><rect x="82" y="38" width="14" height="9" rx="1.6" fill="#6fae7c"/><text x="83.4" y="41.6">Closed Won</text></svg>
+              </div>
+            </div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Custom CRM · Enterprise · AI</p>
               <h3 class="hs-t">A custom CRM and AI-native operations platform</h3>
@@ -335,7 +388,20 @@
             </div>
           </article>
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/interior-design-project-management-software" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/interior-design-pm.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/interior-design-project-management-software" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-int" aria-hidden="true"><img class="ca-photo" src="assets/home-b/work/layers/way2b1-bg.webp" alt="" loading="lazy" decoding="async">
+              <div class="ca-dev"><div class="ca-scr">
+              <div class="int-side"><i></i><i></i><i></i></div>
+              <div class="int-main"><div class="int-hd"><b>Dashboard</b><small>Your projects and items waiting for review.</small></div>
+                <div class="int-greet"><h6>Good morning, Linda. <span class="t"><span class="sw int-c "><s>10</s><s>11</s></span> things need your eyes today.</span></h6>
+                  <div class="int-list"><div class="int-rows">
+                    <div class="int-row new"><i>✎</i><span>New comment from <b>Ana Lee</b> on <b>Coastal Beach House</b></span></div>
+                    <div class="int-row"><i>◷</i><span><b>4</b> selections waiting your decision on <b>Coastal Beach House</b></span></div>
+                    <div class="int-row"><i>✎</i><span>New comment from <b>Sam Aldridge</b> on <b>Towel Bar</b></span></div>
+                    <div class="int-row"><i>✎</i><span>New comment from <b>Max V</b> on <b>Towel Bar</b></span></div>
+                  </div></div></div>
+                <div class="int-stats"><div><small>APPROVED</small><b><span class="sw int-a "><s>5</s><s>6</s></span></b></div><div><small>WAITING</small><b><span class="sw int-w "><s>4</s><s>3</s></span></b></div>
+                  <div><small>NEEDS REVISION</small><b>3</b></div><div><small>TOTAL SELECTIONS</small><b>50</b></div></div>
+              </div></div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Residential design firm · Professional services · AI</p>
               <h3 class="hs-t">Project management software for interior design teams</h3>
@@ -344,7 +410,20 @@
             </div>
           </article>
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/redesigning-account-based-marketing-software" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/revvedup.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/redesigning-account-based-marketing-software" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-rev" aria-hidden="true"><div class="ca-win">
+              <div class="rev-rail"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="rev-main"><div class="rev-hd"><i></i><b>Event Exhibitor Campaign</b><span class="ca-pill">Researching contacts</span></div>
+                <div class="rev-tabs"><span class="on">Contacts</span><span>Content Review 2</span><span>Analytics</span><span>Campaign Settings</span></div>
+                <div class="rev-tool"><span>Search…</span><span>Show Filters</span><span>All Contacts 1,244</span></div>
+                <div class="rev-tb"><i class="rev-scan"></i>
+                  <div class="rev-tr th"><i></i><span>Contact Name</span><span>Status</span><span>Engagement</span><span>Account</span></div>
+                  <div class="rev-tr"><i></i><div><b>Liam Carter</b><small>Co-Founder</small></div><div><span class="ca-pill rev-ok">Researched</span></div><em>97</em><em>Figma</em></div>
+                  <div class="rev-tr"><i></i><div><b>Mason Brooks</b><small>Business Development Manager</small></div><div><span class="ca-pill rev-ok">Researched</span></div><em>89</em><em>Stripe</em></div>
+                  <div class="rev-tr"><i></i><div><b>Leny Carter</b><small>Executive Director</small></div><div><span class="sw rev-1 rev-p"><s class="ca-pill">Not processed</s><s class="ca-pill">Researched</s></span></div><em>71</em><em>Slack</em></div>
+                  <div class="rev-tr"><i></i><div><b>Oliver Wilson</b><small>Strategic Partner</small></div><div><span class="ca-pill rev-st">Step 4 from 10</span></div><em>67</em><em>DesignStudio</em></div>
+                  <div class="rev-tr"><i></i><div><b>Emma Thompson</b><small>Head of Operations</small></div><div><span class="sw rev-2 rev-p"><s class="ca-pill">Not processed</s><s class="ca-pill">Researched</s></span></div><em>85</em><em>Websolutions</em></div>
+                  <div class="rev-tr"><i></i><div><b>Ava Johnson</b><small>Principal Architect</small></div><div><span class="sw rev-3 rev-p"><s class="ca-pill">Not processed</s><s class="ca-pill">Researched</s></span></div><em>64</em><em>Marketplace</em></div>
+                </div></div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">RevvedUp · Martech &amp; sales · AI</p>
               <h3 class="hs-t">From code-first MVP to an AI-driven sales platform</h3>
@@ -353,7 +432,15 @@
             </div>
           </article>
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/voice-user-interface-design" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/voice-banking.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/voice-user-interface-design" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-vb" aria-hidden="true">
+              <div class="vb-win"><i class="vb-orb"></i>
+                <div class="vb-hi"><div><b>Hello!</b>How may I assist you with your<br>financial needs today?</div></div>
+                <div class="vb-chips"><span>Need instant loan</span><span>Buy now, pay later</span><span>Check credit limit</span><span>See my benefits</span></div>
+                <div class="vb-in"><span>+&nbsp; <span class="vb-type">Compare loan options for me</span></span><span class="vb-mic"><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <div class="vb-qa"><b>Quick Actions</b><small>FREQUENT REQUESTS</small>
+                <span>Compare loan options</span><span>Find opportunities in my area</span><span>Investment analysis for tech stocks</span><span>Budget planning for next quarter</span></div>
+            </div></a>
             <div class="hs-body">
               <p class="hs-k">Voice banking · Fintech · AI</p>
               <h3 class="hs-t">Voice and generative UI for AI-native banking</h3>
@@ -362,7 +449,24 @@
             </div>
           </article>
           <article class="hs-card">
-            <a class="fc-media" href="https://cieden.com/redesigning-a-support-ticket-ui" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="hs-cover" src="assets/img/cases/covers/foqal.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" draggable="false"></a>
+            <a class="fc-media ca-on" href="https://cieden.com/redesigning-a-support-ticket-ui" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="ca ca-fq" aria-hidden="true"><img class="ca-photo" src="assets/home-b/work/layers/foqal-bg.webp" alt="" loading="lazy" decoding="async">
+              <div class="ca-win"><div class="fq-side"><i></i><i></i><i></i><i></i></div>
+              <div class="fq-main"><h5>Conversations</h5><div class="fq-tabs"><span class="on">▦ Board</span><span>☰ List</span></div>
+                <div class="fq-cols">
+                  <div class="fq-col" style="--c:#1c1c1f"><div class="fq-h">Waiting for Help <i><span class="sw fq-a "><s>12</s><s>11</s></span></i></div>
+                    <div style="position:relative;margin-top:1.2em">
+                      <span class="ca-pill fq-unread">↓ 2 Unread</span>
+                      <div class="fq-it fq-grp" style="top:0"><i>JM</i><b>Jane May</b><small>Product Manager</small><em>12 Tickets</em></div>
+                      <div class="fq-it fq-tk " style="top:8.6em"><small><span>#32</span><span>1 min ago</span></small><b>Slow system performance</b><span class="ca-pill lo">Low</span></div>
+                      <div class="fq-it fq-tk fq-move" style="top:16.2em"><small><span>#30</span><span>2 min ago</span></small><b>Email not syncing</b><span class="ca-pill me">Medium</span></div>
+                      <div class="fq-up" style="position:absolute;left:0;top:0"><div class="fq-it fq-tk " style="top:23.8em"><small><span>#28</span><span>2 h ago</span></small><b>Troubles with language settings</b><span class="ca-pill cr">Critical</span></div></div>
+                    </div></div>
+                  <div class="fq-col" style="--c:#5b4fe0"><div class="fq-h">Current Chats <i><span class="sw fq-b "><s>7</s><s>8</s></span></i></div>
+                    <div style="position:relative;margin-top:1.2em"><div class="fq-it fq-grp" style="top:0"><i>DB</i><b>David Brown</b><small>Engineer</small><em>2 Tickets</em></div></div></div>
+                  <div class="fq-col" style="--c:#f59e0b"><div class="fq-h">On Hold <i>4</i></div>
+                    <div style="position:relative;margin-top:1.2em"><div class="fq-it fq-grp" style="top:0"><i>?</i><b>No assignee</b><small>&nbsp;</small><em>4 Tickets</em></div>
+                      <div class="fq-it fq-tk " style="top:8.6em"><small><span>#24</span><span>10:35 AM</span></small><b>VPN Connection Issues</b><span class="ca-pill hi">High</span></div><div class="fq-it fq-tk " style="top:16.2em"><small><span>#23</span><span>08:56 AM</span></small><b>Files not loading</b><span class="ca-pill me">Medium</span></div></div></div>
+                </div></div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Foqal · Professional services · SaaS</p>
               <h3 class="hs-t">Slack-first ticketing for IT, HR and customer service teams</h3>
