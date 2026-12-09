@@ -873,3 +873,6 @@ body::after {
 
 /* case covers: landscape 4:3 */
 .hb-pl-img { aspect-ratio: 4 / 3; }
+
+/* dropdown links: underline only as wide as the title text */
+.dd-grp a:not(.dd-lb) b { width: fit-content; }
