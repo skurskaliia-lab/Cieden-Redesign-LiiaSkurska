@@ -129,17 +129,4 @@
   else new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; play(); drawOm(true); setTimeout(demoOm, 1200); } }, { threshold: .35 }).observe(sec);
 })();
 
-// home-b: "What we believe in" — the chosen principle opens and shows its case on the right
-(() => {
-  const tabs = [...document.querySelectorAll('.wb-tab')], cards = [...document.querySelectorAll('.wb-card')];
-  if (!tabs.length) return;
-  const set = (i) => {
-    tabs.forEach((t, n) => { t.classList.toggle('on', n === i); t.setAttribute('aria-expanded', String(n === i)); });
-    cards.forEach((c, n) => c.classList.toggle('on', n === i));
-  };
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => set(i));
-    t.addEventListener('mouseenter', () => { if (fine.matches) set(i); });
-  });
-})();
+// home-b: "What we believe in" is driven by scroll in home-b-q.js

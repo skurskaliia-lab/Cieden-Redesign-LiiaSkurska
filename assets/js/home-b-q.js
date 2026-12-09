@@ -121,16 +121,71 @@
   });
 })();
 
-// What makes complex product design work: React Bits CardSwap on the right, the matching principle fades in on the left
+// What makes complex product design work: a full-screen pinned scene. Scrolling through it walks the
+// numbered principles on the left (active one darkens) and swaps the matching case card on the right.
 (() => {
-  const root = document.querySelector('#believe .card-swap'); if (!root || !window.CardSwap) return;
-  const tabs = [...document.querySelectorAll('#believe .wb-tab')];
-  const cur = document.querySelector('#believe .wb-cur'), bar = document.querySelector('#believe .wb-track i');
-  const api = window.CardSwap(root, {
-    width: 520, height: 398, delay: 4000, theme: 'light', cardRadius: 18,
+  const sec = document.querySelector('#believe'); if (!sec) return;
+  const root = sec.querySelector('.card-swap');
+  const stage = sec.querySelector('.wb-stage');
+  const tabs = [...sec.querySelectorAll('.wb-tab')], cards = [...sec.querySelectorAll('.wb-card')];
+  const n = tabs.length; if (!n) return;
+  const desk = matchMedia('(min-width: 901px)');
+  let cur = 0;
+  const mark = i => {
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.classList.toggle('past', k < i); t.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+  };
+  const api = root && window.CardSwap ? window.CardSwap(root, {
+    width: 520, height: 398, delay: 4500, theme: 'light', cardRadius: 18, autoplay: !desk.matches, pauseOnHover: true, draggable: !desk.matches,
     skewAmount: 0, cardDistance: 0, verticalDistance: 44, depth: 45, visibleCards: 6, hoverSpread: 0.15, parallax: 0, fadeOut: true,
-    onChange: i => { if (tabs[i]) tabs[i].click(); if (cur) cur.textContent = String(i + 1).padStart(2, '0'); },
-    onTimer: ms => { if (!bar) return; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ms ? `wb-fill ${ms}ms linear forwards` : 'none'; }
+    onChange: i => { if (!desk.matches) { cur = i; mark(i); } }
+  }) : null;
+  // bring card i to the front by the shortest way round the deck
+  const show = i => {
+    if (!api) return;
+    const f = api.front(); if (f === i) return;
+    const fwd = (i - f + n) % n;
+    if (n - fwd < fwd) for (let k = 0; k < n - fwd; k++) api.prev(); else api.goTo(i);
+  };
+  const go = i => { if (i === cur) return; cur = i; mark(i); show(i); };
+  mark(0);
+
+  // pin the stage: CSS sticky without ScrollSmoother, a ScrollTrigger pin with it
+  let pinned = null;
+  const pin = () => {
+    if (pinned || !desk.matches) return;
+    if (window.ScrollTrigger && window.ScrollSmoother && ScrollSmoother.get()) {
+      stage.style.position = 'relative';
+      pinned = ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', pin: stage, pinSpacing: false });
+    }
+  };
+  if (document.readyState === 'complete') pin(); else addEventListener('load', pin);
+
+  const progress = () => { const r = sec.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
+  const tick = () => {
+    if (!desk.matches) return;
+    const p = progress();
+    sec.style.setProperty('--wb-p', p.toFixed(4));
+    go(Math.min(n - 1, Math.floor(p * n * 0.999)));
+  };
+  let raf = 0;
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); };
+  addEventListener('scroll', onScroll, { passive: true });
+  // ScrollSmoother moves content with transforms: keep ticking while the section is near the viewport
+  let near = false;
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
+  const loop = () => { tick(); if (near) requestAnimationFrame(loop); };
+
+  // clicking a principle scrolls to its step
+  tabs.forEach((t, i) => {
+    t.setAttribute('tabindex', '0');
+    const jump = () => {
+      if (!desk.matches) { go(i); return; }
+      const r = sec.getBoundingClientRect(), y = scrollY + r.top + (i + 0.5) / n * (r.height - innerHeight);
+      const sm = window.ScrollSmoother && ScrollSmoother.get();
+      sm ? sm.scrollTo(y, true) : scrollTo({ top: y, behavior: 'smooth' });
+    };
+    t.addEventListener('click', e => { if (!e.target.closest('a')) jump(); });
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } });
   });
-  document.querySelectorAll('#believe .wb-arr').forEach(b => b.addEventListener('click', () => (+b.dataset.d > 0 ? api.next() : api.prev())));
 })();

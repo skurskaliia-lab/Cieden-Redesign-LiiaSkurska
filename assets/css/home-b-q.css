@@ -708,3 +708,38 @@ body::after {
 @media (max-width: 1100px) { .q-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .q-why-grid { grid-template-columns: 1fr; } }
 .q-stat .q-num { margin-bottom: 20px; }
+
+/* ---------- What makes complex product design work: full-screen scroll scene ---------- */
+.wb-scroll { position: relative; height: calc(100vh + 6 * 55vh); padding: 0; }
+.wb-stage { position: sticky; top: 0; height: 100vh; min-height: 680px; display: flex; align-items: center; overflow: hidden; }
+.wb-stage > .wrap { padding-top: var(--hdr-h, 72px); }
+.qv #believe .wb-grid { align-items: center; }
+.wb-left { gap: 0; }
+.qv #believe .wb-list { display: block; counter-reset: wb; border-top: 1px solid var(--line); }
+.qv #believe .wb-list li { grid-area: auto; opacity: 1; transform: none; filter: none; pointer-events: auto; border-bottom: 1px solid var(--line); counter-increment: wb; transition: none; }
+.qv #believe .wb-tab { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 0; padding: clamp(12px, 1.8vh, 20px) 0; cursor: pointer; outline-offset: 4px; }
+.qv #believe .wb-tab::before { content: counter(wb, decimal-leading-zero); padding-top: .45em; font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--grey-400); transition: color .4s ease; }
+.qv #believe .wb-tx b, .qv #believe .wb-tab.on .wb-tx b, .qv #believe .wb-tab:hover .wb-tx b { font-size: clamp(19px, 1.5vw, 23px); line-height: 1.25; letter-spacing: -.015em; max-width: none; color: var(--grey-400); transition: color .4s ease; }
+.qv #believe .wb-d > span { padding-top: 6px; font-size: 15px; line-height: 1.5; max-width: 60ch; color: var(--mute); opacity: .6; transition: opacity .4s ease, color .4s ease; }
+.qv #believe .wb-tab.on::before, .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
+.qv #believe .wb-tab.on .wb-d > span { opacity: 1; color: var(--ink-2); }
+.qv #believe .wb-tab:not(.on):hover .wb-tx b { color: var(--grey-600, #6b6b6e); }
+.qv #believe .wb-case { max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; transition: max-height .5s var(--q-ease), margin-top .5s var(--q-ease), opacity .35s ease; }
+.qv #believe .wb-tab.on .wb-case { max-height: 40px; margin-top: 12px; opacity: 1; }
+/* thin line that fills while the active principle is on screen */
+.qv #believe .wb-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--q-ease); }
+.qv #believe .wb-tab.on::after, .qv #believe .wb-tab.past::after { transform: scaleX(1); }
+.qv #believe .wb-tab.past::after { opacity: .18; }
+.wb-swap { height: min(600px, calc(100vh - var(--hdr-h, 72px) - 80px)); }
+@media (max-width: 900px) {
+  .wb-scroll { height: auto; padding: var(--sec-y, 80px) 0; }
+  .wb-stage { position: static; height: auto; min-height: 0; overflow: visible; }
+  .wb-stage > .wrap { padding-top: 0; }
+  .wb-swap { height: auto; }
+  .qv #believe .wb-tab { grid-template-columns: 36px 1fr; }
+}
+/* short desktop screens: only the active principle keeps its description so the list fits one view */
+@media (min-width: 901px) and (max-height: 860px) {
+  .qv #believe .wb-d { grid-template-rows: 0fr; transition: grid-template-rows .5s var(--q-ease); }
+  .qv #believe .wb-tab.on .wb-d { grid-template-rows: 1fr; }
+}
