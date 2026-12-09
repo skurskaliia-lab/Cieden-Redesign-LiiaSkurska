@@ -1103,3 +1103,10 @@ body::after {
 .qv #practice .ip-body .ip-th { margin-top: 0; }
 .qv #practice .ip-body .ip-d { margin-top: 10px; }
 .qv #practice .ip-col > .ip-case { margin-top: 16px; }
+/* AI practice v2: white card has no stroke; case line + button live inside it */
+.qv #practice .ip-shot::after { box-shadow: none; }
+.qv #practice .ip-body .ip-case { margin: 12px 0 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none !important; }
+.qv #practice .ip-body .ip-case p { color: var(--mute, #5f5f63); font-weight: 400; font-size: var(--fs-body, 16px); line-height: 1.55; }
+.qv #practice .ip-body .ip-case-go { margin-top: 16px; }
+.qv #practice .ip-body .ip-case-go::after { content: none; }
+@media (hover: hover) { .qv #practice .ip-col:hover .ip-case-go i { background: var(--ink); color: var(--white); box-shadow: none; transform: rotate(45deg); } }
