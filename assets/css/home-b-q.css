@@ -1110,3 +1110,7 @@ body::after {
 .qv #practice .ip-body .ip-case-go { margin-top: 16px; }
 .qv #practice .ip-body .ip-case-go::after { content: none; }
 @media (hover: hover) { .qv #practice .ip-col:hover .ip-case-go i { background: var(--ink); color: var(--white); box-shadow: none; transform: rotate(45deg); } }
+/* hover shadow, visible: wider spread around the card, a tighter contact shadow under it */
+@media (hover: hover) {
+  .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 28px 56px -20px rgba(24,24,27,.22), 0 10px 22px -10px rgba(24,24,27,.12); }
+}
