@@ -12,11 +12,12 @@
     'for(const apple of branch.fruit){apple.ripen(feedback);harvest.push(apple)}' +
     '<Workflow steps={steps} onDone={()=>setState("ready")}/>;type Plan={scope:string;weeks:number};').replace(/\s+/g, '');
 
+  const DOTS = '.,:;\'`-_.:,;';
   let W = 0, H = 0, cell = 12, cw = 6, cols = 0, rows = 0, dpr = 1;
   const mask = document.createElement('canvas'), mctx = mask.getContext('2d', { willReadFrequently: true });
   const size = () => {
     const r = hero.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
-    cell = W < 700 ? 8 : 9; cw = W < 700 ? 5.4 : 6;
+    cell = W < 700 ? 6.5 : 7; cw = W < 700 ? 4.2 : 4.6;
     cv.width = W * dpr; cv.height = H * dpr; cols = Math.ceil(W / cw); rows = Math.ceil(H / cell);
     mask.width = cols; mask.height = rows;
   };
@@ -35,71 +36,99 @@
     c.bezierCurveTo(-r * 1.08, -r * .95, -r * .35, -r * 1.02, 0, -r * .62);
     c.closePath(); c.restore();
   };
-  // a leaf: lit along one edge, with a darker middle vein
-  const leaf = (c, x, y, len, ang, s) => {
+  // a leaf: lit along one edge, with a dark rim and a dark middle vein
+  const leaf = (c, x, y, len, ang, shade, s) => {
     c.save(); c.translate(x, y); c.rotate(ang);
     c.beginPath(); c.moveTo(0, 0);
-    c.bezierCurveTo(len * .25, -len * .42, len * .75, -len * .36, len, 0);
-    c.bezierCurveTo(len * .72, len * .3, len * .28, len * .36, 0, 0);
-    const g = c.createLinearGradient(0, -len * .35, 0, len * .3);
-    g.addColorStop(0, col(135)); g.addColorStop(1, col(70));
+    c.bezierCurveTo(len * .22, -len * .4, len * .72, -len * .38, len, 0);
+    c.bezierCurveTo(len * .7, len * .3, len * .26, len * .34, 0, 0);
+    const g = c.createLinearGradient(0, -len * .36, 0, len * .3);
+    g.addColorStop(0, col(shade + 25)); g.addColorStop(1, col(shade - 25));
     c.fillStyle = g; c.fill();
-    c.lineWidth = 7 * s; c.strokeStyle = col(0); c.stroke(); // a dark rim keeps leaves apart
-    c.beginPath(); c.moveTo(len * .04, 0); c.quadraticCurveTo(len * .5, -len * .05, len * .94, 0);
-    c.lineWidth = 6 * s; c.strokeStyle = col(0); c.stroke();
+    c.lineWidth = 3 * s; c.strokeStyle = col(0); c.stroke();
+    c.beginPath(); c.moveTo(len * .06, 0); c.quadraticCurveTo(len * .5, -len * .06, len * .9, 0);
+    c.lineWidth = 2.2 * s; c.strokeStyle = col(90); c.stroke();
     c.restore();
   };
 
-  // two different branches (the right one is mirrored and has its own S-shaped curve);
-  // twig: [segment, side, 'a' = apple / 'l' = leaves]. `p` bends them further, so on scroll they curl in.
-  const BRANCHES = [
-    { oy: .13, a0: 1.2, seg: 13, len: 42, thick: 32, seed: 0, curve: i => -.03 + (i > 8 ? .06 : 0),
-      twigs: [[1, -1, 'l'], [2, 1, 'a'], [3, -1, 'l'], [4, -1, 'a'], [6, 1, 'l'], [7, 1, 'a'], [8, -1, 'l'], [10, -1, 'a'], [11, 1, 'l']] },
-    { oy: .3, a0: 1.1, seg: 11, len: 44, thick: 28, seed: 2.1, curve: i => .07 * Math.sin(i * .7 + 2.2) - .01,
-      twigs: [[1, 1, 'l'], [2, -1, 'a'], [4, 1, 'l'], [5, 1, 'a'], [6, -1, 'l'], [8, -1, 'a'], [9, 1, 'l']] },
-  ];
-  const drawBranch = (c, B, oy, p, t) => {
-    const s = Math.max(.62, W / 1440), segLen = B.len * s;
-    let a = B.a0, x = -20 * s, y = oy; const pts = [[x, y, a]];
-    for (let i = 0; i < B.seg; i++) {
-      const sway = reduced ? 0 : Math.sin(t * .6 + i * .4 + B.seed) * .01;
-      a += B.curve(i) + p * (.18 + i * .022) + sway; x += Math.cos(a) * segLen; y += Math.sin(a) * segLen; pts.push([x, y, a]);
-    }
-    c.lineCap = 'round'; c.lineJoin = 'round';
-    for (let i = 0; i < B.seg; i++) {
-      c.lineWidth = Math.max(5 * s, (B.thick - i * B.thick / (B.seg + 2)) * s);
-      c.strokeStyle = col(128 - i * 3); c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[i + 1][0], pts[i + 1][1]); c.stroke();
-    }
-    const apples = [], leaves = [];
-    B.twigs.forEach(([k, dir, kind], j) => {
-      const [bx, by, ba] = pts[k];
-      const ta = ba + dir * ((kind === 'a' ? .7 : .75) - p * .3), tl = segLen * (kind === 'a' ? .9 + (j % 3) * .25 : .85 + (j % 2) * .3);
-      const tx = bx + Math.cos(ta) * tl, ty = by + Math.sin(ta) * tl;
-      c.lineWidth = Math.max(4, (12 - j) * s); c.strokeStyle = col(112);
-      c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo((bx + tx) / 2, (by + ty) / 2 - 12 * s * dir, tx, ty); c.stroke();
-      const flutter = reduced ? 0 : Math.sin(t * .9 + j * 1.3 + B.seed) * .07;
-      if (kind === 'a') {
-        leaves.push([tx, ty, (72 + (j % 3) * 8) * s, ta - .9 * dir + flutter]);
-        apples.push([tx, ty, j, dir]);
-      } else {
-        leaves.push([tx, ty, (84 + (j % 3) * 10) * s, ta + .25 * dir + flutter]);
-        leaves.push([tx, ty, (64 + (j % 2) * 10) * s, ta - .8 * dir - flutter]);
-        leaves.push([bx + Math.cos(ta) * tl * .5, by + Math.sin(ta) * tl * .5, 56 * s, ta + 1 * dir + flutter]);
+  // ---- trees: a gnarled main branch towards the middle, side branches, twigs, lots of leaves ----
+  const mkRand = seed => { let v = seed; return () => (v = (v * 16807) % 2147483647) / 2147483647; };
+  const buildTree = (cfg) => {
+    const r = mkRand(cfg.seed), nodes = [], leaves = [], ends = [];
+    const chain = (parent, n, len, w0, w1, depth, first, bend, jit) => {
+      let prev = parent; const ids = [];
+      for (let i = 0; i < n; i++) {
+        const off = i === 0 ? first : bend + (r() - .5) * jit;
+        nodes.push({ parent: prev, len: len * (.8 + r() * .4), off, w: w0 + (w1 - w0) * (i / Math.max(1, n - 1)), depth, wood: 92 + r() * 40 });
+        prev = nodes.length - 1; ids.push(prev);
       }
+      ends.push(prev); return ids;
+    };
+    const main = chain(-1, cfg.n, cfg.len, cfg.w, 7, 0, cfg.a0, cfg.bend, .34);
+    const sides = [];
+    let side = 1;
+    main.forEach((id, i) => {
+      if (i < 2 || i > cfg.n - 2 || r() > .72) return;
+      side = -side;
+      const ids = chain(id, 3 + Math.floor(r() * 4), cfg.len * .72, nodes[id].w * .5, 4, 1, side * (.5 + r() * .5), -side * .06, .4);
+      sides.push({ ids, at: i });
+      ids.forEach((sid, j) => { if (j > 0 && r() < .5) chain(sid, 2 + Math.floor(r() * 2), cfg.len * .48, 4, 3, 2, (r() < .5 ? 1 : -1) * (.6 + r() * .4), 0, .5); });
     });
-    const [ex, ey, ea] = pts[B.seg];
-    leaves.push([ex, ey, 104 * s, ea - .25], [ex, ey, 80 * s, ea + .7]);
-    leaves.forEach(l => leaf(c, l[0], l[1], l[2], l[3], s));
-    // apples hang from the twig ends and swing a little; drawn last so they sit on top
-    apples.forEach(([tx, ty, j, dir]) => {
-      const r = (44 + (j * 13 + B.seed * 7) % 16) * s, swing = reduced ? 0 : Math.sin(t * 1.05 + j * 1.7 + B.seed) * .09;
-      const hang = Math.PI / 2 + swing + p * dir * .35, sl = 20 * s;
-      const sx = tx + Math.cos(hang) * sl, sy = ty + Math.sin(hang) * sl;
-      c.lineWidth = 4 * s; c.strokeStyle = col(150); c.beginPath(); c.moveTo(tx, ty); c.lineTo(sx, sy); c.stroke();
+    // leaves along the side branches and twigs, and on the outer half of the main branch
+    nodes.forEach((nd, id) => {
+      if (nd.depth === 0 && main.indexOf(id) < cfg.n * .35) return;
+      const k = nd.depth === 0 ? (r() < .5 ? 1 : 0) : 1 + Math.floor(r() * 1.5);
+      for (let q = 0; q < k; q++) leaves.push({ node: id, f: .3 + r() * .7, off: (q % 2 ? 1 : -1) * (.45 + r() * .75), len: 62 + r() * 38, shade: 175 + r() * 45, ph: r() * 6 });
+    });
+    ends.forEach(id => { for (let q = 0; q < 2; q++) leaves.push({ node: id, f: 1, off: (q ? .4 : -.4) + (r() - .5) * .3, len: 66 + r() * 30, shade: 180 + r() * 40, ph: r() * 6 }); });
+    // apples hang among the leaves: spread them out (farthest-point picking) and keep them off the headline
+    const U = nodes.map(() => null);
+    nodes.forEach((nd, i) => { const b = nd.parent < 0 ? { x: 0, y: 0, a: 0 } : U[nd.parent]; const a = b.a + nd.off; U[i] = { x: b.x + Math.cos(a) * nd.len, y: b.y + Math.sin(a) * nd.len + 40, a }; });
+    const cand = nodes.map((nd, i) => i).filter(i => nodes[i].depth > 0 && U[i].x > 40 && U[i].x < cfg.reachX);
+    const apples = [], chosen = [];
+    while (chosen.length < cfg.apples && cand.length) {
+      let best = -1, bd = -1;
+      cand.forEach(i => { const d = chosen.length ? Math.min(...chosen.map(j => Math.hypot(U[i].x - U[j].x, U[i].y - U[j].y))) : U[i].x; if (d > bd) { bd = d; best = i; } });
+      chosen.push(best); cand.splice(cand.indexOf(best), 1);
+      apples.push({ node: best, r: 38 + r() * 14, ph: r() * 6 });
+    }
+    return { nodes, leaves, apples };
+  };
+  const BRANCHES = [
+    { oy: .74, a0: -.6, bend: .012, n: 15, len: 36, w: 30, seed: 11, apples: 4, reachX: 380 },   // left: from the lower edge up towards the middle
+    { oy: .2, a0: .42, bend: -.006, n: 13, len: 39, w: 27, seed: 47, apples: 3, reachX: 360 },   // right (mirrored): from the upper edge down towards the middle
+  ].map(cfg => Object.assign(cfg, buildTree(cfg)));
+
+  const drawBranch = (c, B, oy, p, t) => {
+    const s = Math.max(.62, W / 1440), N = B.nodes, P = new Array(N.length);
+    // positions: each node turns relative to its parent; wind sways the thin parts more, scroll curls everything
+    N.forEach((nd, i) => {
+      const base = nd.parent < 0 ? { x: -20 * s, y: oy, a: 0 } : P[nd.parent];
+      const sway = reduced ? 0 : Math.sin(t * .7 + i * .37 + B.seed) * (.006 + nd.depth * .012);
+      const a = base.a + nd.off + sway + p * (.05 + nd.depth * .06);
+      P[i] = { x: base.x + Math.cos(a) * nd.len * s, y: base.y + Math.sin(a) * nd.len * s, a, bx: base.x, by: base.y };
+    });
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    N.forEach((nd, i) => {
+      c.lineWidth = Math.max(3, nd.w * s); c.strokeStyle = col(nd.wood);
+      c.beginPath(); c.moveTo(P[i].bx, P[i].by); c.lineTo(P[i].x, P[i].y); c.stroke();
+    });
+    B.leaves.forEach(L => {
+      const q = P[L.node], x = q.bx + (q.x - q.bx) * L.f, y = q.by + (q.y - q.by) * L.f;
+      const flutter = reduced ? 0 : Math.sin(t * 1.3 + L.ph) * .08;
+      leaf(c, x, y, L.len * s, q.a + L.off + flutter, L.shade, s);
+    });
+    // apples hang straight down from their twig and swing a little
+    B.apples.forEach(A => {
+      const q = P[A.node], r = A.r * s, swing = reduced ? 0 : Math.sin(t * 1.05 + A.ph) * .08;
+      const hang = Math.PI / 2 + swing, sl = 18 * s;
+      const sx = q.x + Math.cos(hang) * sl, sy = q.y + Math.sin(hang) * sl;
+      c.lineWidth = 4 * s; c.strokeStyle = col(140); c.beginPath(); c.moveTo(q.x, q.y); c.lineTo(sx, sy); c.stroke();
       const ax = sx + Math.cos(hang) * r * .66, ay = sy + Math.sin(hang) * r * .66;
       const g = c.createRadialGradient(ax - r * .38, ay - r * .42, r * .08, ax, ay, r * 1.2);
-      g.addColorStop(0, col(255)); g.addColorStop(.55, col(225)); g.addColorStop(1, col(150));
-      applePath(c, ax, ay, r, hang - Math.PI / 2); c.lineWidth = 18 * s; c.strokeStyle = col(0); c.stroke(); c.fillStyle = g; c.fill();
+      g.addColorStop(0, col(255)); g.addColorStop(.55, col(222)); g.addColorStop(1, col(148));
+      applePath(c, ax, ay, r, hang - Math.PI / 2); c.lineWidth = 14 * s; c.strokeStyle = col(0); c.stroke(); c.fillStyle = g; c.fill();
+      leaf(c, sx, sy - 4 * s, 34 * s, -Math.PI / 2 + .9 + swing, 150, s);
     });
   };
 
@@ -125,7 +154,7 @@
     BRANCHES.forEach((B, k) => {
       const oy = H * B.oy; mctx.save();
       if (k === 1) { mctx.translate(W, 0); mctx.scale(-1, 1); }
-      mctx.translate(0, oy); mctx.rotate(p * .35); mctx.translate(0, -oy);
+      mctx.translate(0, oy); mctx.rotate(p * .3); mctx.translate(0, -oy);
       drawBranch(mctx, B, oy, p, t); mctx.restore();
     });
     // the trail adds up in the blue channel
@@ -146,8 +175,8 @@
       const o = (r * cols + c) * 4, v = data[o];
       if (v < 24) { const tv = data[o + 2]; if (tv > 18) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.4) | 0)].push(r * cols + c); continue; }
       // keep the middle (where the text sits) quieter
-      const fade = Math.min(1, Math.max(.16, (Math.abs(c * cw + cw / 2 - mid) - clear * .55) / (clear * .6)));
-      const lv = Math.min(LEVELS - 1, Math.floor((v / 255) * fade * LEVELS));
+      const fade = Math.min(1, Math.max(.3, (Math.abs(c * cw + cw / 2 - mid) - clear * .74) / (clear * .35)));
+      const lv = Math.min(LEVELS - 1, Math.floor((v / 255) * (v > 200 ? Math.max(fade, .8) : fade) * LEVELS)); // apples stay bright
       if (lv > 0) buckets[lv].push(r * cols + c);
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -165,7 +194,8 @@
       ctx.fillStyle = `rgba(${g},${g},${g + 3},${(.3 + k ** 1.4 * .7).toFixed(2)})`;
       for (const i of list) {
         const c = i % cols, r = (i / cols) | 0;
-        const ch = CODE[(i * 7 + (i % 29 === 0 ? tick : 0)) % CODE.length];
+        // dim cells (shadowed sides, wood) use light punctuation, lit cells use the code itself: shapes read like ASCII art
+        const ch = lv <= 2 ? DOTS[(i * 5 + (i % 31 === 0 ? tick : 0)) % DOTS.length] : CODE[(i * 7 + (i % 29 === 0 ? tick : 0)) % CODE.length];
         ctx.fillText(ch, c * cw + cw / 2, r * cell + cell / 2);
       }
     });
