@@ -77,7 +77,6 @@
   const closeAll = (except) => ddBtns.forEach(b => b !== except && b.setAttribute('aria-expanded', 'false'));
   ddBtns.forEach(btn => {
     const item = btn.parentElement;
-    let t;
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
       closeAll(btn);
@@ -85,24 +84,27 @@
     });
     item.addEventListener('mouseenter', e => {
       if (e.pointerType === 'touch') return;
-      clearTimeout(t); closeAll(btn); btn.setAttribute('aria-expanded', 'true');
+      closeAll(btn); btn.setAttribute('aria-expanded', 'true');
     });
-    item.addEventListener('mouseleave', e => {
-      // moving to another part of the header (pill padding, other items) or into the panel keeps the menu open
-      const to = e.relatedTarget;
-      if (to && (to.closest('.hdr-in') || to.closest('.dd'))) return;
-      t = setTimeout(() => btn.setAttribute('aria-expanded', 'false'), 250);
-    });
-    item.addEventListener('mouseenter', () => clearTimeout(t));
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nav-item')) closeAll(); });
-  const hdrIn = $('.hdr-in');
-  if (hdrIn) {
-    let ht;
-    const later = e => { const to = e.relatedTarget; if (to && (to.closest('.dd') || to.closest('.hdr-in'))) return; ht = setTimeout(() => closeAll(), 250); };
-    hdrIn.addEventListener('mouseleave', later);
-    hdrIn.addEventListener('mouseenter', () => clearTimeout(ht));
-    $$('.dd').forEach(d => { d.addEventListener('mouseenter', () => clearTimeout(ht)); d.addEventListener('mouseleave', later); });
+  // hover menus stay open while the pointer is anywhere over the header pill, the open panel or the gap between them;
+  // checked by geometry, so element enter/leave quirks can never close a menu under the cursor
+  {
+    let ht = 0;
+    const inZone = (x, y) => {
+      const btn = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+      if (!btn) return true;
+      const h = hdr.getBoundingClientRect(), d = btn.nextElementSibling && btn.nextElementSibling.getBoundingClientRect();
+      const top = h.top, bottom = d && d.height ? Math.max(h.bottom, d.bottom) : h.bottom;
+      const left = Math.min(h.left, d ? d.left : h.left), right = Math.max(h.right, d ? d.right : h.right);
+      return x >= left - 2 && x <= right + 2 && y >= top - 2 && y <= bottom + 2;
+    };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      if (inZone(e.clientX, e.clientY)) { clearTimeout(ht); ht = 0; }
+      else if (!ht) ht = setTimeout(() => { ht = 0; closeAll(); }, 300);
+    }, { passive: true });
   }
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
