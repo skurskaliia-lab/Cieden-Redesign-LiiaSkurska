@@ -81,7 +81,7 @@
 .pg-price small { display: block; font-size: 13px; color: var(--mute); }
 .pg-price b { display: block; font: 400 clamp(34px, 3.4vw, 46px)/1.05 var(--q-sans); letter-spacing: -.04em; margin-top: 6px; }
 .pg-price span { display: block; font-size: 14px; color: var(--mute); margin-top: 6px; }
-.pg-plan ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 8px 0 20px; }
+.pg-plan ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; margin: 8px 0 20px; }
 .pg-plan li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; }
 .pg-plan li::before { content: ""; width: 14px; height: 14px; margin-top: 3px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .pg-plan .btn { margin-top: auto; align-self: flex-start; }
@@ -264,4 +264,3 @@
   .pg-h1 { font-size: clamp(38px, 11vw, 56px); }
 }
 .pg figure { margin: 0; }
-@media (min-width: 901px) { .calc-out.calc-sticky { position: sticky; top: calc(var(--pill-top) + var(--pill-h) + 20px); } }

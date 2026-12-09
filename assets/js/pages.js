@@ -85,20 +85,24 @@
       const cs = getComputedStyle(document.documentElement);
       return (parseFloat(cs.getPropertyValue('--pill-top')) || 10) + (parseFloat(cs.getPropertyValue('--pill-h')) || 60) + 20;
     };
-    const sm = window.ScrollSmoother && ScrollSmoother.get();
-    if (sm && window.ScrollTrigger) {
-      ScrollTrigger.matchMedia({
-        '(min-width: 901px)': () => {
-          ScrollTrigger.create({
-            trigger: out, start: () => 'top top+=' + gap(),
-            endTrigger: calc, end: () => 'bottom top+=' + (gap() + out.offsetHeight),
-            pin: true, pinSpacing: false, invalidateOnRefresh: true
-          });
-        }
-      });
-    } else {
-      out.classList.add('calc-sticky');
-    }
+    // follows the smoothed scroll frame by frame, so the gap under the navbar never drifts
+    const wide = matchMedia('(min-width: 901px)');
+    let raf = 0;
+    const place = () => {
+      raf = 0;
+      if (!wide.matches) { out.style.top = ''; return; }
+      const c = calc.getBoundingClientRect();
+      const y = Math.max(0, Math.min(gap() - c.top, c.height - out.offsetHeight));
+      out.style.top = y.toFixed(1) + 'px';
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(place); };
+    out.style.position = 'relative';
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('smoothscroll', place);
+    addEventListener('resize', kick);
+    wide.addEventListener('change', kick);
+    calc.addEventListener('change', kick);
+    place();
   }
 
   /* ---------- skills matrix: show expectations for one level ---------- */

@@ -27,6 +27,14 @@
       const off = ($('.hdr') ? $('.hdr').offsetHeight : 0) + 12;
       smoother.scrollTo(t || 0, true, t ? `top ${off}px` : undefined);
     });
+    // arriving with #anchor (e.g. pricing.html#calculator): the smoother ignores native jumps, so scroll there once laid out
+    if (location.hash.length > 1) {
+      const go = () => {
+        let t; try { t = document.querySelector(location.hash); } catch (_) { return; }
+        if (t) smoother.scrollTo(t, false, `top ${($('.hdr') ? $('.hdr').offsetHeight : 0) + 12}px`);
+      };
+      if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', () => setTimeout(go, 50));
+    }
   }
   const smoothOn = !!smoother;
 

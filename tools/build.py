@@ -45,7 +45,7 @@ LINKS = {
     'Learn': 'blog.html', 'Blog': 'blog.html', 'Cieden Podcast': 'podcast.html', 'AI UX concepts': 'ai-ux-concepts.html',
     'Tools': 'ux-skills-matrix.html', 'UI/UX skills matrix': 'ux-skills-matrix.html', 'How to hire a UX/UI designer': 'how-to-hire-ux-ui-designer.html',
     'Enterprise App Design Handbook': 'design-handbook.html', 'Design Handbook': 'design-handbook.html',
-    'Pricing': 'pricing.html', 'Pricing calculator': 'pricing-calculator.html', 'Plans &amp; rates': 'pricing.html',
+    'Pricing': 'pricing.html', 'Pricing calculator': 'pricing.html#calculator', 'Plans &amp; rates': 'pricing.html',
     'Case studies': 'case-studies.html', 'Way2B1: wealth management UX': 'https://cieden.com/wealth-management-ux-design',
     'Privacy policy': 'privacy-policy.html', 'All 24 Case Studies': 'case-studies.html',
 }
@@ -85,7 +85,7 @@ def chrome():
     new = src.replace(hdr, home_hdr).replace(ftr, home_ftr)
     new = re.sub(r'(<div class="hb-pl-head".*?<a class="lnk") href="[^"]*" target="_blank" rel="noopener"', r'\1 href="case-studies.html"', new, flags=re.S)
     new = new.replace('href="https://cieden.com/lykon" target="_blank" rel="noopener"', 'href="case-lykon.html"')
-    for a, b in [('about-us', 'about.html'), ('discover-our-work', 'case-studies.html'), ('pricing-models', 'pricing.html'), ('project-cost-calculator', 'pricing-calculator.html')]:
+    for a, b in [('about-us', 'about.html'), ('discover-our-work', 'case-studies.html'), ('pricing-models', 'pricing.html'), ('project-cost-calculator', 'pricing.html#calculator')]:
         new = new.replace('href="https://cieden.com/%s" target="_blank" rel="noopener"' % a, 'href="%s"' % b)
     new = new.replace('>All 24 Case Studies<', '>All case studies<')
     new = new.replace('<a class="nav-btn" href="#work">Case studies</a>', '<a class="nav-btn" href="case-studies.html">Case studies</a>')
@@ -190,7 +190,8 @@ def dim(text):
 
 
 def sec(inner, cls='', id_=None):
-    return f'\n  <section {"id=%s " % chr(34) + id_ + chr(34) if id_ else ""}class="sec q-sec pg-sec {cls}">\n    <div class="wrap">{inner}\n    </div>\n  </section>\n'
+    idattr = f'id="{id_}" ' if id_ else ''
+    return f'\n  <section {idattr}class="sec q-sec pg-sec {cls}">\n    <div class="wrap">{inner}\n    </div>\n  </section>\n'
 
 
 def head(title, text='', link=None):

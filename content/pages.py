@@ -401,7 +401,7 @@ def pages(c):
     add('contact', 'Contact us', SRC['contact']['meta'],
         c.hero('Let’s talk *about your product*', 'Tell us what you are building or fixing. We reply within 24 hours and come to the first call with questions and a possible first phase.',
                crumbs=[('Contact', None)], facts=[('Reply', 'within 24 hours'), ('Email', 'hello@cieden.com'), ('Phone', '1 (888) 816-6350'), ('Office', 'Lviv, Ukraine')],
-               ctas=[('Fill in the form', '#contact', 'btn btn-dark'), ('Estimate your project', 'pricing-calculator.html', 'lnk')]))
+               ctas=[('Fill in the form', '#contact', 'btn btn-dark'), ('Estimate your project', 'pricing.html#calculator', 'lnk')]))
 
     pp = SRC['privacy-policy']['sections']
     prose = ''.join(f'<h2>{c.E(s["h"])}</h2><p>{c.E(s["intro"])}</p>' for s in pp if s['h'])
@@ -410,18 +410,6 @@ def pages(c):
         c.sec(f'<div class="pg-prose pg-legal">{prose}</div>'))
 
     # ================================================================ PRICING
-    add('pricing', 'Pricing models', SRC['pricing-models']['meta'],
-        c.hero('Plans *and rates*', SRC['pricing-models']['lead2'], crumbs=[('Pricing', None)], facts=[('Hourly from', '$50'), ('Monthly from', '$7,200'), ('UX audit from', '$2,000')],
-               ctas=[('Estimate your project', 'pricing-calculator.html', 'btn btn-dark'), ('Book a call', '#contact', 'lnk')]),
-        c.plans('Engagement *models*', TEAM_RATES),
-        c.cards('Fixed-price *starting points*', [
-            ('UX audit', 'A detailed report with actionable insights to improve satisfaction and performance. From $2,000.', 'search', ('About the UX audit', 'ux-audit.html')),
-            ('Project scoping', 'A clear scope and realistic roadmap before design or development begins. From $3,500.', 'map', ('About requirements', 'requirements-management.html')),
-            ('Design sprint', 'Two weeks to develop solutions, build prototypes and test them with real users. From $7,000.', 'bolt', ('About UX strategy', 'ux-strategy.html')),
-            ('AI prototype', 'A working AI feature with real models, tested with users. From $8,000.', 'spark', ('About AI prototyping', 'ai-prototyping.html'))]),
-        c.band('Get an estimate *in 60 seconds*', 'Answer five questions and see a cost range, a timeline and the team your project needs.', ('Open the calculator', 'pricing-calculator.html')),
-        c.faq('Questions about *pricing*', src_faq('pricing-models')))
-
     def opts(name, items, kind='radio'):
         out = ''
         for i, (label, data) in enumerate(items):
@@ -440,10 +428,18 @@ def pages(c):
            '<ul><li>Timeline <b data-o="weeks">—</b></li><li>Team <b data-o="team">—</b></li><li>Suggested model <b data-o="model">—</b></li></ul>'
            '<p>A rough range based on similar projects. We confirm the scope and price after a 30-minute call.</p>'
            '<a class="btn" data-o="mail" href="#contact">Send me this estimate' + c.ARROW + '</a></aside>')
-    add('pricing-calculator', 'Pricing calculator', SRC['project-cost-calculator']['meta'],
-        c.hero('What could *your project cost?*', 'Answer five questions. You see a price range, a timeline and the team you need, right away.', crumbs=[('Pricing', 'pricing.html'), ('Calculator', None)], ctas=[]),
-        c.sec(f'<form class="calc" onsubmit="return false"><div class="calc-steps">{fs}</div>{out}</form>'),
-        c.faq('Questions about *estimates*', src_faq('pricing-models')[1:4]))
+    add('pricing', 'Pricing', SRC['pricing-models']['meta'],
+        c.hero('Plans *and rates*', SRC['pricing-models']['lead2'], crumbs=[('Pricing', None)], facts=[('Hourly from', '$50'), ('Monthly from', '$7,200'), ('UX audit from', '$2,000')],
+               ctas=[('Estimate your project', '#calculator', 'btn btn-dark'), ('Book a call', '#contact', 'lnk')]),
+        c.plans('Engagement *models*', TEAM_RATES),
+        c.sec(c.head('What could *your project cost?*', 'Answer five questions. You see a price range, a timeline and the team you need, right away.')
+              + f'<form class="calc" onsubmit="return false"><div class="calc-steps">{fs}</div>{out}</form>', id_='calculator'),
+        c.cards('Fixed-price *starting points*', [
+            ('UX audit', 'A detailed report with actionable insights to improve satisfaction and performance. From $2,000.', 'search', ('About the UX audit', 'ux-audit.html')),
+            ('Project scoping', 'A clear scope and realistic roadmap before design or development begins. From $3,500.', 'map', ('About requirements', 'requirements-management.html')),
+            ('Design sprint', 'Two weeks to develop solutions, build prototypes and test them with real users. From $7,000.', 'bolt', ('About UX strategy', 'ux-strategy.html')),
+            ('AI prototype', 'A working AI feature with real models, tested with users. From $8,000.', 'spark', ('About AI prototyping', 'ai-prototyping.html'))]),
+        c.faq('Questions about *pricing*', src_faq('pricing-models')))
 
     # ================================================================ LISTINGS
     def filters(gid, tags):
