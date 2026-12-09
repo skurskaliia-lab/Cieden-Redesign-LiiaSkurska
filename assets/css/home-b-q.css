@@ -924,3 +924,8 @@ body::after {
 /* reviews: room for the hover shadow inside the scrolling frame */
 .qv #reviews .rv-loop { padding: 16px 0 64px; margin-bottom: -48px; }
 .fc-all { padding: 0 0 clamp(8px, 2vw, 24px); }
+
+/* case cards: the top rule and the card background run edge to edge of the screen */
+.qv #work.fc { overflow-x: clip; }
+.fc-card, .fc-card:first-child, .fc-card + .fc-card { border-top: 0; box-shadow: 0 0 0 100vmax var(--q-bg); clip-path: inset(0 -100vmax); }
+.fc-card::before { content: ""; position: absolute; z-index: 1; top: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); height: 1px; background: var(--line); pointer-events: none; }
