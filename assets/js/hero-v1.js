@@ -138,13 +138,37 @@
     });
   };
 
-  // flashlight: a large soft circle (about 40% of the hero) follows the pointer and reveals code under it
-  const torch = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0, moved: 0 };
+
+  // a soft, uneven light: a chain of blobs trails the pointer (it stretches when the pointer moves fast),
+  // small blobs wander around it, and it fades away while the pointer rests
+  const makeGoo = () => {
+    const G = { tx: 0, ty: 0, on: 0, want: 0, moved: 0, b: [] };
+    for (let j = 0; j < 6; j++) G.b.push({ x: 0, y: 0, rate: 11 - j * 1.6, r: .62 - j * .05, peak: j ? .42 - j * .05 : 1, ph: j * 2.1 });
+    for (let j = 0; j < 5; j++) G.b.push({ x: 0, y: 0, rate: 3 + j * .7, r: .28 + (j % 3) * .06, peak: .3, ph: 1 + j * 1.37, sat: true });
+    G.move = (x, y, now) => { if (!G.want && G.on < .01) G.b.forEach(b => { b.x = x; b.y = y; }); G.tx = x; G.ty = y; G.want = 1; G.moved = now; };
+    G.step = (dt, now, R) => {
+      if (G.want && now - G.moved > 300) G.want = 0;
+      G.on += (G.want - G.on) * (1 - Math.exp(-dt * (G.want ? 4 : 1.2)));
+      const t = now / 1000;
+      G.b.forEach((b, j) => {
+        let tx = G.tx, ty = G.ty;
+        if (b.sat) { tx += (Math.sin(t * .9 + b.ph) + Math.sin(t * 1.7 + b.ph * 2)) * R * .3; ty += (Math.cos(t * .7 + b.ph) + Math.sin(t * 1.3 + b.ph)) * R * .3; }
+        else if (j) { tx = G.b[j - 1].x; ty = G.b[j - 1].y; }
+        const e = 1 - Math.exp(-dt * b.rate); b.x += (tx - b.x) * e; b.y += (ty - b.y) * e;
+        // a little drift of its own keeps the outline moving
+        b.dx = Math.sin(t * (.8 + j * .13) + b.ph) * R * .08; b.dy = Math.cos(t * (.6 + j * .11) + b.ph * 1.7) * R * .08;
+      });
+    };
+    return G;
+  };
+  // smooth per-cell noise in time, so the edge breaks up into scattered characters
+  const h1 = (n) => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+  const cellNoise = (i, t) => { const o = h1(i) * 7, k = Math.floor(t * 1.1 + o), f = t * 1.1 + o - k, a = h1(i * 1.7 + k * 31.1), b = h1(i * 1.7 + (k + 1) * 31.1); return a + (b - a) * f * f * (3 - 2 * f); };
+  const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
+  const torch = makeGoo();
   hero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || reduced) return;
-    const r = hero.getBoundingClientRect(); torch.tx = e.clientX - r.left; torch.ty = e.clientY - r.top;
-    if (!torch.want && torch.on < .01) { torch.x = torch.tx; torch.y = torch.ty; }
-    torch.want = 1; torch.moved = performance.now(); kick();
+    const r = hero.getBoundingClientRect(); torch.move(e.clientX - r.left, e.clientY - r.top, performance.now()); kick();
   });
   hero.addEventListener('pointerleave', () => { torch.want = 0; kick(); });
 
@@ -167,24 +191,18 @@
       mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
       drawBranch(mctx, B, oy, p, t, dir); mctx.restore();
     });
-    // the flashlight adds up in the blue channel; it eases after the pointer and fades in and out
-    const ease = 1 - Math.exp(-dt * 7);
-    torch.x += (torch.tx - torch.x) * ease; torch.y += (torch.ty - torch.y) * ease;
-    // it lights up while the pointer moves and slowly fades when the pointer rests
-    if (torch.want && now - torch.moved > 300) torch.want = 0;
-    torch.on += (torch.want - torch.on) * (1 - Math.exp(-dt * (torch.want ? 4 : 1.3)));
+    // the light adds up in the blue channel: strongest at the pointer, fading out towards a wide (about 60%) area
+    const R = Math.sqrt(.6 * W * H / Math.PI);
+    torch.step(dt, now, R);
     if (torch.on > .01) {
       mctx.globalCompositeOperation = 'lighter';
-      // a few drifting soft blobs instead of one circle give a blurred, uneven outline
-      const R = Math.sqrt(.4 * W * H / Math.PI), v = torch.on;
-      for (let k = 0; k < 4; k++) {
-        const ang = t * (.5 + k * .17) + k * 1.9, off = R * (k ? .22 : 0), rr = R * (k ? .62 : .78);
-        const bx = torch.x + Math.cos(ang) * off, by = torch.y + Math.sin(ang * 1.3) * off;
-        const g = mctx.createRadialGradient(bx, by, 0, bx, by, rr);
-        g.addColorStop(0, `rgb(0,0,${Math.round((k ? 70 : 120) * v)})`); g.addColorStop(.5, `rgb(0,0,${Math.round((k ? 45 : 80) * v)})`);
-        g.addColorStop(1, 'rgb(0,0,0)');
-        mctx.fillStyle = g; mctx.fillRect(bx - rr, by - rr, rr * 2, rr * 2);
-      }
+      torch.b.forEach(b => {
+        const x = b.x + b.dx, y = b.y + b.dy, rr = R * b.r * 1.5, pk = 120 * b.peak * torch.on;
+        const g = mctx.createRadialGradient(x, y, 0, x, y, rr);
+        g.addColorStop(0, `rgb(0,0,${Math.round(pk)})`); g.addColorStop(.3, `rgb(0,0,${Math.round(pk * .5)})`);
+        g.addColorStop(.65, `rgb(0,0,${Math.round(pk * .16)})`); g.addColorStop(1, 'rgb(0,0,0)');
+        mctx.fillStyle = g; mctx.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+      });
     }
     const data = mctx.getImageData(0, 0, cols, rows).data;
     // 2) draw one code character per lit cell, bucketed by brightness to keep fillStyle changes few
@@ -193,8 +211,9 @@
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const o = (r * cols + c) * 4, v = data[o];
       if (v < 24) {
-        const i = r * cols + c, tv = data[o + 2] * (.55 + .45 * Math.sin(t * 1.4 + ((i * 2654435761) % 6283) / 1000));
-        if (tv > 22) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.5) | 0)].push(i);
+        const b = data[o + 2]; if (b < 10) continue;
+        const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t));
+        if (tv > 26) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
         continue;
       }
       // keep the middle (where the text sits) quieter
@@ -208,8 +227,8 @@
     // the flashlight code is quieter than the branches: dim grey, low opacity, changing characters
     tbuckets.forEach((list, lv) => {
       if (!list.length) return;
-      ctx.fillStyle = `rgba(150,150,155,${(.1 + lv * .07).toFixed(2)})`;
-      for (const i of list) ctx.fillText(CODE[(i * 13 + flick) % CODE.length], (i % cols) * cw + cw / 2, ((i / cols) | 0) * cell + cell / 2);
+      ctx.fillStyle = `rgba(150,150,155,${(.06 + lv * .065).toFixed(3)})`;
+      for (const i of list) ctx.fillText(cellChar(i, flick), (i % cols) * cw + cw / 2, ((i / cols) | 0) * cell + cell / 2);
     });
     buckets.forEach((list, lv) => {
       if (!list.length) return;

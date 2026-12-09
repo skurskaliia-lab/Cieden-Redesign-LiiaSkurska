@@ -1,5 +1,5 @@
 // Code effects on cards:
-// - light cards: a barely visible flashlight follows the cursor and reveals code
+// - light cards: a barely visible, uneven light follows the cursor and reveals code
 // - dark cards: a few patches of code softly flicker in the empty areas
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -27,30 +27,51 @@
     ctx.font = FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   };
 
-  // ---- flashlight on light cards: a soft circle (about 40% of the card) follows the pointer and reveals code ----
+
+  // a soft, uneven light: a chain of blobs trails the pointer (it stretches when the pointer moves fast),
+  // small blobs wander around it, and it fades away while the pointer rests
+  const makeGoo = () => {
+    const G = { tx: 0, ty: 0, on: 0, want: 0, moved: 0, b: [] };
+    for (let j = 0; j < 6; j++) G.b.push({ x: 0, y: 0, rate: 11 - j * 1.6, r: .62 - j * .05, peak: j ? .42 - j * .05 : 1, ph: j * 2.1 });
+    for (let j = 0; j < 5; j++) G.b.push({ x: 0, y: 0, rate: 3 + j * .7, r: .28 + (j % 3) * .06, peak: .3, ph: 1 + j * 1.37, sat: true });
+    G.move = (x, y, now) => { if (!G.want && G.on < .01) G.b.forEach(b => { b.x = x; b.y = y; }); G.tx = x; G.ty = y; G.want = 1; G.moved = now; };
+    G.step = (dt, now, R) => {
+      if (G.want && now - G.moved > 300) G.want = 0;
+      G.on += (G.want - G.on) * (1 - Math.exp(-dt * (G.want ? 4 : 1.2)));
+      const t = now / 1000;
+      G.b.forEach((b, j) => {
+        let tx = G.tx, ty = G.ty;
+        if (b.sat) { tx += (Math.sin(t * .9 + b.ph) + Math.sin(t * 1.7 + b.ph * 2)) * R * .3; ty += (Math.cos(t * .7 + b.ph) + Math.sin(t * 1.3 + b.ph)) * R * .3; }
+        else if (j) { tx = G.b[j - 1].x; ty = G.b[j - 1].y; }
+        const e = 1 - Math.exp(-dt * b.rate); b.x += (tx - b.x) * e; b.y += (ty - b.y) * e;
+        // a little drift of its own keeps the outline moving
+        b.dx = Math.sin(t * (.8 + j * .13) + b.ph) * R * .08; b.dy = Math.cos(t * (.6 + j * .11) + b.ph * 1.7) * R * .08;
+      });
+    };
+    return G;
+  };
+  // smooth per-cell noise in time, so the edge breaks up into scattered characters
+  const h1 = (n) => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+  const cellNoise = (i, t) => { const o = h1(i) * 7, k = Math.floor(t * 1.1 + o), f = t * 1.1 + o - k, a = h1(i * 1.7 + k * 31.1), b = h1(i * 1.7 + (k + 1) * 31.1); return a + (b - a) * f * f * (3 - 2 * f); };
+  const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
+
+  // ---- the same light on light cards, in #f0f0f0 ----
   const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card')].map(card => {
     const L = layer(card); L.raf = 0; L.last = 0;
-    const T = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0, moved: 0 };
+    const T = makeGoo();
     const frame = (now) => {
       L.raf = 0; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now;
-      const ease = 1 - Math.exp(-dt * 7);
-      T.x += (T.tx - T.x) * ease; T.y += (T.ty - T.y) * ease;
-      // lit while the pointer moves, slowly fades while it rests
-      if (T.want && now - T.moved > 300) T.want = 0;
-      T.on += (T.want - T.on) * (1 - Math.exp(-dt * (T.want ? 4 : 1.3)));
+      const R = Math.sqrt(.6 * L.W * L.H / Math.PI), t = now / 1000, tick = (now / 250) | 0;
+      T.step(dt, now, R);
       begin(L); L.ctx.fillStyle = '#f0f0f0';
-      const R = Math.sqrt(.4 * L.W * L.H / Math.PI), flick = (now / 250) | 0, t = now / 1000;
-      // the outline wobbles: the radius changes with the angle and time
-      const wob = (ang) => 1 + .14 * Math.sin(ang * 3 + t * 1.1) + .09 * Math.sin(ang * 5 - t * 1.7) + .06 * Math.sin(ang * 8 + t * 2.3);
       if (T.on > .01) {
-        const c0 = Math.max(0, ((T.x - R * 1.3) / CW) | 0), c1 = Math.min(L.cols - 1, ((T.x + R * 1.3) / CW) | 0);
-        const r0 = Math.max(0, ((T.y - R * 1.3) / CH) | 0), r1 = Math.min(L.rows - 1, ((T.y + R * 1.3) / CH) | 0);
-        for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-          const x = c * CW + CW / 2, y = r * CH + CH / 2, dx = x - T.x, dy = y - T.y;
-          const d = Math.hypot(dx, dy) / (R * wob(Math.atan2(dy, dx))); if (d >= 1) continue;
-          const i = r * L.cols + c, jit = .5 + .5 * Math.sin(t * 1.4 + ((i * 2654435761) % 6283) / 1000);
-          const f = Math.max(0, Math.min(1, (1 - d) / .65 - jit * .5)), a = f * f * (3 - 2 * f) * T.on; if (a < .04) continue; L.ctx.globalAlpha = a;
-          L.ctx.fillText(CODE[(i * 7 + (i % 5 === 0 ? flick : 0)) % CODE.length], x, y);
+        const B = T.b.map(b => ({ x: b.x + b.dx, y: b.y + b.dy, r: R * b.r * 1.5, pk: b.peak }));
+        for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+          const x = c * CW + CW / 2, y = r * CH + CH / 2; let f = 0;
+          for (const b of B) { const u = ((x - b.x) ** 2 + (y - b.y) ** 2) / (b.r * b.r); if (u < 1) f += b.pk * (1 - u) ** 3; }
+          if (f < .02) continue;
+          const i = r * L.cols + c, a = Math.min(1, f * (.25 + 1.1 * cellNoise(i, t))) * T.on * .8; if (a < .05) continue;
+          L.ctx.globalAlpha = a; L.ctx.fillText(cellChar(i, tick), x, y);
         }
         L.ctx.globalAlpha = 1;
       }
@@ -58,9 +79,8 @@
     };
     card.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      const r = card.getBoundingClientRect(); T.tx = e.clientX - r.left; T.ty = e.clientY - r.top;
-      if (!T.want && T.on < .01) { T.x = T.tx; T.y = T.ty; }
-      T.want = 1; T.moved = performance.now(); if (!L.raf) L.raf = requestAnimationFrame(frame);
+      const r = card.getBoundingClientRect(); T.move(e.clientX - r.left, e.clientY - r.top, performance.now());
+      if (!L.raf) L.raf = requestAnimationFrame(frame);
     });
     card.addEventListener('pointerleave', () => { T.want = 0; if (!L.raf) L.raf = requestAnimationFrame(frame); });
     return L;
