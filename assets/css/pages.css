@@ -19,7 +19,7 @@
 @media (prefers-reduced-motion: reduce) { .pg [data-r] { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- hero ---------- */
-.pg-hero { padding: calc(var(--hdr-h) + clamp(56px, 8vw, 112px)) 0 0; }
+.pg-hero { padding: calc(var(--pill-top) + var(--pill-h) + clamp(24px, 2.6vw, 36px)) 0 0; }
 .pg-crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--mute); margin-bottom: clamp(24px, 3vw, 40px); }
 .pg-crumbs a { color: var(--mute); transition: color .2s; }
 .pg-crumbs a:hover { color: var(--ink); }
