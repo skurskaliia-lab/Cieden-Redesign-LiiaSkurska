@@ -870,3 +870,6 @@ body::after {
   .wbt-proto, .wbt-img { --pk: -1; }
 }
 @media (max-width: 900px) { .wbt { transform: translate3d(0, var(--lift, 0px), 0) scale(var(--sc, 1)); } }
+
+/* case covers: landscape 4:3 */
+.hb-pl-img { aspect-ratio: 4 / 3; }
