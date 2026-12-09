@@ -769,8 +769,8 @@ body::after {
 .wbt-ds small { margin-top: auto; align-self: flex-end; text-align: right; font-size: 13.5px; font-weight: 600; line-height: 1.15; }
 .orb2 { position: relative; flex: none; align-self: center; margin: 10px 0 6px; width: 44%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; }
 .orb2 svg { width: 42%; height: 42%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.orb2 i { position: absolute; inset: -1.5px; border-radius: 50%; animation: wb-spin 6s linear infinite; }
-.orb2 i::before { content: ""; position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--ink); }
+.orb2 i { position: absolute; inset: -.75px; border-radius: 50%; animation: wb-spin 6s linear infinite; }
+.orb2 i::before { content: ""; position: absolute; top: 0; left: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--ink); }
 
 .wbt-data { grid-column: 3; grid-row: 6 / 12; background: var(--ink); color: #f4f4f4; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
 .wbt-data .bars { flex: 1; display: flex; align-items: flex-end; gap: 6px; margin-bottom: 12px; min-height: 0; }
