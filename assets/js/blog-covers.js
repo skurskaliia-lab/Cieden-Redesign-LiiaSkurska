@@ -8,7 +8,17 @@
     'if(task.steps>3){flow=simplify(flow,{ai:true})}<Card title={t} onOpen={()=>go(id)}/>;' +
     'type Level={junior:1;middle:2;senior:3};audit(ux).forEach(fix);').replace(/\s+/g, '');
   const DOTS = '.,:;\'`-_.:,;';
-  const INK = [[24, 24, 27], [140, 120, 178]];
+  // three backgrounds from the design system, alternating card by card (shifted each row of three so
+  // neighbours never match); each has a main ink and an accent ink that contrast with it
+  const THEMES = [
+    { bg: '#18181B', ink: [[244, 244, 246], [170, 152, 205]] },   // black: light code, purple accent
+    { bg: '#E3E2E6', ink: [[24, 24, 27], [128, 108, 170]] },      // grey: black code, purple accent
+    { bg: '#9987B8', ink: [[255, 255, 255], [24, 24, 27]] },      // dusty purple: white code, black accent
+  ];
+  els.forEach((cv, i) => {
+    const k = cv.dataset.theme != null ? +cv.dataset.theme : (i + Math.floor(i / 3)) % 3;
+    cv.__t = THEMES[k]; cv.style.background = THEMES[k].bg;
+  });
 
   const K = (v) => `rgb(${v | 0},0,0)`, P = (v) => `rgb(0,${v | 0},0)`;
   const lin = (c, x0, y0, x1, y1, a, b) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
@@ -114,7 +124,7 @@
   const mask = document.createElement('canvas'), mctx = mask.getContext('2d', { willReadFrequently: true });
   const render = (cv, tick) => {
     const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2), cell = Math.max(4.6, Math.min(7.5, W / 78)), cw = cell * .64;
+    const dpr = Math.min(devicePixelRatio || 1, 2), cell = Math.max(5.4, Math.min(8, W / 64)), cw = cell * .64;
     const cols = Math.ceil(W / cw), rows = Math.ceil(H / cell);
     if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     mask.width = cols; mask.height = rows;
@@ -130,9 +140,9 @@
     for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
       const i = r * cols + q, o = i * 4, k = d[o], p = d[o + 1], ink = p > k ? 1 : 0, v = Math.max(k, p);
       if (v < 24) continue;
-      const lv = v / 255, [R, G, B] = INK[ink];
-      ctx.fillStyle = `rgba(${R},${G},${B},${((ink ? .72 : .34) + lv ** 1.2 * (ink ? .28 : .66)).toFixed(2)})`;
-      const ch = lv < .34 ? DOTS[(i * 5 + (i % 31 === 0 ? tick : 0)) % DOTS.length] : CODE[(i * 7 + (i % 17 === 0 ? tick : 0)) % CODE.length];
+      const lv = v / 255, [R, G, B] = cv.__t.ink[ink];
+      ctx.fillStyle = `rgba(${R},${G},${B},${((ink ? .88 : .62) + lv * (ink ? .12 : .38)).toFixed(2)})`;
+      const ch = lv < .26 ? DOTS[(i * 5 + (i % 31 === 0 ? tick : 0)) % DOTS.length] : CODE[(i * 7 + (i % 17 === 0 ? tick : 0)) % CODE.length];
       ctx.fillText(ch, q * cw + cw / 2, r * cell + cell / 2);
     }
   };
