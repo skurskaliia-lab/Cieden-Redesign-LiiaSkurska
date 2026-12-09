@@ -976,3 +976,7 @@ body::after {
 .fc-res small { padding-bottom: 12px; font-size: var(--fs-small, 14px); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
 .fc-res li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body, 16px); font-weight: 600; line-height: 1.55; }
 .fc-res li:last-child { border-bottom: 0; }
+
+/* principles section: heading above the list and the cards */
+.wb-h { margin-bottom: var(--h-gap, 56px); }
+.wb-h .h2 { margin: 0; }
