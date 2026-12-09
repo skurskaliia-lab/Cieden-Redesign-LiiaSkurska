@@ -136,6 +136,7 @@
 .crm-b > s:first-child { animation: crm-b-a var(--T) infinite; }
 .crm-b > s:last-child { animation: crm-b-b var(--T) infinite; }
 
+.ca-int { background: linear-gradient(160deg, #eceeea, #dde3de); }
 .ca-int .ca-dev { background: #1b1b1d; }
 .int-side { flex: none; width: 5em; background: #0f4b4e; display: flex; flex-direction: column; align-items: center; gap: 1.4em; padding-top: 1.4em; }
 .int-side i { width: 2em; height: 2em; border-radius: .6em; background: rgba(255,255,255,.18); }
@@ -211,7 +212,7 @@
 .rev-3 > s:first-child { animation: rev-3-a var(--T) infinite; }
 .rev-3 > s:last-child { animation: rev-3-b var(--T) infinite; }
 
-.ca-vb { background: linear-gradient(150deg, #f3a35c 0%, #cf6f93 42%, #5a2c8f 78%, #2a1650 100%); }
+.ca-vb { background: radial-gradient(60% 70% at 50% 45%, #efecf5, #e2deec 70%, #d8d3e6); }
 .vb-win { position: absolute; left: 13em; top: 5.5em; animation: vb-win var(--T) infinite cubic-bezier(.65,0,.35,1); width: 54em; height: 40em; border-radius: 1.6em; background: #0c0a12; color: #e9e6f2; overflow: hidden;
   box-shadow: 0 2.4em 5em -2.4em rgba(20,10,40,.6); }
 .vb-orb { position: absolute; left: 50%; top: 4em; width: 11em; height: 11em; margin-left: -5.5em; border-radius: 50%;
