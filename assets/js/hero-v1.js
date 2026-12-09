@@ -106,7 +106,7 @@
   ].map(cfg => Object.assign(cfg, buildTree(cfg)));
 
   const drawBranch = (c, B, oy, p, t, dir) => {
-    const s = Math.max(.62, W / 1440), N = B.nodes, P = new Array(N.length);
+    const s = (W < 700 ? .44 : Math.max(.62, W / 1440)), N = B.nodes, P = new Array(N.length);
     // positions: each node turns relative to its parent; wind sways the thin parts more, scroll curls everything
     N.forEach((nd, i) => {
       const base = nd.parent < 0 ? { x: -20 * s, y: oy, a: 0 } : P[nd.parent];
@@ -160,9 +160,11 @@
     mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.fillStyle = '#000'; mctx.fillRect(0, 0, cols, rows);
     mctx.setTransform(1 / cw, 0, 0, 1 / cell, 0, 0);
     // left branch high, right branch low (mirrored); both swing outwards as the next section covers the hero
-    const s = Math.max(.62, W / 1440);
+    const s = (W < 700 ? .44 : Math.max(.62, W / 1440));
     BRANCHES.forEach((B, k) => {
-      const dir = k === 0 ? 1 : -1, oy = H / 2 - B.cy * s + dir * p * H * .55; mctx.save();
+      // on phones the text takes the middle, so the left branch sits lower and the right one higher
+      const dir = k === 0 ? 1 : -1, apart = W < 700 ? H * .34 : 0;
+      const oy = H / 2 - B.cy * s + dir * (apart + p * H * .55); mctx.save();
       if (k === 1) { mctx.translate(W, 0); mctx.scale(-1, 1); }
       mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
       drawBranch(mctx, B, oy, p, t, dir); mctx.restore();
