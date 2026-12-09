@@ -933,3 +933,9 @@ body::after {
 /* hero title: three fixed lines on wide screens, natural wrapping on phones */
 @media (min-width: 901px) { .qv .hero h1 { white-space: nowrap; max-width: none; } .qv .hero-copy { max-width: none; } }
 @media (max-width: 900px) { .qv .hero h1 br { display: none; } }
+
+/* case cards v3: no rule above the first case; image and copy carry equal weight; screens fit their frame */
+.fc-card:first-child::before { display: none; }
+@media (min-width: 901px) { .fc-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.fc-media .hb-ui { width: var(--uw, 96%); }
+.fc-card:hover .fc-media .hb-ui { transform: translate3d(-2%, -3%, 0); }
