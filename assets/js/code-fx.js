@@ -30,20 +30,26 @@
   // ---- flashlight on light cards: a soft circle (about 40% of the card) follows the pointer and reveals code ----
   const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card')].map(card => {
     const L = layer(card); L.raf = 0; L.last = 0;
-    const T = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
+    const T = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0, moved: 0 };
     const frame = (now) => {
       L.raf = 0; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now;
       const ease = 1 - Math.exp(-dt * 7);
-      T.x += (T.tx - T.x) * ease; T.y += (T.ty - T.y) * ease; T.on += (T.want - T.on) * (1 - Math.exp(-dt * 4));
+      T.x += (T.tx - T.x) * ease; T.y += (T.ty - T.y) * ease;
+      // lit while the pointer moves, slowly fades while it rests
+      if (T.want && now - T.moved > 300) T.want = 0;
+      T.on += (T.want - T.on) * (1 - Math.exp(-dt * (T.want ? 4 : 1.3)));
       begin(L); L.ctx.fillStyle = '#f0f0f0';
-      const R = Math.sqrt(.4 * L.W * L.H / Math.PI), flick = (now / 250) | 0;
+      const R = Math.sqrt(.4 * L.W * L.H / Math.PI), flick = (now / 250) | 0, t = now / 1000;
+      // the outline wobbles: the radius changes with the angle and time
+      const wob = (ang) => 1 + .14 * Math.sin(ang * 3 + t * 1.1) + .09 * Math.sin(ang * 5 - t * 1.7) + .06 * Math.sin(ang * 8 + t * 2.3);
       if (T.on > .01) {
-        const c0 = Math.max(0, ((T.x - R) / CW) | 0), c1 = Math.min(L.cols - 1, ((T.x + R) / CW) | 0);
-        const r0 = Math.max(0, ((T.y - R) / CH) | 0), r1 = Math.min(L.rows - 1, ((T.y + R) / CH) | 0);
+        const c0 = Math.max(0, ((T.x - R * 1.3) / CW) | 0), c1 = Math.min(L.cols - 1, ((T.x + R * 1.3) / CW) | 0);
+        const r0 = Math.max(0, ((T.y - R * 1.3) / CH) | 0), r1 = Math.min(L.rows - 1, ((T.y + R * 1.3) / CH) | 0);
         for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-          const x = c * CW + CW / 2, y = r * CH + CH / 2, d = Math.hypot(x - T.x, y - T.y) / R; if (d >= 1) continue;
-          const f = d < .45 ? 1 : 1 - (d - .45) / .55, a = f * f * (3 - 2 * f) * T.on; if (a < .04) continue;
-          const i = r * L.cols + c; L.ctx.globalAlpha = a;
+          const x = c * CW + CW / 2, y = r * CH + CH / 2, dx = x - T.x, dy = y - T.y;
+          const d = Math.hypot(dx, dy) / (R * wob(Math.atan2(dy, dx))); if (d >= 1) continue;
+          const i = r * L.cols + c, jit = .5 + .5 * Math.sin(t * 1.4 + ((i * 2654435761) % 6283) / 1000);
+          const f = Math.max(0, Math.min(1, (1 - d) / .65 - jit * .5)), a = f * f * (3 - 2 * f) * T.on; if (a < .04) continue; L.ctx.globalAlpha = a;
           L.ctx.fillText(CODE[(i * 7 + (i % 5 === 0 ? flick : 0)) % CODE.length], x, y);
         }
         L.ctx.globalAlpha = 1;
@@ -54,7 +60,7 @@
       if (e.pointerType !== 'mouse') return;
       const r = card.getBoundingClientRect(); T.tx = e.clientX - r.left; T.ty = e.clientY - r.top;
       if (!T.want && T.on < .01) { T.x = T.tx; T.y = T.ty; }
-      T.want = 1; if (!L.raf) L.raf = requestAnimationFrame(frame);
+      T.want = 1; T.moved = performance.now(); if (!L.raf) L.raf = requestAnimationFrame(frame);
     });
     card.addEventListener('pointerleave', () => { T.want = 0; if (!L.raf) L.raf = requestAnimationFrame(frame); });
     return L;

@@ -139,12 +139,12 @@
   };
 
   // flashlight: a large soft circle (about 40% of the hero) follows the pointer and reveals code under it
-  const torch = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
+  const torch = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0, moved: 0 };
   hero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || reduced) return;
     const r = hero.getBoundingClientRect(); torch.tx = e.clientX - r.left; torch.ty = e.clientY - r.top;
     if (!torch.want && torch.on < .01) { torch.x = torch.tx; torch.y = torch.ty; }
-    torch.want = 1; kick();
+    torch.want = 1; torch.moved = performance.now(); kick();
   });
   hero.addEventListener('pointerleave', () => { torch.want = 0; kick(); });
 
@@ -170,14 +170,21 @@
     // the flashlight adds up in the blue channel; it eases after the pointer and fades in and out
     const ease = 1 - Math.exp(-dt * 7);
     torch.x += (torch.tx - torch.x) * ease; torch.y += (torch.ty - torch.y) * ease;
-    torch.on += (torch.want - torch.on) * (1 - Math.exp(-dt * 4));
+    // it lights up while the pointer moves and slowly fades when the pointer rests
+    if (torch.want && now - torch.moved > 300) torch.want = 0;
+    torch.on += (torch.want - torch.on) * (1 - Math.exp(-dt * (torch.want ? 4 : 1.3)));
     if (torch.on > .01) {
       mctx.globalCompositeOperation = 'lighter';
+      // a few drifting soft blobs instead of one circle give a blurred, uneven outline
       const R = Math.sqrt(.4 * W * H / Math.PI), v = torch.on;
-      const g = mctx.createRadialGradient(torch.x, torch.y, 0, torch.x, torch.y, R);
-      g.addColorStop(0, `rgb(0,0,${Math.round(190 * v)})`); g.addColorStop(.45, `rgb(0,0,${Math.round(150 * v)})`);
-      g.addColorStop(.8, `rgb(0,0,${Math.round(50 * v)})`); g.addColorStop(1, 'rgb(0,0,0)');
-      mctx.fillStyle = g; mctx.fillRect(torch.x - R, torch.y - R, R * 2, R * 2);
+      for (let k = 0; k < 4; k++) {
+        const ang = t * (.5 + k * .17) + k * 1.9, off = R * (k ? .22 : 0), rr = R * (k ? .62 : .78);
+        const bx = torch.x + Math.cos(ang) * off, by = torch.y + Math.sin(ang * 1.3) * off;
+        const g = mctx.createRadialGradient(bx, by, 0, bx, by, rr);
+        g.addColorStop(0, `rgb(0,0,${Math.round((k ? 70 : 120) * v)})`); g.addColorStop(.5, `rgb(0,0,${Math.round((k ? 45 : 80) * v)})`);
+        g.addColorStop(1, 'rgb(0,0,0)');
+        mctx.fillStyle = g; mctx.fillRect(bx - rr, by - rr, rr * 2, rr * 2);
+      }
     }
     const data = mctx.getImageData(0, 0, cols, rows).data;
     // 2) draw one code character per lit cell, bucketed by brightness to keep fillStyle changes few
@@ -185,7 +192,11 @@
     const mid = W / 2, clear = W * (W < 700 ? .14 : .31);
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const o = (r * cols + c) * 4, v = data[o];
-      if (v < 24) { const tv = data[o + 2]; if (tv > 18) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.4) | 0)].push(r * cols + c); continue; }
+      if (v < 24) {
+        const i = r * cols + c, tv = data[o + 2] * (.55 + .45 * Math.sin(t * 1.4 + ((i * 2654435761) % 6283) / 1000));
+        if (tv > 22) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.5) | 0)].push(i);
+        continue;
+      }
       // keep the middle (where the text sits) quieter
       const fade = Math.min(1, Math.max(.3, (Math.abs(c * cw + cw / 2 - mid) - clear * .74) / (clear * .35)));
       const lv = Math.min(LEVELS - 1, Math.floor((v / 255) * (v > 200 ? Math.max(fade, .8) : fade) * LEVELS)); // apples stay bright
