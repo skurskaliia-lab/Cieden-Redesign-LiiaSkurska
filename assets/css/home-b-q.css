@@ -758,8 +758,10 @@ body::after {
 .wbt-proto span { margin-top: 6px; font-size: 12.5px; color: var(--mute); }
 .wbt-proto u { margin-top: auto; width: 100%; padding: 11px 0; border-radius: 10px; background: var(--ink); color: #f4f4f4; text-decoration: none; font-size: 13px; font-weight: 600; }
 
-.wbt-img { grid-column: 2; grid-row: 7 / 13; background: #ccc; }
-.wbt-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wbt-img { grid-column: 2; grid-row: 7 / 13; background: linear-gradient(#cf9363, #fabb7e 20%, #f5c8a7 40%, #caa8c8 60%, #6946a1 80%, #412088); }
+.wbt-img img { position: absolute; top: 0; left: 9%; width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%); mask-image: linear-gradient(to right, transparent, #000 5%); }
+.wbt-img span { z-index: 1; }
 .wbt-img span { position: absolute; left: 10px; bottom: 10px; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: var(--ink); }
 
 .wbt-ds { grid-column: 3; grid-row: 1 / 6; background: #e4e5e8; padding: 18px; display: flex; flex-direction: column; }
