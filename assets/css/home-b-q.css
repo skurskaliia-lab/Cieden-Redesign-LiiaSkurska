@@ -860,3 +860,6 @@ body::after {
 @media (hover: hover) {
   .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot { box-shadow: 0 30px 60px -36px rgba(24,24,27,.28); }
 }
+
+/* footer links: underline only as wide as the link text */
+.ftr-col a { align-self: flex-start; }
