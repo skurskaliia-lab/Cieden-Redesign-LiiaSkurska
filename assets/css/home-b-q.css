@@ -1117,3 +1117,9 @@ body::after {
 /* AI practice: room under the cards and drawn above the next section, so the hover shadow is not cut */
 .qv #practice.ip { padding-bottom: clamp(40px, 5vw, 72px); z-index: 3; }
 .qv #engage.hb-en { padding-bottom: clamp(40px, 5vw, 72px); z-index: 3; }
+/* AI practice cards: solid white like the engagement cards (the old white-to-#f6f6f8 gradient faded into the page) */
+.qv #practice .ip-shot { background: #fff; }
+/* softer hover shadow on both card sets */
+@media (hover: hover) {
+  .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 20px 44px -24px rgba(24,24,27,.14), 0 6px 14px -8px rgba(24,24,27,.06); }
+}
