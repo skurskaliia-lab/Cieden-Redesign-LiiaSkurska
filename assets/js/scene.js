@@ -127,6 +127,7 @@ async function init() {
   controls.maxAzimuthAngle = baseAz + THREE.MathUtils.degToRad(80);
 
   let fitDist = 25;
+  const ALL_K = 1.2;   // the overview sits a little further back than a tight fit, so the building reads smaller
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
@@ -135,22 +136,22 @@ async function init() {
     // on wide screens the canvas covers the whole hero: frame the building in the right part,
     // next to the copy, by shifting the view instead of shrinking the canvas
     const wide = matchMedia('(min-width: 901px)').matches;
-    const part = wide ? 0.6 : 1;
+    const part = wide ? 0.54 : 1;
     if (wide) camera.setViewOffset(w, h, -w * (1 - part) / 2, 0, w, h); else camera.clearViewOffset();
     // distance that fits the building's bounding sphere in both directions
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect * part);
     fitDist = sphere.radius / Math.sin(Math.min(vFov, hFov) / 2) * 0.86;
     controls.minDistance = fitDist * 0.45;
-    controls.maxDistance = fitDist * 1.25;
+    controls.maxDistance = fitDist * ALL_K * 1.25;
     camera.near = 0.1; camera.far = fitDist * 4;
     camera.updateProjectionMatrix();
-    VIEWS.all.dist = fitDist;
+    VIEWS.all.dist = fitDist * ALL_K;
   };
   fit();
 
   const setView = (v, instant = false) => {
-    const dist = v === VIEWS.all ? fitDist : fitDist * v.dist;
+    const dist = v === VIEWS.all ? fitDist * ALL_K : fitDist * v.dist;
     // floors keep the visitor's horizontal angle (gently pulled toward the front); 'all' resets it
     let dir = camera.position.clone().sub(controls.target).normalize();
     if (instant || v === VIEWS.all || dir.lengthSq() < 1e-6) dir = BASE_DIR.clone();

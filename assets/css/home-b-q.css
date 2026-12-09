@@ -929,3 +929,7 @@ body::after {
 .qv #work.fc { overflow-x: clip; }
 .fc-card, .fc-card:first-child, .fc-card + .fc-card { border-top: 0; box-shadow: 0 0 0 100vmax var(--q-bg); clip-path: inset(0 -100vmax); }
 .fc-card::before { content: ""; position: absolute; z-index: 1; top: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); height: 1px; background: var(--line); pointer-events: none; }
+
+/* hero title: three fixed lines on wide screens, natural wrapping on phones */
+@media (min-width: 901px) { .qv .hero h1 { white-space: nowrap; max-width: none; } .qv .hero-copy { max-width: none; } }
+@media (max-width: 900px) { .qv .hero h1 br { display: none; } }
