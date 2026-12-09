@@ -1078,3 +1078,7 @@ body::after {
 .hs-view .hs-card .hs-d { margin: 10px 0 0; }
 .hs-view .hs-card .hs-go { margin-top: 14px; }
 @media (max-width: 900px) { .hs-view .hs-card { width: 80vw !important; } }
+/* cases: covers */
+.hs-card .fc-media .hs-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--q-ease); -webkit-user-drag: none; }
+.hs-card:hover .fc-media .hs-cover { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .hs-card .fc-media .hs-cover { transition: none; } }
