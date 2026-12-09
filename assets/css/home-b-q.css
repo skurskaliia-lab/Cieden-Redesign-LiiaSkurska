@@ -732,7 +732,7 @@ body::after {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr)); gap: var(--g); font-family: var(--q-sans); }
 .wbt { position: relative; border-radius: var(--r-lg, 22px); overflow: hidden; min-height: 0;
   transform: translate3d(0, calc(var(--py, 0) * var(--d, 1) * -36px + var(--lift, 0px)), 0) scale(var(--sc, 1));
-  transition: transform .45s var(--q-ease), box-shadow .45s var(--q-ease), filter .45s ease, translate .9s var(--q-ease), scale .9s var(--q-ease), opacity .7s ease;
+  transition: transform .45s var(--q-ease), box-shadow .45s var(--q-ease), filter .6s ease, translate .9s var(--q-ease), scale .9s var(--q-ease), opacity .7s ease;
   transition-delay: 0s, 0s, 0s, calc(var(--d) * .25s), calc(var(--d) * .25s), calc(var(--d) * .25s); }
 .wb-col:not(.in) .wbt { opacity: 0; translate: 0 36px; scale: .94; }
 .wbt.hl { z-index: 3; }
