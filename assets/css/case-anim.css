@@ -280,3 +280,14 @@
 @keyframes fq-b-b { 0%,50% {opacity:0;transform:translateY(.5em)} 53%,95% {opacity:1;transform:none} 98%,100% {opacity:0;transform:translateY(.5em)} }
 .fq-b > s:first-child { animation: fq-b-a var(--T) infinite; }
 .fq-b > s:last-child { animation: fq-b-b var(--T) infinite; }
+
+/* white interfaces run to the bottom of the cover: a faint tint there keeps them apart from the white card */
+.ca::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 9; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--fade, rgba(214, 216, 222, .55))); }
+.ca-glu { --fade: rgba(214, 203, 190, .6); }
+.ca-emr { --fade: rgba(200, 208, 222, .6); }
+.ca-crm { --fade: rgba(214, 200, 202, .6); }
+.ca-int { --fade: rgba(200, 210, 200, .6); }
+.ca-rev { --fade: rgba(206, 200, 224, .6); }
+.ca-fq  { --fade: rgba(200, 204, 212, .6); }
+.ca-vb::after { display: none; }
