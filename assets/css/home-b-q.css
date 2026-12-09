@@ -911,3 +911,16 @@ body::after {
   .fc-card + .fc-card { border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -1px 0 var(--line), 0 -28px 56px -36px rgba(28, 28, 31, .22); }
 }
 @media (min-width: 901px) { .qv #work.fc { padding-bottom: 0; } }
+
+/* featured cases v2: a grey line marks where each case starts; centred link to all cases */
+@media (min-width: 901px) {
+  .fc-card, .fc-card + .fc-card { border-radius: 0; box-shadow: none; border-top: 1px solid var(--line); }
+}
+.fc-card:first-child { border-top: 1px solid var(--line); }
+.fc-all { display: flex; justify-content: center; padding: clamp(32px, 5vw, 64px) 0 var(--sec-gap, 96px); }
+.fc-all .lnk { color: var(--q-ink); }
+.fc-media { transform-origin: 0% 100%; will-change: transform; }
+
+/* reviews: room for the hover shadow inside the scrolling frame */
+.qv #reviews .rv-loop { padding: 16px 0 64px; margin-bottom: -48px; }
+.fc-all { padding: 0 0 clamp(8px, 2vw, 24px); }

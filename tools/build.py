@@ -83,7 +83,6 @@ def chrome():
     home_hdr = re.sub(r'<div class="mnav".*?</div>', mnav(''), relink(hdr), flags=re.S)
     home_ftr = relink(ftr)
     new = src.replace(hdr, home_hdr).replace(ftr, home_ftr)
-    new = re.sub(r'(<div class="hb-pl-head".*?<a class="lnk") href="[^"]*" target="_blank" rel="noopener"', r'\1 href="case-studies.html"', new, flags=re.S)
     new = new.replace('href="https://cieden.com/lykon" target="_blank" rel="noopener"', 'href="case-lykon.html"')
     for a, b in [('about-us', 'about.html'), ('discover-our-work', 'case-studies.html'), ('pricing-models', 'pricing.html'), ('project-cost-calculator', 'pricing.html#calculator')]:
         new = new.replace('href="https://cieden.com/%s" target="_blank" rel="noopener"' % a, 'href="%s"' % b)

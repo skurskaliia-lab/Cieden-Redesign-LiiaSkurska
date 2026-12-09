@@ -152,5 +152,12 @@
       });
     }
   });
+  // loading in: the image grows into place while the card rises, then the copy comes in line by line
+  cards.forEach(card => {
+    const media = card.querySelector('.fc-media');
+    gsap.fromTo(media, { scale: .78 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 15%', scrub: true } });
+    const bits = [card.querySelector('.fc-title'), card.querySelector('.fc-chips'), card.querySelector('.fc-res small'), ...card.querySelectorAll('.fc-res li'), card.querySelector('.fc-body .btn')].filter(Boolean);
+    gsap.from(bits, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: card, start: 'top 70%', once: true } });
+  });
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
