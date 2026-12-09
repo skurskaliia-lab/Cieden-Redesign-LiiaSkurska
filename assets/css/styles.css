@@ -1095,3 +1095,6 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .hdr-in { padding-right: 8px; }
 .hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 30px; }
 @media (max-width: 900px) { :root { --pill-h: 60px; } .hdr, .hdr-in { border-radius: 30px; } .hdr-in { padding-right: 8px; } }
+
+/* header links one weight up (Gilroy ships 400 / 600 / 700, so 500 rendered as 400) */
+.hdr .nav-btn { font-weight: 600; }
