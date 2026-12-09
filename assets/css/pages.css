@@ -264,3 +264,4 @@
   .pg-h1 { font-size: clamp(38px, 11vw, 56px); }
 }
 .pg figure { margin: 0; }
+@media (min-width: 901px) { .calc-out.calc-sticky { position: sticky; top: calc(var(--pill-top) + var(--pill-h) + 20px); } }

@@ -79,6 +79,26 @@
     };
     calc.addEventListener('change', run);
     run();
+
+    // the estimate stays in view while the options are picked (desktop, side-by-side layout)
+    const gap = () => {
+      const cs = getComputedStyle(document.documentElement);
+      return (parseFloat(cs.getPropertyValue('--pill-top')) || 10) + (parseFloat(cs.getPropertyValue('--pill-h')) || 60) + 20;
+    };
+    const sm = window.ScrollSmoother && ScrollSmoother.get();
+    if (sm && window.ScrollTrigger) {
+      ScrollTrigger.matchMedia({
+        '(min-width: 901px)': () => {
+          ScrollTrigger.create({
+            trigger: out, start: () => 'top top+=' + gap(),
+            endTrigger: calc, end: () => 'bottom top+=' + (gap() + out.offsetHeight),
+            pin: true, pinSpacing: false, invalidateOnRefresh: true
+          });
+        }
+      });
+    } else {
+      out.classList.add('calc-sticky');
+    }
   }
 
   /* ---------- skills matrix: show expectations for one level ---------- */
