@@ -818,3 +818,20 @@ body::after {
 .dd { overflow: visible; }
 .dd > .dd-in { max-height: calc(100vh - var(--pill-top) - var(--pill-h) - 24px); overflow-y: auto; border-radius: inherit; }
 .dd::before { height: 20px; }
+
+/* ---------- hero: the 3D studio fills the whole hero; a gradient keeps the copy readable ---------- */
+@media (min-width: 901px) {
+  .qv .hero-in { position: static; }
+  .qv .hero-scene { position: absolute; inset: 0; z-index: 0; }
+  .qv .hero-scene .scene-canvas { left: 0; right: 0; width: 100%; }
+  .qv .hero-scene::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(90deg, #1c1c1f 0%, rgba(28, 28, 31, .94) 28%, rgba(28, 28, 31, .72) 42%, rgba(28, 28, 31, 0) 62%),
+      linear-gradient(180deg, rgba(28, 28, 31, .7) 0, rgba(28, 28, 31, 0) 140px),
+      linear-gradient(0deg, rgba(28, 28, 31, .85) 0, rgba(28, 28, 31, 0) 160px); }
+  .qv .hero-scene .scene-ui { z-index: 2; inset: calc(var(--pill-top) + var(--pill-h) + 24px) 0 96px; }
+  .qv .hero-scene .scene-hint { left: 66%; }
+  .qv .hero-scene .scene-loading { left: 66%; }
+  .qv .hero-copy { z-index: 3; }
+  .qv .hero-foot { z-index: 3; }
+}

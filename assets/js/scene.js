@@ -132,9 +132,14 @@ async function init() {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // on wide screens the canvas covers the whole hero: frame the building in the right part,
+    // next to the copy, by shifting the view instead of shrinking the canvas
+    const wide = matchMedia('(min-width: 901px)').matches;
+    const part = wide ? 0.6 : 1;
+    if (wide) camera.setViewOffset(w, h, -w * (1 - part) / 2, 0, w, h); else camera.clearViewOffset();
     // distance that fits the building's bounding sphere in both directions
     const vFov = THREE.MathUtils.degToRad(camera.fov);
-    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect * part);
     fitDist = sphere.radius / Math.sin(Math.min(vFov, hFov) / 2) * 0.86;
     controls.minDistance = fitDist * 0.45;
     controls.maxDistance = fitDist * 1.25;
