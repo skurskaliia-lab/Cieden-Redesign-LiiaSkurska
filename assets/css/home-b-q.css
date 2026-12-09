@@ -723,7 +723,7 @@ body::after {
 .qv #believe .wb-d > span { padding-top: 6px; font-size: 15px; line-height: 1.5; max-width: 56ch; color: var(--mute); opacity: 1; }
 .qv #believe .wb-tab.on::before { color: var(--ink); }
 .qv #believe .wb-list:hover .wb-tab:not(.on) .wb-tx b, .qv #believe .wb-tab:not(.on) .wb-tx b { color: var(--grey-600, #5f5f63); }
-.qv #believe .wb-tab.on .wb-tx b { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: currentColor; }
+.qv #believe .wb-tab.on .wb-tx b { color: var(--ink); text-decoration: none; }
 .qv #believe .wb-case { max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; transition: max-height .45s var(--q-ease), margin-top .45s var(--q-ease), opacity .3s ease; }
 .qv #believe .wb-tab.on .wb-case { max-height: 40px; margin-top: 10px; opacity: 1; }
 
@@ -735,7 +735,7 @@ body::after {
   transition-delay: 0s, 0s, 0s, calc(var(--d) * .25s), calc(var(--d) * .25s), calc(var(--d) * .25s); }
 .wb-col:not(.in) .wbt { opacity: 0; translate: 0 36px; scale: .94; }
 .wbt.hl { --lift: -8px; --sc: 1.03; z-index: 3; box-shadow: 0 24px 48px rgba(28, 28, 31, .16); }
-@media (hover: hover) { #believe .wb-grid:has(.wb-list:hover) .wbt:not(.hl) { filter: opacity(.6); } }
+@media (hover: hover) { #believe .wb-grid:has(.wb-list:hover) .wbt:not(.hl) { filter: blur(4px) opacity(.45); } }
 .wbt b { display: block; font-weight: 600; letter-spacing: -.015em; line-height: 1.12; }
 
 .wbt-goals { grid-column: 1; grid-row: 1 / 8; background: var(--ink); color: #f4f4f4; padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; }
