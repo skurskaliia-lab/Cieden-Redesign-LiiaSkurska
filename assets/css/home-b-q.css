@@ -980,3 +980,6 @@ body::after {
 /* principles section: heading above the list and the cards */
 .wb-h { margin-bottom: var(--h-gap, 56px); }
 .wb-h .h2 { margin: 0; }
+/* principles list without numbers */
+.qv #believe .wb-tab { grid-template-columns: 1fr; }
+.qv #believe .wb-tab::before { content: none; }
