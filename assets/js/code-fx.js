@@ -1,5 +1,5 @@
 // Code effects on cards:
-// - light cards: a barely visible trail of code characters follows the cursor
+// - light cards: a barely visible flashlight follows the cursor and reveals code
 // - dark cards: a few patches of code softly flicker in the empty areas
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -27,37 +27,36 @@
     ctx.font = FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   };
 
-  // ---- cursor trail on light cards ----
+  // ---- flashlight on light cards: a soft circle (about 40% of the card) follows the pointer and reveals code ----
   const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card')].map(card => {
-    const L = layer(card); L.heat = new Float32Array(L.cols * L.rows); L.raf = 0; L.last = 0; L.px = null;
-    const stamp = (x, y) => {
-      const R = 46, c0 = Math.max(0, ((x - R) / CW) | 0), c1 = Math.min(L.cols - 1, ((x + R) / CW) | 0);
-      const r0 = Math.max(0, ((y - R) / CH) | 0), r1 = Math.min(L.rows - 1, ((y + R) / CH) | 0);
-      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-        const d = Math.hypot(c * CW + CW / 2 - x, r * CH + CH / 2 - y) / R; if (d >= 1) continue;
-        const i = r * L.cols + c, v = (1 - d * d) * .35; L.heat[i] = Math.min(1, L.heat[i] + v);
-      }
-    };
+    const L = layer(card); L.raf = 0; L.last = 0;
+    const T = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
     const frame = (now) => {
       L.raf = 0; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now;
-      begin(L); L.ctx.fillStyle = '#f0f0f0'; let alive = false; const flick = (now / 110) | 0;
-      for (let i = 0; i < L.heat.length; i++) {
-        let h = L.heat[i]; if (h <= 0) continue;
-        h = Math.max(0, h - dt * .9); L.heat[i] = h; if (h < .04) continue; alive = true;
-        L.ctx.globalAlpha = Math.min(1, h * 1.6);
-        L.ctx.fillText(CODE[(i * 7 + flick) % CODE.length], (i % L.cols) * CW + CW / 2, ((i / L.cols) | 0) * CH + CH / 2);
+      const ease = 1 - Math.exp(-dt * 7);
+      T.x += (T.tx - T.x) * ease; T.y += (T.ty - T.y) * ease; T.on += (T.want - T.on) * (1 - Math.exp(-dt * 4));
+      begin(L); L.ctx.fillStyle = '#f0f0f0';
+      const R = Math.sqrt(.4 * L.W * L.H / Math.PI), flick = (now / 250) | 0;
+      if (T.on > .01) {
+        const c0 = Math.max(0, ((T.x - R) / CW) | 0), c1 = Math.min(L.cols - 1, ((T.x + R) / CW) | 0);
+        const r0 = Math.max(0, ((T.y - R) / CH) | 0), r1 = Math.min(L.rows - 1, ((T.y + R) / CH) | 0);
+        for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+          const x = c * CW + CW / 2, y = r * CH + CH / 2, d = Math.hypot(x - T.x, y - T.y) / R; if (d >= 1) continue;
+          const f = d < .45 ? 1 : 1 - (d - .45) / .55, a = f * f * (3 - 2 * f) * T.on; if (a < .04) continue;
+          const i = r * L.cols + c; L.ctx.globalAlpha = a;
+          L.ctx.fillText(CODE[(i * 7 + (i % 5 === 0 ? flick : 0)) % CODE.length], x, y);
+        }
+        L.ctx.globalAlpha = 1;
       }
-      L.ctx.globalAlpha = 1;
-      if (alive) L.raf = requestAnimationFrame(frame); else L.last = 0;
+      if (T.on > .01 || T.want) L.raf = requestAnimationFrame(frame); else L.last = 0;
     };
     card.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      if (L.px) { const d = Math.hypot(x - L.px[0], y - L.px[1]), n = Math.min(8, Math.ceil(d / 12)); for (let k = 1; k <= n; k++) stamp(L.px[0] + (x - L.px[0]) * k / n, L.px[1] + (y - L.px[1]) * k / n); }
-      else stamp(x, y);
-      L.px = [x, y]; if (!L.raf) L.raf = requestAnimationFrame(frame);
+      const r = card.getBoundingClientRect(); T.tx = e.clientX - r.left; T.ty = e.clientY - r.top;
+      if (!T.want && T.on < .01) { T.x = T.tx; T.y = T.ty; }
+      T.want = 1; if (!L.raf) L.raf = requestAnimationFrame(frame);
     });
-    card.addEventListener('pointerleave', () => { L.px = null; });
+    card.addEventListener('pointerleave', () => { T.want = 0; if (!L.raf) L.raf = requestAnimationFrame(frame); });
     return L;
   });
 
@@ -100,7 +99,7 @@
   patches.forEach(L => io.observe(L.card));
 
   addEventListener('resize', () => {
-    trails.forEach(L => { L.size(); L.heat = new Float32Array(L.cols * L.rows); });
+    trails.forEach(L => L.size());
     patches.forEach(L => { const n = L.cols; L.size(); if (L.cols !== n) L.cells = L.cells.filter(p => p.i < L.cols * L.rows); });
   });
 })();

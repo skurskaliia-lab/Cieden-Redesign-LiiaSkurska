@@ -1,5 +1,5 @@
 // Preview hero v1: two apple branches with leaves, drawn in grey and white code at the screen edges.
-// The cursor leaves a faint trail of code.
+// A soft flashlight follows the cursor and reveals faint code.
 // On scroll the next section slides over the pinned hero and the branches curl in.
 (() => {
   const hero = document.querySelector('.hv1'); if (!hero) return;
@@ -22,7 +22,7 @@
     mask.width = cols; mask.height = rows;
   };
 
-  // shapes go into the red channel of the mask; the cursor trail goes into the blue one
+  // shapes go into the red channel of the mask; the cursor flashlight goes into the blue one
   const col = v => `rgb(${v | 0},0,0)`;
 
   // an apple silhouette, top dimple and a rounder belly
@@ -138,17 +138,15 @@
     });
   };
 
-  // cursor trail: recent pointer positions that fade out
-  const trail = []; let lastX = -1e4, lastY = -1e4;
+  // flashlight: a large soft circle (about 40% of the hero) follows the pointer and reveals code under it
+  const torch = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
   hero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || reduced) return;
-    const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    const d = Math.hypot(x - lastX, y - lastY);
-    if (d < 6) return;
-    const steps = d > 400 ? 1 : Math.min(6, Math.ceil(d / 14));
-    for (let i = 1; i <= steps; i++) trail.push({ x: lastX + (x - lastX) * i / steps, y: lastY + (y - lastY) * i / steps, l: 1 });
-    lastX = x; lastY = y; while (trail.length > 160) trail.shift();
+    const r = hero.getBoundingClientRect(); torch.tx = e.clientX - r.left; torch.ty = e.clientY - r.top;
+    if (!torch.want && torch.on < .01) { torch.x = torch.tx; torch.y = torch.ty; }
+    torch.want = 1; kick();
   });
+  hero.addEventListener('pointerleave', () => { torch.want = 0; kick(); });
 
   const LEVELS = 7, buckets = Array.from({ length: LEVELS }, () => []), TL = 4, tbuckets = Array.from({ length: TL }, () => []);
   let p = 0, raf = 0, visible = true, t0 = performance.now(), last = t0;
@@ -169,17 +167,17 @@
       mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
       drawBranch(mctx, B, oy, p, t, dir); mctx.restore();
     });
-    // the trail adds up in the blue channel
-    if (trail.length) {
+    // the flashlight adds up in the blue channel; it eases after the pointer and fades in and out
+    const ease = 1 - Math.exp(-dt * 7);
+    torch.x += (torch.tx - torch.x) * ease; torch.y += (torch.ty - torch.y) * ease;
+    torch.on += (torch.want - torch.on) * (1 - Math.exp(-dt * 4));
+    if (torch.on > .01) {
       mctx.globalCompositeOperation = 'lighter';
-      const rad = Math.max(16, 26 * W / 1440);
-      for (let i = trail.length - 1; i >= 0; i--) {
-        const d = trail[i]; d.l -= dt * 1.1; if (d.l <= 0) { trail.splice(i, 1); continue; }
-        const rr = rad * (.7 + .3 * d.l), e = d.l * d.l * (3 - 2 * d.l);
-        const g = mctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, rr);
-        g.addColorStop(0, `rgb(0,0,${Math.round(70 * e)})`); g.addColorStop(1, 'rgb(0,0,0)');
-        mctx.fillStyle = g; mctx.beginPath(); mctx.arc(d.x, d.y, rr, 0, Math.PI * 2); mctx.fill();
-      }
+      const R = Math.sqrt(.4 * W * H / Math.PI), v = torch.on;
+      const g = mctx.createRadialGradient(torch.x, torch.y, 0, torch.x, torch.y, R);
+      g.addColorStop(0, `rgb(0,0,${Math.round(190 * v)})`); g.addColorStop(.45, `rgb(0,0,${Math.round(150 * v)})`);
+      g.addColorStop(.8, `rgb(0,0,${Math.round(50 * v)})`); g.addColorStop(1, 'rgb(0,0,0)');
+      mctx.fillStyle = g; mctx.fillRect(torch.x - R, torch.y - R, R * 2, R * 2);
     }
     const data = mctx.getImageData(0, 0, cols, rows).data;
     // 2) draw one code character per lit cell, bucketed by brightness to keep fillStyle changes few
@@ -195,8 +193,8 @@
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.font = `600 ${cell}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const tick = Math.floor(t * 3), flick = Math.floor(t * 9);
-    // the trail is quieter than the branches: dim grey, low opacity, quickly changing characters
+    const tick = Math.floor(t * 3), flick = Math.floor(t * 4);
+    // the flashlight code is quieter than the branches: dim grey, low opacity, changing characters
     tbuckets.forEach((list, lv) => {
       if (!list.length) return;
       ctx.fillStyle = `rgba(150,150,155,${(.1 + lv * .07).toFixed(2)})`;
