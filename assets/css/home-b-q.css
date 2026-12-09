@@ -946,3 +946,9 @@ body::after {
 .fc-media .fc-ph-b { left: 53.6%; top: 17%; }
 .fc-card:hover .fc-media .fc-ph-a { top: 17%; }
 .fc-card:hover .fc-media .fc-ph-b { top: 9%; }
+
+/* code effects on cards (code-fx.js): the canvas sits behind the card content */
+.cfx { position: relative; overflow: hidden; isolation: isolate; }
+.cfx > .cfx-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+/* engagement cards: no shadow, not even on hover */
+.qv #engage .dp, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: none; }
