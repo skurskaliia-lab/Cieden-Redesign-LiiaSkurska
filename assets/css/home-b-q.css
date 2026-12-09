@@ -1057,3 +1057,5 @@ body::after {
   .hs-card .hs-d { grid-row: 2 / 4; align-self: start; margin-bottom: 52px; }
   .hs-card .hs-go { grid-row: 2 / 4; align-self: end; margin-top: 0; }
 }
+/* cases: placeholders until the case visuals are ready */
+.hs-card .fc-media { background: #e4e4e6; }
