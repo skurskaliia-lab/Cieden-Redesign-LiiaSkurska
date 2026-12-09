@@ -10,11 +10,25 @@
   <link rel="preload" href="assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{var c=document.createElement("canvas");if(window.WebGL2RenderingContext&&c.getContext("webgl2"))document.documentElement.classList.add("has-3d")}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
-  <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
   <link rel="stylesheet" href="assets/css/home-b.css">
   <link rel="stylesheet" href="assets/css/card-swap.css">
   <link rel="stylesheet" href="assets/css/home-b-q.css">
+  <style>
+    .hero.hv { --hero-bg: #141416; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--pill-top) + var(--pill-h)) 0 0; background: radial-gradient(70% 60% at 50% 55%, #1f1f23 0, #141416 70%) #141416; overflow: hidden; }
+    .hv-copy { position: relative; z-index: 3; max-width: 1000px; padding: 0 24px; will-change: transform, opacity; }
+    .hv-copy h1 { margin: 0 auto 24px; font-size: clamp(38px, 5vw, 76px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; }
+    .hv-copy .hero-lead { margin: 0 auto 36px; max-width: 600px; color: #a7a9ae; }
+    .hv-copy .hero-ctas { justify-content: center; }
+    .hv-mouse { position: relative; display: block; margin: clamp(40px, 7vh, 72px) auto 0; width: 26px; height: 42px; border: 2px solid rgba(244,244,244,.85); border-radius: 14px; }
+    .hv-copy .btn { border-radius: 999px; }
+    .hv-mouse span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #f4f4f4; animation: hv-wheel 1.8s cubic-bezier(.6,0,.2,1) infinite; }
+    @keyframes hv-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+    .hv-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    @media (max-width: 900px) { .hv-copy h1 br { display: none; } }
+    /* the next section slides over the pinned hero */
+    #main > section:not(.hero) { position: relative; z-index: 2; }
+    #services { border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px -20px rgba(0,0,0,.45); }
+  </style>
 </head>
 <body class="qv">
 <a class="skip" href="#main">Skip to content</a>
@@ -75,42 +89,15 @@
 <main id="main">
 
   <!-- ========== HERO: fills the viewer's screen ========== -->
-  <section class="hero" aria-label="Introduction">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-grid" aria-hidden="true"></div>
-
-    <div class="hero-in">
-      <div class="hero-copy">
-        <h1>Product design<br>and engineering for<br>complex B2B software</h1>
-        <p class="hero-lead">We design and build B2B products and internal systems, using AI-assisted design to make complex workflows easier to follow.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-light" href="#contact">Discuss your product<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          <a class="btn btn-ghost-light" href="#work">See our work</a>
-        </div>
+  <section class="hero hv hv1" aria-label="Introduction">
+    <canvas class="hv-art" aria-hidden="true"></canvas>
+    <div class="hv-copy">
+      <h1>Product design<br>and engineering for<br>complex B2B software</h1>
+      <p class="hero-lead">We design and build B2B products and internal systems, using AI-assisted design to make complex workflows easier to follow.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#contact">Discuss your product<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       </div>
-
-      <figure class="hero-scene">
-        <img src="assets/img/hero-building.webp"
-             srcset="assets/img/hero-building-sm.webp 992w, assets/img/hero-building.webp 1654w"
-             sizes="(max-width: 900px) 100vw, 62vw"
-             width="1654" height="1376" fetchpriority="high"
-             alt="A three-storey cut-away studio: designers and engineers working on product screens, a workflow wall and a data dashboard." class="scene-poster">
-        <p class="scene-loading" aria-hidden="true"><span></span>Building the studio…</p>
-      </figure>
-    </div>
-
-    <div class="hero-foot">
-      <div class="marquee" aria-label="Clients">
-        <ul class="marquee-track">
-          <li>Way2B1</li><li>Apollo.io</li><li>Clinicmaster</li><li>Factually Health</li><li>RevvedUp</li><li>Glucotrack</li><li>Kairos</li><li>Lykon</li><li>Foqal</li><li>el Grocer</li><li>BeBop Technology</li><li>Skylight</li>
-        </ul>
-        <ul class="marquee-track" aria-hidden="true">
-          <li>Way2B1</li><li>Apollo.io</li><li>Clinicmaster</li><li>Factually Health</li><li>RevvedUp</li><li>Glucotrack</li><li>Kairos</li><li>Lykon</li><li>Foqal</li><li>el Grocer</li><li>BeBop Technology</li><li>Skylight</li>
-        </ul>
-        <ul class="marquee-track" aria-hidden="true">
-          <li>Way2B1</li><li>Apollo.io</li><li>Clinicmaster</li><li>Factually Health</li><li>RevvedUp</li><li>Glucotrack</li><li>Kairos</li><li>Lykon</li><li>Foqal</li><li>el Grocer</li><li>BeBop Technology</li><li>Skylight</li>
-        </ul>
-      </div>
+      <a class="hv-mouse" href="#services" aria-label="Scroll down"><span></span></a>
     </div>
   </section>
 
@@ -549,6 +536,6 @@
 <script src="assets/js/home-b-q.js" defer></script>
 <script src="assets/js/orbit.js" defer></script>
 <script src="assets/js/code-fx.js" defer></script>
-<script type="module" src="assets/js/scene.js"></script>
+<script src="assets/js/hero-v1.js" defer></script>
 </body>
 </html>
