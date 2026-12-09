@@ -27,3 +27,19 @@ assets/js/scene.js       interactive 3D hero (three.js r170, vendored)
 
 Run locally: `python3 -m http.server` and open http://localhost:8000.
 Deploys as-is to GitHub Pages / Vercel / Netlify.
+
+## Inner pages
+
+All pages except `index.html` are generated. Do not edit the generated `*.html` files by hand: change the content and rebuild.
+
+```bash
+python3 tools/build.py
+```
+
+- `content/pages.py`: services, solutions, company, pricing, listings and tools pages.
+- `content/cases/*.json`: case studies, one file per case (template: `case-lykon.html`).
+- `content/blog/*.json`: blog posts and guides, one file per post (template: `blog-ai-in-ux.html`).
+- `content/catalog.json`: cards on the case studies, blog and podcast listings.
+- `assets/css/pages.css`, `assets/js/pages.js`: styles and scripts for the inner pages.
+
+To add a case study, copy `content/cases/lykon.json` to `content/cases/<id>.json`, where `<id>` matches the case `id` in `catalog.json`, then run the build. The listing card then links to the new page instead of cieden.com.

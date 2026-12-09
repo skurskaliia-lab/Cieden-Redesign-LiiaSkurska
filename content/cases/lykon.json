@@ -1,0 +1,158 @@
+{
+ "id": "lykon",
+ "client": "Lykon",
+ "title": "Lykon: 135% NPS growth through smarter health app design",
+ "desc": "Redesigned LYKON’s app to improve usability and personalize health insights, boosting NPS by 135% and driving engagement.",
+ "h1": "Lykon: 135% NPS growth *through smarter health app design*",
+ "tags": [
+  "digital health",
+  "mobile app",
+  "design system"
+ ],
+ "cover": "assets/img/pages/case-lykon/mockup.webp",
+ "meta": [
+  [
+   "Task",
+   "Rebrand and redesign the mobile app for a more flexible, user-friendly experience"
+  ],
+  [
+   "Team",
+   "1 product designer with Lykon’s PM, 2 front-end developers and QA"
+  ],
+  [
+   "Duration",
+   "1.5 years"
+  ],
+  [
+   "Scope",
+   "UX/UI redesign, rebranding, design system, user research, feature delivery"
+  ]
+ ],
+ "results": [
+  [
+   "135%",
+   "NPS improvement after redesigning the core flows"
+  ],
+  [
+   "150K+",
+   "users on a calmer, clearer health journey"
+  ],
+  [
+   "1.5 yrs",
+   "embedded in Lykon’s product team, from research to delivery"
+  ]
+ ],
+ "sections": [
+  {
+   "h": "About the client",
+   "text": [
+    "LYKON is a Berlin-based digital health company helping people take charge of their wellbeing through personalized nutrition plans based on DNA and blood analysis. With over 150,000 users and a growing list of scientific testing products, their mission is simple: empower people to live healthier lives through data.",
+    "Founded in 2015, LYKON raised €2.5M in 2023 and was later acquired by Lifesum, a wellness platform with 65M users."
+   ],
+   "images": [
+    "assets/img/pages/case-lykon/brand.webp"
+   ]
+  },
+  {
+   "h": "What the client needed",
+   "text": [
+    "LYKON had a strong product idea: combine diagnostics, AI and nutrition into one health journey. But the app didn’t reflect the vision behind the brand, and users found it hard to complete basic tasks like signing in or following their nutrition plans. The goals:",
+    [
+     "redesign the mobile app to align with the new brand",
+     "improve usability across key features",
+     "make health guidance more flexible and human",
+     "reduce friction in onboarding and registration",
+     "help users feel in control of their health journey"
+    ]
+   ]
+  },
+  {
+   "h": "Challenges",
+   "text": [
+    [
+     "health reports were packed with DNA markers and blood biomarkers, but users needed guidance to act on them",
+     "people wanted more autonomy than strict day-by-day meal plans gave them",
+     "login and registration created friction and a high volume of support tickets",
+     "the app didn’t match the new brand identity",
+     "dev resources were tight, so everything had to be simple to build and maintain"
+    ]
+   ]
+  },
+  {
+   "h": "Process",
+   "text": [
+    "Our designer joined Lykon’s product team, working side by side with PMs, developers and stakeholders, so we could react to feedback quickly and suggest improvements proactively.",
+    "We started with discovery: about 10 user interviews and surveys on onboarding, reports and meal plans, a review of support tickets, and a map of competitor patterns. Then alignment workshops with about 20 people and the ICE framework set MVP priorities.",
+    "Design moved in quick loops: sketches → lo-fi wireframes → hi-fi mockups → Maze testing → refinements."
+   ],
+   "images": [
+    "assets/img/pages/case-lykon/screens.webp"
+   ]
+  },
+  {
+   "h": "Personalized meal plan",
+   "text": [
+    "LYKON’s most distinctive feature is a meal plan generated from DNA and blood data. The original setup felt restrictive: day-by-day meals and no room for personal taste. We turned it into a personalized recipe bank:",
+    [
+     "users mix and match meals freely instead of following a strict day",
+     "filters for dietary preferences and meal types",
+     "favorites to revisit meals they liked",
+     "calories and macros in a lightweight card layout"
+    ]
+   ],
+   "images": [
+    "assets/img/pages/case-lykon/mobile.webp"
+   ]
+  },
+  {
+   "h": "Health reports",
+   "text": [
+    "Users received lab results but didn’t always understand them or know what to do next. We made each report approachable and put the “so what?” first:",
+    [
+     "simpler writing and layout for every section",
+     "tag-style labels that show which body systems are affected",
+     "visible next steps",
+     "trend lines and color-coded tags that make results easy to scan"
+    ]
+   ],
+   "images": [
+    "assets/img/pages/case-lykon/hero.webp"
+   ]
+  },
+  {
+   "h": "Onboarding and tests",
+   "text": [
+    "Login and account setup had been a common pain point, especially around unclear feedback and error handling. We rebuilt the experience:",
+    [
+     "login and signup merged into a single flow",
+     "real-time validation and clear error messages",
+     "fewer fields on each screen",
+     "smart defaults and dropdowns instead of open text"
+    ]
+   ],
+   "images": [
+    "assets/img/pages/case-lykon/dna.webp"
+   ]
+  },
+  {
+   "h": "Results",
+   "text": [
+    [
+     "135% improvement in NPS",
+     "sharp drop in support tickets around registration and login",
+     "higher engagement with reports and recipes",
+     "a modular design system aligned with the new brand",
+     "flexible, personalized meal planning that became a core differentiator"
+    ]
+   ]
+  }
+ ],
+ "quotes": [
+  {
+   "q": "Probably one of the most important aspects of our collaboration is that it doesn’t feel that we work with an external agency.",
+   "name": "Lukasz Siemaszko",
+   "role": "Head of Digital Product, Lykon",
+   "img": "assets/img/reviews/lukasz-siemaszko.webp"
+  }
+ ]
+}

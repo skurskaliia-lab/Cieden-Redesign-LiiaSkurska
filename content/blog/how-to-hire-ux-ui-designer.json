@@ -1,0 +1,924 @@
+{
+ "slug": "how-to-hire-ux-ui-designer",
+ "title": "How to hire a UX/UI designer in 2027 (or decide if you need one)",
+ "desc": "A step-by-step guide to hiring a UX/UI designer: roles, levels, hiring models, where to look, portfolio review, interviews and test tasks.",
+ "h1": "How to hire a UX/UI designer in 2027",
+ "tag": "Guide",
+ "lead": "Roles, levels and hiring models, where to look, how to read a portfolio, what to ask in an interview, and how to set a test task. Or how to decide you don’t need a designer yet.",
+ "author": "Yuriy Mykhasyak",
+ "author_role": "CEO and co-founder",
+ "author_img": "assets/img/team/yuriy-mykhasyak.webp",
+ "date": "Updated Nov 2026",
+ "read": "25 min read",
+ "cover": "assets/img/pages/blog/hire-ai-designers.webp",
+ "blocks": [
+  {
+   "h2": "Key Takeaways"
+  },
+  {
+   "ul": [
+    "How to hire UX designers starts with the problem. Usability gaps need a UX designer, visual drift a UI designer, and unclear direction a product designer or strategist.",
+    "Budget for market rates. US web and digital interface designers earned a median $104,000 in May 2025, with 6% job growth projected through 2035 (BLS).",
+    "Hire for thinking, not pixels. Figma’s 2026 AI report shows designers coding at record rates, so when you hire UI designers or hire UX/UI designers, test problem framing and business impact.",
+    "Design pays back. Top design performers grew revenue 32 percentage points faster than peers in McKinsey’s study of 300 companies.",
+    "Keep evaluation short. Knowing how to hire UX/UI designers well means a five-stage funnel, from intro screen to paid task and culture fit."
+   ]
+  },
+  {
+   "h2": "Step 0: Rethink UX/UI designer concept in 2027"
+  },
+  {
+   "p": "Gone are the days when UX/UI designers were “pixel movers,” hired to make things look better. Now they sit at the table, driving decisions and helping teams ship smarter. The role has expanded, and if you’re still hiring like it hasn’t, you’ll miss the people who move the needle."
+  },
+  {
+   "h3": "Involve design earlier in the process"
+  },
+  {
+   "p": "Most design debt comes from unclear decisions made too early. Designers now work further upstream, shaping problem definitions, validating assumptions, and testing different ways forward before anything is built. The teams that get the most value from design are the ones that bring it in early and often. Most companies aren’t there yet: in Nielsen Norman Group’s UX maturity survey of 5,371 UX professionals, 67% placed their organizations in the three lowest of six maturity stages."
+  },
+  {
+   "h3": "Hire for ownership across the product lifecycle"
+  },
+  {
+   "p": "Designers are staying accountable for what happens after release. That includes proposing features based on market research and working through post-launch iterations based on real feedback. This kind of ownership is the baseline in most strong teams."
+  },
+  {
+   "h3": "Make space for hybrid product-design roles"
+  },
+  {
+   "p": "These days, the best designers sound more like product managers than stylists. They are expected to participate in discovery, frame problems, and support prioritization. They contribute to both execution and direction, especially in smaller teams, where the boundaries between functions are intentionally loose."
+  },
+  {
+   "h3": "Stop hiring for tasks that AI already does"
+  },
+  {
+   "p": "Most teams are still screening for layout skills and “nice flows.” But tools like Magician, Galileo, and AI-powered wireframing systems now generate 80% of those artifacts in minutes."
+  },
+  {
+   "p": "Instead, designers are evolving into data interpreters. They use AI-generated insights to inform design decisions and optimize user experiences. By championing the integration of AI and other emerging technologies, designers are driving transformative changes and shaping the future of the industry. Figma’s 2026 AI report confirms the shift: designers are coding and developers are designing at record rates."
+  },
+  {
+   "p": "Also read: How to create better digital products with AI"
+  },
+  {
+   "h3": "Look for design strategists"
+  },
+  {
+   "p": "Some roles are moving even further. These designers may not focus on visual polish at all (except for creating wireframes and prototypes). Instead, they drive user research, competitive analysis, and early-stage strategy. They define what to build and why. They’re hard to find and even harder to interview for, unless you know what you’re looking for."
+  },
+  {
+   "h3": "Embrace continuous learning"
+  },
+  {
+   "p": "This evolution highlights the need for designers to acquire new skills, such as data literacy, algorithmic thinking, and a deep understanding of AI technologies, to stay ahead in this rapidly changing field."
+  },
+  {
+   "h2": "Step 1: Clarify if you actually need a UX/UI designer"
+  },
+  {
+   "p": "99,9% of products need a designer. But that’s often a symptom, not a diagnosis."
+  },
+  {
+   "p": "Design is a wide discipline."
+  },
+  {
+   "p": "Hiring too early or for the wrong skill set creates expensive misalignment later: a UI designer brought in to solve validation problems, or a UX generalist expected to rebrand your interface overnight."
+  },
+  {
+   "p": "Before you post the role, define what’s missing in your product. Is it usability? Validation? Visual identity? Strategic direction? Or execution speed between design and development? Clarity at this stage determines everything that follows: the job title, responsibilities, seniority, and even where to source candidates. Whether you plan to hire user experience designer talent, hire user interface designer specialists, or find one person for both, start here."
+  },
+  {
+   "p": "We’ve examined the differences between the main types of designers: UI, UX, product, AI designers, design strategists, and even UX engineers so that you can find the right talent for your project."
+  },
+  {
+   "p": "Use this quick framework to pinpoint the gap:"
+  },
+  {
+   "p": "Let’s take a look at these roles in more detail."
+  },
+  {
+   "h3": "UX designer"
+  },
+  {
+   "p": "A user experience (UX) designer is responsible for how users interact with software, whether a website, app, or desktop program. They make sure products aren’t just usable, but understood."
+  },
+  {
+   "p": "A UX designer’s work starts with discovery calls, user interviews, and behavioral analysis. They identify friction, uncover user intent, and translate insights into structured flows and prototypes."
+  },
+  {
+   "p": "In practice, UX designers move between problem framing and solution testing. They collaborate with PMs and engineers to validate assumptions. A good UX designer will ask why users behave a certain way, not how to make a screen look better. Their deliverables may not always look “beautiful,” but they save weeks by clarifying what’s worth building."
+  },
+  {
+   "p": "When to hire a UX designer"
+  },
+  {
+   "p": "You’ll get the most value from a UX designer when your product is shifting from assumption to evidence:"
+  },
+  {
+   "p": "concept stage: UX designers research user needs, translate those insights into product direction, and prevent you from designing for yourself instead of your users;"
+  },
+  {
+   "p": "design and build: Once you move into execution, they focus on shaping intuitive flows. Layouts, navigation, interactions, everything that determines how quickly users achieve what they came for;"
+  },
+  {
+   "p": "testing and iteration: After your prototype or MVP is live, they run usability sessions and identify what works versus what breaks. Then they refine. A good UX designer treats every release as a learning cycle;"
+  },
+  {
+   "p": "post-launch: When your product is in market, they use analytics and behavioral data to track drop-offs and emerging friction points. Their goal shifts from building the first version to improving it continuously;"
+  },
+  {
+   "p": "rebranding or redesign: During a major product refresh, a UX designer makes sure the new look doesn’t compromise usability. They audit existing flows and align every update with user expectations."
+  },
+  {
+   "h3": "UI designer"
+  },
+  {
+   "p": "A user interface (UI) designer focuses on the visual language of your product: how it looks, how it moves, and how it communicates trust. They work on layout, color, typography, and interactive elements to make your interface feel deliberate and cohesive."
+  },
+  {
+   "p": "A good UI designer builds the visual system that connects your product’s function with its brand. Without thoughtful UI, even the smartest UX feels lifeless."
+  },
+  {
+   "p": "When to hire a UI designer"
+  },
+  {
+   "p": "A UI designer adds the most value once your product already works but lacks visual depth or consistency:"
+  },
+  {
+   "p": "visual identity: When your product needs a recognizable look that reflects your brand and speaks to your audience. A UI designer shapes that first impression;"
+  },
+  {
+   "p": "user interaction: When the experience works but feels flat. They refine the visual hierarchy and use visual cues to make interactions smoother and more engaging;"
+  },
+  {
+   "p": "accessibility: When parts of your product are hard to navigate or interpret. A UI designer builds clarity through contrast and balance;"
+  },
+  {
+   "p": "device consistency: When your product spans web, desktop, and mobile, and each version looks like it was built by a different team. They bring it all together into one coherent interface;"
+  },
+  {
+   "p": "system alignment: When design decisions are scattered and visuals drift over time. A UI designer cleans it up and unifies your visual language so it scales."
+  },
+  {
+   "p": "When you can’t afford two specialists, a UX/UI designer often bridges both worlds, ensuring that usability and aesthetics evolve together."
+  },
+  {
+   "h3": "UX/UI designer"
+  },
+  {
+   "p": "A UX/UI designer is the one who can sketch a flow, build it in Figma, test it with users, and polish it until it feels right. They move fluidly between wireframes and mockups, between feedback and function."
+  },
+  {
+   "p": "This hybrid skill set keeps early teams fast and consistent. One person owns the full user journey, from research to layout, from usability to interface design. It’s how many great products get their first version right."
+  },
+  {
+   "p": "When to hire a UX/UI designer"
+  },
+  {
+   "p": "You don’t need two separate specialists to build something great (at least not at the start). Hiring a UX/UI Designer gives you one brain across both disciplines:"
+  },
+  {
+   "p": "early validation: When you’re testing an idea and need someone who can research, prototype, and make it look credible, all in one go;"
+  },
+  {
+   "p": "MVP and first launch: When time and budget are tight but quality still matters. They create the first version that users can trust and teams can scale from;"
+  },
+  {
+   "p": "growing product: When features multiply and design starts drifting. A UX/UI designer keeps consistency across every new screen;"
+  },
+  {
+   "p": "continuous iteration: When you need quick loops between user feedback and shipped updates;"
+  },
+  {
+   "p": "small or lean teams: When hiring both UX and UI isn’t realistic yet, but you still need both done well."
+  },
+  {
+   "h3": "Product designer"
+  },
+  {
+   "p": "A product designer sits at the intersection of user experience, product strategy, and execution. Their work spans research, discovery, and prototyping, but also touches pricing models and product-market fit."
+  },
+  {
+   "p": "Unlike a UX/UI designer, a product designer isn’t only focused on usability or visuals. They think in systems about goals, trade-offs, and what success looks like for both users and the business."
+  },
+  {
+   "p": "When to hire a product designer"
+  },
+  {
+   "p": "Hiring a product designer becomes essential when design decisions start to have strategic weight, when what you build matters as much as how it looks or works:"
+  },
+  {
+   "p": "new product development: When you’re building from zero and need someone to connect user research with business goals;"
+  },
+  {
+   "p": "evolving an existing product: When you’re ready to refine or reposition your product. They identify friction and lead design improvements tied directly to growth;"
+  },
+  {
+   "p": "aligning product strategy: When you need design decisions to map to metrics, like retention or conversion. Product designers translate goals into tangible user flows;"
+  },
+  {
+   "p": "cross-platform experience: If your product works on different platforms or uses many services. Product designers create continuity where complexity usually grows."
+  },
+  {
+   "h3": "Design strategist"
+  },
+  {
+   "p": "A design strategist is a hybrid role that connects the strategic, client-facing, and oversight responsibilities of a product manager with the design expertise and mentorship qualities of a senior designer."
+  },
+  {
+   "p": "They think beyond the interface. Strategists analyze industries and define the principles that guide design decisions later on. They work with founders, PMs, and design leads to align everyone on priorities and outcomes, not just deliverables."
+  },
+  {
+   "p": "When to hire UX strategists"
+  },
+  {
+   "p": "You’ll need a strategist when you’re moving from execution to direction:"
+  },
+  {
+   "p": "brand development or rebrand: When you’re defining or refreshing your market position and need your design to reflect it with clarity and intent;"
+  },
+  {
+   "p": "product innovation: When you’re exploring new opportunities or rethinking your core offering;"
+  },
+  {
+   "p": "market expansion: When you’re entering new regions or audiences and need to adapt experience and design to local expectations;"
+  },
+  {
+   "p": "strategic partnerships: When multiple teams or vendors are involved and you need alignment around one shared vision;"
+  },
+  {
+   "p": "cross-functional alignment: When product, design, and marketing are solving the same problem from different angles and need a single strategic thread."
+  },
+  {
+   "h3": "AI UX designer"
+  },
+  {
+   "p": "An AI UX designer works where data meets interaction. They design how people experience automation, recommendations, and decision-making powered by machine learning."
+  },
+  {
+   "p": "This role goes beyond classic UX. It’s part design, part systems thinking, part data interpretation. AI UX designers consider not only what the user sees, but also what the system knows and decides. They work closely with data scientists and engineers to turn complex models into transparent, human-centered interactions. With 88% of organizations already using AI in at least one business function, according to McKinsey, this role is quickly moving from niche to mainstream."
+  },
+  {
+   "p": "When to hire an AI UX Designer"
+  },
+  {
+   "p": "You’ll need an AI UX designer when your product is starting to behave intelligently:"
+  },
+  {
+   "p": "AI-driven features: When your product surfaces recommendations or adaptive interfaces that rely on user data;"
+  },
+  {
+   "p": "conversational or agent interfaces: When you’re designing chatbots or assistants that require tone and context awareness;"
+  },
+  {
+   "p": "data-heavy environments: When users make critical decisions based on analytics or model outputs and need clarity instead of cognitive overload;"
+  },
+  {
+   "p": "explainability and trust: When you want users to understand why an AI made a decision;"
+  },
+  {
+   "p": "personalization at scale: When your product tailors experience to each user and needs to balance relevance with privacy and control."
+  },
+  {
+   "p": "Get a dedicated designer or full design team for your B2B SaaS, enterprise, or AI-native product, with a custom estimate in 60 seconds."
+  },
+  {
+   "p": "Hire UX/UI designers through Cieden and start in about a week."
+  },
+  {
+   "p": "Get a dedicated designer or full design team for your B2B SaaS, enterprise, or AI-native product, with a custom estimate in 60 seconds."
+  },
+  {
+   "h3": "UX engineer"
+  },
+  {
+   "p": "A UX engineer sits in the overlap between design and development. They turn static ideas into coded interactions and make sure what’s shipped feels exactly like what was designed: responsive and accessible."
+  },
+  {
+   "p": "They’re not there to replace designers or developers, but to make both move faster. UX engineers handle design systems, prototypes, and front-end logic that needs design sensitivity. They catch friction before it hits production and make sure polish isn’t lost in translation."
+  },
+  {
+   "p": "When to hire a UX engineer"
+  },
+  {
+   "p": "Bring in a UX engineer when your design quality doesn’t survive development or when your prototypes need to feel real before launch:"
+  },
+  {
+   "p": "design system setup: When you need consistent, reusable components that scale across products and teams;"
+  },
+  {
+   "p": "functional prototyping: When static mockups aren’t enough to test usability, and you want coded prototypes that behave like the real thing;"
+  },
+  {
+   "p": "polish and performance: When animations and interactions need to feel seamless, not stitched together;"
+  },
+  {
+   "p": "design-to-dev alignment: When handoffs keep causing rework, and someone needs to own that translation layer;"
+  },
+  {
+   "p": "accessibility and standards: When you want your product to feel inclusive and technically solid."
+  },
+  {
+   "h2": "Step 2: Define the designer level you need"
+  },
+  {
+   "p": "If the previous section wasn’t complex enough, here comes another layer – seniority."
+  },
+  {
+   "p": "Most fall into three categories: junior, mid-level, and senior. Each level brings a different type of value to your team. The right one depends on what your product really needs: speed, structure, or vision."
+  },
+  {
+   "h2": "Step 3: Choose the right hiring model"
+  },
+  {
+   "p": "Once you know who you need, the next question is how to bring them on board. There’s no universal answer – your hiring model depends on what you’re optimizing for right now."
+  },
+  {
+   "p": "Each model has its place. Freelancers are great for quick wins, agencies for complex launches, and full-time hires for teams scaling design maturity. But choosing the wrong one can waste months or lock you into a setup your team’s not ready for yet."
+  },
+  {
+   "p": "This is also the point where many founders realize they don’t just need a designer, they may also need to hire developers to support the implementation. The right design decisions only work if the engineering pipeline can actually deliver them. For many startups, this means working with a vetted talent platform such as lemon.io to hire React developers who can turn high-fidelity Figma or Sketch designs into production-ready, component-based interfaces."
+  },
+  {
+   "p": "Here’s how to choose a model that fits your product, not just your budget:"
+  },
+  {
+   "h3": "When to hire a design freelancer"
+  },
+  {
+   "p": "If you’re moving fast and just need something done, like a UX review or a landing page refresh, a freelancer can be your best shortcut. They’re flexible and don’t come with the overhead of a full-time hire."
+  },
+  {
+   "p": "But flexibility has a cost. Freelancers rarely stay long enough to understand the full product context, which means they solve the surface problems, not the systemic ones. If your product’s growing fast, this can lead to fragmented design decisions and inconsistent quality."
+  },
+  {
+   "p": "💡 Good fit when:"
+  },
+  {
+   "p": "you’re testing or validating early ideas;"
+  },
+  {
+   "p": "you need a quick turnaround or temporary skill gap filled;"
+  },
+  {
+   "p": "your team already has someone to guide direction and review work."
+  },
+  {
+   "p": "⚠️ Risky when:"
+  },
+  {
+   "p": "design decisions require continuity and deep product context;"
+  },
+  {
+   "p": "you expect one person to own research, UX, and UI at once;"
+  },
+  {
+   "p": "your roadmap changes weekly, and there’s no one managing priorities."
+  },
+  {
+   "p": "💰 Typical range: $25-$150/hour depending on skill and scope."
+  },
+  {
+   "p": "If you’re early-stage, this can be the right starting point, but always define ownership clearly. A short gig without alignment often costs more later when you need to fix it."
+  },
+  {
+   "h3": "When to hire an in-house designer (full-time hire)"
+  },
+  {
+   "p": "When design stops being a project and becomes a part of how your company operates, it’s time to bring it in-house. A full-time designer builds context over time. They know your product’s edge cases and your team’s decision patterns. That context compounds."
+  },
+  {
+   "p": "Having someone in the room daily means better collaboration with product and engineering and tighter alignment between vision and execution."
+  },
+  {
+   "p": "💡 Good fit when:"
+  },
+  {
+   "p": "you’re in active growth, and design is part of the product core;"
+  },
+  {
+   "p": "you need continuity and cross-team collaboration."
+  },
+  {
+   "p": "you’re ready to invest in building design maturity, not just velocity."
+  },
+  {
+   "p": "⚠️ Risky when:"
+  },
+  {
+   "p": "you’re still testing product–market fit or pivoting often;"
+  },
+  {
+   "p": "you don’t have enough design work to justify a full-time role;"
+  },
+  {
+   "p": "your processes aren’t ready for sustained collaboration."
+  },
+  {
+   "p": "💰 Typical range: $70K-$150K base salary (varies widely by region and role depth). For reference, the median pay for web and digital interface designers in the US was $104,000 in May 2025, according to the U.S. Bureau of Labor Statistics."
+  },
+  {
+   "p": "If your design needs are ongoing, in-house is the most strategic move you can make. Just make sure you’re ready to keep them challenged; great designers don’t stay where they’re underused."
+  },
+  {
+   "h3": "When to hire a design agency"
+  },
+  {
+   "p": "When you need more than one pair of hands or when time is tighter than your hiring pipeline, hiring an agency can bridge the gap. You get a ready-made team: researchers, strategists, designers, and PMs who’ve likely solved problems similar to yours dozens of times before. That experience shows up in process and output quality."
+  },
+  {
+   "p": "A design agency gives you velocity without hiring overhead. You don’t spend months recruiting or managing workflows – you focus on outcomes. The trade-off is embeddedness: agencies will deeply understand your product, but rarely your day-to-day culture."
+  },
+  {
+   "p": "💡 Good fit when:"
+  },
+  {
+   "p": "you need to launch or redesign a product on a defined timeline;"
+  },
+  {
+   "p": "you want predictable delivery with strong PM and QA support;"
+  },
+  {
+   "p": "you lack in-house capacity or process maturity."
+  },
+  {
+   "p": "⚠️ Risky when:"
+  },
+  {
+   "p": "you expect real-time collaboration or high-touch iteration;"
+  },
+  {
+   "p": "you need design deeply tied to business strategy;"
+  },
+  {
+   "p": "you plan to run continuous updates after launch."
+  },
+  {
+   "p": "💰 Typical range: $8K-$30K per project, depending on scope and team seniority."
+  },
+  {
+   "p": "For complex internal software, enterprise product design services are a better fit when the scope spans research, workflows, permissions, design systems, and developer handoff."
+  },
+  {
+   "h3": "Bonus: When to hire a fractional UX lead"
+  },
+  {
+   "p": "When you’ve outgrown ad-hoc design but aren’t ready for a full design department, a fractional UX lead might be a good idea. They set the direction (defining principles and aligning design with business goals), without locking you into a six-figure salary."
+  },
+  {
+   "p": "💡 Good fit when:"
+  },
+  {
+   "p": "you’re scaling fast but can’t justify a full-time Head of Design yet;"
+  },
+  {
+   "p": "your design work is solid but lacks a unified vision or process;"
+  },
+  {
+   "p": "your team needs mentorship and quality alignment."
+  },
+  {
+   "p": "⚠️ Risky when:"
+  },
+  {
+   "p": "you’re still pre-product-market fit and need hands-on design execution;"
+  },
+  {
+   "p": "your product scope is small enough that full-time leadership isn’t justified;"
+  },
+  {
+   "p": "you expect day-to-day design delivery rather than direction and systems."
+  },
+  {
+   "p": "💰 Typical range: $3K-$10K/month depending on engagement depth and hours per week."
+  },
+  {
+   "p": "If you’re in transition, like moving from founder-led design to a scalable design org, a fractional UX lead is often the smartest middle ground. You get strategy and structure before you need a full-time headcount."
+  },
+  {
+   "h2": "Step 4: Write a perfect job description"
+  },
+  {
+   "p": "Writing a proper job description is half the battle in finding a high-end professional. Although it may seem straightforward, many people still get it wrong by either trying too hard or not at all."
+  },
+  {
+   "p": "Our advice is to avoid reinventing the wheel. Be straight to the point and include all essential information with minimal to no vague statements and cliches. You can read a perfect job description diagonally and still get all the info you need."
+  },
+  {
+   "p": "You don’t necessarily need a job description. Suppose you want to partner with a design agency. Give an agency enough information about your project, and they will provide you with the project estimate and optimal team composition."
+  },
+  {
+   "h2": "Step 5: Explore where to find a UI/UX designer"
+  },
+  {
+   "p": "Once you know what kind of designer you need and which hiring model fits your stage, the next question is where to find them. The best designers rarely sit on job boards refreshing listings. They’re busy building or shipping. That means you’ll need to go where they spend their time and approach them the right way. UX designers for hire and UI designers for hire on short projects are easiest to find on freelance platforms, full-time candidates on job boards and LinkedIn, and agencies on Clutch."
+  },
+  {
+   "h3": "Job listings: in-house designers"
+  },
+  {
+   "p": "Job listing resources such as Indeed, Glassdoor, Monster, Work in Startups, AngelList, and LinkedIn are the most reliable ways to find in-house employees. To get started, create a company profile, submit your job offering with an attractive job description, and wait for people to apply."
+  },
+  {
+   "p": "One of the reasons job listings are so effective is that people who need a job approach you rather than the other way around. If you open a “remote design position” on a job listing resource, you may receive requests from agencies. If you’re 100% sure you don’t want to work with the agency, mention that in the description. It’ll save you time."
+  },
+  {
+   "p": "Sometimes, though, job listings aren’t enough. So, improving your chances of success with social media ads is a good idea."
+  },
+  {
+   "h3": "Active recruiting: in-house designers"
+  },
+  {
+   "p": "Don’t wait for the perfect candidate, go find them!"
+  },
+  {
+   "p": "Active recruiting is a proactive approach to hiring that broadens your reach and increases your chances of success. With experienced designer recruiters leading the way, you can seek out and approach excellent candidates and bring top talent to your team. Integrating reliable LinkedIn recruiter automation helps lean teams sustain consistent outreach to passive designers."
+  },
+  {
+   "p": "LinkedIn is a great platform for active recruiting. Don’t have the resources for active recruiting? No problem, consider hiring a recruiting agency."
+  },
+  {
+   "h3": "Portfolio websites: freelancers, agencies, in-house"
+  },
+  {
+   "p": "Behance, Dribbble, and other portfolio websites exist to allow designers and agencies to showcase their design and idea communication skills. Users present their visual case studies with insights into the product development process. These websites are great for finding experienced specialists whose styles match your taste."
+  },
+  {
+   "h3": "Social media ads: in-house designers"
+  },
+  {
+   "p": "With people spending an ungodly number of hours online, platforms like Facebook and X (Twitter) can be surprisingly effective in finding the perfect candidate. So why not put them to work for you?"
+  },
+  {
+   "h3": "Word of mouth: in-house designers, agencies, freelancers"
+  },
+  {
+   "p": "When it comes to finding an agency, nothing beats a recommendation from a trusted source. Tap into your industry network and see if they can connect you with a great agency. But be careful not to fall for a recommendation just because of a referral bonus. Always check the experience and ensure that the agency is a good fit for your needs."
+  },
+  {
+   "p": "You can also try contacting your preferred agency, even if they seem too expensive or busy. They might just have the perfect alternative in mind. After all, they’re experts in the field and know the best partners to work with. Don’t let a minor setback leave you hanging!"
+  },
+  {
+   "h3": "Clutch: design agencies"
+  },
+  {
+   "p": "Clutch is a B2B market research platform that gathers and verifies client reviews on service companies. The platform then organizes the data into an elegant rating system that contains all the information on the companies’ service quality and work ethics."
+  },
+  {
+   "p": "Due to its approach and convenience, Clutch has become one of the primary places to discover top B2B service providers. Using it, you no longer have to worry about the lack of social proof regarding your potential design partner."
+  },
+  {
+   "h3": "Upwork: design agencies, freelance designers"
+  },
+  {
+   "p": "Upwork is a marketplace for freelance talent and agencies."
+  },
+  {
+   "p": "The process is straightforward: create a job posting, wait for proposals, shortlist candidates, and check their profiles and portfolios to find the best fit. Alternatively, you can search for talent by categories and keywords. If you need two sources, there’s also Toptal, a more expensive alternative to Upwork that doesn’t include agencies."
+  },
+  {
+   "h3": "Local design courses: in-house designers"
+  },
+  {
+   "p": "If your budget is low, local courses are amazing for finding trainee/junior designers. Research local courses and ask mentors or tutors to recommend students. They would be happy to help their best students get the job, and the students would be happy to work for you. That’s how plenty of successful and lasting partnerships began."
+  },
+  {
+   "h3": "Extra places to look for a designer"
+  },
+  {
+   "p": "If you’ve covered the basics and still haven’t found the right fit, expand your search here:"
+  },
+  {
+   "p": "specialized UX platforms: UXcel, AIGA, Authentic Jobs;"
+  },
+  {
+   "p": "communities: Designer Hangout, ADPList, Figma Community, various design Slack groups;"
+  },
+  {
+   "p": "remote channels: We Work Remotely, Remote OK, Working Nomads, Remote Rocketship;"
+  },
+  {
+   "p": "agencies &amp; recruiters: Aquent, Creative Circle, Wert &amp; Co., especially for leadership or executive roles."
+  },
+  {
+   "h2": "Step 6: Build a multi-stage evaluation funnel"
+  },
+  {
+   "p": "You don’t need a 7-round marathon to find great designers. What you need is a structured funnel that helps you evaluate thinking while keeping things efficient for both sides:"
+  },
+  {
+   "p": "intro screen (30-45 min): A quick call to check motivation and product understanding. It’s also where you see if the person actually read the brief;"
+  },
+  {
+   "p": "portfolio check: Skip the slideshows. Ask how they made decisions and what results they tracked. Look for process clarity;"
+  },
+  {
+   "p": "practical assessment (paid or live): Keep it short and relevant: a one-day whiteboard, async Figma task, or design critique. Don’t test drawing skills; test how they think under constraints;"
+  },
+  {
+   "p": "cross-functional interview: Add a PM and an engineer to the mix. You’ll quickly see how well they explain design choices and handle pushback;"
+  },
+  {
+   "p": "culture and values fit: A final talk to understand how they learn and work in teams. The goal is to see if they’ll thrive in your environment."
+  },
+  {
+   "h2": "Step 7: Analyze design portfolio"
+  },
+  {
+   "p": "Once you’ve shortlisted potential designers or agencies, the next step is reviewing their portfolios. A good portfolio should reveal not only what a designer built, but how they think, make decisions, and adapt their process to business goals."
+  },
+  {
+   "p": "The tricky part is that portfolios rarely tell the full story. Many skip details about team structure or the designer’s exact role. So, your goal is to read between the lines and evaluate thinking."
+  },
+  {
+   "h3": "How to analyze a UX designer’s skills through a portfolio"
+  },
+  {
+   "p": "When reviewing UX designers, focus on their problem-solving logic and ability to communicate decisions. Look for detailed case studies that walk through the challenge, their specific contribution, the research or data used, and how user feedback shaped iterations."
+  },
+  {
+   "p": "A red flag is storytelling that ends at wireframes or flow diagrams without explaining why certain directions were chosen. UX design is about reasoning under constraints, not producing diagrams in isolation."
+  },
+  {
+   "h3": "How to analyze a UI designer’s skills through a portfolio"
+  },
+  {
+   "p": "For UI designers, visual execution takes center stage. Assess their sense of hierarchy, color, typography, and alignment across layouts. The best portfolios show how the visuals guide attention and support usability."
+  },
+  {
+   "p": "Pay attention to consistency across screens and the reasoning behind style choices. Strong designers articulate why a design looks the way it does, connecting visuals to brand and user intent."
+  },
+  {
+   "p": "Additionally, you can test your ability to detect UI imperfections with this fun test. It also explains correct answers, allowing you to learn in the process."
+  },
+  {
+   "h3": "How to analyze a UI/UX designer’s portfolio"
+  },
+  {
+   "p": "Many designers combine both disciplines. In these cases, evaluate the balance between craft and reasoning. You might find a portfolio that leans more visual or more analytical, and that’s fine. The key is matching strengths to your needs. If your project demands strategy and flows, prioritize UX depth; if you’re refining interface quality, lean toward UI strength."
+  },
+  {
+   "h3": "Questions to ask yourself"
+  },
+  {
+   "p": "Here are a few questions you can ask yourself about UI/UX portfolios to find the best candidate:"
+  },
+  {
+   "p": "is there a clear story? Each case should show how problems were identified and solved;"
+  },
+  {
+   "p": "is their role transparent? Make sure you know what exactly they did, not just what the team achieved;"
+  },
+  {
+   "p": "do they have domain experience? Prior work in your niche or similar products shortens onboarding and improves relevance;"
+  },
+  {
+   "p": "do they show social proof? Check public comments or testimonials (Behance, Medium, Dribbble) for credibility;"
+  },
+  {
+   "p": "do you like their taste? Shared aesthetic values make collaboration smoother;"
+  },
+  {
+   "p": "do they connect design to business outcomes? Metrics or hypotheses signal a mature mindset;"
+  },
+  {
+   "p": "do they handle feedback well? Iteration examples show adaptability and user focus;"
+  },
+  {
+   "p": "what tools are they fluent in? Familiarity with your stack – Figma, FigJam, Maze, or design systems – matters for integration and workflow speed."
+  },
+  {
+   "p": "Our recommendations will help you identify inexperienced or under-skilled designers, but let’s face it: there’s no substitute for a true expert. The game recognizes the game, and only an experienced designer will spot all the nuances and red flags in a portfolio. Also, consider comparing medical UX design agencies when a clinical or patient-facing product requires deeper domain knowledge than a general portfolio can demonstrate. If you need help finding the right talent for your team, don’t hesitate to contact us. Teams that need broader agency support can also explore Cieden’s UI/UX design services for SaaS platforms."
+  },
+  {
+   "h2": "Step 8: Evaluate a designer during the interview"
+  },
+  {
+   "p": "After scanning resumes and portfolios, the real insight comes in conversation. Interviews reveal how a designer thinks: their logic, empathy, self-awareness, and how they’d collaborate inside your system. A good process balances structure with curiosity: test for skill, but also for energy, mindset, and alignment."
+  },
+  {
+   "h3": "Understand how they think"
+  },
+  {
+   "p": "Designers aren’t a monolith. Some thrive on intuition, others on evidence. We roughly see three archetypes:"
+  },
+  {
+   "p": "creative (divergent) thinkers: great for vision and originality. They connect dots others don’t see and inject freshness into products that risk blending in;"
+  },
+  {
+   "p": "convergent (analytical) thinkers: love systems and measurable outcomes. They’re strongest in design ops, complex UX flows, or optimization-heavy products;"
+  },
+  {
+   "p": "lateral thinkers: rare and valuable. They blend both modes: turning structured data into creative ideas and creative ideas into viable designs."
+  },
+  {
+   "p": "Know which kind of thinking your project needs, then evaluate accordingly. Don’t ask an analytical designer to dream up 20 visual directions, or a creative one to spend a month deep in spreadsheets. Match strengths to context."
+  },
+  {
+   "h3": "Questions you can ask during the interview process"
+  },
+  {
+   "p": "Here are some universal questions that can help you gauge their experience and expertise, regardless of the context."
+  },
+  {
+   "p": "1. Intro conversation"
+  },
+  {
+   "p": "Start casual. You’ll learn the most when the candidate feels relaxed. Ask:"
+  },
+  {
+   "p": "“Can you share a bit about your journey and what got you excited about design?”"
+  },
+  {
+   "p": "“What did you enjoy most about your last project?”"
+  },
+  {
+   "p": "Here, you’re sensing personality, communication style, and curiosity. Gently guide them back if they drift too far; the best interviews feel conversational, not mechanical."
+  },
+  {
+   "p": "2. Experience &amp; self-reflection"
+  },
+  {
+   "p": "Resumes are polished stories, while the interview shows how authentic that story is. This can help you understand their career status, professional focus, how they frame their responsibilities, and whether they have a superficial view of the job:"
+  },
+  {
+   "p": "“Tell me about your experience. What type of design work energizes you most?”"
+  },
+  {
+   "p": "“Who was your manager, and how would they describe your work?”"
+  },
+  {
+   "p": "When hiring a UX or UX/UI designer, pay particular attention to how empathetic they are towards users’ needs and how well they can map the customer experience. If they ignore or gloss over this issue, it may signal a lack of expertise or understanding of the role."
+  },
+  {
+   "p": "3. Process &amp; problem solving"
+  },
+  {
+   "p": "You want to hear how they work, not just what they’ve done, offering a direct glimpse into their problem-solving skills and ability to handle challenges:"
+  },
+  {
+   "p": "“What was the last design problem you solved, and how did you approach it?”"
+  },
+  {
+   "p": "“When research contradicted your assumption, what did you do?”"
+  },
+  {
+   "p": "Look for structured reasoning (problem definition → research → iteration → validation) and the ability to pivot without ego."
+  },
+  {
+   "p": "4. Research depth"
+  },
+  {
+   "p": "For UX-heavy roles, dig into research thinking: &quot;How would you approach user research for our market?”"
+  },
+  {
+   "p": "See if they can define the research goal, target users, and methods. Listen for a balance of qualitative (interviews, usability testing) and quantitative (analytics, surveys) methods. The best designers tailor research to context, not process for process’s sake."
+  },
+  {
+   "p": "5. Collaboration scenarios"
+  },
+  {
+   "p": "Design never happens in isolation:"
+  },
+  {
+   "p": "“An engineer says your idea isn’t feasible. What’s your next move?”"
+  },
+  {
+   "p": "“You have no research budget. How do you still validate ideas?”"
+  },
+  {
+   "p": "“How do you make sure designs tie to KPIs?”"
+  },
+  {
+   "p": "These questions test diplomacy, adaptability, and strategic understanding. Great designers can compromise without diluting intent."
+  },
+  {
+   "p": "6. Success, failure &amp; motivation"
+  },
+  {
+   "p": "Ask about both ends of the spectrum:"
+  },
+  {
+   "p": "“What’s been your proudest success?”"
+  },
+  {
+   "p": "“What’s your biggest failure?”"
+  },
+  {
+   "p": "The first variation helps to discover what the person considers “success” and “best.” Is it about the awards their projects have won or about increasing customer engagement by 25%?"
+  },
+  {
+   "p": "The “greatest failure” question reveals the person’s humility and ability to own up to their mistakes, especially in the era of “failing fast.” Additionally, ask about the cause to see if the person tries to shift the blame to anyone or anything but themselves."
+  },
+  {
+   "p": "There are no right or wrong answers to these questions, but they will help you understand where the person stands."
+  },
+  {
+   "p": "7. Curiosity &amp; continuous learning"
+  },
+  {
+   "p": "A designer must stay up-to-date with the latest trends and techniques. So, where do they get their information from? Here are some top resources to consider:"
+  },
+  {
+   "p": "Baymard Institute: a top provider of UX research data for e-commerce projects;"
+  },
+  {
+   "p": "Nielsen Norman Group: a #1 destination for interaction design findings;"
+  },
+  {
+   "p": "NFX.com: probably the best source of knowledge for people who create marketplaces and work with the network effect."
+  },
+  {
+   "p": "If they read, attend, or teach, they’ll likely keep evolving inside your team."
+  },
+  {
+   "p": "8. Tool fluency"
+  },
+  {
+   "p": "Tools don’t define a designer, but they do affect workflow. Ask what they use for:"
+  },
+  {
+   "p": "design (Figma, Sketch, Adobe XD);"
+  },
+  {
+   "p": "research (Maze, Hotjar, Lookback);"
+  },
+  {
+   "p": "collaboration (FigJam, Notion, Miro)."
+  },
+  {
+   "p": "And remember, there is no one-size-fits-all interview process. Your approach should be adjusted based on your requirements, budget, time constraints, and available resources. However, the key to a successful interview remains the same: clearly define what you are looking for, prepare thoroughly, ask relevant questions, and analyze the results."
+  },
+  {
+   "h2": "Step 9: Test real-world skills"
+  },
+  {
+   "p": "Portfolios show what designers want you to see. Interviews reveal how they talk about their work. But assignments? That’s where you find out how they actually work."
+  },
+  {
+   "p": "A thoughtful test task validates what no resume or conversation can: how a designer approaches ambiguity and turns feedback into design logic."
+  },
+  {
+   "h3": "How to structure the task"
+  },
+  {
+   "p": "For junior or mid-level candidates, give a focused design problem that mirrors the real work they’d do. It should test their fundamentals: problem framing, research, reasoning, and visual execution. Keep it realistic and give them something they can complete in a few hours of their own time."
+  },
+  {
+   "p": "For senior specialists, skip the unpaid take-home marathon. Instead, offer a paid, short-term task or a few days of trial collaboration with your team. You’ll learn how they handle feedback and priorities in a live context, which is far more telling than another Figma link."
+  },
+  {
+   "p": "During interviews, you can also include micro-exercises, for example, showing a screen with usability flaws and asking for improvement ideas. It’s a quick way to observe their design mindset and how they balance aesthetics and empathy under mild time pressure."
+  },
+  {
+   "p": "What to look for in answers?"
+  },
+  {
+   "ul": [
+    "newbie designers: In the worst case, you may receive vague, subjective feedback such as “It’s bad,” “I would completely redesign it,” “I don’t like the colors/icons,” or “The screen is too dense.” These are indicators of an inexperienced designer;",
+    "UI-focused designers: If the interviewee tells you how to fix colors, icons, fonts, layout, and screen density, their main focus is visuals. It is perfectly fine, especially if you need strong UI expertise;",
+    "UX-focused designers: Expect practical suggestions: reducing clicks, improving flow clarity, or renaming elements for usability. They think in terms of how people move through the product;",
+    "business-oriented designers: These candidates start by asking about goals and usage context before suggesting fixes. That’s a sign of systems thinking, as they connect interface decisions to outcomes. If you’re unsure whether their questions are relevant, ask how they’d use that information to adjust the design."
+   ]
+  },
+  {
+   "p": "For example, here’s the screen with a few usability flaws we use:"
+  },
+  {
+   "p": "A UX designer could notice the following flaws:"
+  },
+  {
+   "ul": [
+    "there are three scroll blocks on this page. It&#x27;s better to have one scroll if possible so users won&#x27;t make mistakes, and it will take less time to navigate the page;",
+    "the active menu item is named differently than the page header;",
+    "the implementation of the master-detail view can be improved to make it less disconnected. It may take some users time to understand how the navigation works."
+   ]
+  },
+  {
+   "p": "Here are a few new features that can improve the design:"
+  },
+  {
+   "ul": [
+    "to improve the user experience of this CRM, we can provide aggregated information about customer searches on the first screen. This will save users from having to click through multiple pages to access customer information;",
+    "we can add a sidebar with the ability to save contextual notes before the call. Or canvas similar to the notion app so users can easily link properties, contacts, documents, or specific info about those properties;",
+    "if agents work on multiple contracts simultaneously, maybe we should consider opening contracts in new tabs or even internal ones inside the app."
+   ]
+  },
+  {
+   "p": "In general, we have defined 250 topics of design theory that we expect a mid-level designer to understand. Additionally, 50 design skills are validated through portfolios, test assignments, and project performance."
+  },
+  {
+   "p": "While we can&#x27;t cover everything here, check out our UX/UI design matrix to see the exact requirements for each level and skill."
+  },
+  {
+   "h2": "Summing up"
+  },
+  {
+   "p": "Design is blind to gender, race, age, and cultural background. What truly matters are experience, skill, and emotional intelligence. Embrace diversity and find the perfect match for your company."
+  },
+  {
+   "p": "We all are in the people business, even more so than the technology business. So, the ability to select and grow the best teams is the number one competitive advantage. Feel free to contact us if you share our vision and want to build great things with Cieden. Need to hire UI/UX designer expert help fast? Cieden can provide a dedicated design team for your B2B SaaS, enterprise, or AI-native product, often starting within a week. Book a free consultation to discuss the right role and hiring model."
+  }
+ ],
+ "cta": "Need a designer next week? We match senior product designers to your team, usually within 5–7 days."
+}

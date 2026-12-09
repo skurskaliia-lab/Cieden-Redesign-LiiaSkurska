@@ -1,0 +1,354 @@
+{
+ "cases": [
+  {
+   "id": "sitenna",
+   "name": "Sitenna",
+   "result": "+$5.1M in funding post-redesign",
+   "desc": "Telecom site acquisition platform for mobile operators and landlords. 18 months of discovery, UX/UI and a design system cut site acquisition from months to weeks.",
+   "tags": [
+    "telecom",
+    "saas"
+   ],
+   "url": "https://cieden.com/telecom-design-sitenna",
+   "layers": true
+  },
+  {
+   "id": "lykon",
+   "name": "Lykon",
+   "result": "135% NPS growth",
+   "desc": "Berlin nutrition app with 150,000+ users and plans based on DNA and blood tests. A full UX/UI redesign, rebrand and design system over 1.5 years.",
+   "tags": [
+    "digital health"
+   ],
+   "url": "https://cieden.com/lykon",
+   "layers": true,
+   "ui_style": "--ux:9%;--uy:9%"
+  },
+  {
+   "id": "foqal",
+   "name": "Foqal",
+   "result": "Scaling Slack-first support",
+   "desc": "Slack-first ticketing for IT, HR and customer service teams. A 7.5-month redesign of the Kanban board, automations, reports and dark mode.",
+   "tags": [
+    "professional services",
+    "saas"
+   ],
+   "url": "https://cieden.com/redesigning-a-support-ticket-ui",
+   "layers": true
+  },
+  {
+   "id": "way2b1",
+   "name": "Way2B1",
+   "result": "Wealth management platform",
+   "desc": "Platform for family offices and advisors that merged three tools into one. AI prototyping cut decision time from weeks to days.",
+   "tags": [
+    "fintech",
+    "ai"
+   ],
+   "url": "https://cieden.com/wealth-management-ux-design",
+   "layers": true
+  },
+  {
+   "id": "enterprise-emr",
+   "name": "Enterprise EMR",
+   "result": "An AI-first clinical platform",
+   "desc": "A long-established Canadian practice management platform rebuilt as a modern EMR around complex clinical and administrative workflows.",
+   "tags": [
+    "digital health",
+    "ai",
+    "enterprise"
+   ],
+   "url": "https://cieden.com/article-enterprise-emr",
+   "img": "assets/img/pages/cases/enterprise-emr.webp"
+  },
+  {
+   "id": "custom-crm",
+   "name": "Custom CRM",
+   "result": "One AI-native operations platform",
+   "desc": "Scattered internal workflows for sales, delivery, staffing and finance brought into a single CRM with AI support for daily operations.",
+   "tags": [
+    "ai",
+    "enterprise"
+   ],
+   "url": "https://cieden.com/custom-crm-case-study",
+   "img": "assets/img/pages/cases/custom-crm.webp"
+  },
+  {
+   "id": "interior-design-pm",
+   "name": "Residential design firm",
+   "result": "Project management, built from scratch",
+   "desc": "Selections, approvals, project tracking and contractor handoffs for interior design teams, designed and built as one platform.",
+   "tags": [
+    "ai",
+    "enterprise",
+    "professional services"
+   ],
+   "url": "https://cieden.com/interior-design-project-management-software",
+   "img": "assets/img/pages/cases/interior-design-pm.webp"
+  },
+  {
+   "id": "revvedup",
+   "name": "RevvedUp",
+   "result": "From code-first MVP to AI sales platform",
+   "desc": "An account-based marketing MVP turned into a platform revenue teams use to run personalized, multi-channel campaigns.",
+   "tags": [
+    "ai",
+    "martech & sales",
+    "saas"
+   ],
+   "url": "https://cieden.com/redesigning-account-based-marketing-software",
+   "img": "assets/img/pages/cases/revvedup.webp"
+  },
+  {
+   "id": "voice-banking",
+   "name": "Voice banking",
+   "result": "Speak or type, in one flow",
+   "desc": "Generative UI combined with a voice interface, so borrowers can switch between speaking and typing and take on less cognitive load.",
+   "tags": [
+    "ai",
+    "fintech"
+   ],
+   "url": "https://cieden.com/voice-user-interface-design",
+   "img": "assets/img/pages/cases/voice-banking.webp"
+  },
+  {
+   "id": "ai-agent-logistics",
+   "name": "Logistics AI agent",
+   "result": "Automation anyone can control",
+   "desc": "A conversational interface for logistics automation that turns technical processes into plain interactions.",
+   "tags": [
+    "ai",
+    "logistics"
+   ],
+   "url": "https://cieden.com/ai-agent-ui-design",
+   "img": "assets/img/pages/cases/ai-agent-logistics.webp"
+  },
+  {
+   "id": "payroll",
+   "name": "Payroll system",
+   "result": "A modular UI library for HR teams",
+   "desc": "Payroll redesigned around usability, with a component library that sped up development of market data and salary adjustment flows.",
+   "tags": [
+    "fintech",
+    "enterprise"
+   ],
+   "url": "https://cieden.com/payroll-management-system-design",
+   "img": "assets/img/pages/cases/payroll.webp"
+  },
+  {
+   "id": "inventory-ui",
+   "name": "Vimaan",
+   "result": "Faster discrepancy resolution",
+   "desc": "Inventory verification rebuilt as an image-driven workflow, so warehouse teams resolve discrepancies faster with less effort.",
+   "tags": [
+    "ai",
+    "logistics"
+   ],
+   "url": "https://cieden.com/inventory-management-ui",
+   "img": "assets/img/pages/cases/inventory-ui.webp"
+  },
+  {
+   "id": "ai-email-assistant",
+   "name": "AI email assistant",
+   "result": "Hours saved every week",
+   "desc": "Surfaces the emails that matter and pushes tasks straight into project tools.",
+   "tags": [
+    "ai",
+    "martech & sales"
+   ],
+   "url": "https://cieden.com/ai-email-assistant",
+   "img": "assets/img/pages/cases/ai-email-assistant.webp"
+  },
+  {
+   "id": "ai-data-management",
+   "name": "Bookstore data platform",
+   "result": "No more manual catalog work",
+   "desc": "Automated data entry, unified records and AI dashboards for online bookstores.",
+   "tags": [
+    "ai",
+    "e-commerce"
+   ],
+   "url": "https://cieden.com/ai-data-management-tool",
+   "img": "assets/img/pages/cases/ai-data-management.webp"
+  },
+  {
+   "id": "ai-meeting-tool",
+   "name": "AI meeting tool",
+   "result": "6 features that cut meeting admin",
+   "desc": "Noise reduction and structured AI notes, so teams spend less time on admin around meetings.",
+   "tags": [
+    "ai",
+    "professional services"
+   ],
+   "url": "https://cieden.com/ai-meeting-management-tool",
+   "img": "assets/img/pages/cases/ai-meeting-tool.webp"
+  }
+ ],
+ "podcast": [
+  {
+   "url": "https://cieden.com/podcast/ai-native-products-and-the-future-of-saas",
+   "img": "assets/img/pages/podcast/2026-09-24_12-25-41-podcast-25.webp",
+   "title": "Is AI already changing SaaS? Emrecan Dogan on AI-native products",
+   "desc": "Glean’s Head of Product on why AI has to sit in the critical path of the work, how silos form as companies scale, and where AI products still fall short.",
+   "date": "23 Jun 2026",
+   "dur": "52 min",
+   "tags": [
+    "ai",
+    "saas"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/building-ai-products-that-actually-work",
+   "img": "assets/img/pages/podcast/2026-09-24_12-25-28-podcast-24.webp",
+   "title": "How to build AI products that actually work",
+   "desc": "Inflectra’s founder on bootstrapping a QA company, selling into regulated industries, and building AI around ten real friction points instead of adding a chatbot.",
+   "date": "02 Jun 2026",
+   "dur": "45 min",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/hiring-taste-and-what-ai-doesnt-change",
+   "img": "assets/img/pages/podcast/2026-09-24_12-25-13-podcast-23.webp",
+   "title": "The future of product management: will AI make you irrelevant?",
+   "desc": "Laura Klein on why “AI-native” isn’t a skill, how to interview designers and PMs for real thinking, and what functional prototypes expose.",
+   "date": "28 Apr 2026",
+   "dur": "49 min",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/founder-burnout-fears-and-legacy",
+   "img": "assets/img/pages/podcast/podcast-22.webp",
+   "title": "Founder burnout, fears, and legacy",
+   "desc": "As a founder, you sacrifice yourself for the company, but do you know why? Questions to ask yourself to lead consciously.",
+   "date": "20 Oct 2025",
+   "dur": "24 min",
+   "tags": [
+    "culture & strategy"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/teresa-torres-on-continuous-discovery-in-b2b-and-ai",
+   "img": "assets/img/pages/podcast/podcast-21.webp",
+   "title": "Continuous discovery in B2B & AI",
+   "desc": "Teresa Torres on escaping the feature factory, navigating B2B complexity, and using AI without the hype.",
+   "date": "22 Aug 2025",
+   "dur": "25 min",
+   "tags": [
+    "ai",
+    "discovery"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/high-quality-ai-for-product-design",
+   "img": "assets/img/pages/podcast/2025-07-18_14-35-20-podcast-20.webp",
+   "title": "High-quality AI for product design",
+   "desc": "The real story of Siri’s 52 versions, the rise of vibe coding, and the future of high-quality AI design.",
+   "date": "18 Jul 2025",
+   "dur": "31 min",
+   "tags": [
+    "ai",
+    "ux/ui essentials"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/proactive-empathy-in-product-leadership",
+   "img": "assets/img/pages/podcast/podcast-19.webp",
+   "title": "Proactive empathy in product leadership",
+   "desc": "Empathy 101 for product leaders: the actions that must follow words to help teams perform at their best.",
+   "date": "27 Jun 2025",
+   "dur": "26 min",
+   "tags": [
+    "culture & strategy"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/amazon%27s-framework-to-make-strategic-product-decisions-in-the-ai-era",
+   "img": "assets/img/pages/podcast/podcast-18.webp",
+   "title": "Amazon’s framework to make strategic product decisions",
+   "desc": "A framework to align teams, make sharp strategic decisions and build products with conviction.",
+   "date": "12 Jun 2025",
+   "dur": "29 min",
+   "tags": [
+    "culture & strategy",
+    "discovery"
+   ]
+  },
+  {
+   "url": "https://cieden.com/podcast/bruce-yang-why-i-hire-only-ai-native-product-builders",
+   "img": "assets/img/pages/podcast/2025-05-19_14-23-29-podcast-17.webp",
+   "title": "Bruce Yang: why I hire only AI-native product builders",
+   "desc": "Way2B1’s Head of Product on building an AI-centric culture, hiring AI-native talent and writing AI company policies.",
+   "date": "19 May 2025",
+   "dur": "36 min",
+   "tags": [
+    "ai",
+    "culture & strategy"
+   ]
+  }
+ ],
+ "blog": [
+  {
+   "href": "https://cieden.com/article-will-ai-replace-ux-designers-in-2027",
+   "img": "assets/img/pages/blog/will-ai-replace.webp",
+   "title": "Will AI replace UX designers in 2027? Cut to the chase",
+   "desc": "Which design tasks AI can automate, and where human design expertise remains essential.",
+   "date": "20 Nov 2026",
+   "read": "12 min read",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "href": "https://cieden.com/hire-ai-designers",
+   "img": "assets/img/pages/blog/hire-ai-designers.webp",
+   "title": "How to hire AI designers: skills, costs and hiring scenarios",
+   "desc": "What to look for in a designer for AI products, what it costs, and three ways to hire.",
+   "date": "19 Oct 2026",
+   "read": "10 min read",
+   "tags": [
+    "ai",
+    "design team"
+   ]
+  },
+  {
+   "href": "https://cieden.com/best-ui-ux-design-companies-in-usa",
+   "img": "assets/img/pages/blog/best-ui-ux-agencies.webp",
+   "title": "Best UI/UX design agencies in the USA: 9 picks for SaaS & enterprise",
+   "desc": "A shortlist of agencies for complex SaaS and enterprise products, and how to compare them.",
+   "date": "19 Sep 2026",
+   "read": "14 min read",
+   "tags": [
+    "listings",
+    "saas"
+   ]
+  },
+  {
+   "href": "https://cieden.com/best-saas-development-companies-usa",
+   "img": "assets/img/pages/blog/best-saas-dev.webp",
+   "title": "8 best SaaS development companies in the USA for startups",
+   "desc": "Eight vetted SaaS development companies compared on discovery, design and engineering that continues after launch.",
+   "date": "05 Aug 2026",
+   "read": "13 min read",
+   "tags": [
+    "listings",
+    "saas"
+   ]
+  },
+  {
+   "href": "https://cieden.com/best-ux-audit-companies-usa",
+   "img": "assets/img/pages/blog/best-ux-audit.webp",
+   "title": "8 best UX audit companies in the USA for website redesign",
+   "desc": "A UX audit shows what’s broken and why. Eight companies that do it well, and what each audit leads to.",
+   "date": "30 Jul 2026",
+   "read": "11 min read",
+   "tags": [
+    "listings",
+    "fixing bad ux"
+   ]
+  }
+ ]
+}
