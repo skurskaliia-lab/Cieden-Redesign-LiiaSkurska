@@ -84,27 +84,7 @@
 
 })();
 
-// What we believe in: each case picture is drawn at 560x385 and stepped through one function while its card is open
-(() => {
-  const arts = [...document.querySelectorAll('#believe .wb-art')];
-  if (!arts.length) return;
-  const fit = () => arts.forEach(a => a.style.setProperty('--ws', (a.clientWidth / 560).toFixed(4)));
-  new ResizeObserver(fit).observe(document.querySelector('#believe')); fit();
-  const MAX = [4, 7, 4, 5, 3, 4];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let step = 0, hold = 0, vis = false, cur = -1;
-  const tick = () => {
-    const card = document.querySelector('#believe .wb-card.on'); if (!card) return;
-    const i = +card.dataset.i, st = card.querySelector('.wbs');
-    if (i !== cur) { cur = i; step = 0; hold = 0; document.querySelectorAll('#believe .wbs').forEach(w => w.dataset.s = '0'); }
-    if (reduced) { st.dataset.s = MAX[i]; return; }
-    if (!vis) return;
-    if (step < MAX[i]) step++; else if (++hold > 2) { step = 0; hold = 0; }
-    st.dataset.s = String(step);
-  };
-  setInterval(tick, 1100); tick();
-  new IntersectionObserver(([en]) => { vis = en.isIntersecting; }, { threshold: .2 }).observe(document.querySelector('#believe'));
-})();
+// (What we believe in: the old card pictures were replaced by the principles collage below)
 
 // Clients worldwide: hovering a pin shows its city and country
 (() => {
@@ -121,71 +101,34 @@
   });
 })();
 
-// What makes complex product design work: a full-screen pinned scene. Scrolling through it walks the
-// numbered principles on the left (active one darkens) and swaps the matching case card on the right.
+// What makes complex product design work: numbered principles on the left, a tile collage on the right.
+// Hover / focus / tap a principle to highlight it and lift its tile; tiles drift with a light parallax on scroll.
 (() => {
   const sec = document.querySelector('#believe'); if (!sec) return;
-  const root = sec.querySelector('.card-swap');
-  const stage = sec.querySelector('.wb-stage');
-  const tabs = [...sec.querySelectorAll('.wb-tab')], cards = [...sec.querySelectorAll('.wb-card')];
-  const n = tabs.length; if (!n) return;
-  const desk = matchMedia('(min-width: 901px)');
-  let cur = 0;
-  const mark = i => {
-    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.classList.toggle('past', k < i); t.setAttribute('aria-current', k === i ? 'step' : 'false'); });
-    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+  const tabs = [...sec.querySelectorAll('.wb-tab')];
+  const col = sec.querySelector('.wb-col');
+  const tiles = col ? [...col.querySelectorAll('.wbt[data-t]')] : [];
+  const set = i => {
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    tiles.forEach(t => t.classList.toggle('hl', +t.dataset.t === i));
   };
-  const api = root && window.CardSwap ? window.CardSwap(root, {
-    width: 520, height: 398, delay: 4500, theme: 'light', cardRadius: 18, autoplay: !desk.matches, pauseOnHover: true, draggable: !desk.matches,
-    skewAmount: 0, cardDistance: 0, verticalDistance: 44, depth: 45, visibleCards: 6, hoverSpread: 0.15, parallax: 0, fadeOut: true,
-    onChange: i => { if (!desk.matches) { cur = i; mark(i); } }
-  }) : null;
-  // bring card i to the front by the shortest way round the deck
-  const show = i => {
-    if (!api) return;
-    const f = api.front(); if (f === i) return;
-    const fwd = (i - f + n) % n;
-    if (n - fwd < fwd) for (let k = 0; k < n - fwd; k++) api.prev(); else api.goTo(i);
-  };
-  const go = i => { if (i === cur) return; cur = i; mark(i); show(i); };
-  mark(0);
-
-  // pin the stage: CSS sticky without ScrollSmoother, a ScrollTrigger pin with it
-  let pinned = null;
-  const pin = () => {
-    if (pinned || !desk.matches) return;
-    if (window.ScrollTrigger && window.ScrollSmoother && ScrollSmoother.get()) {
-      stage.style.position = 'relative';
-      pinned = ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', pin: stage, pinSpacing: false });
-    }
-  };
-  if (document.readyState === 'complete') pin(); else addEventListener('load', pin);
-
-  const progress = () => { const r = sec.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
-  const tick = () => {
-    if (!desk.matches) return;
-    const p = progress();
-    sec.style.setProperty('--wb-p', p.toFixed(4));
-    go(Math.min(n - 1, Math.floor(p * n * 0.999)));
-  };
-  let raf = 0;
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); };
-  addEventListener('scroll', onScroll, { passive: true });
-  // ScrollSmoother moves content with transforms: keep ticking while the section is near the viewport
-  let near = false;
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
-  const loop = () => { tick(); if (near) requestAnimationFrame(loop); };
-
-  // clicking a principle scrolls to its step
   tabs.forEach((t, i) => {
     t.setAttribute('tabindex', '0');
-    const jump = () => {
-      if (!desk.matches) { go(i); return; }
-      const r = sec.getBoundingClientRect(), y = scrollY + r.top + (i + 0.5) / n * (r.height - innerHeight);
-      const sm = window.ScrollSmoother && ScrollSmoother.get();
-      sm ? sm.scrollTo(y, true) : scrollTo({ top: y, behavior: 'smooth' });
-    };
-    t.addEventListener('click', e => { if (!e.target.closest('a')) jump(); });
-    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } });
+    t.addEventListener('mouseenter', () => set(i));
+    t.addEventListener('focus', () => set(i));
+    t.addEventListener('click', () => set(i));
   });
+  set(0);
+  if (!col) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) col.classList.add('in'); }, { threshold: .25 }).observe(col);
+  if (reduce) return;
+  let near = false;
+  const loop = () => {
+    const r = sec.getBoundingClientRect();
+    const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);   // -1..1, 0 = centred
+    col.style.setProperty('--py', Math.max(-1, Math.min(1, p)).toFixed(4));
+    if (near) requestAnimationFrame(loop);
+  };
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
 })();
