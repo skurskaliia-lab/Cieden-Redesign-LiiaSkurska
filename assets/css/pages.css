@@ -264,3 +264,12 @@
   .pg-h1 { font-size: clamp(38px, 11vw, 56px); }
 }
 .pg figure { margin: 0; }
+
+/* plans: identical cards — rows line up across cards, the badge no longer pushes the content down */
+.pg-plans { row-gap: 12px; }
+.pg-plan { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; align-content: start; }
+.pg-plan > p { min-height: 0; }
+.pg-plan ul { margin: 8px 0 20px; }
+.pg-plan .btn { align-self: end; justify-self: start; }
+.pg-tag { position: absolute; top: 28px; right: 24px; }
+.pg-plan:has(> .pg-tag) > h3 { padding-right: 112px; }
