@@ -1092,3 +1092,6 @@ body::after {
 .qv #believe .wb-case { transition: grid-template-rows .6s cubic-bezier(.65, 0, .35, 1), margin-top .6s cubic-bezier(.65, 0, .35, 1), opacity .45s ease; }
 .qv #believe .wb-tab:not(.on) .wb-case { transition: grid-template-rows .6s cubic-bezier(.65, 0, .35, 1), margin-top .6s cubic-bezier(.65, 0, .35, 1), opacity .25s ease; }
 @media (prefers-reduced-motion: reduce) { .qv #believe .wb-tx b, .qv #believe .wb-case { transition: none; } }
+/* client logos: their own strip above AI-native design */
+.q-logos { padding: clamp(24px, 4vw, 56px) 0 0; }
+.q-logos .q-why-mq { margin-top: 0; }
