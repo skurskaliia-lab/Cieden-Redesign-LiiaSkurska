@@ -212,7 +212,7 @@
 .rev-3 > s:last-child { animation: rev-3-b var(--T) infinite; }
 
 .ca-vb { background: linear-gradient(150deg, #f3a35c 0%, #cf6f93 42%, #5a2c8f 78%, #2a1650 100%); }
-.vb-win { position: absolute; left: 7em; top: 5.5em; width: 54em; height: 40em; border-radius: 1.6em; background: #0c0a12; color: #e9e6f2; overflow: hidden;
+.vb-win { position: absolute; left: 13em; top: 5.5em; animation: vb-win var(--T) infinite cubic-bezier(.65,0,.35,1); width: 54em; height: 40em; border-radius: 1.6em; background: #0c0a12; color: #e9e6f2; overflow: hidden;
   box-shadow: 0 2.4em 5em -2.4em rgba(20,10,40,.6); }
 .vb-orb { position: absolute; left: 50%; top: 4em; width: 11em; height: 11em; margin-left: -5.5em; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #c9a6ff 0%, #7b3fe4 35%, #2b0f5c 70%, #12081f 100%);
@@ -237,6 +237,7 @@
 .vb-qa { position: absolute; left: 51em; top: 11em; width: 25em; padding: 1.5em 1.3em; border-radius: 2em; background: #0e0c14; color: #f1eff7; box-shadow: 0 0 0 .5em #26222f, 0 2.4em 5em -2em rgba(20,10,40,.7);
   animation: vb-qa var(--T) infinite; }
 @keyframes vb-qa { 0%,52% { opacity: 0; transform: translateY(2em); } 58%,92% { opacity: 1; transform: none; } 97%,100% { opacity: 0; transform: translateY(1em); } }
+@keyframes vb-win { 0%,49% { transform: none; } 57%,92% { transform: translateX(-6em); } 99%,100% { transform: none; } }
 .vb-qa b { display: block; font-size: 1.3em; margin-bottom: .2em; } .vb-qa small { display: block; margin-bottom: .9em; font-size: .8em; letter-spacing: .08em; color: #8c87a0; }
 .vb-qa span { display: block; margin-top: .55em; padding: .8em .9em; border-radius: .7em; background: #1a1724; font-size: 1em; }
 .vb-qa span:nth-of-type(1) { box-shadow: inset 0 0 0 .1em rgba(167,120,255,.7); }
