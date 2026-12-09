@@ -1095,3 +1095,6 @@ body::after {
 /* client logos: their own strip above AI-native design */
 .q-logos { padding: clamp(24px, 4vw, 56px) 0 0; }
 .q-logos .q-why-mq { margin-top: 0; }
+/* engagement cards: hover shadow back, same as the AI practice mockups */
+.qv #engage .dp { box-shadow: 0 30px 60px -36px rgba(24,24,27,0); transition: box-shadow .5s cubic-bezier(.16,1,.3,1); }
+@media (hover: hover) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 30px 60px -36px rgba(24,24,27,.28); } }
