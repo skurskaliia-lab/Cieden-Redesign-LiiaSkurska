@@ -1025,7 +1025,7 @@ body::after {
 /* phones and tablets: the cases are stacked */
 @media (max-width: 900px) {
   .hs-pin { min-height: 0; padding: var(--sec-y, 72px) 0; }
-  .hs-track { flex-direction: column; align-items: stretch; width: auto; gap: 48px; padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); transform: none !important; }
+  .hs-track { flex-direction: column; align-items: stretch; width: auto; gap: 48px; padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); }
   .hs-card { width: 100%; }
   .hs-head { flex-wrap: wrap; align-items: center; }
 }
@@ -1038,7 +1038,7 @@ body::after {
 .qv #work.hs { padding: var(--sec-y, 96px) 0; overflow: visible; }
 .hs-pin { min-height: 0; padding: 0; display: block; }
 .hs-head { margin-bottom: clamp(32px, 4vw, 56px); flex-wrap: wrap; align-items: center; }
-.hs-track { flex-direction: column; align-items: stretch; gap: clamp(56px, 7vw, 112px); padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); transform: none !important; will-change: auto; }
+.hs-track { flex-direction: column; align-items: stretch; gap: clamp(56px, 7vw, 112px); padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); }
 .hs-card { width: 100% !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
 .hs-card .fc-media { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9 !important; margin-bottom: clamp(20px, 2.4vw, 32px); }
 .hs-card .hs-k { grid-column: 1; margin: 0; }
@@ -1065,3 +1065,16 @@ body::after {
 .qv #believe .wb-tab.on .wb-tx b { padding-left: 24px; }
 .qv #believe .wb-tab.on .wb-tx b::before { transform: scale(1); opacity: 1; transition: transform .5s cubic-bezier(.34, 1.8, .5, 1) .08s, opacity .15s ease .08s; }
 @media (prefers-reduced-motion: reduce) { .qv #believe .wb-tx b, .qv #believe .wb-tx b::before { transition: none; } }
+
+/* cases v7: an endless carousel of the 7 latest cases, drifting sideways; hover pauses, drag to scrub */
+.hs-view { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hs-view.drag { cursor: grabbing; }
+.hs-view .hs-track { flex-direction: row !important; align-items: flex-start; width: max-content !important; margin: 0; padding: 0; gap: clamp(20px, 2.2vw, 32px); will-change: transform; }
+.hs-view .hs-card { width: clamp(280px, 34vw, 520px) !important; display: flex !important; flex-direction: column; align-items: flex-start; }
+.hs-view .hs-card .fc-media { aspect-ratio: 16 / 10 !important; margin-bottom: 20px; -webkit-user-drag: none; }
+.hs-view .hs-card .hs-k, .hs-view .hs-card .hs-t, .hs-view .hs-card .hs-d, .hs-view .hs-card .hs-go { grid-column: auto; grid-row: auto; align-self: auto; }
+.hs-view .hs-card .hs-k { margin: 0; }
+.hs-view .hs-card .hs-t { margin-top: 8px; font-size: clamp(22px, 1.8vw, 28px); }
+.hs-view .hs-card .hs-d { margin: 10px 0 0; }
+.hs-view .hs-card .hs-go { margin-top: 14px; }
+@media (max-width: 900px) { .hs-view .hs-card { width: 80vw !important; } }

@@ -134,3 +134,53 @@
 })();
 
 /* cases: a plain vertical list now, no scroll script */
+
+/* ---------- cases: an endless carousel that drifts left; hover pauses it, dragging scrubs it ---------- */
+(() => {
+  const view = document.querySelector('#work .hs-view'); if (!view) return;
+  const track = view.querySelector('.hs-track');
+  const cards = [...track.children];
+  cards.forEach(c => {                       // one copy of the set so the loop has no seam
+    const k = c.cloneNode(true);
+    k.setAttribute('aria-hidden', 'true');
+    k.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+    track.appendChild(k);
+  });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = 40;                           // px per second
+  let x = 0, v = reduce ? 0 : SPEED, want = v, last = performance.now(), period = 0, seen = false;
+  const measure = () => { period = track.children[cards.length].offsetLeft - track.children[0].offsetLeft; };
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  let drag = null, moved = 0;
+  const tick = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!drag) { v += (want - v) * Math.min(1, dt * 4); x -= v * dt; }
+    if (period) { x %= period; if (x > 0) x -= period; }
+    track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    if (seen) requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); } }).observe(view);
+  const base = () => (reduce ? 0 : SPEED);
+  view.addEventListener('mouseenter', () => { want = 0; });
+  view.addEventListener('mouseleave', () => { want = base(); });
+  view.addEventListener('focusin', () => { want = 0; });
+  view.addEventListener('focusout', () => { want = base(); });
+  view.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    drag = { sx: e.clientX, x0: x, id: e.pointerId }; moved = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 5) { view.classList.add('drag'); if (!view.hasPointerCapture(drag.id)) view.setPointerCapture(drag.id); }
+    x = drag.x0 + dx;
+  });
+  const end = e => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    drag = null; view.classList.remove('drag');
+    if (e && e.pointerType !== 'mouse') want = base();
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  view.addEventListener('click', e => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  view.addEventListener('dragstart', e => e.preventDefault());
+})();
