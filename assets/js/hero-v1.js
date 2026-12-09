@@ -74,10 +74,14 @@
       sides.push({ ids, at: i });
       ids.forEach((sid, j) => { if (j > 0 && r() < .5) chain(sid, 2 + Math.floor(r() * 2), cfg.len * .48, 4, 3, 2, (r() < .5 ? 1 : -1) * (.6 + r() * .4), 0, .5); });
     });
+    // short leafy twigs near the edge, where the branch starts
+    main.slice(0, Math.ceil(cfg.n * .4)).forEach((id, i) => {
+      chain(id, 2, cfg.len * .5, 6, 3, 2, (i % 2 ? 1 : -1) * (.7 + r() * .5), 0, .5);
+    });
     // leaves along the side branches and twigs, and on the outer half of the main branch
     nodes.forEach((nd, id) => {
-      if (nd.depth === 0 && main.indexOf(id) < cfg.n * .35) return;
-      const k = nd.depth === 0 ? (r() < .5 ? 1 : 0) : 1 + Math.floor(r() * 1.5);
+      const mi = main.indexOf(id);
+      const k = nd.depth === 0 ? (mi < cfg.n * .4 ? 2 + (r() < .5 ? 1 : 0) : (r() < .5 ? 1 : 0)) : 1 + Math.floor(r() * 1.5);
       for (let q = 0; q < k; q++) leaves.push({ node: id, f: .3 + r() * .7, off: (q % 2 ? 1 : -1) * (.45 + r() * .75), len: 62 + r() * 38, shade: 175 + r() * 45, ph: r() * 6 });
     });
     ends.forEach(id => { for (let q = 0; q < 2; q++) leaves.push({ node: id, f: 1, off: (q ? .4 : -.4) + (r() - .5) * .3, len: 66 + r() * 30, shade: 180 + r() * 40, ph: r() * 6 }); });
@@ -92,20 +96,22 @@
       chosen.push(best); cand.splice(cand.indexOf(best), 1);
       apples.push({ node: best, r: 38 + r() * 14, ph: r() * 6 });
     }
-    return { nodes, leaves, apples };
+    let y0 = 1e9, y1 = -1e9; const R = [];
+    nodes.forEach((nd, i) => { const b = nd.parent < 0 ? { x: 0, y: 0, a: 0 } : R[nd.parent]; const a = b.a + nd.off; R[i] = { x: b.x + Math.cos(a) * nd.len, y: b.y + Math.sin(a) * nd.len, a }; y0 = Math.min(y0, R[i].y); y1 = Math.max(y1, R[i].y); });
+    return { nodes, leaves, apples, cy: (y0 + y1) / 2 };
   };
   const BRANCHES = [
     { oy: .74, a0: -.6, bend: .012, n: 15, len: 36, w: 30, seed: 11, apples: 4, reachX: 380 },   // left: from the lower edge up towards the middle
     { oy: .2, a0: .42, bend: -.006, n: 13, len: 39, w: 27, seed: 47, apples: 3, reachX: 360 },   // right (mirrored): from the upper edge down towards the middle
   ].map(cfg => Object.assign(cfg, buildTree(cfg)));
 
-  const drawBranch = (c, B, oy, p, t) => {
+  const drawBranch = (c, B, oy, p, t, dir) => {
     const s = Math.max(.62, W / 1440), N = B.nodes, P = new Array(N.length);
     // positions: each node turns relative to its parent; wind sways the thin parts more, scroll curls everything
     N.forEach((nd, i) => {
       const base = nd.parent < 0 ? { x: -20 * s, y: oy, a: 0 } : P[nd.parent];
       const sway = reduced ? 0 : Math.sin(t * .7 + i * .37 + B.seed) * (.006 + nd.depth * .012);
-      const a = base.a + nd.off + sway + p * (.05 + nd.depth * .06);
+      const a = base.a + nd.off + sway + dir * p * (.05 + nd.depth * .06);
       P[i] = { x: base.x + Math.cos(a) * nd.len * s, y: base.y + Math.sin(a) * nd.len * s, a, bx: base.x, by: base.y };
     });
     c.lineCap = 'round'; c.lineJoin = 'round';
@@ -137,8 +143,11 @@
   hero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || reduced) return;
     const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (Math.hypot(x - lastX, y - lastY) < 7) return;
-    lastX = x; lastY = y; trail.push({ x, y, l: 1 }); if (trail.length > 90) trail.shift();
+    const d = Math.hypot(x - lastX, y - lastY);
+    if (d < 6) return;
+    const steps = d > 400 ? 1 : Math.min(6, Math.ceil(d / 14));
+    for (let i = 1; i <= steps; i++) trail.push({ x: lastX + (x - lastX) * i / steps, y: lastY + (y - lastY) * i / steps, l: 1 });
+    lastX = x; lastY = y; while (trail.length > 160) trail.shift();
   });
 
   const LEVELS = 7, buckets = Array.from({ length: LEVELS }, () => []), TL = 4, tbuckets = Array.from({ length: TL }, () => []);
@@ -151,20 +160,23 @@
     mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.fillStyle = '#000'; mctx.fillRect(0, 0, cols, rows);
     mctx.setTransform(1 / cw, 0, 0, 1 / cell, 0, 0);
     // left branch high, right branch low (mirrored); both swing outwards as the next section covers the hero
+    const s = Math.max(.62, W / 1440);
     BRANCHES.forEach((B, k) => {
-      const oy = H * B.oy; mctx.save();
+      const dir = k === 0 ? 1 : -1, oy = H / 2 - B.cy * s + dir * p * H * .55; mctx.save();
       if (k === 1) { mctx.translate(W, 0); mctx.scale(-1, 1); }
-      mctx.translate(0, oy); mctx.rotate(p * .3); mctx.translate(0, -oy);
-      drawBranch(mctx, B, oy, p, t); mctx.restore();
+      mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
+      drawBranch(mctx, B, oy, p, t, dir); mctx.restore();
     });
     // the trail adds up in the blue channel
     if (trail.length) {
       mctx.globalCompositeOperation = 'lighter';
-      const rad = Math.max(10, 15 * W / 1440);
+      const rad = Math.max(16, 26 * W / 1440);
       for (let i = trail.length - 1; i >= 0; i--) {
-        const d = trail[i]; d.l -= dt * 1.5; if (d.l <= 0) { trail.splice(i, 1); continue; }
-        mctx.fillStyle = `rgb(0,0,${Math.round(150 * d.l)})`;
-        mctx.beginPath(); mctx.arc(d.x, d.y, rad * (.6 + .4 * d.l), 0, Math.PI * 2); mctx.fill();
+        const d = trail[i]; d.l -= dt * 1.1; if (d.l <= 0) { trail.splice(i, 1); continue; }
+        const rr = rad * (.7 + .3 * d.l), e = d.l * d.l * (3 - 2 * d.l);
+        const g = mctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, rr);
+        g.addColorStop(0, `rgb(0,0,${Math.round(70 * e)})`); g.addColorStop(1, 'rgb(0,0,0)');
+        mctx.fillStyle = g; mctx.beginPath(); mctx.arc(d.x, d.y, rr, 0, Math.PI * 2); mctx.fill();
       }
     }
     const data = mctx.getImageData(0, 0, cols, rows).data;
