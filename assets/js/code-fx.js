@@ -57,12 +57,14 @@
 
   // ---- the same light on light cards, in #f0f0f0 ----
   const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card, .q-cmp-it')].map(card => {
-    const tint = card.classList.contains('q-cmp-it') ? '#ffffff' : '#f0f0f0';
+    // the code stands out from the card: white on grey cards, a light grey on white cards
+    const bg = getComputedStyle(card).backgroundColor.match(/\d+/g).map(Number);
+    const tint = (bg[0] + bg[1] + bg[2]) / 3 > 246 ? '#e2e2e2' : '#ffffff';
     const L = layer(card); L.raf = 0; L.last = 0;
     const T = makeGoo();
     const frame = (now) => {
       L.raf = 0; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now;
-      const R = Math.sqrt(.7 * L.W * L.H / Math.PI), t = now / 1000, tick = (now / 250) | 0;
+      const R = Math.sqrt(L.W * L.H / Math.PI), t = now / 1000, tick = (now / 250) | 0;
       T.step(dt, now, R);
       begin(L); L.ctx.fillStyle = tint;
       if (T.on > .01) {

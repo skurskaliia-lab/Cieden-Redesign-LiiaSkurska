@@ -191,8 +191,8 @@
       mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
       drawBranch(mctx, B, oy, p, t, dir); mctx.restore();
     });
-    // the light adds up in the blue channel: strongest at the pointer, fading out towards a wide (about 90%) area
-    const R = Math.sqrt(.9 * W * H / Math.PI);
+    // the light adds up in the blue channel: strongest at the pointer, fading out towards an area as large as the hero
+    const R = Math.sqrt(W * H / Math.PI);
     torch.step(dt, now, R);
     if (torch.on > .01) {
       mctx.globalCompositeOperation = 'lighter';
@@ -208,11 +208,14 @@
     // 2) draw one code character per lit cell, bucketed by brightness to keep fillStyle changes few
     buckets.forEach(b => b.length = 0); tbuckets.forEach(b => b.length = 0);
     const mid = W / 2, clear = W * (W < 700 ? .14 : .31);
+    // the light stays quieter right behind the headline and the text
+    const hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+    const qx0 = (cr.left - hr.left - 20) / cw, qx1 = (cr.right - hr.left + 20) / cw, qy0 = (cr.top - hr.top - 10) / cell, qy1 = (cr.bottom - hr.top + 10) / cell;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const o = (r * cols + c) * 4, v = data[o];
       if (v < 24) {
         const b = data[o + 2]; if (b < 10) continue;
-        const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t));
+        const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t)) * (c > qx0 && c < qx1 && r > qy0 && r < qy1 ? .45 : 1);
         if (tv > 26) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
         continue;
       }
@@ -227,7 +230,7 @@
     // the flashlight code is quieter than the branches: dim grey, low opacity, changing characters
     tbuckets.forEach((list, lv) => {
       if (!list.length) return;
-      ctx.fillStyle = `rgba(150,150,155,${(.04 + lv * .04).toFixed(3)})`;
+      ctx.fillStyle = `rgba(150,150,155,${(.05 + lv * .06).toFixed(3)})`;
       for (const i of list) ctx.fillText(cellChar(i, flick), (i % cols) * cw + cw / 2, ((i / cols) | 0) * cell + cell / 2);
     });
     buckets.forEach((list, lv) => {
