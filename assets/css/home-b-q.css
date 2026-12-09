@@ -1114,3 +1114,6 @@ body::after {
 @media (hover: hover) {
   .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 28px 56px -20px rgba(24,24,27,.22), 0 10px 22px -10px rgba(24,24,27,.12); }
 }
+/* AI practice: room under the cards and drawn above the next section, so the hover shadow is not cut */
+.qv #practice.ip { padding-bottom: clamp(40px, 5vw, 72px); z-index: 3; }
+.qv #engage.hb-en { padding-bottom: clamp(40px, 5vw, 72px); z-index: 3; }
