@@ -1059,3 +1059,9 @@ body::after {
 }
 /* cases: placeholders until the case visuals are ready */
 .hs-card .fc-media { background: #e4e4e6; }
+/* principles: a dot pops in left of the highlighted title (hover / focus / tap), the title slides over to make room */
+.qv #believe .wb-tx b { position: relative; display: block; padding-left: 0; transition: padding-left .45s var(--q-ease), color .3s ease; }
+.qv #believe .wb-tx b::before { content: ""; position: absolute; left: 0; top: .56em; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--ink, #1c1c1f); transform: scale(0); opacity: 0; transition: transform .3s cubic-bezier(.3, 0, .6, 1), opacity .2s ease; }
+.qv #believe .wb-tab.on .wb-tx b { padding-left: 24px; }
+.qv #believe .wb-tab.on .wb-tx b::before { transform: scale(1); opacity: 1; transition: transform .5s cubic-bezier(.34, 1.8, .5, 1) .08s, opacity .15s ease .08s; }
+@media (prefers-reduced-motion: reduce) { .qv #believe .wb-tx b, .qv #believe .wb-tx b::before { transition: none; } }
