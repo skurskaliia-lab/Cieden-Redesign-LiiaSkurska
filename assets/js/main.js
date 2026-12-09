@@ -589,10 +589,10 @@
     const tracks = $$('.marquee-track', mq);
     const W = () => tracks[0].offsetWidth;
     const BASE = 40;                         // px per second
-    let x = 0, v = -BASE, last = performance.now(), drag = null;
+    let x = 0, v = -BASE, last = performance.now(), drag = null, hover = false, moved = false;
     const frame = (now) => {
       const dt = Math.min(.05, (now - last) / 1000); last = now;
-      if (!drag) { v += (-BASE - v) * Math.min(1, dt * 2.2); x += v * dt; }
+      if (!drag) { const target = hover ? 0 : -BASE; v += (target - v) * Math.min(1, dt * (hover ? 6 : 2.2)); x += v * dt; }
       const w = W();
       if (w) x = ((x % w) - w) % w;
       const t = `translate3d(${x.toFixed(2)}px,0,0)`;
@@ -602,14 +602,14 @@
     requestAnimationFrame(frame);
     mq.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
-      drag = { x0: e.clientX, x, px: e.clientX, t: performance.now(), vel: 0 };
+      drag = { x0: e.clientX, x, px: e.clientX, t: performance.now(), vel: 0 }; moved = false;
       mq.classList.add('dragging'); mq.setPointerCapture(e.pointerId);
     });
     mq.addEventListener('pointermove', e => {
       if (!drag) return;
       const now = performance.now(), dt = Math.max(1, now - drag.t);
       drag.vel = (e.clientX - drag.px) / dt * 1000; drag.px = e.clientX; drag.t = now;
-      x = drag.x + (e.clientX - drag.x0);
+      x = drag.x + (e.clientX - drag.x0); if (Math.abs(e.clientX - drag.x0) > 5) moved = true;
     });
     const end = () => {
       if (!drag) return;
@@ -618,6 +618,27 @@
       drag = null; mq.classList.remove('dragging');
     };
     mq.addEventListener('pointerup', end); mq.addEventListener('pointercancel', end);
+    // a drag is not a click on a logo
+    mq.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    // logos: the strip stops under the pointer and a card with the client's result floats below the logo
+    const pop = document.createElement('div'); pop.className = 'lg-pop'; pop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(pop);
+    let cur = null;
+    const place = () => {
+      if (!cur) return;
+      const r = cur.getBoundingClientRect(); pop.style.left = `${r.left + r.width / 2}px`; pop.style.top = `${r.bottom + 10}px`;
+      if (pop.classList.contains('on')) requestAnimationFrame(place);
+    };
+    const show = (a) => {
+      const tip = a.querySelector('.lg-tip'); if (!tip) return;
+      cur = a; pop.innerHTML = tip.innerHTML; pop.classList.add('on'); place();
+    };
+    const hide = () => { cur = null; pop.classList.remove('on'); };
+    mq.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; hover = true; const a = e.target.closest('.lg'); if (a && a !== cur) show(a); else if (!a) hide(); });
+    mq.addEventListener('pointerleave', () => { hover = false; hide(); });
+    mq.addEventListener('focusin', e => { const a = e.target.closest('.lg'); if (a) { hover = true; show(a); } });
+    mq.addEventListener('focusout', () => { hover = false; hide(); });
+    addEventListener('scroll', () => { if (cur && !mq.matches(':hover')) hide(); }, { passive: true });
   }
 
   /* ---------- Dot Button: every button gets a dot that grows into a fill on hover ---------- */
