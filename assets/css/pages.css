@@ -273,3 +273,8 @@
 .pg-plan .btn { align-self: end; justify-self: start; }
 .pg-tag { position: absolute; top: 28px; right: 24px; }
 .pg-plan:has(> .pg-tag) > h3 { padding-right: 112px; }
+
+/* blog covers drawn in code (assets/js/blog-covers.js) */
+.pg-thumb:has(.bc-art), .cs-cover:has(.bc-art) { background: #E6E5E8; position: relative; }
+.bc-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: transform 1.2s var(--q-ease); }
+.pg-item:hover .bc-art { transform: scale(1.04); }
