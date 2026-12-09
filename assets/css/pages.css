@@ -278,3 +278,10 @@
 .pg-thumb:has(.bc-art), .cs-cover:has(.bc-art) { background: #E6E5E8; position: relative; }
 .bc-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: transform 1.2s var(--q-ease); }
 .pg-item:hover .bc-art { transform: scale(1.04); }
+
+/* blog: the subscribe block takes the place of the contact section */
+.contact.sub .contact-in { align-items: end; }
+.sform { display: flex; flex-direction: column; gap: 28px; }
+.sform .btn { align-self: flex-start; }
+.contact.sub .q-dim { color: var(--hero-mute, rgba(244,244,244,.5)); }
+.qv #contact.contact.sub { margin-top: clamp(48px, 6vw, 96px); }

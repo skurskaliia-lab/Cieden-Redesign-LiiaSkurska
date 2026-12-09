@@ -491,6 +491,20 @@
     });
   }
 
+  /* ---------- Blog subscribe → opens the visitor's mail app ---------- */
+  const sform = $('.sform');
+  if (sform) {
+    const err = $('.form-err', sform);
+    sform.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = sform.email.value.trim(), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      sform.email.setAttribute('aria-invalid', String(!ok));
+      if (!ok) { err.textContent = 'Please add a valid work email.'; err.hidden = false; sform.email.focus(); return; }
+      err.hidden = true;
+      window.location.href = `mailto:hello@cieden.com?subject=${encodeURIComponent('Subscribe to Cieden articles')}&body=${encodeURIComponent('Please add ' + email + ' to the monthly email.')}`;
+    });
+  }
+
   /* ---------- AI in practice: elements glide between keyframes in step with the scroll ---------- */
   const ais = $('.ais');
   if (ais) {
