@@ -70,7 +70,7 @@ def pages(c):
             ('Documentation and dev support', 'Specs for every state and edge case, and a designer available while your team builds.', 'doc'),
             ('AI features', 'Where AI helps your users, how it shows its work, and how people stay in control.', 'spark')]),
         c.plans('Start with *a fixed-price phase*', src_plans('design'), 'Every project starts with a phase you can review before committing to the next one.'),
-        c.cases(['sitenna', 'lykon', 'foqal', 'way2b1']),
+        c.cases(['foqal', 'way2b1', 'sitenna', 'lykon']),
         c.quote('Cieden’s detailed, clearly articulated design facilitated seamless, efficient, and engaged product development. The team actively participates in the creative process and welcomes feedback.', 'Simran Butalia', 'VP Engineering, BeBop Technology', 'assets/home-b/reviews/simran.webp'),
         c.faq('Questions about *UX/UI design*', src_faq('design')))
 

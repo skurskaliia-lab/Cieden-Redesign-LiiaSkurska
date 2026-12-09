@@ -1,30 +1,6 @@
 {
  "cases": [
   {
-   "id": "sitenna",
-   "name": "Sitenna",
-   "result": "+$5.1M in funding post-redesign",
-   "desc": "Telecom site acquisition platform for mobile operators and landlords. 18 months of discovery, UX/UI and a design system cut site acquisition from months to weeks.",
-   "tags": [
-    "telecom",
-    "saas"
-   ],
-   "url": "https://cieden.com/telecom-design-sitenna",
-   "layers": true
-  },
-  {
-   "id": "lykon",
-   "name": "Lykon",
-   "result": "135% NPS growth",
-   "desc": "Berlin nutrition app with 150,000+ users and plans based on DNA and blood tests. A full UX/UI redesign, rebrand and design system over 1.5 years.",
-   "tags": [
-    "digital health"
-   ],
-   "url": "https://cieden.com/lykon",
-   "layers": true,
-   "ui_style": "--ux:9%;--uy:9%"
-  },
-  {
    "id": "foqal",
    "name": "Foqal",
    "result": "Scaling Slack-first support",
@@ -47,6 +23,30 @@
    ],
    "url": "https://cieden.com/wealth-management-ux-design",
    "layers": true
+  },
+  {
+   "id": "sitenna",
+   "name": "Sitenna",
+   "result": "+$5.1M in funding post-redesign",
+   "desc": "Telecom site acquisition platform for mobile operators and landlords. 18 months of discovery, UX/UI and a design system cut site acquisition from months to weeks.",
+   "tags": [
+    "telecom",
+    "saas"
+   ],
+   "url": "https://cieden.com/telecom-design-sitenna",
+   "layers": true
+  },
+  {
+   "id": "lykon",
+   "name": "Lykon",
+   "result": "135% NPS growth",
+   "desc": "Berlin nutrition app with 150,000+ users and plans based on DNA and blood tests. A full UX/UI redesign, rebrand and design system over 1.5 years.",
+   "tags": [
+    "digital health"
+   ],
+   "url": "https://cieden.com/lykon",
+   "layers": true,
+   "ui_style": "--ux:9%;--uy:9%"
   },
   {
    "id": "enterprise-emr",
