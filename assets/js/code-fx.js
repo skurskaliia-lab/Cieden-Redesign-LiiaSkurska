@@ -56,14 +56,15 @@
   const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
 
   // ---- the same light on light cards, in #f0f0f0 ----
-  const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card')].map(card => {
+  const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card, .q-cmp-it')].map(card => {
+    const tint = card.classList.contains('q-cmp-it') ? '#ffffff' : '#f0f0f0';
     const L = layer(card); L.raf = 0; L.last = 0;
     const T = makeGoo();
     const frame = (now) => {
       L.raf = 0; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now;
       const R = Math.sqrt(.6 * L.W * L.H / Math.PI), t = now / 1000, tick = (now / 250) | 0;
       T.step(dt, now, R);
-      begin(L); L.ctx.fillStyle = '#f0f0f0';
+      begin(L); L.ctx.fillStyle = tint;
       if (T.on > .01) {
         const B = T.b.map(b => ({ x: b.x + b.dx, y: b.y + b.dy, r: R * b.r * 1.5, pk: b.peak }));
         for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
