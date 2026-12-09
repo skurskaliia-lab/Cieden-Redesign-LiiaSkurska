@@ -966,3 +966,13 @@ body::after {
 .lg-pop b { display: block; font: 600 18px/1.25 var(--f-display, inherit); letter-spacing: -.01em; color: var(--ink, #1c1c1f); }
 .lg-pop span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--mute, #6b6e73); }
 @media (hover: none) { .q-why-mq .lg img { filter: none; opacity: .8; } }
+
+/* case cards v4: bigger image; copy follows the site type scale (600 headings, sentence-case labels, 16px text, 8px controls) */
+@media (min-width: 901px) { .fc-in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 72px); } }
+.fc-body { gap: 24px; }
+.fc-title { font: 600 clamp(28px, 2.6vw, 40px)/1.08 var(--f-display); letter-spacing: -.03em; }
+.fc-chips span { padding: 8px 12px; border-radius: var(--r-ctl, 8px); font-size: var(--fs-small, 14px); font-weight: 500; line-height: 1.2; }
+.fc-res { margin-top: 0; }
+.fc-res small { padding-bottom: 12px; font-size: var(--fs-small, 14px); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
+.fc-res li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body, 16px); font-weight: 600; line-height: 1.55; }
+.fc-res li:last-child { border-bottom: 0; }
