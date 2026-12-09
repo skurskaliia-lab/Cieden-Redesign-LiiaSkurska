@@ -116,7 +116,7 @@
 
 /* ---------- listing (cases, blog, podcast, concepts) ---------- */
 .pg-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-.pg-filter button { font: 500 14px/1 var(--q-sans); padding: 10px 16px; border-radius: 999px; background: var(--q-card); color: var(--ink); transition: background .2s, color .2s; }
+.pg-filter button { font: 500 14px/1 var(--q-sans); padding: 10px 16px; border: 0; border-radius: 999px; background: var(--q-card); color: var(--ink); transition: background .2s, color .2s; }
 .pg-filter button:hover { background: var(--grey-100); }
 .pg-filter button[aria-pressed="true"] { background: var(--q-ink); color: #f4f4f4; }
 .pg-grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) 16px; }
