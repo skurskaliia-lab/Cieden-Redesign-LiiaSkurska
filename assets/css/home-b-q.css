@@ -799,10 +799,15 @@ body::after {
 }
 
 /* ---------- Projects like yours: background + UI layers ---------- */
-.qv #work .hb-pl-lay { position: relative; isolation: isolate; }
+.qv #work .hb-pl-lay { position: relative; isolation: isolate; clip-path: inset(0 0 1px 0 round var(--r-lg)); }
 .qv #work .hb-pl-card .hb-pl-lay img.hb-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--q-ease); }
 .qv #work .hb-pl-card .hb-pl-lay img.hb-ui { position: absolute; left: var(--ux, 12%); top: var(--uy, 16%); width: 96%; height: auto; object-fit: fill; border-radius: 0; filter: drop-shadow(0 18px 36px rgba(28, 28, 31, .14));
   transform: translate3d(2.5%, 3%, 0); transition: transform .9s var(--q-ease), filter .9s var(--q-ease); }
 .qv #work .hb-pl-card:hover .hb-pl-lay img.hb-bg { transform: scale(1.06); }
 .qv #work .hb-pl-card:hover .hb-pl-lay img.hb-ui { transform: translate3d(-2%, -3.5%, 0); filter: drop-shadow(0 26px 48px rgba(28, 28, 31, .2)); }
 @media (prefers-reduced-motion: reduce) { .qv #work .hb-pl-card .hb-pl-lay img { transition: none; } }
+
+/* engagement cards: icon top right */
+.qv #engage .hb-en-card { position: relative; }
+.qv #engage .hb-en-ic { position: absolute; top: clamp(24px, 3vw, 40px); right: clamp(24px, 3vw, 40px); }
+
