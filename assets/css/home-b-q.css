@@ -1142,3 +1142,5 @@ body::after {
   .hs-view .hs-card:is(:hover, :focus-within) .hs-go i { background: var(--ink); color: #fff; box-shadow: none; transform: rotate(45deg); }
 }
 @media (prefers-reduced-motion: reduce) { .hs-view .hs-card, .hs-go i { transition: none; } }
+/* principles: no links any more, hover only animates */
+.qv #believe .wb-tab { cursor: default; }
