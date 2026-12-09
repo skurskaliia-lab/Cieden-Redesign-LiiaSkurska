@@ -209,8 +209,7 @@ def hero(h1, lead, crumbs=(), facts=(), ctas=None, media='', kicker=''):
     if crumbs:
         parts = ['<a href="index.html">Home</a>'] + [f'<a href="{h}">{E(t)}</a>' if h else f'<span>{E(t)}</span>' for t, h in crumbs]
         cr = '<nav class="pg-crumbs" aria-label="Breadcrumbs">' + '<span aria-hidden="true">/</span>'.join(parts) + '</nav>'
-    ctas = ctas if ctas is not None else [('Book a call', '#contact', 'btn btn-dark'), ('See case studies', 'case-studies.html', 'lnk')]
-    cta = ''.join(f'<a class="lnk" href="{h}">{E(t)}</a>' if c == 'lnk' else btn(t, h, c) for t, h, c in ctas)
+    # the hero shows only the title: lead text and buttons are no longer rendered (args kept for page data)
     fx = ''
     if facts:
         fx = f'<div class="pg-facts" style="--n:{len(facts)}" data-q>' + ''.join(f'<div><small>{E(a)}</small><b>{E(b)}</b></div>' for a, b in facts) + '</div>'
@@ -219,10 +218,7 @@ def hero(h1, lead, crumbs=(), facts=(), ctas=None, media='', kicker=''):
   <section class="q-sec pg-hero">
     <div class="wrap">
       {cr}
-      <div class="pg-hero-grid">
-        <div data-q>{k}<h1 class="pg-h1">{dim(h1)}</h1></div>
-        <div data-q style="--k:1"><p class="lead">{E(lead)}</p><div class="pg-ctas">{cta}</div></div>
-      </div>
+      <div class="pg-hero-title" data-q>{k}<h1 class="pg-h1">{dim(h1)}</h1></div>
       {fx}{media}
     </div>
   </section>
