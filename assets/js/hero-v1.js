@@ -191,8 +191,8 @@
       mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
       drawBranch(mctx, B, oy, p, t, dir); mctx.restore();
     });
-    // the light adds up in the blue channel: strongest at the pointer, fading out towards a wide (about 60%) area
-    const R = Math.sqrt(.6 * W * H / Math.PI);
+    // the light adds up in the blue channel: strongest at the pointer, fading out towards a wide (about 70%) area
+    const R = Math.sqrt(.7 * W * H / Math.PI);
     torch.step(dt, now, R);
     if (torch.on > .01) {
       mctx.globalCompositeOperation = 'lighter';
@@ -227,7 +227,7 @@
     // the flashlight code is quieter than the branches: dim grey, low opacity, changing characters
     tbuckets.forEach((list, lv) => {
       if (!list.length) return;
-      ctx.fillStyle = `rgba(150,150,155,${(.06 + lv * .065).toFixed(3)})`;
+      ctx.fillStyle = `rgba(150,150,155,${(.04 + lv * .04).toFixed(3)})`;
       for (const i of list) ctx.fillText(cellChar(i, flick), (i % cols) * cw + cw / 2, ((i / cols) | 0) * cell + cell / 2);
     });
     buckets.forEach((list, lv) => {

@@ -62,7 +62,7 @@
     const T = makeGoo();
     const frame = (now) => {
       L.raf = 0; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now;
-      const R = Math.sqrt(.6 * L.W * L.H / Math.PI), t = now / 1000, tick = (now / 250) | 0;
+      const R = Math.sqrt(.7 * L.W * L.H / Math.PI), t = now / 1000, tick = (now / 250) | 0;
       T.step(dt, now, R);
       begin(L); L.ctx.fillStyle = tint;
       if (T.on > .01) {
