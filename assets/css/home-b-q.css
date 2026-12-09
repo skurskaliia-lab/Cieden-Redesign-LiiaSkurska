@@ -1085,3 +1085,10 @@ body::after {
 /* principles dot: same size as the dot in buttons (7px) */
 .qv #believe .wb-tx b::before { width: 7px; height: 7px; margin-top: -3.5px; }
 .qv #believe .wb-tab.on .wb-tx b { padding-left: 19px; }
+/* principles: smoother highlight - the title slides with transform (no reflow), open and close share one curve so the list height stays steady */
+.qv #believe .wb-tx b, .qv #believe .wb-tab.on .wb-tx b { padding-left: 0; transform: translateX(0); transition: transform .6s cubic-bezier(.22, 1, .36, 1), color .4s ease; will-change: transform; }
+.qv #believe .wb-tab.on .wb-tx b { transform: translateX(19px); }
+.qv #believe .wb-tx b::before { left: -19px; }
+.qv #believe .wb-case { transition: grid-template-rows .6s cubic-bezier(.65, 0, .35, 1), margin-top .6s cubic-bezier(.65, 0, .35, 1), opacity .45s ease; }
+.qv #believe .wb-tab:not(.on) .wb-case { transition: grid-template-rows .6s cubic-bezier(.65, 0, .35, 1), margin-top .6s cubic-bezier(.65, 0, .35, 1), opacity .25s ease; }
+@media (prefers-reduced-motion: reduce) { .qv #believe .wb-tx b, .qv #believe .wb-case { transition: none; } }
