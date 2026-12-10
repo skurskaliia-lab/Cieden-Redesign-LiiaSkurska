@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI design sprint: definition, phases and use cases — Cieden</title>
+  <meta name="description" content="AI design sprint full breakdown: definition, phases, key use cases and top implementation strategies.">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/home-b.css">
+  <link rel="stylesheet" href="assets/css/home-b-q.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/article-viz.css">
+</head>
+<body class="qv pg">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="top">
+  <div class="hdr-in">
+    <a class="logo" href="index.html" aria-label="Cieden home"><span class="wordmark" aria-hidden="true"><i>/</i>sai:den<i>/</i></span></a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button class="nav-btn" aria-expanded="false" aria-controls="dd-services">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="dd" id="dd-services"><div class="dd-in">
+            <div class="dd-grid" style="--cols:3"><div class="dd-grp"><a class="dd-lb" href="ux-ui-design.html">Product design</a><a href="ux-ui-design.html">UX/UI design</a><a href="ux-consulting.html">UX consulting</a><a href="ux-strategy.html">UX strategy</a><a href="ux-audit.html">UX audit</a></div><div class="dd-grp"><a class="dd-lb" href="ai-prototyping.html">AI services</a><a href="ai-prototyping.html">AI prototyping and PoC</a><a href="ai-strategy-consulting.html">AI strategy consulting</a></div><div class="dd-grp"><a class="dd-lb" href="project-management.html">Design management</a><a href="requirements-management.html">Requirement management</a><a href="project-management.html">Project management</a><a href="product-management.html">Product management</a></div><div class="dd-grp"><a class="dd-lb" href="hire-product-designers.html">Dedicated design team</a><a href="hire-product-designers.html">Product designers</a><a href="hire-design-leads.html">Design leads</a><a href="hire-design-strategists.html">Design strategists</a><a href="hire-product-managers.html">Product managers</a></div><div class="dd-grp"><a class="dd-lb" href="web-app-development.html">Development</a><a href="web-app-development.html">Web app development</a><a href="design-system-in-code.html">Design system in code</a></div><div class="dd-grp"><a class="dd-lb" href="product-explainer-videos.html">Video production</a><a href="product-explainer-videos.html">Product explainer videos</a></div></div>
+            <a class="dd-feat" href="#contact"><span class="dd-lb">Start here</span><b>Not sure what you need?</b><span>A 30-minute call with a design lead. We look at your product and suggest a first phase.</span><em>Book a free consultation<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></em></a>
+          </div></div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" aria-expanded="false" aria-controls="dd-solutions">Solutions<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="dd" id="dd-solutions"><div class="dd-in">
+            <div class="dd-grid" style="--cols:2"><div class="dd-grp"><a class="dd-lb" href="ai-native-products.html">By product type</a><a href="ai-native-products.html"><b>AI-native products</b><span>Copilots, generative UI, conversational and voice interfaces</span></a><a href="enterprise-software.html"><b>Enterprise software</b><span>Internal ERPs, CRMs, HRIS, BPM and workflow platforms</span></a></div><div class="dd-grp"><span class="dd-lb">&nbsp;</span><a href="b2b-saas.html"><b>B2B SaaS products</b><span>Customer-facing platforms from MVP to scale</span></a><a href="erp.html"><b>ERP</b><span>Streamlined processes with custom ERP solutions</span></a></div></div>
+            <a class="dd-feat" href="https://cieden.com/wealth-management-ux-design"><span class="dd-lb">Featured case</span><b>Way2B1: wealth management UX</b><span>A multi-role platform for family offices, redesigned around how advisors really work.</span><em>Read the case<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></em></a>
+          </div></div>
+        </li>
+        <li class="nav-item"><a class="nav-btn" href="case-studies.html">Case studies</a></li>
+        <li class="nav-item">
+          <button class="nav-btn" aria-expanded="false" aria-controls="dd-company">Company<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="dd" id="dd-company"><div class="dd-in">
+            <div class="dd-grid" style="--cols:2"><div class="dd-grp"><a class="dd-lb" href="about.html">Company</a><a href="about.html"><b>About us</b><span>Learn more about our team’s journey</span></a><a href="careers.html"><b>Careers</b><span>Join our team and grow with us</span></a></div></div>
+            <a class="dd-feat" href="about.html#team"><span class="dd-lb">Team</span><b>Meet the people behind your product</b><span>Designers, researchers, engineers and project managers in one team.</span><em>Meet the team<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></em></a>
+          </div></div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" aria-expanded="false" aria-controls="dd-insights">Insights<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+          <div class="dd" id="dd-insights"><div class="dd-in">
+            <div class="dd-grid" style="--cols:2"><div class="dd-grp"><a class="dd-lb" href="blog.html" aria-current="page">Learn</a><a href="blog.html" aria-current="page"><b>Blog</b><span>Design strategies, processes and team workflows</span></a><a href="podcast.html"><b>Cieden Podcast</b><span>Real stories about craft, teams and product challenges</span></a><a href="ai-ux-concepts.html"><b>AI UX concepts</b><span>Our vision of AI features for digital products</span></a></div><div class="dd-grp"><a class="dd-lb" href="ux-skills-matrix.html">Tools</a><a href="ux-skills-matrix.html"><b>UI/UX skills matrix</b><span>Assess your design team’s level</span></a><a href="how-to-hire-ux-ui-designer.html"><b>How to hire a UX/UI designer</b><span>A practical guide for 2026</span></a></div></div>
+            <a class="dd-feat" href="design-handbook.html"><span class="dd-lb">Free handbook</span><b>Enterprise App Design Handbook</b><span>The fundamentals of complex app design, in one guide.</span><em>Get the handbook<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></em></a>
+          </div></div>
+        </li>
+        <li class="nav-item"><a class="nav-btn" href="pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn-ghost-light hdr-cta" href="#contact">Book a call<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
+
+  <div class="mnav" id="mnav" hidden>
+    <a href="index.html#services">Services</a><a href="case-studies.html">Case studies</a><a href="pricing.html">Pricing</a><a href="about.html">About us</a><a href="careers.html">Careers</a><a href="blog.html" aria-current="page">Blog</a><a href="podcast.html">Podcast</a>
+    <a class="btn btn-light" href="#contact">Book a call<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+  </div>
+</header>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+
+<main id="main">
+
+  <section class="q-sec pg-hero">
+    <div class="wrap">
+      <nav class="pg-crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span>AI</span></nav>
+      <div class="pg-hero-grid">
+        <div data-q><span class="pg-kicker">AI</span><h1 class="pg-h1" style="font-size:clamp(38px,4.8vw,68px)">AI design sprint: definition, phases and use cases</h1></div>
+        <div data-q style="--k:1"><p class="lead">The same five days as a classic GV sprint, with AI taking the tedious work. Four phases, the tools, the safeguards, and how the sprint feeds AI-native product development.</p>
+          <div class="pg-byline"><span class="pg-who"><i>C</i><span><b>Cieden team</b><br>Product design</span></span><span>Updated 10 Dec 2026</span><span>14 min read</span></div>
+        </div>
+      </div>
+      <div class="cs-cover av-cov av-cov-sprint" data-q aria-hidden="true"><div class="wk"><div class="col"><span class="nt "></span><span class="nt "></span><span class="nt s"></span><span class="nt "></span><span class="nt p"></span><span class="nt "></span><span class="nt s"></span><span class="nt "></span></div><div class="col"><span class="nt "></span><span class="nt w"></span><span class="nt "></span><span class="nt s"></span><span class="nt "></span><span class="nt p s"></span></div><div class="col"><span class="nt w"></span><span class="nt "></span><span class="nt p"></span><span class="nt s"></span></div><div class="col"><span class="nt w"></span><span class="nt p s"></span><span class="nt "></span></div><div class="col"><span class="nt w p"></span></div></div><span class="line"></span><span class="dots"><span></span><span></span><span></span><span></span><span></span></span><div class="sc ph"><i class="orb"></i><i class="bar" style="left:22%;right:22%;top:52%;height:3%"></i><i class="bar" style="left:30%;right:30%;top:58%;height:2.4%"></i><i class="bb blk" style="top:68%;width:38%"></i><i class="bb blk" style="top:68%;left:52%;width:38%"></i><i class="bb blk" style="top:75%;width:38%"></i><i class="bb acc" style="top:75%;left:52%;width:38%"></i><i class="bb ink" style="top:86%;width:80%;height:5.4%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="sec q-sec pg-sec ">
+    <div class="wrap"><div class="pg-art"><nav class="pg-toc" aria-label="On this page"><b>On this page</b><a href="#s1">Key Takeaways</a><a href="#s2">What is an AI Design Sprint?</a><a href="#s3">When You Should Be Using AI in Design Sprint Workflows</a><a href="#s4">Phase-by-Phase Framework of an AI-Powered Design Sprint</a><a href="#s5">Top 3 Strategies for Implementing AI Sprint Initiatives</a><a href="#s6">How AI Design Sprint Drives AI-Native Product Development</a><a href="#s7">How Cieden Helps Product Companies to Scale Operations Using AI</a><a href="#faq">FAQ</a></nav><article class="pg-prose"><h2 id="s1">Key Takeaways</h2>
+<ul>
+<li><p>An AI design sprint lasts the same five days as a classic GV sprint. It’s just that AI now handles the most tedious work, from transcribing interviews to producing the first drafts. The Luxury Presence product team says it has shortened its sprint from five days to three (<a href="https://stories.logrocket.com/p/secrets-behind-30x-ai-product-team-zac-hays" target="_blank" rel="noopener">LogRocket</a>, 2025, self-assessment).</p></li>
+<li><p>The process consists of four phases (Understand &amp; Map, Sketch &amp; Ideate, Decide &amp; Prototype, Test &amp; Validate), but you still need to test on real people on Friday.</p></li>
+<li><p>Decisions must be made by people. In a 2025 <a href="https://doi.org/10.1145/3706598.3713778" target="_blank" rel="noopener">Microsoft Research</a> study of 319 office workers, those who trusted AI more were less likely to critically evaluate its results.</p></li>
+<li><p>For AI-native products, the sprint is the most important part. So far, only 37% of the 1,719 participants in a 2026 <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey</a> survey see AI as having had any impact on their operating profit, so it’s worth testing the idea with users before development begins. Need a team that has already launched AI products? Our <a href="ai-native-products.html">AI design services</a> do just that.</p></li>
+</ul>
+<h2 id="s2">What is an AI Design Sprint?</h2>
+<p>An AI design sprint is a new reality in modern work, a time-bound process in which a cross-functional team uses AI tools for user research synthesis, idea generation, prototyping and test analysis. Every product decision is still made by people. Some people also call it an AI-powered design sprint, an AI-assisted design sprint, or simply an artificial intelligence (AI) sprint.</p>
+<p>Its roots date back to 2010, when Jake Knapp began conducting design sprints at Google, and to 2012, when he brought them to <a href="https://www.gv.com/sprint/" target="_blank" rel="noopener">GV</a>. The original is a five-day process that answers big business questions through design, prototyping and a round of user testing.</p>
+<p>In practice, the method isn’t strictly defined. One of our product designers at Cieden says, “I haven’t worked on a process that was explicitly defined as an AI design sprint, but when I’ve carried out client test assignments, I’ve always used AI for various purposes. It’s safe to say that today it has already become an indispensable tool and part of any process.”</p>
+<p>We spoke with 20 people from our delivery team. And not a single one mentioned a distinct “AI design sprint” format. AI is simply integrated into our standard project work, with each project approaching it in its own way. “Everything changes every month, and it’s highly specific to each individual project,” says one of our designers.</p>
+<p>There are different adaptations. The <a href="https://www.designsprint.academy/blog/what-is-an-ai-design-sprint" target="_blank" rel="noopener">Design Sprint Academy’s AI version</a> (2025) lasts four days and begins with a problem-framing session, while the <a href="https://www.boardofinnovation.com/guides/ai-powered-sprint/" target="_blank" rel="noopener">Board of Innovation’s guide</a> (2023) offers a three-day AI format.</p>
+<p>An AI design sprint assistant, a custom GPT or Claude Project loaded with the sprint brief, holds it all together. Around it sits the familiar innovation sprint methodology of design thinking and problem framing.</p>
+<figure class="av av-cmp" data-q><div class="av-card"><div class="av-cmp-h"><b>Traditional design sprint</b><b>AI-powered design sprint</b></div><div class="av-row ai" data-s style="--s:0"><span><small>Traditional</small>Manual research synthesis</span><span><small>AI-powered</small>AI-assisted synthesis<em class="av-tag">AI changes it</em></span></div><div class="av-row ai" data-s style="--s:1"><span><small>Traditional</small>Manual ideation</span><span><small>AI-powered</small>AI-supported ideation<em class="av-tag">AI changes it</em></span></div><div class="av-row same" data-s style="--s:2"><span><small>Traditional</small>Human decision-making</span><span><small>AI-powered</small>Human decision-making<em class="av-tag same">Unchanged</em></span></div><div class="av-row ai" data-s style="--s:3"><span><small>Traditional</small>Manual prototyping</span><span><small>AI-powered</small>AI-assisted prototyping<em class="av-tag">AI changes it</em></span></div><div class="av-row same" data-s style="--s:4"><span><small>Traditional</small>Real user testing</span><span><small>AI-powered</small>Real user testing<em class="av-tag same">Unchanged</em></span></div></div><p class="av-cmp-f">The methodology stays the same. The way teams execute it evolves.</p></figure>
+<h2 id="s3">When You Should Be Using AI in Design Sprint Workflows</h2>
+<p>We believe that AI is useful wherever there is a large volume of work, like hours of interviews or a significant amount of fact-checking and research. “Right now, I use AI at literally every stage. My entire workflow is built in Claude Code,” says our product designer.</p>
+<p>In 2023, a <a href="https://doi.org/10.1287/orsc.2025.21838" target="_blank" rel="noopener">pre-registered field experiment</a> involving 758 BCG consultants (published in <em>Organization Science</em> in 2026) set a benchmark for us. On 18 realistic tasks within the capabilities of GPT-4, those who used AI completed 12.2% more work and worked 25.1% faster. 91% of the 900 designers surveyed in the 2026 <a href="https://foundationcapital.com/ideas/how-ai-is-reshaping-design-in-tech" target="_blank" rel="noopener">State of AI in Design</a> report use AI every week.</p>
+<figure class="av" data-q><div class="av-stats"><div class="av-card av-stat " data-s style="--s:0"><b>91%</b><p>of designers use AI every week</p><span class="av-k">State of AI in Design, 2026 · 900 designers</span></div><div class="av-card av-stat " data-s style="--s:1"><b>25.1%</b><p>faster task completion with AI</p><span class="av-k">BCG field experiment, 758 consultants</span></div><div class="av-card av-stat " data-s style="--s:2"><b>12.2%</b><p>more tasks completed with AI</p><span class="av-k">BCG field experiment, 758 consultants</span></div><div class="av-card av-stat risk" data-s style="--s:3"><em class=av-tag>Risk</em><b>62%</b><p>of designers say AI results can’t always be trusted</p><span class="av-k">State of AI in Design, 2026</span></div></div><figcaption>The BCG study measured consultants, not designers, on tasks within GPT-4’s capabilities.</figcaption></figure>
+<h3>Scaling User Research</h3>
+<p>According to <a href="https://www.gv.com/sprint/" target="_blank" rel="noopener">GV’s description of a sprint</a>, on Friday the team presents a prototype built over the course of the week to real users and observes where they get confused, get stuck or do something other than what was intended. Why exactly five users? Because back in 2000, the <a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank" rel="noopener">Nielsen Norman Group estimated</a> that five people uncover approximately 85% of usability issues. But in 2003, <a href="https://pubmed.ncbi.nlm.nih.gov/14587545/" target="_blank" rel="noopener">Laura Faulkner tested this with 60 users</a> and found that it all depends on which five people show up. Some groups found 99% of the problems, while others found only 55%.</p>
+<p>Even the weakest group of 10 people found 80% of the problems. And a group of 20 found 95%. In the past, it was difficult to process such a large number of interviews manually, but now AI transcribes the recordings and performs initial tagging, so a test with 10–20 people is entirely feasible.</p>
+<h3>Data Synthesis</h3>
+<p>After five interviews, teams are usually left with several hours of recordings, hundreds of quotes and no certainty about what’s important. Give the LLM a month’s worth of interview notes and support tickets. It will identify key themes, formulate “How Might We…” (HMW) questions and draft the first version of an automated customer journey map.</p>
+<p>“We were able to speed up the process of systematizing the context of all project-related communication. What I used to do manually and took a long time to complete is now handled by AI and done super fast,” says our designer. “Searching for information and references, synthesizing information, all of this has become significantly faster. Now I don’t have to focus on the manual process.”</p>
+<p>And exactly how much time does this save? “The time spent on synthesis depends on the amount of information gathered and the scope of the functionality. But I can say for sure, what used to take days now takes hours.”</p>
+<p>In the same “State of AI in Design 2026” survey, 62% of designers cited the main problem with AI as the fact that its results can’t always be trusted. That’s why we follow one rule for user research synthesis. Every topic found by AI must include a citation and the filename of the source. If there’s no source, we cross out the topic.</p>
+<h3>Persona Creation</h3>
+<p>AI-generated user personas look great on a slide, but they also come with a certain pitfall. In an <a href="https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/" target="_blank" rel="noopener">NN/g study</a> from October 2026, 604 real experts and 120 “synthetic” respondents (that is, answers generated by AI on behalf of people) answered the same open-ended question. The human responses spanned over 50 different variations, while the AI responses amounted to only about a dozen.</p>
+<p>So, build personas based on your own interviews and CRM data. For each trait, indicate where it came from. Treat an artificially generated persona as purely a hypothesis. And be sure to verify its accuracy with real users.</p>
+<h3>Supercharging Ideation</h3>
+<p>AI excels at generating a large number of ideas, but what about quality? In a 2023 <a href="https://knowledge.wharton.upenn.edu/article/is-chatgpt-a-better-entrepreneur-than-most/" target="_blank" rel="noopener">Wharton study</a>, ChatGPT-4 generated 200 product ideas in about 15 minutes. The students surveyed were more likely to buy products based on AI ideas than those based on MBA students’ ideas (an average purchase probability of 47% versus 40%). And ideas generated by AI based on successful examples reached 49%.</p>
+<p>However, only brief descriptions of the ideas were evaluated. And the researchers themselves cautioned. When there are so many ideas, the hardest part is no longer coming up with them, but choosing the best one. That’s why we’d prioritize the “Decide” phase, when the team makes decisions, above all else.</p>
+<p>When asked which prompts work best during the idea generation phase, our designer doesn’t mention any magic phrases. “During the generation phase, you need to define the context very specifically and provide references. Give feedback and iterate to achieve the best result.”</p>
+<h3>Expanding Divergent Thinking</h3>
+<p>Ideas generated by the model come quickly, but they sound similar and uninteresting. The <a href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">2024 Science Advances experiment</a> involved 293 authors and 600 evaluators. Authors who were able to peek at up to five ideas generated by AI wrote stories that were rated 8.1% more original and 9.0% more useful. However, these stories were more similar to one another than those the authors wrote on their own.</p>
+<p>The same thing will happen in a sprint. If the entire team draws ideas from a single model without adding their own creativity, solutions will start to repeat themselves. That’s why brainstorming techniques that push beyond the obvious, such as analogies from other industries, the “come up with the worst possible idea” exercise, or strict constraints like “no screens” or “one tap,” are so useful.</p>
+<h2 id="s4">Phase-by-Phase Framework of an AI-Powered Design Sprint</h2>
+<p>A classic GV sprint runs from Monday to Friday, with one phase per day (Map, Sketch, Decide, Prototype and Test). We’ve combined Wednesday (Decide) and Thursday (Prototype) into a single phase, so we have four phases in total.</p>
+<figure class="av av-week" data-q><div class="days"><span class="av-k">Mon</span><span class="av-k">Tue</span><span class="av-k">Wed</span><span class="av-k">Thu</span><span class="av-k">Fri</span></div><div class="bars" aria-hidden="true"><i>01</i><i>02</i><i class="wide">03</i><i>04</i></div><div class="prog" aria-hidden="true"></div><div class="av-phases"><div class="av-card av-ph" data-s style="--s:1"><span class="av-k">01 / Monday</span><h4>Understand &amp; Map</h4><dl><dt class="ai">AI</dt><dd>Synthesizes research, maps the customer journey</dd><dt>Team</dt><dd>Defines the goal, sprint questions and target moment</dd></dl><p class="out">Output: <b>Map, long-term goal, target</b></p></div><div class="av-card av-ph" data-s style="--s:2"><span class="av-k">02 / Tuesday</span><h4>Sketch &amp; Ideate</h4><dl><dt class="ai">AI</dt><dd>Finds analogies, generates variations</dd><dt>Team</dt><dd>Sketches solo, selects the strongest ideas</dd></dl><p class="out">Output: <b>Solution sketches</b></p></div><div class="av-card av-ph" data-s style="--s:3"><span class="av-k">03 / Wednesday–Thursday</span><h4>Decide &amp; Prototype</h4><dl><dt class="ai">AI</dt><dd>Logs critique, turns the storyboard into screens and flows</dd><dt>Team</dt><dd>The Decider decides, the team storyboards</dd></dl><p class="out">Output: <b>Storyboard, clickable prototype</b></p></div><div class="av-card av-ph" data-s style="--s:4"><span class="av-k">04 / Friday</span><h4>Test &amp; Validate</h4><dl><dt class="ai">AI</dt><dd>Transcribes, tags and clusters feedback</dd><dt>Team</dt><dd>Interviews users, calls the patterns</dd></dl><p class="out">Output: <b>Findings, next steps</b></p></div></div><figcaption>Five days, four phases: Wednesday’s decision and Thursday’s prototype run as one phase.</figcaption></figure>
+<h3>Phase 1: Understand &amp; Map with AI-Driven Analytics</h3>
+<p>Monday starts with coffee and problem framing. The team defines the long-term goal, the sprint questions and thinks through the customer journey. Before the meeting, upload all materials (tickets, analytics data, past interviews, meeting notes) to the AI assistant and ask it to highlight topics, providing three supporting quotes for each. This way, the team receives AI-driven analytics that can be verified, challenged and supplemented.</p>
+<p>During conversations with experts, the AI records what is said and formulates questions from it, such as “How could we…,” while the assistant organizes these notes on an online whiteboard. Afterward, the Decider, the person with the final say, selects the specific point on the customer journey from the map that the team will focus on this week.</p>
+<h3>Phase 2: Sketch &amp; Ideate Using Generative Tools and Prompts</h3>
+<p>Tuesdays should start with lightning demos, brief presentations of successful solutions from other products. Here, the AI helps find examples from other industries and briefly describe what works well in each one.</p>
+<p>Once the sketches are ready, it’s time for well-tailored prompts. Give the LLM the strongest sketch along with the sprint question, context and constraints, and ask for variations on that idea. Each variation should be objectively evaluated for its pros and cons.</p>
+<h3>Phase 3: Decide &amp; Prototype Faster with AI-Assisted Design Sprint Techniques</h3>
+<p>Wednesday is decision day. Here the focus is entirely on people. The team identifies the strongest aspects of the tasks (art-museum review and heat map), then the Decider makes the final decision. We’d add one rule. Every opinion must be accompanied by an explanation, because, as Wharton researchers have warned, the hardest part now is actually making a choice.</p>
+<p>Thursday is prototype day. This is where rapid prototyping with AI agents really shines. “One of the most recent real-world examples is when I was working on a project to set up a workspace. It involved many steps and scenarios. Based on the final mockups in Claude Code, the prototype was put together in a few hours,” says our designer. “Usually, the first result isn’t very suitable for testing, but after a few iterations and feedback, you can get a very good prototype that’s almost 100% in line with the planned functionality.” She then deploys it to Vercel.</p>
+<p>And how long would that have taken in Figma? “It’s hard to say how long it would have taken in Figma, or whether I would have even been able to combine all the necessary scenarios into a single prototype, it’s a huge amount of manual work.”</p>
+<h3>Phase 4: Test &amp; Validate with Automated Feedback Loops</h3>
+<p>Agency testers are often the client’s customers, proxy users from support or sales, or an unmoderated round on the deployed prototype. In our team, prototypes are seen more often by the client or the team itself than by the end users. Whether or not testing can be conducted using a prototype depends on how closely the AI prototype replicates the actual product.</p>
+<p>AI transcribes and tags each moment against your sprint questions, so the team spots patterns before the last session ends. Sorting findings into ship, change or kill turns the sprint into product validation everyone sees.</p>
+<h2 id="s5">Top 3 Strategies for Implementing AI Sprint Initiatives</h2>
+<h3>Building Your Core AI Tool Stack (LLMs, Image Generators, Whiteboard AI)</h3>
+<p>Build a convenient set of tools in layers so that any one can be replaced without affecting the rest. The LLM (ChatGPT, Claude or Gemini) holds the sprint brief and performs the analysis. An image generator like Midjourney or Adobe Firefly creates mood boards, while an online whiteboard that automatically organizes notes keeps everything in one place.</p>
+<p>But the set of tools can also be much smaller. “Right now, I’m working only with Claude Code, plus Granola for recording meetings, which is connected to Claude via MCP and sends all the context there,” says our designer. “I also know that Figma is currently releasing a lot of AI features that will overlap with Claude’s functionality.”</p>
+<p>Sometimes, the stack is chosen by the client rather than the designer. On one of our projects, compliance requirements meant we could only use Claude. On another, the client wasn’t willing to pay for Claude Code, and on a third, we couldn’t use prototypes within the client’s own tools. Consequently, we don’t have a single, unified stack for the entire team. And that’s perfectly fine.</p>
+<h3>Balancing Automation with Human Judgment and Empathy</h3>
+<p>Why does a sprint need safeguards? A <a href="https://doi.org/10.1145/3706598.3713778" target="_blank" rel="noopener">2025 survey by Microsoft Research and Carnegie Mellon</a> of 319 office workers showed that the more a person trusts generative AI, the less critically they scrutinize the results. But the more they trust themselves, the more carefully they check the results.</p>
+<figure class="av av-roles" data-q><p class="av-roles-h">AI supports the process. <span>People make the decisions.</span></p><div class="av-roles-g"><div class="ai" data-s style="--s:0"><h4>What AI does</h4><ul><li>Research synthesis</li><li>Pattern recognition</li><li>Concept generation</li><li>Rapid prototyping</li><li>Feedback clustering</li></ul></div><div class="hu" data-s style="--s:1"><h4>What humans own</h4><ul><li>Problem framing</li><li>Strategic decisions</li><li>Creative direction</li><li>User empathy</li><li>Final validation</li></ul></div></div></figure>
+<p>That’s why safeguards should be built into the process. The Decider has the final say in every vote, discussions on Wednesdays are led by people, and at least two members of the team analyze user behavior. Professional empathy comes into play when you see a user hesitating, something that often isn’t apparent in the AI’s analysis.</p>
+<h3>Overcoming Team Resistance and AI Hallucination Risks</h3>
+<p>Is your team resisting AI? There’s a reason for that, too. In a <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey survey</a> conducted in August 2026 among 1,719 respondents, 47% of middle managers and front-line employees encountered at least one challenge related to AI, while 31% of top managers did. So treat implementation as a change in how people work. Start with a one-day pilot on a completed project, let the skeptics choose the tasks themselves, and show how much time was saved.</p>
+<p>AI’s “hallucinations” require specific rules. Has AI ever suggested a wrong solution or inaccurate data to our designers? “This happens almost all the time, because when you’re working on a complex task, you always have more context regarding the details than Claude does, so it almost always makes something up. But that’s exactly why we need a human in this process, to verify, provide feedback, and iterate on the result,” says one of them. Each team member decides for themselves how to verify the results. Some review the output manually, others run automated tests, and some validate the solution with users.</p>
+<p>And she immediately offers a solution. “To avoid AI slop, you need to break large tasks down into smaller ones and provide enough context. This significantly reduces uncertainty and helps you get a higher-quality, more predictable result.” For startups without their own AI specialists, we recommend finding a partner before your first sprint using our guide on <a href="https://cieden.com/ai-consulting-firms-for-small-businesses" target="_blank" rel="noopener">AI consulting for startups</a>.</p>
+<h2 id="s6">How AI Design Sprint Drives AI-Native Product Development</h2>
+<p>An AI-native product delivers its core value through a model. Integration with agile product development frameworks takes one handoff. You run the AI design sprint before the first Scrum sprint and give engineering a validated prototype with the test findings and a ranked backlog. Also scan current <a href="https://cieden.com/ai-design-trends-2027" target="_blank" rel="noopener">AI design trends</a>.</p>
+<h2 id="s7">How Cieden Helps Product Companies to Scale Operations Using AI</h2>
+<p>For five years, we’ve been helping product teams launch AI-powered and AI-native products. Our <a href="https://cieden.com/design-sprint" target="_blank" rel="noopener">two-week design sprint</a> ends with a tested, interactive prototype.</p>
+<figure class="av" data-q><div class="av-cases"><a class="av-card av-case" href="https://cieden.com/voice-user-interface-design" target="_blank" rel="noopener" data-s style="--s:0"><span class="av-case-img"><img src="assets/img/pages/cases/voice-banking.webp" alt="" loading="lazy"></span><span class="av-case-b"><h4>Conversational banking<span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></h4><span class="big">2.5 weeks<small>to a multimodal loan prototype</small></span><ul><li>11 interactive financial tools</li><li>5-person team</li><li>Consumer finance platform with 100M+ users</li></ul></span></a><a class="av-card av-case" href="https://cieden.com/wealth-management-ux-design" target="_blank" rel="noopener" data-s style="--s:1"><span class="av-case-img"><img src="assets/home-b/work/layers/way2b1-bg.webp" alt="" loading="lazy"><img class="ui" src="assets/home-b/work/layers/way2b1-ui.webp" alt="" loading="lazy"></span><span class="av-case-b"><h4>Way2B1<span class="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></h4><span class="big">1–2 flows a week<small>decision time cut from weeks to days</small></span><ul><li>AI-assisted prototyping</li><li>V0, Lovable, Claude, Figma Make, Cursor</li></ul></span></a></div><p class="av-after">How the banking prototype came together: <a href="https://cieden.com/designing-conversational-banking" target="_blank" rel="noopener">designing conversational banking</a>.</p></figure>
+<p>Need specialists on tap? <a href="https://cieden.com/hire-ai-designers" target="_blank" rel="noopener">Hire ML designers</a> from the team behind these projects.</p>
+<p>Pick the riskiest assumption on your AI roadmap. <a href="ai-native-products.html">Book an AI design sprint with Cieden</a> and have real users test it in two weeks.</p>
+</article></div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec q-sec pg-sec">
+    <div class="wrap g2">
+      <div class="g2-head" data-q><h2 class="h2">Frequently asked <span class="q-dim">questions</span></h2></div>
+      <div class="faq"><details><summary>How does an AI design sprint differ from a traditional Google Ventures sprint?</summary><p>The structure follows GV’s map, sketch, decide, prototype and test sequence. AI takes over synthesis, variation and first drafts.</p>
+</details><details><summary>What tools are essential for running a successful AI-assisted design sprint?</summary><p>Start with an LLM workspace, an image generator, a whiteboard with AI clustering and a prompt-to-prototype tool for Thursday’s build. Pick tools your team already knows.</p>
+</details><details><summary>Can remote and distributed teams effectively execute an AI-powered design sprint?</summary><p>Yes. For collaboration strategies, keep one shared board, name the Decider before day one and require every AI output to carry its source.</p>
+</details><details><summary>How do you maintain team creativity when AI generates initial concepts?</summary><p>In our team, there is no fixed rule about who starts, the human or the AI. Some people prefer to think things through themselves first and only then bring in the AI, while others have the AI generate an initial version, which they then review and refine to achieve a high-quality result. The common thread is that the final decision always rests with the human. “I set the direction for ideation and validate the generations against my own experience and understanding of the problem being solved,” one of our product designers says. “AI optimizes manual work, but it doesn’t remove the need to think and make decisions.”</p>
+</details></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-in">
+      <div class="contact-copy">
+        <h2 class="h2">Let’s talk about your project</h2>
+        <p class="lead">We study your product before the call and come with a first phase to discuss.</p>
+        <div class="people">
+          <span class="avs"><img src="assets/img/team/yuriy-mykhasyak.webp" alt="Yuriy Mykhasyak" width="48" height="48"><img src="assets/img/team/anastasiya-mudryk.webp" alt="Anastasiya Mudryk" width="48" height="48"></span>
+          <div>
+            <b>Yuriy Mykhasyak, CEO, or Anastasiya Mudryk, Head of PM/BA, will meet you</b>
+            <span><a href="mailto:hello@cieden.com">hello@cieden.com</a> · <a href="tel:+18888166350">1 (888) 816-6350</a></span>
+          </div>
+        </div>
+      </div>
+
+      <form class="cform" novalidate>
+        <fieldset class="sit">
+          <legend>Which situation is yours? <span>(optional)</span></legend>
+          <label><input type="radio" name="situation" value="Product grew too complex"><span>Product grew too complex</span></label>
+          <label><input type="radio" name="situation" value="New platform"><span>New platform</span></label>
+          <label><input type="radio" name="situation" value="Internal system"><span>Internal system</span></label>
+          <label><input type="radio" name="situation" value="Adding AI features"><span>Adding AI features</span></label>
+          <label><input type="radio" name="situation" value="Something else"><span>Something else</span></label>
+        </fieldset>
+        <div class="fields">
+          <label class="fld"><span>Name</span><input name="name" autocomplete="name" placeholder="Jane Cooper" required></label>
+          <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label>
+        </div>
+        <label class="fld"><span>What are you building or fixing?</span><textarea name="message" rows="3" placeholder="A few lines about your product and users"></textarea></label>
+        <p class="form-err" role="alert" hidden></p>
+        <button class="btn btn-ghost-light" type="submit">Send project details<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <a class="logo" href="index.html" aria-label="Cieden home"><span class="wordmark" aria-hidden="true"><i>/</i>sai:den<i>/</i></span></a>
+        <p>Product design and engineering for complex B2B software.</p>
+      </div>
+      <div class="ftr-col"><h4>Services</h4><a href="ux-ui-design.html">UX/UI design</a><a href="ux-audit.html">UX audit</a><a href="ai-prototyping.html">AI prototyping and PoC</a><a href="hire-product-designers.html">Dedicated design team</a><a href="web-app-development.html">Web app development</a></div>
+      <div class="ftr-col"><h4>Solutions</h4><a href="ai-native-products.html">AI-native products</a><a href="enterprise-software.html">Enterprise software</a><a href="b2b-saas.html">B2B SaaS products</a><a href="erp.html">ERP</a></div>
+      <div class="ftr-col"><h4>Company</h4><a href="about.html">About us</a><a href="careers.html">Careers</a><a href="case-studies.html">Case studies</a><a href="pricing.html">Pricing</a></div>
+      <div class="ftr-col"><h4>Insights</h4><a href="blog.html">Blog</a><a href="podcast.html">Cieden Podcast</a><a href="design-handbook.html">Design Handbook</a><a href="ai-ux-concepts.html">AI UX concepts</a></div>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 Cieden. All rights reserved.</span>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <div class="social">
+        <a href="https://www.behance.net/Cieden" aria-label="Behance"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 11.3c.9-.4 1.5-1.2 1.5-2.4C9.3 6.6 7.6 5.8 5.6 5.8H0v12.3h5.8c2.2 0 4.2-1 4.2-3.5 0-1.5-.7-2.700-2.2-3.300zM2.6 7.9h2.5c1 0 1.8.3 1.8 1.4 0 1-.7 1.4-1.7 1.4H2.6V7.9zm2.7 8.1H2.6v-3.3h2.8c1.1 0 1.9.5 1.9 1.7 0 1.2-.9 1.6-2 1.6zM15.3 6.6h6.4v1.6h-6.4zM24 13.9c0-2.7-1.6-4.9-4.4-4.9-2.8 0-4.6 2.1-4.6 4.8 0 2.8 1.7 4.7 4.6 4.7 2.2 0 3.6-1 4.3-3.1h-2.3c-.2.8-1.2 1.2-1.9 1.2-1.4 0-2.2-.8-2.2-2.2H24v-.5zm-6.5-1c.1-1.2.9-1.9 2-1.9 1.2 0 1.8.7 1.9 1.9h-3.9z"/></svg></a>
+        <a href="https://dribbble.com/cieden" aria-label="Dribbble"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.6 2.6c3.6 4.6 6 10.4 6.9 18.6M2.1 10.9c6.2.4 12.3-.9 17.6-4.6M5.1 19.3c3.5-5 9-7.4 16.8-6"/></svg></a>
+        <a href="https://www.facebook.com/ciedenlviv/" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.410 0 12.070C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
+        <a href="https://www.instagram.com/cieden.agency/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCumTngvAyap3JUSvNuxPBPg" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+        <a href="https://www.linkedin.com/company/cieden/" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div></div>
+
+<script src="assets/vendor/gsap/gsap.min.js" defer></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/gsap/ScrollSmoother.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+</body>
+</html>
