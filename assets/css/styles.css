@@ -8,24 +8,19 @@
 @font-face { font-family: "Gilroy fallback"; src: local(Arial), local(Helvetica), local("Liberation Sans"); size-adjust: 97%; ascent-override: 92%; descent-override: 24%; }
 
 :root {
-  /* type scale */
-  --fs-h1: clamp(40px, min(4.6vw, 8.2svh), 72px);
-  --fs-h2: clamp(32px, 3.6vw, 52px);
+  /* type scale: one size per role, same on every page. Figma: Foundations > Typography.
+     Excluded on purpose: mockups (.hb-ui, .scene-ui, .wbt-*, case-anim.css), article-viz.css, blog covers. */
+  --fs-display: clamp(40px, min(5.4vw, 8.2svh), 80px);  /* H1 everywhere (hero too) */
+  --fs-h2: clamp(30px, 3.6vw, 48px);
   --fs-h3: clamp(20px, 1.7vw, 24px);
   --fs-h4: 18px;
   --fs-lead: 18px;
+  --fs-prose: 18px;                                     /* article text */
   --fs-body: 16px;
   --fs-small: 14px;
+  --fs-caption: 12px;
   --fs-eyebrow: 13px;
-  /* inner pages and articles (stage 1: same values as before, named by role) */
-  --fs-display-page: clamp(44px, 6.2vw, 92px);
-  --fs-display-page-sm: clamp(38px, 11vw, 56px);
-  --fs-display-article: clamp(38px, 4.8vw, 68px);
-  --fs-h2-article: clamp(26px, 2.6vw, 36px);
-  --fs-h3-article: 21px;
-  --fs-h3-card: clamp(19px, 1.6vw, 23px);
-  --fs-body-article: 17px;
-  --fs-body-card: 15px;
+  --fs-stat: clamp(44px, 5.4vw, 80px);                  /* numbers that are page content */
   /* radius scale */
   --r-lg: 24px;   /* cards, containers, dropdown */
   --r-md: 16px;   /* cards inside cards */
@@ -826,7 +821,7 @@ a.dd-lb:hover, a.dd-lb:focus-visible { color: #f4f4f4; }
    H1 hero · H2 section headings, big statements, stat figures · H3 card titles
    H4 small titles (stats, FAQ questions) · lead · body · small · eyebrow
    ========================================================================== */
-.hero h1 { font-size: var(--fs-h1); }
+.hero h1 { font-size: var(--fs-display); }
 .h2, .contact .h2, .pc3-h, .hwx-line .h2, .ais-text, .stat-row .stats4 .stat-n { font-size: var(--fs-h2); }
 .pc3 h3, .phase h3, .cd-title, .wk h3 { font-size: var(--fs-h3); line-height: 1.2; }
 .stat-row .stats4 .stat h3, .faq summary { font-size: var(--fs-h4); }
