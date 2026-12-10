@@ -388,7 +388,7 @@ def render_post(b):
     <div class="wrap">
       <nav class="pg-crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span>{E(b["tag"])}</span></nav>
       <div class="pg-hero-grid">
-        <div data-q><span class="pg-kicker">{E(b["tag"])}</span><h1 class="pg-h1" style="font-size:clamp(38px,4.8vw,68px)">{E(b["h1"])}</h1></div>
+        <div data-q><h1 class="pg-h1" style="font-size:clamp(38px,4.8vw,68px)">{E(b["h1"])}</h1></div>
         <div data-q style="--k:1"><p class="lead">{E(b["lead"])}</p>
           <div class="pg-byline"><span class="pg-who"><img src="{b["author_img"]}" alt="" width="40" height="40"><span><b>{E(b["author"])}</b><span class="pg-role">{E(b["author_role"])}</span></span></span><span class="pg-when"><span>{E(b["read"])}</span><span>{E(b["date"])}</span></span></div>
         </div>
