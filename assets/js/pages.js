@@ -49,6 +49,22 @@
     };
     addEventListener('scroll', spy, { passive: true });
     spy();
+
+    /* keep the list in view while reading: pinned under the navbar until the article ends.
+       ScrollSmoother transforms the content, so CSS sticky can't work here; ScrollTrigger pins instead. */
+    const TOP = 120;
+    const art = toc.closest('.pg-art');
+    if (window.gsap && window.ScrollTrigger && art) {
+      gsap.matchMedia().add('(min-width: 901px)', () => {
+        if (toc.offsetHeight > innerHeight - TOP - 40) return;
+        const st = ScrollTrigger.create({
+          trigger: toc, pin: true, pinSpacing: false, start: `top ${TOP}px`,
+          endTrigger: art, end: () => `bottom ${TOP + toc.offsetHeight}px`, invalidateOnRefresh: true,
+        });
+        return () => st.kill();
+      });
+      addEventListener('load', refresh);
+    }
   }
 
   /* ---------- pricing calculator ---------- */
