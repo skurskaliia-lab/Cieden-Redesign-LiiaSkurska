@@ -152,19 +152,23 @@
   const measure = () => { period = track.children[cards.length].offsetLeft - track.children[0].offsetLeft; };
   measure(); addEventListener('resize', measure); addEventListener('load', measure);
   let drag = null, moved = 0;
+  const base = () => (reduce ? 0 : SPEED);
   const tick = now => {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!drag) { v += (want - v) * Math.min(1, dt * 4); x -= v * dt; }
+    if (!drag) { want = (focused || overCard()) ? 0 : base(); v += (want - v) * Math.min(1, dt * 4); x -= v * dt; }
     if (period) { x %= period; if (x > 0) x -= period; }
     track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
     if (seen) requestAnimationFrame(tick);
   };
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); } }).observe(view);
-  const base = () => (reduce ? 0 : SPEED);
-  view.addEventListener('mouseenter', () => { want = 0; });
-  view.addEventListener('mouseleave', () => { want = base(); });
-  view.addEventListener('focusin', () => { want = 0; });
-  view.addEventListener('focusout', () => { want = base(); });
+  // pause only while the pointer is over a card itself (not the gaps or the padding around the strip);
+  // checked every frame because the cards slide under a still cursor
+  let ptr = null, focused = false;
+  view.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') ptr = [e.clientX, e.clientY]; });
+  view.addEventListener('pointerleave', () => { ptr = null; });
+  const overCard = () => { if (!ptr) return false; const el = document.elementFromPoint(ptr[0], ptr[1]); return !!(el && el.closest('.hs-card') && view.contains(el)); };
+  view.addEventListener('focusin', () => { focused = true; });
+  view.addEventListener('focusout', () => { focused = false; });
   view.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     drag = { sx: e.clientX, x0: x, id: e.pointerId }; moved = 0;
