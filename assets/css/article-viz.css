@@ -196,9 +196,7 @@
 .av-flow .ch .av-k { color: var(--wh-a60); display: block; margin-bottom: 8px; }
 .av-flow .ch b { font: 600 18px/1.3 var(--q-sans); }
 .av-flow .split { position: relative; width: 100%; height: 40px; }
-.av-flow .split svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.av-flow .split path { fill: none; stroke: var(--ink-40); stroke-width: 1.5; stroke-dasharray: 4 5; }
-.av-flow .cons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.av-flow .cons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); width: 100%; }
 .av-con { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .av-con .av-k { font-size: 11px; }
 .av-con .mini { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--ink-5); overflow: hidden; }
@@ -290,7 +288,7 @@
   .av-ph { position: relative; }
   .av-ph::before { content: ""; position: absolute; left: -22px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-ink); box-shadow: 0 0 0 4px var(--q-bg, var(--ink-5)); }
   .av-ph:last-child::before { background: var(--acc); }
-  .av-flow .cons { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .av-flow .cons { grid-template-columns: 1fr 1fr 1fr; }
   .av-con { padding: 8px; }
   .av-steps-g { grid-template-columns: 1fr; padding-left: 0; }
   .av-step { display: grid; grid-template-columns: 30px 1fr; gap: 6px 14px; }
@@ -338,7 +336,6 @@
 .av-ph dt { font: 600 13px/1.6 var(--q-sans); letter-spacing: 0; text-transform: none; }
 
 /* flow: solid hairlines instead of dashed connectors, readable labels */
-.av-flow .split path { stroke: var(--ink-20); stroke-dasharray: none; }
 .av-flow .down { background: var(--ink-20); }
 .av-k, .av-con .av-k { font: 500 14px/1.2 var(--q-sans); letter-spacing: 0; text-transform: none; }
 .av-flow .ch .av-k { margin-bottom: 6px; }
@@ -358,3 +355,16 @@
 }
 .av-case-b h4 { transition: color .22s; }
 .av-case:is(:hover, :focus-visible) .av-case-b h4 { color: var(--c-purple); }
+
+/* flow connectors: drawn with borders, so the stroke and the corners keep their shape at any width.
+   The branches land on the centres of the three concept columns (gap --g). */
+.av-flow { --g: 12px; --cl: 1.5px; --cr: 12px; --cc: var(--ink-20); }
+.av-flow .split::before, .av-flow .split::after { content: ""; position: absolute; }
+.av-flow .split::before { left: calc(50% - var(--cl) / 2); width: var(--cl); top: 0; bottom: 0; background: var(--cc); }
+.av-flow .split::after {
+  left: calc((100% - 2 * var(--g)) / 6 - var(--cl) / 2); right: calc((100% - 2 * var(--g)) / 6 - var(--cl) / 2);
+  top: 50%; bottom: 0; border: var(--cl) solid var(--cc); border-bottom: 0; border-radius: var(--cr) var(--cr) 0 0;
+}
+.av-flow .split.merge::after { top: 0; bottom: 50%; border: var(--cl) solid var(--cc); border-top: 0; border-radius: 0 0 var(--cr) var(--cr); }
+.av-flow .down { width: var(--cl); background: var(--cc); }
+@media (max-width: 640px) { .av-flow { --g: 6px; --cr: 8px; } }
