@@ -10,8 +10,8 @@
   const DOTS = '.,:;\'`-_.:,;';
   // two backgrounds from the design system, alternating card by card; purple stays an accent ink
   const THEMES = [
-    { bg: '#18181B', ink: [[244, 244, 246], [185, 166, 225]] },   // black: light code, purple accent
-    { bg: '#E3E2E6', ink: [[24, 24, 27], [112, 88, 164]] },      // grey: black code, purple accent
+    { bg: '#1C1C1F', ink: [[255, 255, 255], [116, 53, 255]] },   // black: light code, purple accent
+    { bg: '#E8E8E9', ink: [[28, 28, 31], [116, 53, 255]] },      // grey: black code, purple accent
   ];
   els.forEach((cv, i) => {
     const k = cv.dataset.theme != null ? +cv.dataset.theme : i % 2;

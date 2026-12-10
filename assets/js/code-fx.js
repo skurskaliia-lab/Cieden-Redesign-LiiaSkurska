@@ -55,11 +55,11 @@
   const cellNoise = (i, t) => { const o = h1(i) * 7, k = Math.floor(t * 1.1 + o), f = t * 1.1 + o - k, a = h1(i * 1.7 + k * 31.1), b = h1(i * 1.7 + (k + 1) * 31.1); return a + (b - a) * f * f * (3 - 2 * f); };
   const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
 
-  // ---- the same light on light cards, in #f0f0f0 ----
+  // ---- the same light on light cards, in #f4f4f4 ----
   const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card, .q-cmp-it')].map(card => {
     // the code stands out from the card: white on grey cards, a light grey on white cards
     const bg = getComputedStyle(card).backgroundColor.match(/\d+/g).map(Number);
-    const tint = (bg[0] + bg[1] + bg[2]) / 3 > 246 ? '#e2e2e2' : '#ffffff';
+    const tint = (bg[0] + bg[1] + bg[2]) / 3 > 246 ? '#e8e8e9' : '#ffffff';
     const L = layer(card); L.raf = 0; L.last = 0;
     const T = makeGoo();
     const frame = (now) => {
@@ -111,7 +111,7 @@
     raf = 0; const t = now / 1000;
     patches.forEach(L => {
       if (!vis.has(L.card)) return;
-      begin(L); L.ctx.fillStyle = '#f0f0f0';
+      begin(L); L.ctx.fillStyle = '#f4f4f4';
       for (const p of L.cells) {
         const a = p.v * (.5 + .5 * Math.sin(t * p.sp + p.ph)); if (a < .12) continue;
         L.ctx.globalAlpha = a * .32;

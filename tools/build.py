@@ -111,7 +111,7 @@ def page(slug, title, desc, body, active=None):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{E(title)} — Cieden</title>
   <meta name="description" content="{E(desc)}">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#f4f4f4">
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home-b.css">

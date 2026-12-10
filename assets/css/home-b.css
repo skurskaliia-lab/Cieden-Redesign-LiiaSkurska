@@ -118,13 +118,13 @@
 .ip-shot.td-frame { background: #e6e6e6; }
 .ip-col:nth-child(2) .ip-shot { background: #e6e6e6; }
 .ip-t { margin-top: 26px; }
-.ip-case { margin-top: 22px; padding: 20px 22px; border-radius: var(--r-md); background: #ebebeb; box-shadow: none; gap: 8px; }
+.ip-case { margin-top: 22px; padding: 20px 22px; border-radius: var(--r-md); background: var(--ink-10); box-shadow: none; gap: 8px; }
 .ip-case-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .ip-case p { font-weight: 600; }
 .ip-case-go { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-weight: 600; font-size: 15px; color: var(--ink); }
 .ip-case-go i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--grey-200); transition: background .25s, color .25s, box-shadow .25s, transform .25s; }
 .ip-case-go i svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ip-case-go:hover i { background: var(--ink); color: #f4f4f4; box-shadow: none; transform: rotate(45deg); }
+.ip-case-go:hover i { background: var(--ink); color: var(--ink-5); box-shadow: none; transform: rotate(45deg); }
 
 /* Omnilert palette (from the product): warm off-white surfaces, lime brand, green/amber meters */
 .om { --om-bg: #e9e9e4; --om-sur: #fafaf7; --om-sub: #f2f2ee; --om-line: #e4e4de; --om-ink: #1d1d1b; --om-mute: #7d7d77; --om-lime: #7cb342; --om-lime-bg: #e3efd3; --om-ok: #22a447; --om-ok-bg: #eaf7ee; --om-ok-line: #bfe6cb; --om-amber: #f5a524; --om-green: #45d36b;
@@ -317,12 +317,12 @@
 .wb-tab.on .wb-d > span { opacity: 1; padding-top: 14px; }
 
 .wb-cards { position: sticky; top: calc(var(--hdr-h) + 32px); display: grid; }
-.wb-card { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-lg); background: #ececec; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .45s ease, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s; }
+.wb-card { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-lg); background: var(--ink-10); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .45s ease, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s; }
 .wb-card.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .05s, transform .5s cubic-bezier(.2, .7, .2, 1) .05s, visibility 0s; }
 .wb-card-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .wb-card-h b { font-weight: 600; font-size: var(--fs-lead); }
 .wb-card-h .lnk { color: var(--ink); }
-.wb-art { position: relative; aspect-ratio: 16 / 11; border-radius: var(--r-md); background: #fafafa; box-shadow: inset 0 0 0 1px var(--grey-100); overflow: hidden; font: 400 11px/1.35 var(--f-text); color: var(--ink); }
+.wb-art { position: relative; aspect-ratio: 16 / 11; border-radius: var(--r-md); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--grey-100); overflow: hidden; font: 400 11px/1.35 var(--f-text); color: var(--ink); }
 .wb-card figcaption { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; }
 .wb-card figcaption span { color: var(--mute); font-size: var(--fs-small); }
 .wb-card figcaption b { font-weight: 600; line-height: 1.5; }

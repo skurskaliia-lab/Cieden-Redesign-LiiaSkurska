@@ -8,23 +8,23 @@
 (function () {
   const THEMES = {
     dark: {
-      '--swap-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
-      '--swap-tile-edge': 'rgba(255, 255, 255, 0.07)',
-      '--swap-tile-highlight': 'rgba(255, 255, 255, 0.12)',
-      '--swap-shadow': '0 30px 60px -24px rgba(0, 0, 0, 0.8), 0 10px 24px -12px rgba(0, 0, 0, 0.55)',
-      '--swap-media-edge': 'rgba(255, 255, 255, 0.06)',
-      '--swap-ink': '#f4f4f5',
-      '--swap-badge': 'rgba(255, 255, 255, 0.08)',
-      '--swap-shade': '#100e15'
+      '--swap-tile': 'linear-gradient(180deg, #2c2c2f 0%, #1c1c1f 100%)',
+      '--swap-tile-edge': 'rgba(255, 255, 255, 0.05)',
+      '--swap-tile-highlight': 'rgba(255, 255, 255, 0.1)',
+      '--swap-shadow': '0 30px 60px -24px rgba(28, 28, 31, 0.7), 0 10px 24px -12px rgba(28, 28, 31, 0.6)',
+      '--swap-media-edge': 'rgba(255, 255, 255, 0.05)',
+      '--swap-ink': '#ffffff',
+      '--swap-badge': 'rgba(255, 255, 255, 0.1)',
+      '--swap-shade': '#1c1c1f'
     },
     light: {
-      '--swap-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
-      '--swap-tile-edge': 'rgba(24, 24, 27, 0.08)',
+      '--swap-tile': 'linear-gradient(180deg, #ffffff 0%, #ffffff 100%)',
+      '--swap-tile-edge': 'rgba(28, 28, 31, 0.1)',
       '--swap-tile-highlight': 'rgba(255, 255, 255, 1)',
-      '--swap-shadow': '0 30px 60px -28px rgba(24, 24, 27, 0.35), 0 10px 24px -14px rgba(24, 24, 27, 0.2)',
-      '--swap-media-edge': 'rgba(24, 24, 27, 0.06)',
-      '--swap-ink': '#27272a',
-      '--swap-badge': 'rgba(24, 24, 27, 0.05)',
+      '--swap-shadow': '0 30px 60px -28px rgba(28, 28, 31, 0.4), 0 10px 24px -14px rgba(28, 28, 31, 0.2)',
+      '--swap-media-edge': 'rgba(28, 28, 31, 0.05)',
+      '--swap-ink': '#1c1c1f',
+      '--swap-badge': 'rgba(28, 28, 31, 0.05)',
       '--swap-shade': '#ffffff'
     }
   };
