@@ -17,6 +17,15 @@
   --fs-body: 16px;
   --fs-small: 14px;
   --fs-eyebrow: 13px;
+  /* inner pages and articles (stage 1: same values as before, named by role) */
+  --fs-display-page: clamp(44px, 6.2vw, 92px);
+  --fs-display-page-sm: clamp(38px, 11vw, 56px);
+  --fs-display-article: clamp(38px, 4.8vw, 68px);
+  --fs-h2-article: clamp(26px, 2.6vw, 36px);
+  --fs-h3-article: 21px;
+  --fs-h3-card: clamp(19px, 1.6vw, 23px);
+  --fs-body-article: 17px;
+  --fs-body-card: 15px;
   /* radius scale */
   --r-lg: 24px;   /* cards, containers, dropdown */
   --r-md: 16px;   /* cards inside cards */
