@@ -288,3 +288,4 @@
 
 /* inner pages follow the home cards: solid white on the grey page */
 .pg-card, .pg-pain, .pg-stat, .pg-quote, .cs-res > div, .calc-q, .cs-next { background: #fff; }
+.sub-acts { display: flex; flex-wrap: wrap; gap: 12px; align-self: end; }
