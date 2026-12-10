@@ -356,3 +356,5 @@
   .av-anno .lb { font-size: 12px; }
   .av-step + .av-step::before { content: none; }
 }
+.av-case-b h4 { transition: color .22s; }
+.av-case:is(:hover, :focus-visible) .av-case-b h4 { color: #7a67a3; }
