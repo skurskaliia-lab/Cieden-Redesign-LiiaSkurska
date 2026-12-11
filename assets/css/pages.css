@@ -26,7 +26,7 @@
 .pg-crumbs span[aria-hidden] { opacity: .5; }
 .pg-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
 .pg-h1 { font: 600 var(--fs-display)/1 var(--q-sans); letter-spacing: -.04em; text-wrap: balance; }
-.pg-h1 .q-dim { color: var(--grey-400); }
+.pg-h1 .q-dim { color: inherit; } /* page titles are one solid colour */
 .pg-h1.pg-h1-article { font-size: var(--fs-display); }
 .pg-hero .lead { max-width: 44ch; font-size: var(--fs-lead); }
 .pg-ctas { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 28px; }
