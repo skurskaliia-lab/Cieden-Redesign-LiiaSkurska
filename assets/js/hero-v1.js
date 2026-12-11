@@ -1,11 +1,13 @@
 // Preview hero v1: two apple branches with leaves, drawn in grey and white code at the screen edges.
 // A soft flashlight follows the cursor and reveals faint code.
 // On scroll the next section slides over the pinned hero and the branches curl in.
+// Phones get one still frame: no scroll curl, no wind; the hero is pinned with CSS sticky.
 (() => {
   const hero = document.querySelector('.hv1'); if (!hero) return;
   const cv = hero.querySelector('.hv-art'), ctx = cv.getContext('2d');
   const copy = hero.querySelector('.hv-copy'), mouse = hero.querySelector('.hv-mouse');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 900px), (hover: none)').matches, still = reduced || mobile;
   const CODE = ('const tree=await design.grow({roots:research,branches:[ux,ui,engineering]});' +
     'export function ship(product){return build(product).then(test).then(release)}' +
     'if(user.needs!==flow.steps){flow=simplify(flow,{ai:true})}' +
@@ -110,7 +112,7 @@
     // positions: each node turns relative to its parent; wind sways the thin parts more, scroll curls everything
     N.forEach((nd, i) => {
       const base = nd.parent < 0 ? { x: -20 * s, y: oy, a: 0 } : P[nd.parent];
-      const sway = reduced ? 0 : Math.sin(t * .7 + i * .37 + B.seed) * (.006 + nd.depth * .012);
+      const sway = still ? 0 : Math.sin(t * .7 + i * .37 + B.seed) * (.006 + nd.depth * .012);
       const a = base.a + nd.off + sway + dir * p * (.05 + nd.depth * .06);
       P[i] = { x: base.x + Math.cos(a) * nd.len * s, y: base.y + Math.sin(a) * nd.len * s, a, bx: base.x, by: base.y };
     });
@@ -247,7 +249,7 @@
         ctx.fillText(ch, c * cw + cw / 2, r * cell + cell / 2);
       }
     });
-    if (!reduced) raf = requestAnimationFrame(frame);
+    if (!still) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
@@ -262,7 +264,7 @@
     mouse.style.opacity = String(Math.max(0, 1 - v * 5));
   };
   const init = () => {
-    if (!window.ScrollTrigger) return;
+    if (!window.ScrollTrigger || mobile) return;
     ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true, onUpdate: s => setP(s.progress) });
   };
   if (document.readyState === 'complete') init(); else addEventListener('load', init);

@@ -30,6 +30,8 @@
     /* the next section slides over the pinned hero */
     #main > section:not(.hero) { position: relative; z-index: 2; }
     #services { border-radius: 28px 28px 0 0; box-shadow: 0 -30px 60px -20px rgba(0,0,0,.45); }
+    /* phones: native scroll, so plain CSS sticky pins the hero */
+    @media (max-width: 900px), (hover: none) { .hero.hv { position: sticky; top: 0; } }
   </style>
 </head>
 <body class="qv">
@@ -80,7 +82,6 @@
   </div>
 
   <div class="mnav" id="mnav" hidden>
-    <a href="#services">Services</a><a href="case-studies.html">Case studies</a><a href="pricing.html">Pricing</a><a href="about.html">About us</a><a href="careers.html">Careers</a><a href="blog.html">Blog</a><a href="podcast.html">Podcast</a>
     <a class="btn btn-light" href="#contact">Book a call<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
   </div>
 </header>
