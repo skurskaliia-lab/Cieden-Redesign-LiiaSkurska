@@ -88,6 +88,7 @@
   --white: var(--ink-5);
   --accent: var(--c-ink);          /* no violet: the accent is the brand black */
   --accent-soft: var(--grey-50);
+  --acc: var(--c-purple);          /* selected tab / filter chip (Figma color/accent/default) */
   --accent-hover: var(--grey-700);
   --orange: var(--c-purple);
 
