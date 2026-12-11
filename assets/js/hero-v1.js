@@ -15,10 +15,12 @@
     '<Workflow steps={steps} onDone={()=>setState("ready")}/>;type Plan={scope:string;weeks:number};').replace(/\s+/g, '');
 
   const DOTS = '.,:;\'`-_.:,;';
+  // phones with few cores or little memory draw the canvas at a lower resolution
+  const lite = matchMedia('(max-width: 900px)').matches && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
   let W = 0, H = 0, cell = 12, cw = 6, cols = 0, rows = 0, dpr = 1;
   const mask = document.createElement('canvas'), mctx = mask.getContext('2d', { willReadFrequently: true });
   const size = () => {
-    const r = hero.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    const r = hero.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
     cell = W < 700 ? 6.5 : 7; cw = W < 700 ? 4.2 : 4.6;
     cv.width = W * dpr; cv.height = H * dpr; cols = Math.ceil(W / cw); rows = Math.ceil(H / cell);
     mask.width = cols; mask.height = rows;
