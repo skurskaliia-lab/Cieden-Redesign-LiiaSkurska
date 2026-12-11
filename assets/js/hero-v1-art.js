@@ -164,8 +164,8 @@
     const LEVELS = 7, buckets = Array.from({ length: LEVELS }, () => []), TL = 4, tbuckets = Array.from({ length: TL }, () => []);
     let p = 0, raf = 0, visible = true, t0 = performance.now(), last = t0;
     const frame = (now) => {
-      // nothing to draw before the first size or off screen
-      raf = 0; if (!visible || !W) return;
+      // nothing to draw before the first size, off screen, or once the next section covers the hero completely
+      raf = 0; if (!visible || !W || p >= 1) return;
       const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
       // 1) rasterise the shapes at one pixel per character cell
       mctx.globalCompositeOperation = 'source-over';
