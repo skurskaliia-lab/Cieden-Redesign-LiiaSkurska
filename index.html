@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#1c1c1f">
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{var c=document.createElement("canvas");if(window.WebGL2RenderingContext&&c.getContext("webgl2"))document.documentElement.classList.add("has-3d")}catch(e){}</script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home-b.css">
   <link rel="stylesheet" href="assets/css/card-swap.css">
@@ -102,6 +101,8 @@
       </div>
       <a class="hv-mouse" href="#services" aria-label="Scroll down"><span></span></a>
     </div>
+    <!-- downloaded early and run before the other scripts, so the branches show up soon after the headline -->
+    <script src="assets/js/hero-v1.js" defer fetchpriority="high"></script>
   </section>
 
   <!-- ========== CHALLENGE (home-b / qoves) ========== -->
@@ -331,7 +332,7 @@
             </div></a>
             <div class="hs-body">
               <p class="hs-k">Glucotrack · Digital health · MedTech</p>
-              <h3 class="hs-t">A glucose monitoring app for different user needs</h3>
+              <h3 class="hs-t"><a href="https://cieden.com/article-glucotrack" target="_blank" rel="noopener" tabindex="-1">A glucose monitoring app for different user needs</a></h3>
               <p class="hs-d">An American MedTech company developing long-term glucose monitoring technology. One app for patients with very different needs.</p>
               <a class="hs-go" href="https://cieden.com/article-glucotrack" target="_blank" rel="noopener">Explore case study<span class="sr-only">: Glucotrack</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -363,7 +364,7 @@
             </div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Enterprise EMR · Digital health · AI</p>
-              <h3 class="hs-t">Modernizing a Canadian enterprise EMR platform</h3>
+              <h3 class="hs-t"><a href="case-enterprise-emr.html" tabindex="-1">Modernizing a Canadian enterprise EMR platform</a></h3>
               <p class="hs-d">A long-established practice management platform turned into a modern, AI-first EMR built around complex clinical and administrative workflows.</p>
               <a class="hs-go" href="case-enterprise-emr.html">Explore case study<span class="sr-only">: Enterprise EMR</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -383,7 +384,7 @@
             </div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Custom CRM · Enterprise · AI</p>
-              <h3 class="hs-t">A custom CRM and AI-native operations platform</h3>
+              <h3 class="hs-t"><a href="case-custom-crm.html" tabindex="-1">A custom CRM and AI-native operations platform</a></h3>
               <p class="hs-d">Scattered internal workflows turned into one AI-native CRM for sales, delivery, staffing and finance.</p>
               <a class="hs-go" href="case-custom-crm.html">Explore case study<span class="sr-only">: Custom CRM</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -405,7 +406,7 @@
               </div></div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Residential design firm · Professional services · AI</p>
-              <h3 class="hs-t">Project management software for interior design teams</h3>
+              <h3 class="hs-t"><a href="case-interior-design.html" tabindex="-1">Project management software for interior design teams</a></h3>
               <p class="hs-d">Selections, approvals, project tracking and contractor handoff brought into one streamlined workflow.</p>
               <a class="hs-go" href="case-interior-design.html">Explore case study<span class="sr-only">: Residential design firm</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -427,7 +428,7 @@
                 </div></div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">RevvedUp · Martech &amp; sales · AI</p>
-              <h3 class="hs-t">From code-first MVP to an AI-driven sales platform</h3>
+              <h3 class="hs-t"><a href="case-revvedup.html" tabindex="-1">From code-first MVP to an AI-driven sales platform</a></h3>
               <p class="hs-d">An account-based marketing MVP turned into a platform revenue teams use to run personalized, multi-channel campaigns.</p>
               <a class="hs-go" href="case-revvedup.html">Explore case study<span class="sr-only">: RevvedUp</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -444,7 +445,7 @@
             </div></a>
             <div class="hs-body">
               <p class="hs-k">Voice banking · Fintech · AI</p>
-              <h3 class="hs-t">Voice and generative UI for AI-native banking</h3>
+              <h3 class="hs-t"><a href="case-voice-banking.html" tabindex="-1">Voice and generative UI for AI-native banking</a></h3>
               <p class="hs-d">Users switch between speaking and typing in one flow, which cuts the cognitive load of borrowing money.</p>
               <a class="hs-go" href="case-voice-banking.html">Explore case study<span class="sr-only">: Voice banking</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -470,7 +471,7 @@
                 </div></div></div></div></a>
             <div class="hs-body">
               <p class="hs-k">Foqal · Professional services · SaaS</p>
-              <h3 class="hs-t">Slack-first ticketing for IT, HR and customer service teams</h3>
+              <h3 class="hs-t"><a href="case-foqal.html" tabindex="-1">Slack-first ticketing for IT, HR and customer service teams</a></h3>
               <p class="hs-d">A 7.5-month redesign of the core product. Kanban board, automations and reports rebuilt. Dark mode across the product.</p>
               <a class="hs-go" href="case-foqal.html">Explore case study<span class="sr-only">: Foqal</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></i></a>
             </div>
@@ -679,6 +680,5 @@
 <script src="assets/js/home-b-q.js" defer></script>
 <script src="assets/js/orbit.js" defer></script>
 <script src="assets/js/code-fx.js" defer></script>
-<script src="assets/js/hero-v1.js" defer></script>
 </body>
 </html>
