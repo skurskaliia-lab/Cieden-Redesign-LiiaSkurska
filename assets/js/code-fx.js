@@ -6,6 +6,8 @@
   const CODE = ('const flow=design.map(roles,tasks);export function ship(p){return build(p).then(test)}' +
     'if(user.lost){nav=simplify(nav)}for(const c of system.components){c.reuse()}type Plan={scope:string}')
     .replace(/\s+/g, '');
+  // phones with few cores or little memory draw the canvases at a lower resolution and flicker at a lower frame rate
+  const lite = matchMedia('(max-width: 900px)').matches && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
   const FONT = '500 10px ui-monospace, "SF Mono", Menlo, Consolas, monospace', CW = 7, CH = 12;
 
   const layer = (card) => {
@@ -15,7 +17,7 @@
     const ctx = cv.getContext('2d');
     const L = { card, cv, ctx, W: 0, H: 0, cols: 0, rows: 0, dpr: 1 };
     L.size = () => {
-      const r = card.getBoundingClientRect(); L.dpr = Math.min(devicePixelRatio || 1, 2);
+      const r = card.getBoundingClientRect(); L.dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
       L.W = r.width; L.H = r.height; cv.width = L.W * L.dpr; cv.height = L.H * L.dpr;
       L.cols = Math.ceil(L.W / CW); L.rows = Math.ceil(L.H / CH);
     };
@@ -106,9 +108,11 @@
     }
     return L;
   });
-  let raf = 0; const vis = new Set();
+  let raf = 0, lastFlick = 0; const vis = new Set();
   const flick = (now) => {
-    raf = 0; const t = now / 1000;
+    raf = 0;
+    if (lite && now - lastFlick < 66) { if (vis.size) raf = requestAnimationFrame(flick); return; }
+    lastFlick = now; const t = now / 1000;
     patches.forEach(L => {
       if (!vis.has(L.card)) return;
       begin(L); L.ctx.fillStyle = '#f4f4f4';

@@ -76,7 +76,7 @@
     t += 400 + twSteps.length * 450 + 300; at(t, () => beat('int'));
     t += 600; at(t, () => demoTd());
   };
-  function finish() { beat('done'); at(5200, play); }
+  function finish() { beat('done'); at(5200, () => whenOn().then(play)); }
 
   /* ---------- one animated function per interface: a cursor shows it, stops as soon as the visitor takes over ---------- */
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -111,7 +111,7 @@
       if (!row || filter) break;
       await omCur.to(row, .22, .5); if (omUser) break;
       row.classList.add('hot'); await omCur.tap(); row.click(); row.classList.remove('hot');
-      await sleep(2600);
+      await sleep(2600); await whenOn();
     }
     omCur.hide(); omRunning = false;
   };
@@ -124,6 +124,13 @@
     await tdCur.tap(); twGo.classList.add('press'); setTimeout(() => twGo.classList.remove('press'), 180);
     finish(); await sleep(500); tdCur.hide();
   }
+
+  // the demos only start a new round while the section is on screen and the tab is open
+  let on = false, wake = [];
+  const whenOn = () => on && !document.hidden ? Promise.resolve() : new Promise(r => wake.push(r));
+  const wakeUp = () => { if (on && !document.hidden) wake.splice(0).forEach(r => r()); };
+  new IntersectionObserver(([en]) => { on = en.isIntersecting; wakeUp(); }).observe(sec);
+  addEventListener('visibilitychange', wakeUp);
 
   if (reduced) { play(); }
   else new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; play(); drawOm(true); setTimeout(demoOm, 1200); } }, { threshold: .35 }).observe(sec);
