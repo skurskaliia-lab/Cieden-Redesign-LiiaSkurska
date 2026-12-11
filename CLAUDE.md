@@ -15,6 +15,10 @@ Figma file: "Cieden Redesign — Design System". The link is not stored in this 
 - Read the relevant node through the Figma MCP **before** writing or changing UI. Never guess values from memory or screenshots.
 - If Figma is unavailable, or disagrees with itself or with the code, stop and ask.
 
+## Design rules
+- Every arrow button (a button whose only content is an arrow icon) is round: `border-radius: 50%`. Never square or a rounded rectangle.
+- Card content is fully visible without hover. Hover may add motion or emphasis (shadow, arrow rotation) but must never be the only way to reveal text.
+
 ## Tokens
 - All colors, spacing, radii and font sizes live in **one** file (`tokens.css` or the stack's equivalent).
 - Use the CSS variable names set in Figma (variable "code syntax"), e.g. `--ink`, `--acc`, `--r-lg`, `--spacing-md`, `--fs-h2`.
