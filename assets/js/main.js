@@ -200,7 +200,7 @@
       set(0);
       new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: .35 }).observe(lab);
       setInterval(() => {
-        if (!visible || lab.matches(':hover') || Date.now() < holdUntil) return;
+        if (!visible || document.hidden || lab.matches(':hover') || Date.now() < holdUntil) return;
         set((cur + 1) % 4);
       }, 3200);
     }
@@ -398,9 +398,14 @@
       if (!drag && !loop.classList.contains('paused') && !reduced) rx -= speed() * (dir + boost) * dt;
       wrap();
       track.style.transform = `translate3d(${rx.toFixed(2)}px,0,0)`;
-      requestAnimationFrame(frame);
+      raf = rvOn ? requestAnimationFrame(frame) : 0;
     };
-    requestAnimationFrame(frame);
+    // runs only while the strip is near the screen
+    let raf = 0, rvOn = false;
+    new IntersectionObserver(([e]) => {
+      rvOn = e.isIntersecting;
+      if (rvOn && !raf) { last = performance.now(); lastTop = null; raf = requestAnimationFrame(frame); }
+    }, { rootMargin: '200px 0px' }).observe(loop);
     loop.addEventListener('pointerdown', e => {
       if (e.button !== 0 || e.target.closest('a, .rv-sound')) return;
       drag = { x: e.clientX, rx }; moved = 0; loop.classList.add('dragging');
@@ -647,9 +652,14 @@
       if (w) x = ((x % w) - w) % w;
       const t = `translate3d(${x.toFixed(2)}px,0,0)`;
       tracks.forEach(tr => { tr.style.transform = t; });
-      requestAnimationFrame(frame);
+      raf = mqOn ? requestAnimationFrame(frame) : 0;
     };
-    requestAnimationFrame(frame);
+    // runs only while the strip is near the screen
+    let raf = 0, mqOn = false;
+    new IntersectionObserver(([e]) => {
+      mqOn = e.isIntersecting;
+      if (mqOn && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }, { rootMargin: '200px 0px' }).observe(mq);
     mq.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       drag = { x0: e.clientX, x, px: e.clientX, t: performance.now(), vel: 0 }; moved = false;
