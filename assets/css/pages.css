@@ -126,6 +126,10 @@
 .pg-thumb { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: var(--ar, 4 / 3); background: var(--q-card); position: relative; }
 .pg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--q-ease); }
 .pg-item:hover .pg-thumb img { transform: scale(1.04); }
+/* square artwork (podcast covers) in a blog-ratio card: shown whole, over a blurred copy of itself */
+.pg-thumb-fit img:not(.pg-thumb-bg) { position: relative; object-fit: contain; }
+.pg-thumb-fit .pg-thumb-bg { position: absolute; inset: 0; filter: blur(28px) saturate(1.1); transform: scale(1.25); }
+.pg-item:hover .pg-thumb-fit .pg-thumb-bg { transform: scale(1.3); }
 .pg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .pg-tags span { font-size: var(--fs-caption); font-weight: 500; padding: 5px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
 .pg-item h3 { font: 600 var(--fs-h3)/1.25 var(--q-sans); letter-spacing: -.015em; transition: color .2s; }
