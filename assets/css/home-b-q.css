@@ -925,6 +925,8 @@ body::after {
 
 /* reviews: room for the hover shadow inside the scrolling frame */
 .qv #reviews .rv-loop { padding: 16px 0 64px; margin-bottom: -48px; }
+/* the next section overlaps that room, so reviews sit above it or the shadow is cut */
+.qv #main > #reviews { z-index: 3; }
 .fc-all { padding: 0 0 clamp(8px, 2vw, 24px); }
 
 /* case cards: the top rule and the card background run edge to edge of the screen */
