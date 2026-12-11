@@ -117,7 +117,7 @@
 .pg-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
 .pg-filter button { font: 600 14px/1 var(--q-sans); padding: 10px 16px; border: 0; border-radius: 999px; background: var(--q-card); color: var(--ink); transition: background .2s, color .2s; }
 .pg-filter button:hover { background: var(--grey-100); }
-.pg-filter button[aria-pressed="true"] { background: var(--q-ink); color: var(--ink-5); }
+.pg-filter button[aria-pressed="true"] { background: var(--acc); color: var(--white); }
 .pg-grid { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) 16px; }
 .pg-item { display: flex; flex-direction: column; gap: 16px; color: var(--ink); }
 .pg-item[hidden] { display: none; }
