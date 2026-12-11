@@ -701,6 +701,10 @@
     addEventListener('scroll', () => { if (cur && !mq.matches(':hover')) hide(); }, { passive: true });
   }
 
+  /* ---------- CSS loops pause while their section is off screen ---------- */
+  const offIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)), { rootMargin: '200px 0px' });
+  $$('#main > *, .ftr').forEach(el => offIO.observe(el));
+
   /* ---------- Dot Button: every button gets a dot that grows into a fill on hover ---------- */
   $$('.btn, .dd-feat em').forEach(b => {
     if (!b.querySelector(':scope > .dot')) b.insertAdjacentHTML('beforeend', '<span class="dot" aria-hidden="true"></span>');

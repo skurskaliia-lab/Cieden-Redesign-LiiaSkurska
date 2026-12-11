@@ -1152,3 +1152,6 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 
 /* header links one weight up (Gilroy ships 400 / 600 / 700, so 500 rendered as 400) */
 .hdr .nav-btn { font-weight: 600; }
+
+/* CSS loops stop while their section is off screen (main.js toggles .anim-off) */
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
