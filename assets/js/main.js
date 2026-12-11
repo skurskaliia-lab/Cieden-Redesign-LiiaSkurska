@@ -5,9 +5,10 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ARROW = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 
-  /* ---------- GSAP ScrollSmoother: smooth scrolling for the whole page ---------- */
+  /* ---------- GSAP ScrollSmoother: smooth scrolling for the whole page (desktop only; phones keep native scroll) ---------- */
   let smoother = null;
-  if (window.gsap && window.ScrollTrigger && window.ScrollSmoother && !reduced) {
+  const mobile = window.matchMedia('(max-width: 900px), (hover: none)').matches;
+  if (window.gsap && window.ScrollTrigger && window.ScrollSmoother && !reduced && !mobile) {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
     document.documentElement.classList.add('has-smooth');
     smoother = ScrollSmoother.create({
