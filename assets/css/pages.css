@@ -300,3 +300,7 @@
 /* card titles turn purple on hover (matches home case cards) */
 .hb-pl-card .hb-pl-meta b { transition: color .22s, transform .4s; }
 .hb-pl-card:is(:hover, :focus-visible) .hb-pl-meta b { color: var(--c-purple); }
+
+/* article: the text starts close under the cover image; the first heading has no extra top margin */
+.pg-hero + .pg-sec:has(> .wrap > .pg-art) { padding-top: clamp(48px, 6vw, 80px); }
+.pg-art .pg-prose > :first-child { margin-top: 0; }
