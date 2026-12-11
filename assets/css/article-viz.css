@@ -179,16 +179,11 @@
    AI in UX design
    ===================================================================== */
 .av-seven { list-style: none; padding: 0 !important; counter-reset: s; gap: 0 !important; }
-.av-seven li { border-top: 1px solid var(--line); }
+.av-seven li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 16px 4px; color: var(--ink); }
 .av-seven li:last-child { border-bottom: 1px solid var(--line); }
-.av-seven a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 4px; text-decoration: none !important; color: var(--ink); }
 .av-seven .n { font: 500 13px/1 var(--q-mono, monospace); color: var(--mute); grid-row: span 2; }
 .av-seven b { font: 600 18px/1.3 var(--q-sans); }
 .av-seven small { grid-column: 2; font-size: 14px; line-height: 1.4; color: var(--mute); }
-.av-seven .go { grid-row: 1 / 3; grid-column: 3; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .25s, color .25s; }
-.av-seven .go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; transform: rotate(90deg); transition: transform .3s; }
-.av-seven a:hover .go { background: var(--c-ink); color: var(--c-white); }
-.av-seven a:hover .go svg { transform: rotate(90deg) translateX(2px); }
 
 /* one idea -> many solutions */
 .av-flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
