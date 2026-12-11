@@ -58,7 +58,8 @@
   const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
 
   // ---- the same light on light cards, in #f4f4f4 ----
-  const trails = [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card, .q-cmp-it')].map(card => {
+  // hover only: the mobile layout (up to 900px) gets no canvases for it
+  const trails = (matchMedia('(max-width: 900px)').matches ? [] : [...document.querySelectorAll('.q-card, .qv #engage .hb-en-card, .q-cmp-it')]).map(card => {
     // the code stands out from the card: white on grey cards, a light grey on white cards
     const bg = getComputedStyle(card).backgroundColor.match(/\d+/g).map(Number);
     const tint = (bg[0] + bg[1] + bg[2]) / 3 > 246 ? '#e8e8e9' : '#ffffff';

@@ -94,9 +94,10 @@
   addEventListener('load', () => setTimeout(startScroll, 50));
 
   /* ---------- magnetic buttons ---------- */
-  if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (!reduced && !matchMedia('(max-width: 900px)').matches) {
     $$('.btn, .ip-case-go i').forEach(b => {
       b.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
         const r = b.getBoundingClientRect();
         const x = (e.clientX - r.left - r.width / 2) * .18, y = (e.clientY - r.top - r.height / 2) * .28;
         b.style.transform = `translate(${x}px, ${y}px)`;

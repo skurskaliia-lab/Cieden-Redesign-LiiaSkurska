@@ -4,6 +4,7 @@
 (() => {
   const els = [...document.querySelectorAll('canvas[data-art]')]; if (!els.length) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 900px)').matches;   // no hover effects in the mobile layout
   const CODE = ('const flow=design.map(user.needs);export function ship(p){return build(p).then(test)}' +
     'if(task.steps>3){flow=simplify(flow,{ai:true})}<Card title={t} onOpen={()=>go(id)}/>;' +
     'type Level={junior:1;middle:2;senior:3};audit(ux).forEach(fix);').replace(/\s+/g, '');
@@ -194,7 +195,7 @@
     const loop = (now) => { raf = 0; render(cv, Math.floor((now - t0) / 250)); if (hover) raf = requestAnimationFrame(loop); };
     new ResizeObserver(() => render(cv, 0)).observe(cv);
     const host = cv.closest('a, .pg-item') || cv;
-    if (!reduced) {
+    if (!reduced && !mobile) {
       host.addEventListener('pointerenter', () => { hover = true; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(loop); });
       host.addEventListener('pointerleave', () => { hover = false; });
     }
