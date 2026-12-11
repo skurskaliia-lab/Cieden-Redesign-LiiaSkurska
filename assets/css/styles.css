@@ -221,6 +221,13 @@ a.dd-lb:hover, a.dd-lb:focus-visible { color: var(--ink-5); }
 .mnav[hidden] { display: none; }
 .mnav a:not(.btn) { padding: 14px 0; font: 600 20px/1.2 var(--f-display); border-bottom: 1px solid var(--hdr-line); }
 .mnav .btn { margin-top: 20px; border-radius: 999px; }
+.mnav-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--hdr-line); background: none; color: inherit; font: 600 20px/1.2 var(--f-display); text-align: left; cursor: pointer; }
+.mnav-btn .chev { width: 14px; height: 14px; }
+.mnav-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.mnav-sub { display: flex; flex-direction: column; padding: 4px 0 14px; border-bottom: 1px solid var(--hdr-line); }
+.mnav-sub[hidden] { display: none; }
+.mnav-lb { padding: 14px 0 4px; font-size: var(--fs-caption); opacity: .6; }
+.mnav .mnav-sub a { padding: 9px 0; border-bottom: 0; font: 400 var(--fs-body)/1.3 var(--f-text); }
 
 
 /* ==========================================================================
@@ -935,7 +942,9 @@ a.dd-lb:hover, a.dd-lb:focus-visible { color: var(--ink-5); }
 @media (max-width: 1040px) {
   .nav, .hdr-cta { display: none; }
   .burger { display: block; }
-  .hdr { max-height: calc(100svh - 2 * var(--pill-top)); overflow-y: auto; }
+  /* open menu: the page is locked, the pill grows to the screen and scrolls on its own */
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open .hdr { max-height: calc(100svh - 2 * var(--pill-top)); overflow-y: auto; overscroll-behavior: contain; }
   .hdr-in { padding-left: 20px; }
 }
 

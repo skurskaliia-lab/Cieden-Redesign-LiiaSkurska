@@ -129,16 +129,44 @@
   });
   $$('.dd a').forEach(a => a.addEventListener('click', () => closeAll()));
 
+  /* mobile menu: the same items as the desktop nav; groups with a chevron open in place */
   const burger = $('.burger'), mnav = $('#mnav');
-  burger.addEventListener('click', () => {
-    const open = burger.getAttribute('aria-expanded') === 'true';
-    burger.setAttribute('aria-expanded', String(!open));
-    burger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-    mnav.hidden = open;
+  const cta = $('.btn', mnav);
+  mnav.replaceChildren();
+  $$('.nav-list > .nav-item').forEach((item, k) => {
+    const btn = $('.nav-btn', item), dd = $('.dd', item);
+    if (!dd) { const a = document.createElement('a'); a.href = btn.getAttribute('href'); a.textContent = btn.textContent.trim(); mnav.append(a); return; }
+    const head = document.createElement('button');
+    head.type = 'button'; head.className = 'mnav-btn';
+    head.setAttribute('aria-expanded', 'false'); head.setAttribute('aria-controls', `mnav-${k}`);
+    head.innerHTML = btn.innerHTML;
+    const panel = document.createElement('div');
+    panel.className = 'mnav-sub'; panel.id = `mnav-${k}`; panel.hidden = true;
+    $$('.dd-grp', dd).forEach(g => {
+      const lb = $('.dd-lb', g), name = lb && lb.textContent.trim();
+      if (name) { const h = document.createElement('span'); h.className = 'mnav-lb'; h.textContent = name; panel.append(h); }
+      $$('a:not(.dd-lb)', g).forEach(src => {
+        const a = document.createElement('a'); a.href = src.getAttribute('href');
+        a.textContent = ($('b', src) || src).textContent.trim(); panel.append(a);
+      });
+    });
+    head.addEventListener('click', () => {
+      const open = head.getAttribute('aria-expanded') === 'true';
+      head.setAttribute('aria-expanded', String(!open)); panel.hidden = open;
+    });
+    mnav.append(head, panel);
   });
-  $$('#mnav a').forEach(a => a.addEventListener('click', () => {
-    burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); mnav.hidden = true;
-  }));
+  if (cta) mnav.append(cta);
+  const setMenu = open => {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mnav.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);   // the page stays put; only the menu scrolls
+  };
+  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  mnav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mnav.hidden) { setMenu(false); burger.focus(); } });
+  matchMedia('(min-width: 1041px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   /* ---------- "Where can we help?" rows preselect the situation in the form ---------- */
   $$('[data-situation]').forEach(a => a.addEventListener('click', () => {
