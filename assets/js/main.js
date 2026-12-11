@@ -90,10 +90,16 @@
       closeAll(btn);
       btn.setAttribute('aria-expanded', String(!open));
     });
-    item.addEventListener('mouseenter', e => {
-      if (e.pointerType === 'touch') return;
-      closeAll(btn); btn.setAttribute('aria-expanded', 'true');
+    // hover intent: with no menu open, open at once; with another menu open, switch only after the pointer rests
+    // on this item, so crossing a neighbouring button on the way into the open panel never swaps or closes it
+    let st = 0;
+    item.addEventListener('mouseenter', () => {
+      const open = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+      if (open === btn) return;
+      const go = () => { closeAll(btn); btn.setAttribute('aria-expanded', 'true'); };
+      if (!open) go(); else st = setTimeout(go, 220);
     });
+    item.addEventListener('mouseleave', () => clearTimeout(st));
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nav-item')) closeAll(); });
   // hover menus stay open while the pointer is anywhere over the header pill, the open panel or the gap between them;
@@ -106,12 +112,13 @@
       const h = hdr.getBoundingClientRect(), d = btn.nextElementSibling && btn.nextElementSibling.getBoundingClientRect();
       const top = h.top, bottom = d && d.height ? Math.max(h.bottom, d.bottom) : h.bottom;
       const left = Math.min(h.left, d ? d.left : h.left), right = Math.max(h.right, d ? d.right : h.right);
-      return x >= left - 2 && x <= right + 2 && y >= top - 2 && y <= bottom + 2;
+      const m = 16; // forgiving edge: a small overshoot past the panel does not count as leaving
+      return x >= left - m && x <= right + m && y >= top - m && y <= bottom + m;
     };
     document.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       if (inZone(e.clientX, e.clientY)) { clearTimeout(ht); ht = 0; }
-      else if (!ht) ht = setTimeout(() => { ht = 0; closeAll(); }, 300);
+      else if (!ht) ht = setTimeout(() => { ht = 0; closeAll(); }, 450);
     }, { passive: true });
   }
   document.addEventListener('keydown', e => {
