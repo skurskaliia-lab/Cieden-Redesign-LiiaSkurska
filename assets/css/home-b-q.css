@@ -20,7 +20,7 @@
 .q-head .h2 { margin: 0; }
 .q-center { text-align: center; }
 .q-center .h2 { margin-inline: auto; max-width: 22ch; }
-.qv .q-sec .lnk { color: var(--q-ink); font-family: var(--q-sans); font-weight: 500; }
+.qv .q-sec .lnk { color: var(--acc); font-family: var(--q-sans); font-weight: 500; }
 .qv .q-sec .lead { color: var(--q-text); font-family: var(--q-sans); }
 .qv .q-sec .btn-dark { --b-fg: var(--q-ink); --b-line: var(--q-slate-3); }
 
@@ -33,7 +33,7 @@
 .q-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 40px; padding: 5px; width: max-content; max-width: 100%; border-radius: 10px; background: var(--q-card); }
 .q-tab { appearance: none; border: 0; margin: 0; padding: 10px 18px; border-radius: 7px; background: none; font: 400 14.5px/1.2 var(--q-sans); color: var(--q-mute); cursor: pointer; transition: background .35s var(--q-ease), color .35s; }
 .q-tab:hover { color: var(--q-ink); }
-.q-tab.on { background: var(--acc); color: var(--white); }
+.q-tab.on { background: var(--q-ink); color: var(--c-white); }
 .q-chps { display: grid; }
 .q-chp { grid-area: 1 / 1; visibility: hidden; }
 .q-chp.on { visibility: visible; }
@@ -438,14 +438,15 @@
 .q-card p, .q-stat p, .qv #practice .ip-d, .qv .q-sec .lead, .hb-en-card > p, .q-rate { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
 .q-num { font-weight: 600; letter-spacing: -.04em; }
 .q-mono, .q-eyebrow, .hb-pl-k, .ip-case-k, .ip-case-tag, .hb-en-sub, .hb-en-k, .q-q figcaption em, .q-ct, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
-.qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
+.qv .q-sec .lnk { font-weight: 600; color: var(--acc); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
 .q-card, .qv #practice .ip-case, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .q-q, .qv #engage .hb-en-card, .q-arr, .q-chip { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .q-q { box-shadow: inset 0 0 0 1px var(--line); }
 .q-chip:hover, .q-arr:hover { box-shadow: inset 0 0 0 1px var(--grey-200); }
 .q-arr:hover { background: var(--ink); color: var(--white); box-shadow: none; }
-.q-chip.on, .q-tab.on { background: var(--acc); color: var(--white); box-shadow: none; }
+.q-tab.on { background: var(--ink); color: var(--white); box-shadow: none; }
+.q-chip.on { background: var(--acc); color: var(--white); box-shadow: none; }
 .q-chip span { background: var(--grey-50); color: var(--mute); }
 .q-chip.on span { background: var(--wh-a10); color: var(--white); }
 .qv #practice .ip-case-go i { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
@@ -920,11 +921,13 @@ body::after {
 }
 .fc-card:first-child { border-top: 1px solid var(--line); }
 .fc-all { display: flex; justify-content: center; padding: clamp(32px, 5vw, 64px) 0 var(--sec-gap, 96px); }
-.fc-all .lnk { color: var(--q-ink); }
+.fc-all .lnk { color: var(--acc); }
 .fc-media { transform-origin: 0% 100%; will-change: transform; }
 
 /* reviews: room for the hover shadow inside the scrolling frame */
 .qv #reviews .rv-loop { padding: 16px 0 64px; margin-bottom: -48px; }
+/* the next section overlaps that room, so reviews sit above it or the shadow is cut */
+.qv #main > #reviews { z-index: 3; }
 .fc-all { padding: 0 0 clamp(8px, 2vw, 24px); }
 
 /* case cards: the top rule and the card background run edge to edge of the screen */
