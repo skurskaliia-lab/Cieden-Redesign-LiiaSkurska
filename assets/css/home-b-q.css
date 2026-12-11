@@ -20,7 +20,7 @@
 .q-head .h2 { margin: 0; }
 .q-center { text-align: center; }
 .q-center .h2 { margin-inline: auto; max-width: 22ch; }
-.qv .q-sec .lnk { color: var(--q-ink); font-family: var(--q-sans); font-weight: 500; }
+.qv .q-sec .lnk { color: var(--acc); font-family: var(--q-sans); font-weight: 500; }
 .qv .q-sec .lead { color: var(--q-text); font-family: var(--q-sans); }
 .qv .q-sec .btn-dark { --b-fg: var(--q-ink); --b-line: var(--q-slate-3); }
 
@@ -438,7 +438,7 @@
 .q-card p, .q-stat p, .qv #practice .ip-d, .qv .q-sec .lead, .hb-en-card > p, .q-rate { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
 .q-num { font-weight: 600; letter-spacing: -.04em; }
 .q-mono, .q-eyebrow, .hb-pl-k, .ip-case-k, .ip-case-tag, .hb-en-sub, .hb-en-k, .q-q figcaption em, .q-ct, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
-.qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
+.qv .q-sec .lnk { font-weight: 600; color: var(--acc); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
 .q-card, .qv #practice .ip-case, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .q-q, .qv #engage .hb-en-card, .q-arr, .q-chip { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
@@ -921,7 +921,7 @@ body::after {
 }
 .fc-card:first-child { border-top: 1px solid var(--line); }
 .fc-all { display: flex; justify-content: center; padding: clamp(32px, 5vw, 64px) 0 var(--sec-gap, 96px); }
-.fc-all .lnk { color: var(--q-ink); }
+.fc-all .lnk { color: var(--acc); }
 .fc-media { transform-origin: 0% 100%; will-change: transform; }
 
 /* reviews: room for the hover shadow inside the scrolling frame */
