@@ -7,7 +7,7 @@
   const cv = hero.querySelector('.hv-art'), ctx = cv.getContext('2d');
   const copy = hero.querySelector('.hv-copy'), mouse = hero.querySelector('.hv-mouse');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mobile = matchMedia('(max-width: 900px), (hover: none)').matches, still = reduced || mobile;
+  const mobile = matchMedia('(max-width: 900px)').matches, still = reduced || mobile;
   const CODE = ('const tree=await design.grow({roots:research,branches:[ux,ui,engineering]});' +
     'export function ship(product){return build(product).then(test).then(release)}' +
     'if(user.needs!==flow.steps){flow=simplify(flow,{ai:true})}' +
