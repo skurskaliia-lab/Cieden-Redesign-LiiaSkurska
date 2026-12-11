@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hoverUI = !window.matchMedia('(max-width: 900px)').matches;   // the mobile layout gets no hover effects
   const ARROW = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 
   /* ---------- GSAP ScrollSmoother: smooth scrolling for the whole page (desktop only; phones keep native scroll) ---------- */
@@ -471,7 +472,7 @@
     addEventListener('scroll', markScroll, { passive: true }); addEventListener('smoothscroll', markScroll); addEventListener('wheel', markScroll, { passive: true });
     const hoverOn = (el) => { if (el.classList.contains('hov')) return; el.classList.add('hov'); hovered++; pause(); };
     const hoverOff = (el) => { if (!el.classList.contains('hov')) return; el.classList.remove('hov'); hovered = Math.max(0, hovered - 1); pause(); };
-    $$('.rv', track).forEach(el => {
+    if (hoverUI) $$('.rv', track).forEach(el => {
       el.addEventListener('mousemove', e => {
         if (!(e.movementX || e.movementY)) return;              // synthetic move caused by scrolling
         if (performance.now() - lastScroll < 250) return;        // still scrolling
@@ -714,10 +715,12 @@
   const pjRows = $$('.pj-row'), pjCards = $$('.pj-card');
   if (pjRows.length) {
     const pjSet = (i) => { pjRows.forEach((r, n) => r.classList.toggle('on', n === i)); pjCards.forEach((c, n) => c.classList.toggle('on', n === i)); };
-    pjRows.forEach((r, i) => { r.addEventListener('mouseenter', () => pjSet(i)); r.addEventListener('focus', () => pjSet(i)); });
+    pjRows.forEach((r, i) => { if (hoverUI) r.addEventListener('mouseenter', () => pjSet(i)); r.addEventListener('focus', () => pjSet(i)); });
     const pjBox = $('.pj'), pjList = $('.pj-list');
-    pjList.addEventListener('mouseenter', () => pjBox.classList.add('hov'));
-    pjList.addEventListener('mouseleave', () => pjBox.classList.remove('hov'));
+    if (hoverUI) {
+      pjList.addEventListener('mouseenter', () => pjBox.classList.add('hov'));
+      pjList.addEventListener('mouseleave', () => pjBox.classList.remove('hov'));
+    }
     pjList.addEventListener('focusin', () => pjBox.classList.add('hov'));
     pjList.addEventListener('focusout', () => pjBox.classList.remove('hov'));
   }

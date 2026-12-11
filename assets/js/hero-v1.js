@@ -170,11 +170,11 @@
   const cellNoise = (i, t) => { const o = h1(i) * 7, k = Math.floor(t * 1.1 + o), f = t * 1.1 + o - k, a = h1(i * 1.7 + k * 31.1), b = h1(i * 1.7 + (k + 1) * 31.1); return a + (b - a) * f * f * (3 - 2 * f); };
   const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
   const torch = makeGoo();
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || reduced) return;
+  if (!still) hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
     const r = hero.getBoundingClientRect(); torch.move(e.clientX - r.left, e.clientY - r.top, performance.now()); kick();
   });
-  hero.addEventListener('pointerleave', () => { torch.want = 0; kick(); });
+  if (!still) hero.addEventListener('pointerleave', () => { torch.want = 0; kick(); });
 
   const LEVELS = 7, buckets = Array.from({ length: LEVELS }, () => []), TL = 4, tbuckets = Array.from({ length: TL }, () => []);
   let p = 0, raf = 0, visible = true, t0 = performance.now(), last = t0;
