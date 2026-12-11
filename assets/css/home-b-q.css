@@ -1156,8 +1156,8 @@ body::after {
   .qv #practice .ip-col:is(:hover, :focus-within) .ip-t { color: var(--c-purple); }
 }
 
-/* phones and touch screens: no highlight to chase, every principle shows its dot and a black title */
-@media (max-width: 900px), (hover: none) {
+/* phones: no highlight to chase, every principle shows its dot and a black title */
+@media (max-width: 900px) {
   .qv #believe .wb-list .wb-tab .wb-tx b, .qv #believe .wb-list:hover .wb-tab:not(.on) .wb-tx b { padding-left: 19px; transform: none; color: var(--ink); transition: none; }
   .qv #believe .wb-list .wb-tab .wb-tx b::before { left: 0; transform: scale(1); opacity: 1; transition: none; }
 }

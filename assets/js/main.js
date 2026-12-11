@@ -7,7 +7,7 @@
 
   /* ---------- GSAP ScrollSmoother: smooth scrolling for the whole page (desktop only; phones keep native scroll) ---------- */
   let smoother = null;
-  const mobile = window.matchMedia('(max-width: 900px), (hover: none)').matches;
+  const mobile = window.matchMedia('(max-width: 900px)').matches;
   if (window.gsap && window.ScrollTrigger && window.ScrollSmoother && !reduced && !mobile) {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
     document.documentElement.classList.add('has-smooth');
