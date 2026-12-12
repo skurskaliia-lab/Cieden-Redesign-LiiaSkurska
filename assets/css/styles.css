@@ -940,19 +940,13 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .hdr.light .dd a.dd-lb:hover, .hdr.light .dd .dd-grp a:not(.dd-lb):hover { color: var(--ink); }
 }
 
-/* the open panel is always a light card; the bar above it keeps the colour of the section behind it */
-.hdr .dd { --hdr-line: var(--ink-a10); background: var(--c-white); color: var(--ink); box-shadow: 0 24px 60px var(--ink-a20); }
-.hdr .dd .dd-lb { color: var(--grey-400); }
-.hdr .dd .dd-grp a:not(.dd-lb) { color: var(--ink-a70); }
-.hdr .dd .dd-grp a:not(.dd-lb) span { color: var(--mute); }
-.hdr .dd-feat { background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
-.hdr .dd-feat b { color: var(--ink); }
-.hdr .dd-feat em { --b-fg: var(--c-ink); --b-bg: var(--ink-5); --b-line: var(--grey-300); }
-.hdr .dd a.dd-lb:focus-visible { color: var(--ink); }
-@media (min-width: 901px) {
-  .hdr .dd a.dd-lb:hover, .hdr .dd .dd-grp a:not(.dd-lb):hover { color: var(--ink); }
-  .hdr .dd-feat:hover { box-shadow: inset 0 0 0 1px var(--grey-200); }
-}
+/* open menu: bar and panel are one solid block in the colour of the section behind (dark / light), split by a divider.
+   No outline; the panel eases in and out; the page behind is dimmed by the scrim */
+.hdr:has(.nav-btn[aria-expanded="true"]) { --hdr-line: var(--wh-a10); border-radius: 28px 28px 0 0; box-shadow: none; }
+.hdr.light:has(.nav-btn[aria-expanded="true"]) { --hdr-line: var(--ink-a10); }
+.hdr .dd { display: block; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-8px); top: calc(var(--pill-top) + var(--pill-h)); border-radius: 0 0 28px 28px; border-top: 1px solid var(--hdr-line); box-shadow: 0 24px 60px var(--ink-a20); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s, background-color .35s ease; }
+.hdr .nav-btn[aria-expanded="true"] + .dd { visibility: visible; opacity: 1; pointer-events: auto; transform: none; animation: none; transition-delay: 0s; }
+.hdr .dd .dd-lb, .hdr .dd-grp a:not(.dd-lb) span { transition: color .3s ease; }
 
 /* reveal on scroll */
 .rv-in { opacity: 0; transform: translateY(20px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
