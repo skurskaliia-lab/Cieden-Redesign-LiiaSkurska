@@ -1091,7 +1091,6 @@ body::after {
   .hs-card { width: 100%; }
   .hs-head { flex-wrap: wrap; align-items: center; }
 }
-}
 
 /* cases: See all work sits where the arrows were */
 .hs-allbtn { flex: none; }
