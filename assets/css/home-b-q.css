@@ -1243,3 +1243,8 @@ body::after {
   .q-proof .q-stat + .q-stat { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { .q-th img, .q-av img, .q-av i, .q-stars svg, .q-ticks i { transition: none; } }
+
+/* short description under section headings */
+.q-center .lead { margin: var(--h-gap-lead) auto 0; max-width: 56ch; }
+.hs-head .lead { margin: var(--h-gap-lead) 0 0; max-width: 56ch; }
+.hb-en-head .lead { max-width: 56ch; }
