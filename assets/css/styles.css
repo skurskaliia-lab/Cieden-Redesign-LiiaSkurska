@@ -88,7 +88,7 @@
   --white: var(--ink-5);
   --accent: var(--c-ink);          /* no violet: the accent is the brand black */
   --accent-soft: var(--grey-50);
-  --acc: var(--c-purple);          /* accent: text links, filter chips (Figma color/accent/default) */
+  --acc: var(--c-purple);          /* selected tab / filter chip (Figma color/accent/default) */
   --accent-hover: var(--grey-700);
   --orange: var(--c-purple);
 
@@ -837,14 +837,10 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 }
 .dd-grp a:not(.dd-lb) b { color: inherit; }
 /* on light */
-.chal-cta { color: var(--ink-a70); }
+.lnk, .chal-cta { color: var(--ink-a70); }
 @media (min-width: 901px) {
-  .chal-cta:hover { color: var(--ink); }
+  .lnk:hover, .chal-cta:hover { color: var(--ink); }
 }
-.lnk { color: var(--acc); }
-@media (min-width: 901px) {
-  .lnk:hover { color: var(--acc); }
-}   /* text links with an arrow: accent purple (Figma Button Type=Link) */
 .hdr.light .nav-btn, .hdr.light .dd-grp a:not(.dd-lb) { color: var(--ink-a60); }
 .hdr.light .nav-btn[aria-expanded="true"] { color: var(--ink); background: none; }
 @media (min-width: 901px) {
@@ -1129,7 +1125,7 @@ html { scroll-snap-type: y proximity; }
 .ais { margin-top: max(0px, calc(var(--sec-gap) - var(--hdr-h) - 40px)); }   /* heading sits one gap below How */
 #faq.sec { padding-top: calc(var(--sec-gap) - 12px); }    /* the review strip keeps 12px for its shadows */
 /* problem cards: links are black by default */
-#services .pc3 .lnk { color: var(--acc); }
+#services .pc3 .lnk { color: var(--ink); }
 /* ---------- How we make design decisions: pinned block, one card at a time ---------- */
 #how { position: relative; display: flow-root; }   /* keeps the pinned block's scroll room inside the section */
 @media (min-width: 901px) {
@@ -1151,7 +1147,7 @@ html.has-smooth .ais-snap { display: none; }
 html.has-smooth .ais-stage { position: relative; top: auto; }
 @media (min-width: 901px) { html.has-smooth #how .hwx { position: relative; top: auto; } }
 /* Selected work: case studies link black by default */
-#work .pj-side .lnk { color: var(--acc); }
+#work .pj-side .lnk { color: var(--ink); }
 /* How cards: "Read case study" top right, light on the dark panel, the only live link in a mockup */
 .hwx-panel .hw-cap .lnk { color: var(--ink-5); pointer-events: auto; cursor: pointer; font-size: var(--fs-small); }
 @media (min-width: 901px) {
