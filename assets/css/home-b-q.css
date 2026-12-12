@@ -107,13 +107,6 @@
 /* ---------- reviews ---------- */
 .q-rv-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
 .q-rv-head .q-head { margin: 0; }
-.q-rv-tabs { position: relative; display: flex; gap: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--q-line); }
-.q-rt { appearance: none; border: 0; margin: 0; padding: 0 0 16px; background: none; font: 400 clamp(17px, 1.6vw, 22px)/1.2 var(--q-sans); letter-spacing: -.01em; color: var(--q-slate-2); cursor: pointer; transition: color .3s; }
-.q-rt.on { color: var(--q-ink); }
-@media (min-width: 901px) {
-  .q-rt:hover { color: var(--q-ink); }
-}
-.q-rt-bar { position: absolute; left: 0; bottom: -1px; height: 1.5px; width: 0; background: var(--q-ink); transition: transform .55s var(--q-ease), width .55s var(--q-ease); }
 .q-rp { display: none; }
 .q-rp.on { display: block; animation: q-panel .8s var(--q-ease); }
 @keyframes q-panel { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
@@ -173,8 +166,6 @@
   .q-tabs { width: 100%; }
   .q-tab { flex: 1 1 auto; }
   .q-rv-head { flex-direction: column; align-items: flex-start; }
-  .q-rv-tabs { gap: 22px; overflow-x: auto; scrollbar-width: none; }
-  .q-rt { white-space: nowrap; font-size: 16px; }
   .q-field { height: 430px; margin-inline: -8px; }
   .q-w { font-size: 11px !important; }
   .q-chip { --fs: 14px !important; padding: 8px 10px 8px 13px; }
@@ -417,7 +408,7 @@
 
 /* headings and display text twice as heavy (Gilroy 400 → 600) */
 .qv .q-sec .h2, .q-card h3, .q-num, .q-chq, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3,
-.qv #believe .wb-tx b, .qv #believe .wb-card-h b, .q-rt, .q-rate b, .qv #faq .faq summary { font-weight: 600; }
+.qv #believe .wb-tx b, .qv #believe .wb-card-h b, .q-rate b, .qv #faq .faq summary { font-weight: 600; }
 .qv .q-sec .h2 { letter-spacing: -.03em; }
 
 /* reviewers without a public photo: a quiet person mark instead of an initial */
@@ -443,7 +434,7 @@
 /* type: same scale and weights as page A */
 .qv .q-sec .h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; color: var(--ink); }
 .q-card h3, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
-.qv #believe .wb-tx b, .qv #faq .faq summary, .q-rt { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -.01em; }
+.qv #believe .wb-tx b, .qv #faq .faq summary { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -.01em; }
 .qv #believe .wb-tx b { font-size: clamp(20px, 1.9vw, 26px); color: var(--grey-400); }
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
 .q-chq { font-size: var(--fs-h3); font-weight: 600; color: var(--ink); }
@@ -455,13 +446,13 @@
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
 .q-card, .qv #practice .ip-case, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .q-q, .qv #engage .hb-en-card, .q-arr, .q-chip { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
-.q-q { box-shadow: inset 0 0 0 1px var(--line); }
+.q-q { background: var(--c-white); box-shadow: none; }
 @media (min-width: 901px) {
   .q-chip:hover, .q-arr:hover { box-shadow: inset 0 0 0 1px var(--grey-200); }
   .q-arr:hover { background: var(--ink); color: var(--white); box-shadow: none; }
 }
 .q-tab.on { background: var(--ink); color: var(--white); box-shadow: none; }
-.q-chip.on { background: var(--acc); color: var(--white); box-shadow: none; }
+.q-chip.on { background: var(--ink); color: var(--white); box-shadow: none; }
 .q-chip span { background: var(--grey-50); color: var(--mute); }
 .q-chip.on span { background: var(--wh-a10); color: var(--white); }
 .qv #practice .ip-case-go i { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
@@ -479,11 +470,7 @@
 .q-w { color: var(--grey-300); }
 .q-qm { fill: var(--grey-300); }
 .q-av { background: var(--grey-50); } .q-av svg { stroke: var(--grey-500); }
-.q-rt { color: var(--grey-400); } .q-rt.on { color: var(--ink); }
-@media (min-width: 901px) {
-  .q-rt:hover { color: var(--ink); }
-} .q-rt-bar { background: var(--ink); }
-.q-rv-tabs, .wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
+.wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
 .wb-prog { background: var(--ink); }
 .q-pin-tip { background: var(--ink); color: var(--white); border-radius: var(--r-md); }
 /* radii: 12 / 8 / 6 only */
