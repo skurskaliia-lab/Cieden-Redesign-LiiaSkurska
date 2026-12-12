@@ -59,7 +59,6 @@ Figma file: "Cieden Redesign — Design System". The link is not stored in this 
 - Work in a branch, never directly on `main`.
 - Small commits, one change each, e.g. `feat: add FAQ section`.
 - Before committing: run build and lint, review the diff for secrets and unused files.
-- Commit or push only when asked.
 
 ## Done means
 - Matches Figma on Desktop (1440) and Mobile (390).
