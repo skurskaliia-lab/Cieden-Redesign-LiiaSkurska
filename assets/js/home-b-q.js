@@ -33,6 +33,28 @@
   const cio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { count(en.target); en.target.closest('.q-stat').classList.add('q-go'); cio.unobserve(en.target); } }), { threshold: .6 });
   nums.forEach(n => cio.observe(n));
 
+  /* ---------- proof block: with a mouse, each small visual rides a wave under the pointer and settles back on leave ---------- */
+  if (!mobile && !reduced) {
+    const R = 96;   // px of influence either side of the pointer
+    $$('.q-proof .q-stat').forEach(st => {
+      const vis = $('.q-vis', st);
+      const items = $$('img, svg, i', vis);
+      if (!vis || !items.length) return;
+      let mids = [];
+      const measure = () => { const x0 = vis.getBoundingClientRect().left; mids = items.map(el => { const r = el.getBoundingClientRect(); return r.left - x0 + r.width / 2; }); };   // taken at rest on enter, so the wave itself never moves the targets
+      st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { st.classList.add('q-live'); measure(); } });
+      st.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const x = e.clientX - vis.getBoundingClientRect().left;
+        items.forEach((el, i) => {
+          const t = Math.max(0, 1 - Math.abs(x - mids[i]) / R);
+          el.style.setProperty('--w', (t * t * (3 - 2 * t)).toFixed(3));
+        });
+      });
+      st.addEventListener('pointerleave', () => items.forEach(el => el.style.removeProperty('--w')));
+    });
+  }
+
   /* ---------- reviews: tabs with a sliding underline ---------- */
   const rts = $$('.q-rt'), rps = $$('.q-rp'), bar = $('.q-rt-bar');
   const moveBar = () => { const on = $('.q-rt.on'); if (!on || !bar) return; bar.style.width = on.offsetWidth + 'px'; bar.style.transform = `translateX(${on.offsetLeft}px)`; };
