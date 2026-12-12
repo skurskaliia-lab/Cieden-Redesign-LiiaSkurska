@@ -85,11 +85,10 @@
 .pg-plan li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: var(--fs-body); line-height: 1.45; }
 .pg-plan li::before { content: ""; width: 14px; height: 14px; margin-top: 3px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .pg-plan .btn { margin-top: auto; align-self: flex-start; }
-.pg-plan.hot { background: var(--q-ink); color: var(--ink-5); box-shadow: none; }
-.pg-plan.hot > p, .pg-plan.hot .pg-price small, .pg-plan.hot .pg-price span { color: var(--ink-40); }
-.pg-plan.hot .pg-price { border-color: var(--wh-a10); }
-.qv .pg-plan.hot .btn, .qv .pg-band .btn, .qv .calc-out .btn { --b-fg: var(--ink-5); --b-bg: var(--c-ink); --b-line: var(--wh-a40); }
-.pg-tag { align-self: flex-start; font-size: var(--fs-caption); font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--wh-a10); }
+.pg-plan.hot { background: var(--ink-a5); box-shadow: none; }
+.pg-plan.hot .pg-price { border-color: var(--ink-a10); }
+.qv .pg-band .btn { --b-fg: var(--ink-5); --b-bg: var(--c-ink); --b-line: var(--wh-a40); }
+.pg-tag { align-self: flex-start; font-size: var(--fs-caption); font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--ink-a10); }
 
 /* ---------- quote ---------- */
 .pg-quote { background: var(--q-card); border-radius: var(--r-lg); padding: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
@@ -221,13 +220,13 @@
 .calc-opts span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-body); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
 .calc-opts input:checked + span { background: var(--q-ink); color: var(--ink-5); box-shadow: none; }
 .calc-opts input:focus-visible + span { outline: 2px solid var(--q-ink); outline-offset: 2px; }
-.calc-out { background: var(--q-ink); color: var(--ink-5); border-radius: var(--r-lg); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-.calc-out small { color: var(--ink-40); font-size: var(--fs-small); }
+.calc-out { background: var(--ink-a5); color: var(--ink); border-radius: var(--r-lg); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.calc-out small { color: var(--mute); font-size: var(--fs-small); }
 .calc-out b { font: 600 clamp(36px, 3.6vw, 52px)/1.05 var(--q-sans); letter-spacing: -.04em; }
-.calc-out ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid var(--wh-a10); border-bottom: 1px solid var(--wh-a10); font-size: var(--fs-body); }
-.calc-out li { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-20); }
-.calc-out li b { font: 600 15px/1.4 var(--q-sans); letter-spacing: 0; color: var(--ink-5); }
-.calc-out p { font-size: var(--fs-caption); color: var(--ink-60); line-height: 1.5; }
+.calc-out ul { list-style: none; display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid var(--ink-a10); border-bottom: 1px solid var(--ink-a10); font-size: var(--fs-body); }
+.calc-out li { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); }
+.calc-out li b { font: 600 15px/1.4 var(--q-sans); letter-spacing: 0; color: var(--ink); }
+.calc-out p { font-size: var(--fs-caption); color: var(--mute); line-height: 1.5; }
 .calc-out .btn { align-self: flex-start; }
 
 /* ---------- skills matrix ---------- */
