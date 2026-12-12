@@ -226,7 +226,8 @@ const heroArtCode = () => {
         if (v < 24) {
           const b = data[o + 2]; if (b < 10) continue;
           const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t)) * quiet(c, r);
-          if (tv > 26) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
+          // the faintest flashlight code (5% opacity) is left out: barely visible, it was a third of the characters while the light was on
+          if (tv > 40) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
           continue;
         }
         // keep the middle (where the text sits) quieter
