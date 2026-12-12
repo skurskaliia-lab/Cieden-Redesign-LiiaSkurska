@@ -305,8 +305,8 @@
 .sform .btn { align-self: flex-start; }
 .qv #contact.contact.sub { margin-top: clamp(48px, 6vw, 96px); }
 
-/* inner pages follow the home cards: ink 5% over the grey page */
-.pg-card, .pg-pain, .pg-stat, .pg-quote, .cs-res > div, .calc-q { background: var(--ink-a5); }
+/* inner pages follow the home cards: solid white on the grey page */
+.pg-card, .pg-pain, .pg-stat, .pg-quote, .cs-res > div, .calc-q { background: var(--c-white); }
 .sub-acts { display: flex; flex-wrap: wrap; gap: 12px; align-self: end; }
 
 /* article byline: author group on the left, read time over date on the right, rows aligned */
