@@ -2,7 +2,7 @@
 // A soft flashlight follows the cursor and reveals faint code.
 // On scroll the next section slides over the pinned hero and the branches curl in.
 // Phones get the same wind and scroll curl, and a soft light that wanders over the branches by itself
-// (no cursor there), at 30 fps and only in a worker; older browsers get one still frame.
+// (no cursor there), only in a worker; older browsers get one still frame. The hero draws at 30 fps (20 on weak phones).
 // On phones the hero is pinned with CSS sticky and the progress comes from the scroll position.
 // The drawing (heroArtCode) runs in a worker where the browser supports OffscreenCanvas, so the page's
 // main thread stays free for scrolling. The rest of the file measures the page and passes events on.
@@ -11,7 +11,7 @@
 // (made from this function's own source, so it needs no second download), or on the page in older browsers.
 const heroArtCode = () => {
   // still: one frame per change; ambient: the light wanders by itself (phones); fps: frame rate cap
-  const heroArt = (cv, { still, reduced, ambient = false, fps = 60 }) => {
+  const heroArt = (cv, { still, reduced, ambient = false, fps = 30 }) => {
     const ctx = cv.getContext('2d');
     const rAF = typeof requestAnimationFrame === 'function' ? f => requestAnimationFrame(f) : f => setTimeout(() => f(performance.now()), 16);
     const CODE = ('const tree=await design.grow({roots:research,branches:[ux,ui,engineering]});' +
@@ -226,7 +226,8 @@ const heroArtCode = () => {
         if (v < 24) {
           const b = data[o + 2]; if (b < 10) continue;
           const i = r * cols + c, tv = b * (.25 + 1.1 * cellNoise(i, t)) * quiet(c, r);
-          if (tv > 26) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
+          // the faintest flashlight code (5% opacity) is left out: barely visible, it was a third of the characters while the light was on
+          if (tv > 40) tbuckets[Math.min(TL - 1, (tv / 255 * TL * 1.6) | 0)].push(i);
           continue;
         }
         // keep the middle (where the text sits) quieter
@@ -296,7 +297,8 @@ const heroArtCode = () => {
   const canWorker = !!(cv.transferControlToOffscreen && window.Worker && window.OffscreenCanvas);
   // phones animate only when the drawing runs in a worker, so scrolling never waits for it
   const still = reduced || (mobile && !canWorker);
-  const opts = { still, reduced, ambient: mobile, fps: !mobile ? 60 : lite ? 20 : 30 };
+  // a frame takes about 20 ms to draw, so 60 fps came out uneven (frames every 33 or 50 ms): an even 30 fps looks smoother
+  const opts = { still, reduced, ambient: mobile, fps: lite ? 20 : 30 };
 
   let send;
   if (canWorker) {
