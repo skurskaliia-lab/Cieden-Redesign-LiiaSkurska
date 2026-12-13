@@ -1233,3 +1233,8 @@ body::after {
 .qv #practice .ip-media[data-case="interior"] { --ip-bg: #a9bfae; }
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
 .qv #practice .ip-stage > :is(.dsv, .wy) { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
+
+/* Case UI layers rebuilt from Figma: the tablet and the card stack sit nearer the left edge so they are not cropped. */
+img.hb-ui[src$="voice-banking-ui.webp"] { --ux: 2%; }
+img.hb-ui[src$="custom-crm-ui.webp"] { --ux: 5%; --uy: 12%; }
+img.hb-ui[src$="revvedup-ui.webp"] { --ux: 6%; --uy: 10%; }
