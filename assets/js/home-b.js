@@ -1,4 +1,4 @@
-// home-b only: live mock-ups in "AI-native design for real product challenges"
+// home-b only: live interface demos in "AI-native design for real product challenges"
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -7,134 +7,126 @@
   const sec = $('#practice');
   if (!sec) return;
 
-  /* ---------- the interfaces are drawn at 760x520 and scaled to the column ---------- */
+  /* ---------- each interface is drawn at its own size (data-w on .ip-stage) and scaled to the column ---------- */
+  const SHRINK = .88;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
   const shots = $$('.ip-shot', sec);
-  const SHRINK = .8;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
-  const fit = () => shots.forEach(s => s.style.setProperty('--k', ((s.querySelector('.ip-media') || s).clientWidth / 760 * SHRINK).toFixed(4)));
+  const fit = () => shots.forEach(s => {
+    const media = $('.ip-media', s), stage = $('.ip-stage', s);
+    s.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4));
+  });
   new ResizeObserver(fit).observe(sec); fit();
 
-  /* ---------- Omnilert: locations list ---------- */
-  const LOC = [
-    { n: 'AEC: Arlington', on: false, u: 6, addr: '750 Market St, San Francisco', util: 77, cams: 11, app: 0, issue: true },
-    { n: 'AEC: Dallas', on: false, u: 6, addr: '2200 Ross Ave, Dallas', util: 12, cams: 4, app: 1 },
-    { n: 'AEC: NYC HQ', on: true, u: 63, addr: '11 Hudson Yards, New York', util: 63, cams: 38, app: 6, issue: true },
-    { n: 'AEC: San Francisco', on: true, u: 45, addr: '1 Market St, San Francisco', util: 45, cams: 22, app: 3 },
-    { n: 'AEC: Chicago', on: false, u: 8, addr: '233 S Wacker Dr, Chicago', util: 8, cams: 9, app: 1 },
-    { n: 'AEC: Boston', on: true, u: 59, addr: '100 Federal St, Boston', util: 59, cams: 17, app: 2 },
-    { n: 'AEC: Denver', on: true, u: 73, addr: '1801 California St, Denver', util: 73, cams: 14, app: 2, issue: true },
-  ];
-  const list = $('.om-list', sec), count = $('.om-count', sec);
-  let filter = null, open = -1;
-  const drawOm = (animate) => {
-    const rows = LOC.map((l, i) => ({ l, i })).filter(({ l }) => !filter || (filter === 'inactive' ? !l.on : l.issue)).slice(0, 6);
-    list.innerHTML = rows.map(({ l, i }) => `
-      <div class="om-row${open === i ? ' open' : ''}" data-i="${i}">
-        <span class="om-box"></span><span class="om-loc">${l.n}</span><span class="om-grp">General</span>
-        <span class="om-st${l.on ? ' on' : ''}">${l.on ? 'Active' : 'Inactive'}</span>
-        <span class="om-util"><span class="om-bar"><i class="${l.u > 55 ? 'hi' : ''}" data-w="${l.u}"></i></span>${l.u}%</span>
-      </div>
-      <div class="om-more${open === i ? ' open' : ''}">
-        <div><span>Address</span><b style="font:500 10.5px/1.3 var(--f-text)">${l.addr}</b></div>
-        <div><span>System utilization</span><b>${l.util}%</b><em>GPU decoder · worst metric</em></div>
-        <div><span>Total cameras</span><b>${l.cams}</b><em>${Math.max(1, l.cams - 2)} active streams</em></div>
-        <div><span>Assigned appliances</span><b>${l.app}</b><em>${l.app} online</em></div>
-      </div>`).join('');
-    count.textContent = filter ? `${rows.length} of 243 locations` : '243 locations';
-    const bars = $$('.om-bar i', list);
-    const grow = () => bars.forEach(b => { b.style.width = b.dataset.w + '%'; });
-    if (animate && !reduced) requestAnimationFrame(() => requestAnimationFrame(grow)); else grow();
-  };
-  list.addEventListener('click', e => {
-    const r = e.target.closest('.om-row'); if (!r) return;
-    const i = +r.dataset.i; open = open === i ? -1 : i;
-    $$('.om-row', list).forEach(x => x.classList.toggle('open', +x.dataset.i === open));
-    $$('.om-more', list).forEach(x => x.classList.toggle('open', x.previousElementSibling && +x.previousElementSibling.dataset.i === open));
-  });
-  $$('.om-chip', sec).forEach(c => c.addEventListener('click', () => {
-    filter = filter === c.dataset.filter ? null : c.dataset.filter;
-    $$('.om-chip', sec).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filter === filter)));
-    open = -1; drawOm(true);
-  }));
-  $$('.om-chip', sec).forEach(x => x.setAttribute('aria-pressed', 'false'));
-  drawOm(false);
-  $$('.om-bar i', list).forEach(b => { b.style.width = '0'; });
-
-  /* ---------- Tandom · agent creation: type a task, the plan builds, integrations get connected ---------- */
-  const tw = $('.tw', sec), twTx = $('.tw-tx', sec), twSteps = $$('.tw-steps li', sec), twGo = $('.tw-go', sec);
-  const TASK = 'Every morning, find new emails with “invoice”, pull the PDF fields and log them in the “Invoice details” sheet.';
-  let twT = [], played = false;
-  const at = (ms, fn) => twT.push(setTimeout(fn, ms));
-  const beat = (b) => { tw.dataset.b = b; };
-  const play = () => {
-    twT.forEach(clearTimeout); twT = [];
-    beat('empty'); twTx.textContent = ''; twSteps.forEach(li => li.classList.remove('in'));
-    if (reduced) { beat('done'); twSteps.forEach(li => li.classList.add('in')); return; }
-    let t = 700;
-    for (let i = 1; i <= TASK.length; i++) { at(t, () => { twTx.textContent = TASK.slice(0, i); }); t += 22; }
-    t += 500; at(t, () => { twTx.textContent = ''; beat('sent'); });
-    t += 1400; at(t, () => beat('plan'));
-    twSteps.forEach((li, i) => at(t + 400 + i * 450, () => li.classList.add('in')));
-    t += 400 + twSteps.length * 450 + 300; at(t, () => beat('int'));
-    t += 600; at(t, () => demoTd());
-  };
-  function finish() { beat('done'); at(5200, () => whenOn().then(play)); }
-
-  /* ---------- one animated function per interface: a cursor shows it, stops as soon as the visitor takes over ---------- */
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-  const cursorFor = (shot) => {
-    const cur = $('.ip-cur', shot), stage = $('.ip-stage', shot);
-    const at = { x: 600, y: 470 };
-    const place = (x, y) => { at.x = x; at.y = y; cur.style.transform = `translate(${x}px, ${y}px)`; };
-    place(at.x, at.y);
-    const to = async (el, dx = .5, dy = .55, ms = 650) => {
-      const k = parseFloat(getComputedStyle(shot).getPropertyValue('--k')) || 1;
-      const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
-      const x = (r.left - s.left + r.width * dx) / k, y = (r.top - s.top + r.height * dy) / k;
-      cur.style.transition = `transform ${ms}ms cubic-bezier(.45, 0, .2, 1), opacity .3s`;
-      cur.classList.add('on'); place(x, y); await sleep(ms + 60);
-    };
-    const tap = async () => { cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); await sleep(260); };
-    const hide = () => cur.classList.remove('on');
-    return { to, tap, hide };
-  };
-  const [omShot, tdShot] = $$('.ip-shot', sec);
-  let omUser = false, tdUser = false, omRunning = false;
-  omShot.addEventListener('pointerdown', () => { omUser = true; cursorFor(omShot).hide(); }, { capture: true });
-  tdShot.addEventListener('pointerdown', () => { tdUser = true; cursorFor(tdShot).hide(); }, { capture: true });
-
-  // Omnilert: open a location row to see its details, then the next one
-  const omCur = cursorFor(omShot);
-  const demoOm = async () => {
-    if (omRunning || reduced) return; omRunning = true;
-    const seq = [2, 0, 3];
-    for (let n = 0; !omUser; n = (n + 1) % seq.length) {
-      const row = $(`.om-row[data-i="${seq[n]}"]`, list);
-      if (!row || filter) break;
-      await omCur.to(row, .22, .5); if (omUser) break;
-      row.classList.add('hot'); await omCur.tap(); row.click(); row.classList.remove('hot');
-      await sleep(2600); await whenOn();
-    }
-    omCur.hide(); omRunning = false;
-  };
-
-  // Tandom: the cursor connects Gmail with Continue, the trigger appears; then the story starts again
-  const tdCur = cursorFor(tdShot);
-  async function demoTd() {
-    if (tdUser) return finish();
-    await tdCur.to(twGo, .5, .55, 750); if (tdUser) { tdCur.hide(); return finish(); }
-    await tdCur.tap(); twGo.classList.add('press'); setTimeout(() => twGo.classList.remove('press'), 180);
-    finish(); await sleep(500); tdCur.hide();
-  }
-
-  // the demos only start a new round while the section is on screen and the tab is open
+  // the demos only continue while the section is on screen and the tab is open
   let on = false, wake = [];
   const whenOn = () => on && !document.hidden ? Promise.resolve() : new Promise(r => wake.push(r));
   const wakeUp = () => { if (on && !document.hidden) wake.splice(0).forEach(r => r()); };
+  const wait = async (ms) => { await whenOn(); await sleep(ms); };
   new IntersectionObserver(([en]) => { on = en.isIntersecting; wakeUp(); }).observe(sec);
   addEventListener('visibilitychange', wakeUp);
 
-  if (reduced) { play(); }
-  else new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; play(); drawOm(true); setTimeout(demoOm, 1200); } }, { threshold: .35 }).observe(sec);
+  /* ---------- the demo cursor: moves to an element of the interface and taps it ---------- */
+  const cursorFor = (shot) => {
+    const cur = $('.ip-cur', shot), stage = $('.ip-stage', shot);
+    const place = (x, y) => { cur.style.transform = `translate(${x}px, ${y}px)`; };
+    place(+stage.dataset.w * .6, +stage.dataset.h * .9);
+    const to = async (el, dx = .5, dy = .5, ms = 700) => {
+      const k = parseFloat(getComputedStyle(shot).getPropertyValue('--k')) || 1;
+      const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+      cur.style.transition = `transform ${ms}ms cubic-bezier(.45, 0, .2, 1), opacity .3s`;
+      cur.classList.add('on'); place((r.left - s.left + r.width * dx) / k, (r.top - s.top + r.height * dy) / k);
+      await wait(ms + 60);
+    };
+    const tap = async () => { cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); await sleep(260); };
+    return { to, tap, hide: () => cur.classList.remove('on') };
+  };
+
+  /* ---------- interior design platform: the dashboard builds itself (timeline of the product demo) ---------- */
+  const dsv = $('.dsv', sec);
+  const q = (id) => $('#' + id, dsv);
+  const show = (...ids) => ids.forEach(id => q(id).classList.add('dsv-on'));
+  const stagger = async (ids, ms) => { for (const id of ids) { await wait(ms); show(id); } };
+  const count = async (el, target, ms, pct) => {
+    const steps = 14;
+    for (let i = 1; i <= steps; i++) { el.textContent = Math.round(target * i / steps) + (pct ? '%' : ''); await wait(ms / steps); }
+  };
+  const ALL = ['dsvT', 'dsvSub', 'dsvBan', 'dsvNum', 'dsvStH', 'dsvTblH', 'dsvActH', 'dsvTbl', 'dsvAct', 'dsvA1', 'dsvA2', 'dsvA3',
+    'dsvS0', 'dsvS1', 'dsvS2', 'dsvS3', 'dsvR0', 'dsvR1', 'dsvR2', 'dsvAct1', 'dsvAct2'];
+  async function runDsv() {
+    for (;;) {
+      ALL.forEach(id => q(id).classList.remove('dsv-on'));
+      ['dsvV0', 'dsvV1', 'dsvV2', 'dsvV3'].forEach((id, i) => { q(id).textContent = i === 2 ? '0%' : '0'; });
+      await wait(400); show('dsvT');
+      await wait(350); show('dsvSub');
+      await wait(300); show('dsvBan');
+      await wait(350); show('dsvNum');
+      await stagger(['dsvA1', 'dsvA2', 'dsvA3'], 380);
+      await wait(350); show('dsvStH');
+      await stagger(['dsvS0', 'dsvS1', 'dsvS2', 'dsvS3'], 100);
+      await wait(300);
+      await Promise.all([count(q('dsvV0'), 2, 400), count(q('dsvV1'), 23, 450), count(q('dsvV2'), 62, 450, true), count(q('dsvV3'), 0, 350)]);
+      await wait(300); show('dsvTblH', 'dsvActH', 'dsvTbl', 'dsvAct');
+      await stagger(['dsvR0', 'dsvR1', 'dsvR2'], 280);
+      await wait(350);
+      await stagger(['dsvAct1', 'dsvAct2'], 400);
+      await wait(3500);
+    }
+  }
+
+  /* ---------- Way2B1 · Decisions: approve a decision, add a new one, filter by category ---------- */
+  const wy = $('.wy', sec);
+  const wyList = $('.wy-list', wy);
+  const wyRows = $$('.wy-row', wyList);
+  const rowOf = (name) => wyRows.find(r => $('.wy-n', r) && $('.wy-n', r).textContent === name);
+  const tech = rowOf('Technology Equipment Refresh');
+  const techHtml = tech.innerHTML, techState = tech.dataset.s;
+  const newRow = $('.wy-new', wyList);
+  const cats = $$('.wy-cat', wy);
+  const catBtn = (name) => cats.find(c => c.dataset.cat === name);
+  const setSteps = (row, done, total) => {
+    $('.wy-steps em', row).textContent = `${done}/${total}`;
+    $('.wy-bar u', row).style.setProperty('--p', `${Math.round(100 * done / total)}%`);
+  };
+  const pick = (name) => {
+    cats.forEach(c => c.classList.toggle('on', c.dataset.cat === name));
+    wyRows.forEach(r => r.classList.toggle('hide', !!name && r.dataset.cat !== name));
+  };
+  const wyReset = () => {
+    tech.innerHTML = techHtml; tech.dataset.s = techState; tech.classList.remove('sel');
+    newRow.classList.remove('in', 'hide'); pick('');
+    wyRows.forEach(r => r.classList.remove('rev'));
+  };
+  async function runWy() {
+    const cur = cursorFor(wy.closest('.ip-shot'));
+    const body = wyRows.filter(r => !r.classList.contains('wy-th') && r !== newRow);
+    for (;;) {
+      wyReset();
+      await wait(500);
+      for (const r of body) { r.classList.add('rev'); await wait(70); }
+      await wait(900);
+      // approve "Technology Equipment Refresh": two more steps
+      const stepsCell = $('.wy-steps', tech);
+      await cur.to(stepsCell, .4); tech.classList.add('sel'); await cur.tap();
+      setSteps(tech, 3, 4); await wait(1000);
+      await cur.tap(); setSteps(tech, 4, 4); await wait(600);
+      tech.dataset.s = 'ok'; $('.wy-st', tech).textContent = 'Approved'; $('.wy-cur', tech).textContent = '–';
+      const av = document.createElement('span'); av.className = 'wy-av pop'; av.textContent = 'AL'; $('.wy-ap', tech).append(av);
+      tech.classList.remove('sel'); await wait(1500);
+      // a new decision lands at the top of the list
+      await cur.to($('.wy-newbtn', wy), .5); await cur.tap();
+      newRow.classList.add('in'); await wait(1800);
+      // filter the list by a category, then back to everything
+      await cur.to(catBtn('Expenses'), .5); await cur.tap(); pick('Expenses'); await wait(2400);
+      await cur.to(catBtn(''), .5); await cur.tap(); pick(''); await wait(1600);
+      cur.hide(); await wait(2200);
+      wyList.style.opacity = '0'; await sleep(400); wyReset(); wyList.style.opacity = '';
+    }
+  }
+
+  if (reduced) return;  /* static pictures: both interfaces are fully drawn in the markup */
+  dsv.classList.add('is-anim'); wy.classList.add('is-anim');
+  let played = false;
+  new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; runDsv(); runWy(); } }, { threshold: .35 }).observe(sec);
 })();
 
 // home-b: "What we believe in" is driven by scroll in home-b-q.js
