@@ -9,7 +9,8 @@
 
   /* ---------- the interfaces are drawn at 760x520 and scaled to the column ---------- */
   const shots = $$('.ip-shot', sec);
-  const fit = () => shots.forEach(s => s.style.setProperty('--k', ((s.querySelector('.ip-media') || s).clientWidth / 760).toFixed(4)));
+  const SHRINK = .8;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
+  const fit = () => shots.forEach(s => s.style.setProperty('--k', ((s.querySelector('.ip-media') || s).clientWidth / 760 * SHRINK).toFixed(4)));
   new ResizeObserver(fit).observe(sec); fit();
 
   /* ---------- Omnilert: locations list ---------- */

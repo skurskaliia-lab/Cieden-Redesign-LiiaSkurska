@@ -1251,3 +1251,12 @@ body::after {
 /* the team orbit already leaves air below its lowest avatars, so the numbers block follows it without a second gap */
 .qv #about.q-why { padding-top: 0; }
 .q-rv .q-tabs { margin-left: 0; }
+
+/* ---------- practice cards: the interface floats on a background, which shows around it ----------
+   --ip-img takes a gradient now; a generated picture goes in the same place:
+   --ip-img: url("../home-b/practice/omnilert-bg.webp") center / cover; */
+.qv #practice .ip-media { --ip-x: 10%; --ip-y: 13%; }
+.qv #practice .ip-shot:has(.om) .ip-media { --ip-img: radial-gradient(90% 80% at 10% 8%, #f1f7d9 0%, rgba(241, 247, 217, 0) 60%), linear-gradient(140deg, #d6e6c0 0%, #a9cfa6 55%, #6fa68f 100%); background: var(--ip-img); }
+.qv #practice .ip-shot:has(.tw) .ip-media { --ip-img: radial-gradient(90% 80% at 10% 8%, #f3ecff 0%, rgba(243, 236, 255, 0) 60%), linear-gradient(140deg, #d9d6ff 0%, #a9a4f2 55%, #7f8ae6 100%); background: var(--ip-img); }
+.qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
+.qv #practice .ip-shot .om, .qv #practice .ip-shot .tw { border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
