@@ -130,6 +130,30 @@
   });
   $$('.dd a').forEach(a => a.addEventListener('click', () => closeAll()));
 
+  /* contact heading: a chip with name and role follows the pointer, clamped to the avatar under it */
+  $$('.ppl').forEach(box => {
+    const chip = $('.ppl-chip', box), nm = $('b', chip), rl = $('i', chip);
+    let cur = null, x = 0, tx = 0, raf = 0, shown = false;
+    const loop = () => {
+      x += (tx - x) * .2;
+      const rot = Math.max(-5, Math.min(5, (tx - x) * .4));
+      chip.style.setProperty('--cx', x.toFixed(1)); chip.style.setProperty('--rot', rot.toFixed(2) + 'deg');
+      raf = Math.abs(tx - x) > .1 ? requestAnimationFrame(loop) : 0;
+    };
+    const hide = () => { if (cur) cur.classList.remove('on'); cur = null; shown = false; chip.classList.remove('show'); };
+    box.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const a = e.target.closest('.ppl-a');
+      if (!a) { hide(); return; }
+      const b = box.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = Math.min(14, r.width / 4);
+      tx = Math.max(r.left - b.left + pad, Math.min(r.right - b.left - pad, e.clientX - b.left));
+      if (a !== cur) { if (cur) cur.classList.remove('on'); cur = a; a.classList.add('on'); nm.textContent = a.dataset.who; rl.textContent = a.dataset.role; }
+      if (!shown) { shown = true; x = tx; chip.classList.add('show'); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    box.addEventListener('pointerleave', hide);
+  });
+
   /* mobile menu: the same items as the desktop nav; groups with a chevron open in place */
   const burger = $('.burger'), mnav = $('#mnav');
   const cta = $('.btn', mnav);
