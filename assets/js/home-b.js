@@ -25,22 +25,6 @@
   new IntersectionObserver(([en]) => { on = en.isIntersecting; wakeUp(); }).observe(sec);
   addEventListener('visibilitychange', wakeUp);
 
-  /* ---------- the demo cursor: moves to an element of the interface and taps it ---------- */
-  const cursorFor = (shot) => {
-    const cur = $('.ip-cur', shot), stage = $('.ip-stage', shot);
-    const place = (x, y) => { cur.style.transform = `translate(${x}px, ${y}px)`; };
-    place(+stage.dataset.w * .6, +stage.dataset.h * .9);
-    const to = async (el, dx = .5, dy = .5, ms = 700) => {
-      const k = parseFloat(getComputedStyle(shot).getPropertyValue('--k')) || 1;
-      const s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
-      cur.style.transition = `transform ${ms}ms cubic-bezier(.45, 0, .2, 1), opacity .3s`;
-      cur.classList.add('on'); place((r.left - s.left + r.width * dx) / k, (r.top - s.top + r.height * dy) / k);
-      await wait(ms + 60);
-    };
-    const tap = async () => { cur.classList.remove('tap'); void cur.offsetWidth; cur.classList.add('tap'); await sleep(260); };
-    return { to, tap, hide: () => cur.classList.remove('on') };
-  };
-
   /* ---------- interior design platform: the dashboard builds itself (timeline of the product demo) ---------- */
   const dsv = $('.dsv', sec);
   const q = (id) => $('#' + id, dsv);
@@ -82,7 +66,6 @@
   const techHtml = tech.innerHTML, techState = tech.dataset.s;
   const newRow = $('.wy-new', wyList);
   const cats = $$('.wy-cat', wy);
-  const catBtn = (name) => cats.find(c => c.dataset.cat === name);
   const setSteps = (row, done, total) => {
     $('.wy-steps em', row).textContent = `${done}/${total}`;
     $('.wy-bar u', row).style.setProperty('--p', `${Math.round(100 * done / total)}%`);
@@ -97,7 +80,6 @@
     wyRows.forEach(r => r.classList.remove('rev'));
   };
   async function runWy() {
-    const cur = cursorFor(wy.closest('.ip-shot'));
     const body = wyRows.filter(r => !r.classList.contains('wy-th') && r !== newRow);
     for (;;) {
       wyReset();
@@ -105,20 +87,19 @@
       for (const r of body) { r.classList.add('rev'); await wait(70); }
       await wait(900);
       // approve "Technology Equipment Refresh": two more steps
-      const stepsCell = $('.wy-steps', tech);
-      await cur.to(stepsCell, .4); tech.classList.add('sel'); await cur.tap();
+      await wait(960); tech.classList.add('sel');
       setSteps(tech, 3, 4); await wait(1000);
-      await cur.tap(); setSteps(tech, 4, 4); await wait(600);
+      await wait(260); setSteps(tech, 4, 4); await wait(600);
       tech.dataset.s = 'ok'; $('.wy-st', tech).textContent = 'Approved'; $('.wy-cur', tech).textContent = '–';
       const av = document.createElement('span'); av.className = 'wy-av pop'; av.textContent = 'AL'; $('.wy-ap', tech).append(av);
       tech.classList.remove('sel'); await wait(1500);
       // a new decision lands at the top of the list
-      await cur.to($('.wy-newbtn', wy), .5); await cur.tap();
+      await wait(960);
       newRow.classList.add('in'); await wait(1800);
       // filter the list by a category, then back to everything
-      await cur.to(catBtn('Expenses'), .5); await cur.tap(); pick('Expenses'); await wait(2400);
-      await cur.to(catBtn(''), .5); await cur.tap(); pick(''); await wait(1600);
-      cur.hide(); await wait(2200);
+      await wait(960); pick('Expenses'); await wait(2400);
+      await wait(960); pick(''); await wait(1600);
+      await wait(2200);
       wyList.style.opacity = '0'; await sleep(400); wyReset(); wyList.style.opacity = '';
     }
   }

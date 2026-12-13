@@ -1102,7 +1102,13 @@ body::after {
 .qv #practice .ip-body .ip-case { margin: 12px 0 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none !important; }
 .qv #practice .ip-body .ip-case p { color: var(--mute, var(--ink-70)); font-weight: 400; font-size: var(--fs-body, 16px); line-height: 1.55; }
 .qv #practice .ip-body .ip-case-go { margin-top: 16px; }
-.qv #practice .ip-body .ip-case-go::after { content: none; }
+.qv #practice .ip-col { position: relative; }
+.qv #practice .ip-shot { position: static; }
+.qv #practice .ip-shot::after { display: none; }
+.qv #practice .ip-case { position: static; will-change: auto; }
+.qv #practice .ip-body .ip-case-go::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: var(--r-lg); } /* the whole card is the link */
+.qv #practice .ip-body .ip-case-go:focus-visible { outline: none; }
+.qv #practice .ip-body .ip-case-go:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (min-width: 901px) { .qv #practice .ip-col:hover .ip-case-go i { background: var(--ink); color: var(--white); box-shadow: none; transform: rotate(45deg); } }
 /* hover shadow, visible: wider spread around the card, a tighter contact shadow under it */
 @media (min-width: 901px) {
