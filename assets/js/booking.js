@@ -141,9 +141,10 @@
   }));
 
   /* ---------- open / close ---------- */
-  const open = (email) => {
+  const open = (name) => {
     if (step === 'done') { form.reset(); guestsEl.replaceChildren(); addBtn.hidden = false; st.slot = null; }
-    form.email.value = email;
+    const [given, ...rest] = name.split(' ');
+    form.first.value = given; form.last.value = rest.join(' ');
     st.view = 'week'; st.anchor = st.day; renderCal(); renderSlots(); go('time');
     dlg.showModal();
   };
@@ -155,10 +156,10 @@
   const input = $('input', hero), hErr = $('.form-err', hero);
   hero.addEventListener('submit', (e) => {
     e.preventDefault();
-    const email = input.value.trim(), ok = EMAIL_RE.test(email);
-    input.setAttribute('aria-invalid', String(!ok));
-    if (!ok) { hErr.textContent = 'Please add a valid work email.'; hErr.hidden = false; input.focus(); return; }
-    hErr.hidden = true; open(email);
+    const name = input.value.trim().replace(/\s+/g, ' ');
+    input.setAttribute('aria-invalid', String(!name));
+    if (!name) { hErr.textContent = 'Please add your name.'; hErr.hidden = false; input.focus(); return; }
+    hErr.hidden = true; open(name);
   });
   input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); hErr.hidden = true; });
 })();
