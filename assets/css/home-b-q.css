@@ -1203,7 +1203,7 @@ body::after {
 
 /* ---------- practice cards: the interface floats on a solid colour, which shows around it ---------- */
 .qv #practice .ip-media { --ip-x: 6%; --ip-y: 12%; background: var(--ip-bg); }
-.qv #practice .ip-media[data-case="way2b1"] { --ip-bg: #47546f; }
-.qv #practice .ip-media[data-case="interior"] { --ip-bg: #4b5c52; }
+.qv #practice .ip-media[data-case="way2b1"] { --ip-bg: #7d97c9; }
+.qv #practice .ip-media[data-case="interior"] { --ip-bg: #a9bfae; }
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
 .qv #practice .ip-stage > :is(.dsv, .wy) { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
