@@ -55,18 +55,15 @@
     });
   }
 
-  /* ---------- reviews: tabs with a sliding underline ---------- */
-  const rts = $$('.q-rt'), rps = $$('.q-rp'), bar = $('.q-rt-bar');
-  const moveBar = () => { const on = $('.q-rt.on'); if (!on || !bar) return; bar.style.width = on.offsetWidth + 'px'; bar.style.transform = `translateX(${on.offsetLeft}px)`; };
+  /* ---------- reviews: pill tabs, same component as the challenge tabs ---------- */
+  const rts = $$('.q-rv .q-tab'), rps = $$('.q-rp');
   const showPanel = (name) => {
     rts.forEach(t => { const on = t.dataset.p === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
     rps.forEach(p => { const on = p.dataset.p === name; p.hidden = !on; p.classList.toggle('on', on); });
-    moveBar();
     if (name === 'map') mapView.start(); else mapView.stop();
     if (name === 'topics') topView.start(); else topView.stop();
   };
   rts.forEach(t => t.addEventListener('click', () => showPanel(t.dataset.p)));
-  addEventListener('resize', moveBar); setTimeout(moveBar, 50); document.fonts && document.fonts.ready.then(moveBar);
 
   /* a quote card with arrows and a counter; the set decides which pin/chip lights up */
   const quoteView = (set, list, onChange) => {

@@ -105,15 +105,8 @@
 .qv #engage .hb-check li, .qv #engage .hb-price b { font-weight: 500; }
 
 /* ---------- reviews ---------- */
-.q-rv-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.q-rv-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: var(--h-gap); }
 .q-rv-head .q-head { margin: 0; }
-.q-rv-tabs { position: relative; display: flex; gap: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--q-line); }
-.q-rt { appearance: none; border: 0; margin: 0; padding: 0 0 16px; background: none; font: 400 clamp(17px, 1.6vw, 22px)/1.2 var(--q-sans); letter-spacing: -.01em; color: var(--q-slate-2); cursor: pointer; transition: color .3s; }
-.q-rt.on { color: var(--q-ink); }
-@media (min-width: 901px) {
-  .q-rt:hover { color: var(--q-ink); }
-}
-.q-rt-bar { position: absolute; left: 0; bottom: -1px; height: 1.5px; width: 0; background: var(--q-ink); transition: transform .55s var(--q-ease), width .55s var(--q-ease); }
 .q-rp { display: none; }
 .q-rp.on { display: block; animation: q-panel .8s var(--q-ease); }
 @keyframes q-panel { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
@@ -173,8 +166,6 @@
   .q-tabs { width: 100%; }
   .q-tab { flex: 1 1 auto; }
   .q-rv-head { flex-direction: column; align-items: flex-start; }
-  .q-rv-tabs { gap: 22px; overflow-x: auto; scrollbar-width: none; }
-  .q-rt { white-space: nowrap; font-size: 16px; }
   .q-field { height: 430px; margin-inline: -8px; }
   .q-w { font-size: 11px !important; }
   .q-chip { --fs: 14px !important; padding: 8px 10px 8px 13px; }
@@ -417,7 +408,7 @@
 
 /* headings and display text twice as heavy (Gilroy 400 → 600) */
 .qv .q-sec .h2, .q-card h3, .q-num, .q-chq, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3,
-.qv #believe .wb-tx b, .qv #believe .wb-card-h b, .q-rt, .q-rate b, .qv #faq .faq summary { font-weight: 600; }
+.qv #believe .wb-tx b, .qv #believe .wb-card-h b, .q-rate b, .qv #faq .faq summary { font-weight: 600; }
 .qv .q-sec .h2 { letter-spacing: -.03em; }
 
 /* reviewers without a public photo: a quiet person mark instead of an initial */
@@ -443,7 +434,7 @@
 /* type: same scale and weights as page A */
 .qv .q-sec .h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; color: var(--ink); }
 .q-card h3, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
-.qv #believe .wb-tx b, .qv #faq .faq summary, .q-rt { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -.01em; }
+.qv #believe .wb-tx b, .qv #faq .faq summary { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -.01em; }
 .qv #believe .wb-tx b { font-size: clamp(20px, 1.9vw, 26px); color: var(--grey-400); }
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
 .q-chq { font-size: var(--fs-h3); font-weight: 600; color: var(--ink); }
@@ -455,13 +446,13 @@
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
 .q-card, .qv #practice .ip-case, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .q-q, .qv #engage .hb-en-card, .q-arr, .q-chip { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
-.q-q { box-shadow: inset 0 0 0 1px var(--line); }
+.q-q { background: var(--c-white); box-shadow: none; }
 @media (min-width: 901px) {
   .q-chip:hover, .q-arr:hover { box-shadow: inset 0 0 0 1px var(--grey-200); }
   .q-arr:hover { background: var(--ink); color: var(--white); box-shadow: none; }
 }
 .q-tab.on { background: var(--ink); color: var(--white); box-shadow: none; }
-.q-chip.on { background: var(--acc); color: var(--white); box-shadow: none; }
+.q-chip.on { background: var(--ink); color: var(--white); box-shadow: none; }
 .q-chip span { background: var(--grey-50); color: var(--mute); }
 .q-chip.on span { background: var(--wh-a10); color: var(--white); }
 .qv #practice .ip-case-go i { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
@@ -479,11 +470,7 @@
 .q-w { color: var(--grey-300); }
 .q-qm { fill: var(--grey-300); }
 .q-av { background: var(--grey-50); } .q-av svg { stroke: var(--grey-500); }
-.q-rt { color: var(--grey-400); } .q-rt.on { color: var(--ink); }
-@media (min-width: 901px) {
-  .q-rt:hover { color: var(--ink); }
-} .q-rt-bar { background: var(--ink); }
-.q-rv-tabs, .wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
+.wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
 .wb-prog { background: var(--ink); }
 .q-pin-tip { background: var(--ink); color: var(--white); border-radius: var(--r-md); }
 /* radii: 12 / 8 / 6 only */
@@ -744,7 +731,7 @@ body::after {
 
 
 /* ---------- What makes complex product design work: numbered list + principles collage ---------- */
-.wb-v3 { min-height: 100vh; display: flex; align-items: center; padding: clamp(96px, 12vh, 140px) 0; }
+.wb-v3 { display: flex; align-items: center; padding: var(--sec-gap) 0 0; }
 .wb-v3 { flex-direction: column; justify-content: center; }
 .qv #believe .wb-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(32px, 5vw, 88px); }
 .wb-left { gap: 0; }
@@ -826,7 +813,7 @@ body::after {
 @keyframes wb-blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .wbt-proto .pulse::after, .orb2 i, .wbt-team .sw { animation: none; } }
 @media (max-width: 900px) {
-  .wb-v3 { min-height: 0; padding: var(--sec-y, 80px) 0; }
+  .wb-v3 { padding: var(--sec-gap) 0 0; }
   .qv #believe .wb-grid { grid-template-columns: 1fr; }
   .qv #believe .wb-tab { grid-template-columns: 34px 1fr; }
   .wb-col { max-width: 520px; aspect-ratio: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 190px; }
@@ -1094,9 +1081,9 @@ body::after {
 .hs-allbtn { flex: none; }
 
 /* cases v6: one case per row, full-width picture, text in two columns under it */
-.qv #work.hs { padding: var(--sec-y, 96px) 0; overflow: visible; }
+.qv #work.hs { padding: var(--sec-gap) 0 0; overflow: visible; }
 .hs-pin { min-height: 0; padding: 0; display: block; }
-.hs-head { margin-bottom: clamp(32px, 4vw, 56px); flex-wrap: wrap; align-items: center; }
+.hs-head { margin-bottom: var(--h-gap); flex-wrap: wrap; align-items: center; }
 .hs-track { flex-direction: column; align-items: stretch; gap: clamp(56px, 7vw, 112px); padding: 0; margin-inline: auto; width: min(var(--maxw), 100% - 2 * var(--side)); }
 .hs-card { width: 100% !important; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
 .hs-card .fc-media { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9 !important; margin-bottom: clamp(20px, 2.4vw, 32px); }
@@ -1172,9 +1159,8 @@ body::after {
 @media (min-width: 901px) {
   .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 28px 56px -20px rgba(24,24,27,.22), 0 10px 22px -10px rgba(24,24,27,.12); }
 }
-/* AI practice: room under the cards and drawn above the next section, so the hover shadow is not cut */
-.qv #practice.ip { padding-bottom: clamp(40px, 5vw, 72px); z-index: 3; }
-.qv #engage.hb-en { padding-bottom: clamp(40px, 5vw, 72px); z-index: 3; }
+/* AI practice and engagement: drawn above the next section, so the hover shadow is not cut; the gap below is the shared section gap */
+.qv #practice.ip, .qv #engage.hb-en { padding-bottom: 0; z-index: 3; }
 /* AI practice cards: solid white like the engagement cards (the old white-to-#f6f6f8 gradient faded into the page) */
 .qv #practice .ip-shot { background: #fff; }
 /* softer hover shadow on both card sets */
@@ -1256,3 +1242,11 @@ body::after {
   .q-proof .q-stat + .q-stat { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { .q-th img, .q-av img, .q-av i, .q-stars svg, .q-ticks i { transition: none; } }
+
+/* short description under section headings */
+.q-center .lead { margin: var(--h-gap-lead) auto 0; max-width: 64ch; }
+.hs-head .lead { margin: var(--h-gap-lead) 0 0; max-width: 64ch; }
+.hb-en-head .lead { max-width: 64ch; }
+.qv #faq.sec { padding-top: var(--sec-gap); }
+/* the team orbit already leaves air below its lowest avatars, so the numbers block follows it without a second gap */
+.qv #about.q-why { padding-top: 0; }
