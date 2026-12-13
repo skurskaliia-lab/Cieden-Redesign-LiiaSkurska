@@ -1235,8 +1235,13 @@ body::after {
 
 /* Case UI layers rebuilt from Figma: the tablet and the card stack sit nearer the left edge so they are not cropped. */
 img.hb-ui[src$="voice-banking-ui.webp"] { --ux: 2%; }
-img.hb-ui[src$="custom-crm-ui.webp"] { --ux: 5%; --uy: 12%; }
 img.hb-ui[src$="revvedup-ui.webp"] { --ux: 6%; --uy: 10%; }
 img.hb-ui[src$="inventory-ui-ui.webp"] { --ux: -6%; --uy: 2%; }
 img.hb-ui[src$="ai-email-assistant-ui.webp"] { --ux: 3%; --uy: 12%; }
 img.hb-ui[src$="ai-agent-logistics-ui.webp"] { --ux: 3%; --uy: 12%; }
+
+/* Covers rebuilt from the original Cieden interfaces: the whole UI sits inside the card, centred, with margins. */
+.qv #work .hb-pl-card .hb-pl-lay img.hb-ui[src$="custom-crm-ui.webp"] { left: 50%; top: 50%; width: auto; height: auto; max-width: 88%; max-height: 88%; transform: translate3d(-50%, -50%, 0); }
+@media (min-width: 901px) {
+  .qv #work .hb-pl-card:hover .hb-pl-lay img.hb-ui[src$="custom-crm-ui.webp"] { transform: translate3d(-50%, calc(-50% - 1.5%), 0); }
+}
