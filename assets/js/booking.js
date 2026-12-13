@@ -10,8 +10,8 @@
   const MAIL = 'hello@cieden.com';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const HORIZON_DAYS = 60, SLOT_MIN = 30, FIRST_SLOT = 9.5, LAST_SLOT = 16.5, MAX_GUESTS = 5;
-  const tzName = new Intl.DateTimeFormat(undefined, { timeZoneName: 'long' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName').value;
   const tzIana = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const tzName = () => new Intl.DateTimeFormat(undefined, { timeZoneName: 'long' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName').value;
 
   const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -92,7 +92,10 @@
       slotsEl.append(b);
     }
   }
-  $('.bk-tz', dlg).textContent = `${tzName} (${fmtTime(new Date())})`;
+  // the visitor's own clock, kept current while the dialog is open
+  const tzEl = $('.bk-tz', dlg);
+  const tickTz = () => { tzEl.textContent = `${tzName()} (${fmtTime(new Date())})`; };
+  let tzTimer = 0;
 
   /* ---------- details ---------- */
   const form = $('.bk-form', dlg), err = $('.bk-err', form);
@@ -129,7 +132,7 @@
     err.hidden = true;
     const name = `${val('first')} ${val('last')}`;
     const body = [`Name: ${name}`, `Email: ${val('email')}`, `Company: ${val('company')}`, `Needs: ${needs.join(', ')}`,
-      `Requested time: ${whenText()} (${tzIana || tzName})`, guests.length ? `Guests: ${guests.join(', ')}` : '', '', val('notes')]
+      `Requested time: ${whenText()} (${tzIana || tzName()})`, guests.length ? `Guests: ${guests.join(', ')}` : '', '', val('notes')]
       .filter((l, i) => l || i > 6).join('\n');
     $('.bk-done-name', dlg).textContent = val('first');
     $('.bk-done-when', dlg).textContent = whenText();
@@ -146,8 +149,10 @@
     const [given, ...rest] = name.split(' ');
     form.first.value = given; form.last.value = rest.join(' ');
     st.view = 'week'; st.anchor = st.day; renderCal(); renderSlots(); go('time');
+    tickTz(); tzTimer = setInterval(tickTz, 15000);
     dlg.showModal();
   };
+  dlg.addEventListener('close', () => clearInterval(tzTimer));
   $('.bk-x', dlg).addEventListener('click', () => dlg.close());
   $('.bk-close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
