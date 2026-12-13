@@ -1225,7 +1225,7 @@ body::after {
 .q-stat.q-go .q-stars svg { opacity: 1; transform: translateY(calc(var(--w, 0) * -12px)) scale(calc(1 + var(--w, 0) * .35)) rotate(calc(var(--w, 0) * 18deg)); }
 .q-stars svg:nth-child(2) { transition-delay: .07s; } .q-stars svg:nth-child(3) { transition-delay: .14s; } .q-stars svg:nth-child(4) { transition-delay: .21s; } .q-stars svg:nth-child(5) { transition-delay: .28s; }
 .q-ticks { gap: 6px; align-items: flex-end; height: 44px; }
-.q-ticks i { width: 4px; height: calc(10px + var(--i) * 2.6px); border-radius: 2px; background: color-mix(in srgb, var(--ink) calc(var(--w, 0) * 100%), var(--ink-a20)); transform: scaleY(.2); transform-origin: bottom; transition-delay: calc(var(--i) * 45ms); }
+.q-ticks i { width: 4px; height: calc(10px + var(--i) * 2.6px); border-radius: 2px; background: var(--ink); transform: scaleY(.2); transform-origin: bottom; transition-delay: calc(var(--i) * 45ms); }
 .q-stat.q-go .q-ticks i { transform: scaleY(calc(1 + var(--w, 0) * .7)); }
 .q-proof-logos { display: flex; align-items: center; gap: 28px; padding: 0 32px; border-top: 1px solid var(--line); }
 .q-proof .q-why-mq { flex: 1; min-width: 0; margin: 0; }
