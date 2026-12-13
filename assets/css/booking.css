@@ -2,7 +2,7 @@
    Colours, radii and type sizes come from the shared tokens in styles.css. */
 
 /* ---------- hero pill: work email + Book a call ---------- */
-.hero-book { width: 100%; max-width: 380px; margin: 6px auto 0; }
+.hero-book { position: relative; width: 100%; max-width: 380px; margin: 6px auto 0; }
 .hero-book-row { display: flex; align-items: center; gap: 8px; height: 52px; padding: 5px; border-radius: 999px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--ink-10); }
 .hero-book-row:focus-within { box-shadow: inset 0 0 0 2px var(--c-ink); }
 .hero-book input { flex: 1 1 0; width: 0; min-width: 0; height: 100%; padding: 0 0 0 16px; border: 0; background: transparent; color: var(--c-ink); font: 400 var(--fs-body)/1 var(--f-text); }
@@ -11,7 +11,7 @@
 .hero-book-go { flex: none; height: 100%; padding: 0 20px; border: 0; border-radius: 999px; background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-small)/1 var(--f-text); white-space: nowrap; cursor: pointer; transition: background .25s; }
 .hero-book-go:hover { background: var(--wh-10); }
 .hero-book-go:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
-.hero-book .form-err { margin: 10px 0 0; padding-left: 16px; font-size: var(--fs-small); color: var(--ink-5); text-align: left; }
+.hero-book .form-err { position: absolute; left: 0; right: 0; top: 100%; margin: 10px 0 0; padding-left: 16px; font-size: var(--fs-small); color: var(--ink-5); text-align: left; }
 
 /* ---------- dialog shell ---------- */
 .bk { width: min(1040px, calc(100% - 32px)); max-width: none; height: min(820px, calc(100dvh - 48px)); max-height: none; padding: 0; border: 0; border-radius: var(--r-lg); background: var(--ink-5); color: var(--c-ink); overflow: hidden; }
