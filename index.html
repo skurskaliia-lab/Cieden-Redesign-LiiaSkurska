@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/home-b.css">
   <link rel="stylesheet" href="assets/css/card-swap.css">
   <link rel="stylesheet" href="assets/css/home-b-q.css">
+  <link rel="stylesheet" href="assets/css/booking.css">
   <style>
     .hero.hv { --hero-bg: #141416; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--pill-top) + var(--pill-h)) 0 0; background: radial-gradient(70% 60% at 50% 55%, #1f1f23 0, #141416 70%) #141416; overflow: hidden; }
     .hv-copy { position: relative; z-index: 3; max-width: 1000px; padding: 0 24px; will-change: transform, opacity; }
@@ -95,9 +96,14 @@
     <div class="hv-copy">
       <h1>Product design <br>and engineering for <br>AI&#8209;ready B2B workflows</h1>
       <p class="hero-lead">We prove the economics, reliability and control model in working software, before you commit to scale.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-light" href="#contact">Discuss your workflow<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-      </div>
+      <form class="hero-book" novalidate>
+        <div class="hero-book-row">
+          <label class="sr-only" for="heroEmail">Work email</label>
+          <input id="heroEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Work email" required>
+          <button class="hero-book-go" type="submit">Book a call</button>
+        </div>
+        <p class="form-err" role="alert" hidden></p>
+      </form>
       <a class="hv-mouse" href="#services" aria-label="Scroll down"><span></span></a>
     </div>
     <!-- downloaded early and run before the other scripts, so the branches show up soon after the headline -->
@@ -551,6 +557,62 @@
 </div></div>
 
 
+<!-- ========== BOOKING DIALOG (opened from the hero email pill) ========== -->
+<dialog class="bk" id="bk" aria-labelledby="bkTitle">
+  <div class="bk-bar">
+    <button class="bk-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <p class="bk-title" id="bkTitle">Pick a time:</p>
+    <button class="bk-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="bk-body">
+    <section class="bk-step" data-step="time">
+      <h2 class="bk-q">What day is best for you?</h2>
+      <div class="bk-seg" role="group" aria-label="Calendar view"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></div>
+      <div class="bk-cal">
+        <div class="bk-cal-head">
+          <button class="bk-nav" type="button" data-nav="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <p class="bk-month" aria-live="polite"></p>
+          <button class="bk-nav" type="button" data-nav="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="bk-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="bk-days"></div>
+      </div>
+      <h2 class="bk-q">What time works?</h2>
+      <p class="bk-meta"><span>30 minute meeting</span><i aria-hidden="true">•</i><span class="bk-tz"></span></p>
+      <div class="bk-slots" role="group" aria-label="Available times"></div>
+    </section>
+
+    <form class="bk-step bk-form" data-step="details" hidden novalidate>
+      <h2 class="bk-h">Almost there!</h2>
+      <p class="bk-when"><span class="bk-when-text"></span><button class="bk-change" type="button">Change</button></p>
+      <label class="bk-f"><span>First name <i aria-hidden="true">*</i></span><input name="first" autocomplete="given-name" placeholder="Your first name..." required></label>
+      <label class="bk-f"><span>Last name <i aria-hidden="true">*</i></span><input name="last" autocomplete="family-name" placeholder="Your last name..." required></label>
+      <label class="bk-f"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" placeholder="youremail@domain.com" required></label>
+      <label class="bk-f"><span>Company name <i aria-hidden="true">*</i></span><input name="company" autocomplete="organization" required></label>
+      <div class="bk-needs" role="group" aria-labelledby="bkNeedsT">
+        <p class="bk-needs-t" id="bkNeedsT">Tell us more about your needs <i aria-hidden="true">*</i></p>
+          <label><input type="checkbox" name="need" value="UX/UI design"><span>UX/UI design</span></label>
+          <label><input type="checkbox" name="need" value="UX audit"><span>UX audit</span></label>
+          <label><input type="checkbox" name="need" value="AI prototyping and PoC"><span>AI prototyping and PoC</span></label>
+          <label><input type="checkbox" name="need" value="Dedicated design team"><span>Dedicated design team</span></label>
+          <label><input type="checkbox" name="need" value="Web app development"><span>Web app development</span></label>
+          <label><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
+      </div>
+      <label class="bk-f"><span>Anything else that will help us prepare</span><textarea name="notes" rows="4"></textarea></label>
+      <div class="bk-guests"></div>
+      <button class="bk-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Invite additional guests</span></button>
+      <p class="bk-err" role="alert" hidden></p>
+      <button class="bk-go" type="submit">Confirm meeting</button>
+    </form>
+
+    <section class="bk-step bk-done" data-step="done" hidden>
+      <h2 class="bk-h">Thank you, <span class="bk-done-name"></span>.</h2>
+      <p>Your email app should have opened with the request for <b class="bk-done-when"></b>. Press send and we will confirm the time by email.</p>
+      <button class="bk-go bk-close" type="button">Close</button>
+    </section>
+  </div>
+</dialog>
+
 <script src="assets/vendor/gsap/gsap.min.js" defer></script>
 <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/gsap/ScrollSmoother.min.js" defer></script>
@@ -559,5 +621,6 @@
 <script src="assets/js/card-swap.js" defer></script>
 <script src="assets/js/home-b-q.js" defer></script>
 <script src="assets/js/orbit.js" defer></script>
+<script src="assets/js/booking.js" defer></script>
 </body>
 </html>
