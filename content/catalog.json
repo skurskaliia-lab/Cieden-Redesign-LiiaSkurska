@@ -59,7 +59,8 @@
     "enterprise"
    ],
    "url": "https://cieden.com/article-enterprise-emr",
-   "img": "assets/img/pages/cases/enterprise-emr.webp"
+   "img": "assets/img/pages/cases/enterprise-emr.webp",
+   "layers": true
   },
   {
    "id": "custom-crm",
@@ -71,7 +72,8 @@
     "enterprise"
    ],
    "url": "https://cieden.com/custom-crm-case-study",
-   "img": "assets/img/pages/cases/custom-crm.webp"
+   "img": "assets/img/pages/cases/custom-crm.webp",
+   "layers": true
   },
   {
    "id": "interior-design-pm",
@@ -84,7 +86,8 @@
     "professional services"
    ],
    "url": "https://cieden.com/interior-design-project-management-software",
-   "img": "assets/img/pages/cases/interior-design-pm.webp"
+   "img": "assets/img/pages/cases/interior-design-pm.webp",
+   "layers": true
   },
   {
    "id": "revvedup",
@@ -97,7 +100,8 @@
     "saas"
    ],
    "url": "https://cieden.com/redesigning-account-based-marketing-software",
-   "img": "assets/img/pages/cases/revvedup.webp"
+   "img": "assets/img/pages/cases/revvedup.webp",
+   "layers": true
   },
   {
    "id": "voice-banking",
@@ -109,7 +113,8 @@
     "fintech"
    ],
    "url": "https://cieden.com/voice-user-interface-design",
-   "img": "assets/img/pages/cases/voice-banking.webp"
+   "img": "assets/img/pages/cases/voice-banking.webp",
+   "layers": true
   },
   {
    "id": "ai-agent-logistics",
@@ -121,7 +126,8 @@
     "logistics"
    ],
    "url": "https://cieden.com/ai-agent-ui-design",
-   "img": "assets/img/pages/cases/ai-agent-logistics.webp"
+   "img": "assets/img/pages/cases/ai-agent-logistics.webp",
+   "layers": true
   },
   {
    "id": "payroll",
@@ -133,7 +139,8 @@
     "enterprise"
    ],
    "url": "https://cieden.com/payroll-management-system-design",
-   "img": "assets/img/pages/cases/payroll.webp"
+   "img": "assets/img/pages/cases/payroll.webp",
+   "layers": true
   },
   {
    "id": "inventory-ui",
@@ -145,7 +152,8 @@
     "logistics"
    ],
    "url": "https://cieden.com/inventory-management-ui",
-   "img": "assets/img/pages/cases/inventory-ui.webp"
+   "img": "assets/img/pages/cases/inventory-ui.webp",
+   "layers": true
   },
   {
    "id": "ai-email-assistant",
@@ -157,7 +165,8 @@
     "martech & sales"
    ],
    "url": "https://cieden.com/ai-email-assistant",
-   "img": "assets/img/pages/cases/ai-email-assistant.webp"
+   "img": "assets/img/pages/cases/ai-email-assistant.webp",
+   "layers": true
   },
   {
    "id": "ai-data-management",
@@ -169,7 +178,8 @@
     "e-commerce"
    ],
    "url": "https://cieden.com/ai-data-management-tool",
-   "img": "assets/img/pages/cases/ai-data-management.webp"
+   "img": "assets/img/pages/cases/ai-data-management.webp",
+   "layers": true
   },
   {
    "id": "ai-meeting-tool",
@@ -181,7 +191,8 @@
     "professional services"
    ],
    "url": "https://cieden.com/ai-meeting-management-tool",
-   "img": "assets/img/pages/cases/ai-meeting-tool.webp"
+   "img": "assets/img/pages/cases/ai-meeting-tool.webp",
+   "layers": true
   }
  ],
  "podcast": [
