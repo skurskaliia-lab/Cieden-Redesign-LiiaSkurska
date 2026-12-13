@@ -48,7 +48,7 @@
 
 :root {
   /* type scale: one size per role, same on every page. Figma: Foundations > Typography.
-     Excluded on purpose: mockups (.hb-ui, .scene-ui, .wbt-*, case-anim.css), article-viz.css, blog covers. */
+     Excluded on purpose: mockups (.hb-ui, .scene-ui, .wbt-*), article-viz.css, blog covers. */
   --fs-display: clamp(40px, min(5.4vw, 8.2svh), 80px);  /* H1 everywhere (hero too) */
   --fs-h2: clamp(30px, 3.6vw, 48px);
   --fs-h3: clamp(20px, 1.7vw, 24px);

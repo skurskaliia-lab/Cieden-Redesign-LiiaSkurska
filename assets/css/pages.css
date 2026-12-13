@@ -39,8 +39,6 @@
 .pg-facts b { font: 600 clamp(18px, 1.6vw, 22px)/1.25 var(--q-sans); letter-spacing: -.015em; }
 .pg-media { margin-top: clamp(40px, 5vw, 72px); border-radius: var(--r-lg); overflow: hidden; position: relative; aspect-ratio: 16 / 8; background: var(--q-card); isolation: isolate; clip-path: inset(0 round var(--r-lg)); }
 .pg-media > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pg-media .hb-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pg-media .hb-ui { position: absolute; left: 50%; top: 14%; width: min(78%, 900px); transform: translateX(-50%); filter: drop-shadow(0 24px 48px rgba(28, 28, 31, .18)); }
 
 /* ---------- pains: "Sounds familiar?" ---------- */
 .pg-pains { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
@@ -270,7 +268,6 @@
   .pg-plans, .pg-stats, .cs-res { grid-template-columns: 1fr; }
   .cs-meta { grid-template-columns: 1fr 1fr; }
   .pg-media { aspect-ratio: 4 / 3; }
-  .pg-media .hb-ui { width: 92%; top: 12%; }
   .pg-toc { display: none; }
   .pg-job { grid-template-columns: 1fr auto; }
   .pg-job span { grid-column: 1; grid-row: 2; }
