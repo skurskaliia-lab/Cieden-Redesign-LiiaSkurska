@@ -6,7 +6,10 @@
 .pg main { display: block; }
 .pg .q-sec { --sec-gap: clamp(88px, 10vw, 144px); }
 .pg-sec { padding-top: var(--sec-gap); }
-.pg-sec:last-of-type { padding-bottom: var(--sec-gap); }
+/* one gap between sections: a section that is followed by another pg-sec gives up its bottom padding,
+   and the last pg-sec before the dark contact block keeps one gap below it */
+.pg main > :is(.sec, #faq, #work):has(+ .pg-sec) { padding-bottom: 0; }
+.pg-sec:has(+ .contact) { padding-bottom: var(--sec-gap); }
 .pg-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(32px, 4vw, 56px); }
 .pg-head .h2 { max-width: 20ch; }
 .pg-head p { max-width: 46ch; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.6; }
