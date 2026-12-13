@@ -1250,3 +1250,4 @@ body::after {
 .qv #faq.sec { padding-top: var(--sec-gap); }
 /* the team orbit already leaves air below its lowest avatars, so the numbers block follows it without a second gap */
 .qv #about.q-why { padding-top: 0; }
+.q-rv .q-tabs { margin-left: 0; }
