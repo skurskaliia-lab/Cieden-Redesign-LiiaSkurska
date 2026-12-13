@@ -161,8 +161,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 .hdr-in { height: var(--pill-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 0 9px 0 26px; }
 .hdr-in > .logo { justify-self: start; }
 .logo { display: inline-flex; color: var(--hero-ink); }
-.wordmark { display: inline-flex; align-items: baseline; font: 600 24px/1 var(--f-display); letter-spacing: -.02em; white-space: nowrap; }
-.wordmark i { font-style: normal; font-weight: 400; opacity: .9; margin-inline: .04em; }
+.wordmark { display: block; width: 98px; height: 20px; background: currentColor; -webkit-mask: url(../img/logo-cieden.svg) no-repeat left center / contain; mask: url(../img/logo-cieden.svg) no-repeat left center / contain; }
 
 .nav { justify-self: center; }
 .nav-list { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
