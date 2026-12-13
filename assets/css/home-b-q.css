@@ -1019,7 +1019,7 @@ body::after {
 .hs-card .fc-media { width: 100%; transform: none; }
 @media (min-width: 901px) {
   .hs-card:hover .fc-media .hb-bg { transform: scale(1.06); }
-  .hs-card:hover .fc-media .hb-ui { transform: translate3d(-2%, -3%, 0); }
+  .hs-card:hover .fc-media .hb-ui { transform: translate3d(-50%, calc(-50% - 2%), 0); }
   .hs-card:hover .fc-media .fc-ph-a { top: 17%; }
   .hs-card:hover .fc-media .fc-ph-b { top: 9%; }
 }
@@ -1066,13 +1066,12 @@ body::after {
 .hs-card .hs-t { grid-column: 1; margin-top: 8px; font-size: clamp(26px, 2.4vw, 36px); }
 .hs-card .hs-d { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
 .hs-card .hs-go { grid-column: 2; margin-top: 16px; justify-self: start; }
-.hs-card .fc-media .hb-ui { width: 80%; left: 10%; top: 10%; }
+.hs-card .fc-media .hb-ui { left: 50%; top: 50%; width: auto; height: auto; max-width: 84%; max-height: 84%; transform: translate3d(-50%, -50%, 0); }
 @media (max-width: 900px) {
   .hs-card { grid-template-columns: minmax(0, 1fr); }
   .hs-card .fc-media { aspect-ratio: 4 / 3 !important; }
   .hs-card .hs-d, .hs-card .hs-go { grid-column: 1; grid-row: auto; }
   .hs-card .hs-d { margin-top: 10px; }
-  .hs-card .fc-media .hb-ui { width: 96%; left: var(--ux, 12%); top: var(--uy, 16%); }
 }
 @media (min-width: 901px) {
   .hs-card .hs-d { grid-row: 2 / 4; align-self: start; margin-bottom: 52px; }
