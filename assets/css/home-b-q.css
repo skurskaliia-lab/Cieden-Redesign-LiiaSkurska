@@ -739,7 +739,7 @@ body::after {
 /* Case covers (Figma): a solid background plus the whole UI drawn on a transparent 4:3 canvas, so nothing is cropped.
    On hover the two layers zoom together from the centre, so the UI stays inside the frame. */
 :is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-bg, :is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-ui { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; filter: none; transition: transform 1.2s var(--q-ease); }
-:is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-bg { object-fit: cover; }
+:is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-bg { inset: -8%; width: 116%; height: 116%; object-fit: cover; } /* oversized: the soft edge of the scaled-up 16x12 image stays outside the frame, so no light rim shows on hover */
 :is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-ui { object-fit: contain; }
 @media (min-width: 901px) {
   :is(.hb-pl-card, .fc-card, .hs-card):hover :is(.hb-pl-lay, .fc-media) > img.hb-bg, :is(.hb-pl-card, .fc-card, .hs-card):hover :is(.hb-pl-lay, .fc-media) > img.hb-ui { transform: scale(1.06); }
