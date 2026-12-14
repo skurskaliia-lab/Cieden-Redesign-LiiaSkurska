@@ -95,7 +95,7 @@
 
   /* ---------- magnetic buttons ---------- */
   if (!reduced && !matchMedia('(max-width: 900px)').matches) {
-    $$('.btn, .ip-case-go i').forEach(b => {
+    $$('.btn').forEach(b => {
       b.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
         const r = b.getBoundingClientRect();

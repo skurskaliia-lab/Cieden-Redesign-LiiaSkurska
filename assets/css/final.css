@@ -29,7 +29,7 @@ html, body { background: var(--paper); color: var(--ink); }
 h3, .ip-t, .hb-pl-meta b, .hb-en-card h3 { font-weight: 500; letter-spacing: -.02em; }
 .stat-n { font-weight: 300; letter-spacing: -.06em; font-size: clamp(64px, 7vw, 112px); }
 
-.q-mono, .hb-eyebrow, .ip-case-k, .hb-pl-k, .hb-en-sub, .wb-n, .wb-card figcaption > span, .hb-en-k {
+.q-mono, .hb-eyebrow, .hb-pl-k, .hb-en-sub, .wb-n, .wb-card figcaption > span, .hb-en-k {
   font-family: var(--f-mono); font-weight: 400; font-size: 11.5px; letter-spacing: .02em; text-transform: uppercase;
 }
 
@@ -54,10 +54,9 @@ main { counter-reset: sec; }
 
 /* ---------- surfaces: borders instead of fills ---------- */
 .sec-tint { background: var(--paper-2); }
-.ip-case, .hb-en-card, .wb-card, .stat, .hb-pl-img, .ip-shot {
+.hb-en-card, .wb-card, .stat, .hb-pl-img, .ip-shot {
   border-radius: var(--r-lg);
 }
-.ip-case { background: transparent; border: 1px solid var(--hair); }
 .hb-en-card { background: transparent; border: 1px solid var(--hair); transition: border-color .5s var(--ease-out), background .5s var(--ease-out); }
 @media (min-width: 901px) {
   .hb-en-card:hover { border-color: var(--hair-strong); background: rgba(255, 255, 255, .35); }

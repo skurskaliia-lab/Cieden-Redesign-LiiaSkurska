@@ -1,4 +1,4 @@
-// home-b only: live interface demos in "AI-native design for real product challenges"
+// home-b only: the live Way2B1 interface demo in "Real workflows redesigned around AI"
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -7,13 +7,11 @@
   const sec = $('#practice');
   if (!sec) return;
 
-  /* ---------- each interface is drawn at its own size (data-w on .ip-stage) and scaled to the column ---------- */
+  /* ---------- the interface is drawn at its own size (data-w on .ip-stage) and scaled to the frame ---------- */
   const SHRINK = .88;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
-  const shots = $$('.ip-shot', sec);
-  const fit = () => shots.forEach(s => {
-    const media = $('.ip-media', s), stage = $('.ip-stage', s);
-    s.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4));
-  });
+  const shot = $('.ip-shot', sec);
+  const media = $('.ip-media', shot), stage = $('.ip-stage', shot);
+  const fit = () => shot.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4));
   new ResizeObserver(fit).observe(sec); fit();
 
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -24,38 +22,6 @@
   const wait = async (ms) => { await whenOn(); await sleep(ms); };
   new IntersectionObserver(([en]) => { on = en.isIntersecting; wakeUp(); }).observe(sec);
   addEventListener('visibilitychange', wakeUp);
-
-  /* ---------- interior design platform: the dashboard builds itself (timeline of the product demo) ---------- */
-  const dsv = $('.dsv', sec);
-  const q = (id) => $('#' + id, dsv);
-  const show = (...ids) => ids.forEach(id => q(id).classList.add('dsv-on'));
-  const stagger = async (ids, ms) => { for (const id of ids) { await wait(ms); show(id); } };
-  const count = async (el, target, ms, pct) => {
-    const steps = 14;
-    for (let i = 1; i <= steps; i++) { el.textContent = Math.round(target * i / steps) + (pct ? '%' : ''); await wait(ms / steps); }
-  };
-  const ALL = ['dsvT', 'dsvSub', 'dsvBan', 'dsvNum', 'dsvStH', 'dsvTblH', 'dsvActH', 'dsvTbl', 'dsvAct', 'dsvA1', 'dsvA2', 'dsvA3',
-    'dsvS0', 'dsvS1', 'dsvS2', 'dsvS3', 'dsvR0', 'dsvR1', 'dsvR2', 'dsvAct1', 'dsvAct2'];
-  async function runDsv() {
-    for (;;) {
-      ALL.forEach(id => q(id).classList.remove('dsv-on'));
-      ['dsvV0', 'dsvV1', 'dsvV2', 'dsvV3'].forEach((id, i) => { q(id).textContent = i === 2 ? '0%' : '0'; });
-      await wait(400); show('dsvT');
-      await wait(350); show('dsvSub');
-      await wait(300); show('dsvBan');
-      await wait(350); show('dsvNum');
-      await stagger(['dsvA1', 'dsvA2', 'dsvA3'], 380);
-      await wait(350); show('dsvStH');
-      await stagger(['dsvS0', 'dsvS1', 'dsvS2', 'dsvS3'], 100);
-      await wait(300);
-      await Promise.all([count(q('dsvV0'), 2, 400), count(q('dsvV1'), 23, 450), count(q('dsvV2'), 62, 450, true), count(q('dsvV3'), 0, 350)]);
-      await wait(300); show('dsvTblH', 'dsvActH', 'dsvTbl', 'dsvAct');
-      await stagger(['dsvR0', 'dsvR1', 'dsvR2'], 280);
-      await wait(350);
-      await stagger(['dsvAct1', 'dsvAct2'], 400);
-      await wait(3500);
-    }
-  }
 
   /* ---------- Way2B1 · Decisions: approve a decision, add a new one, filter by category ---------- */
   const wy = $('.wy', sec);
@@ -104,10 +70,10 @@
     }
   }
 
-  if (reduced) return;  /* static pictures: both interfaces are fully drawn in the markup */
-  dsv.classList.add('is-anim'); wy.classList.add('is-anim');
+  if (reduced) return;  /* static picture: the interface is fully drawn in the markup */
+  wy.classList.add('is-anim');
   let played = false;
-  new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; runDsv(); runWy(); } }, { threshold: .35 }).observe(sec);
+  new IntersectionObserver(([en]) => { if (en.isIntersecting && !played) { played = true; runWy(); } }, { threshold: .35 }).observe(sec);
 })();
 
 // home-b: "What we believe in" is driven by scroll in home-b-q.js
