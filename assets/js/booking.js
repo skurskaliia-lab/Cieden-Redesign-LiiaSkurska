@@ -1,11 +1,66 @@
-/* Hero "Work email + Book a call" pill and the booking dialog (day -> time -> details -> done).
+/* The booking dialog (day -> time -> details -> done), opened by the hero "Your name + Book a call" pill on the home page
+   and by the "Book a call" button of the navbar on every page. The markup lives here, so each page only loads this file.
    There is no scheduling backend: the confirmed request opens the visitor's mail app, like the other forms. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const DIALOG = `<dialog class="bk" id="bk" aria-labelledby="bkTitle">
+  <div class="bk-bar">
+    <button class="bk-back" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <p class="bk-title" id="bkTitle">Pick a time:</p>
+    <button class="bk-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="bk-body">
+    <section class="bk-step" data-step="time">
+      <h2 class="bk-q">What day is best for you?</h2>
+      <div class="bk-seg" role="group" aria-label="Calendar view"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></div>
+      <div class="bk-cal">
+        <div class="bk-cal-head">
+          <button class="bk-nav" type="button" data-nav="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <p class="bk-month" aria-live="polite"></p>
+          <button class="bk-nav" type="button" data-nav="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="bk-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="bk-days"></div>
+      </div>
+      <h2 class="bk-q">What time works?</h2>
+      <p class="bk-meta"><span>30 minute meeting</span><i aria-hidden="true">•</i><span class="bk-tz"></span></p>
+      <div class="bk-slots" role="group" aria-label="Available times"></div>
+    </section>
+
+    <form class="bk-step bk-form" data-step="details" hidden novalidate>
+      <h2 class="bk-h">Almost there!</h2>
+      <p class="bk-when"><span class="bk-when-text"></span><button class="bk-change" type="button">Change</button></p>
+      <label class="bk-f"><span>First name <i aria-hidden="true">*</i></span><input name="first" autocomplete="given-name" placeholder="Your first name..." required></label>
+      <label class="bk-f"><span>Last name <i aria-hidden="true">*</i></span><input name="last" autocomplete="family-name" placeholder="Your last name..." required></label>
+      <label class="bk-f"><span>Email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" placeholder="youremail@domain.com" required></label>
+      <label class="bk-f"><span>Company name <i aria-hidden="true">*</i></span><input name="company" autocomplete="organization" required></label>
+      <div class="bk-needs" role="group" aria-labelledby="bkNeedsT">
+        <p class="bk-needs-t" id="bkNeedsT">Tell us more about your needs <i aria-hidden="true">*</i></p>
+          <label><input type="checkbox" name="need" value="UX/UI design"><span>UX/UI design</span></label>
+          <label><input type="checkbox" name="need" value="UX audit"><span>UX audit</span></label>
+          <label><input type="checkbox" name="need" value="AI prototyping and PoC"><span>AI prototyping and PoC</span></label>
+          <label><input type="checkbox" name="need" value="Dedicated design team"><span>Dedicated design team</span></label>
+          <label><input type="checkbox" name="need" value="Web app development"><span>Web app development</span></label>
+          <label><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
+      </div>
+      <label class="bk-f"><span>Anything else that will help us prepare</span><textarea name="notes" rows="4"></textarea></label>
+      <div class="bk-guests"></div>
+      <button class="bk-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Invite additional guests</span></button>
+      <p class="bk-err" role="alert" hidden></p>
+      <button class="bk-go" type="submit">Confirm meeting</button>
+    </form>
+
+    <section class="bk-step bk-done" data-step="done" hidden>
+      <h2 class="bk-h">Thank you, <span class="bk-done-name"></span>.</h2>
+      <p>Your email app should have opened with the request for <b class="bk-done-when"></b>. Press send and we will confirm the time by email.</p>
+      <button class="bk-go bk-close" type="button">Close</button>
+    </section>
+  </div>
+</dialog>`;
+  document.body.insertAdjacentHTML('beforeend', DIALOG);
   const dlg = $('#bk'), hero = $('.hero-book');
-  if (!dlg || !hero) return;
 
   const MAIL = 'hello@cieden.com';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -157,14 +212,27 @@
   $('.bk-close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
-  /* ---------- hero pill ---------- */
-  const input = $('input', hero), hErr = $('.form-err', hero);
-  hero.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = input.value.trim().replace(/\s+/g, ' ');
-    input.setAttribute('aria-invalid', String(!name));
-    if (!name) { hErr.textContent = 'Please add your name.'; hErr.hidden = false; input.focus(); return; }
-    hErr.hidden = true; open(name);
-  });
-  input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); hErr.hidden = true; });
+  /* ---------- hero pill (home page) ---------- */
+  if (hero) {
+    const input = $('input', hero), hErr = $('.form-err', hero);
+    hero.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = input.value.trim().replace(/\s+/g, ' ');
+      input.setAttribute('aria-invalid', String(!name));
+      if (!name) { hErr.textContent = 'Please add your name.'; hErr.hidden = false; input.focus(); return; }
+      hErr.hidden = true; open(name);
+    });
+    input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); hErr.hidden = true; });
+  }
+
+  /* ---------- navbar "Book a call" (desktop bar and mobile menu) ---------- */
+  /* capture phase: the page's smooth in-page-link handler (main.js) would otherwise scroll to #contact first */
+  document.addEventListener('click', (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!e.target.closest('.hdr-cta, #mnav .btn')) return;
+    e.preventDefault(); e.stopPropagation();
+    const burger = $('.burger');
+    if (burger && burger.getAttribute('aria-expanded') === 'true') burger.click();  /* close the mobile menu behind the dialog */
+    open('');
+  }, true);
 })();
