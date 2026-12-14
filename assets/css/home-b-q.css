@@ -59,19 +59,7 @@
 .q-stat .q-d { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; line-height: 1.55; color: var(--mute); }
 
 /* ---------- AI in practice: frosted slate frames around the live interfaces ---------- */
-.qv #practice .ip-shot { background: radial-gradient(120% 90% at 15% 0%, #dfe7ea 0%, #b9c9cf 45%, #8ea4ac 100%); box-shadow: none; }
-.qv #practice .ip-shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 
-.qv #practice .ip-t { font: 400 26px/1.2 var(--q-sans); letter-spacing: -.015em; }
-.qv #practice .ip-d { color: var(--q-text); }
-.qv #practice .ip-case { background: var(--q-card); }
-.qv #practice .ip-case-k { font: 400 11.5px/1.3 var(--q-mono); letter-spacing: .05em; }
-.qv #practice .ip-case p { font-weight: 400; color: var(--q-ink); }
-.qv #practice .ip-case-go { font-weight: 500; }
-.qv #practice .ip-case-go i { background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--q-line); }
-@media (min-width: 901px) {
-  .qv #practice .ip-case-go:hover i { background: var(--q-ink); }
-}
 
 /* ---------- what we believe in ---------- */
 .qv #believe .wb-tx b { font: 400 clamp(20px, 1.9vw, 26px)/1.25 var(--q-sans); letter-spacing: -.015em; color: var(--q-slate-2); }
@@ -402,8 +390,8 @@
 @media (max-width: 900px) { .q-pin-tip { display: none; } }
 
 /* small labels / eyebrows in sentence case, not caps */
-.q-eyebrow, .q-mono, .hb-eyebrow, .hb-pl-k, .ip-case-k, .ip-case-tag, .hb-en-sub, .hb-en-k,
-.qv #believe .wb-card figcaption span, .qv #engage .hb-en-sub, .qv #engage .hb-en-k, .q-q figcaption em, .qv #work .hb-pl-k, .qv #practice .ip-case-k {
+.q-eyebrow, .q-mono, .hb-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k,
+.qv #believe .wb-card figcaption span, .qv #engage .hb-en-sub, .qv #engage .hb-en-k, .q-q figcaption em, .qv #work .hb-pl-k {
   text-transform: none; letter-spacing: .01em; }
 
 /* headings and display text twice as heavy (Gilroy 400 → 600) */
@@ -439,12 +427,12 @@
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
 .q-chq { font-size: var(--fs-h3); font-weight: 600; color: var(--ink); }
 .q-q blockquote { font-size: var(--fs-lead); font-weight: 400; line-height: 1.55; }
-.q-card p, .q-stat p, .qv #practice .ip-d, .qv .q-sec .lead, .hb-en-card > p, .q-rate { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
+.q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p, .q-rate { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
 .q-num { font-weight: 600; letter-spacing: -.04em; }
-.q-mono, .q-eyebrow, .hb-pl-k, .ip-case-k, .ip-case-tag, .hb-en-sub, .hb-en-k, .q-q figcaption em, .q-ct, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
+.q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .q-q figcaption em, .q-ct, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
 .qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
-.q-card, .qv #practice .ip-case, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
+.q-card, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .q-q, .qv #engage .hb-en-card, .q-arr, .q-chip { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .q-q { background: var(--c-white); box-shadow: none; }
 @media (min-width: 901px) {
@@ -455,13 +443,7 @@
 .q-chip.on { background: var(--ink); color: var(--white); box-shadow: none; }
 .q-chip span { background: var(--grey-50); color: var(--mute); }
 .q-chip.on span { background: var(--wh-a10); color: var(--white); }
-.qv #practice .ip-case-go i { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
-@media (min-width: 901px) {
-  .qv #practice .ip-case-go:hover i { background: var(--ink); color: var(--white); box-shadow: none; }
-}
 /* frames around live interfaces: neutral grey, no slate tint */
-.qv #practice .ip-shot { background: var(--grey-100); }
-.qv #practice .ip-shot::after { box-shadow: none; }
 
 /* accents that were slate → the site greys */
 .q-pin { background: var(--grey-400); } .q-pin.on { background: var(--ink); }
@@ -474,29 +456,19 @@
 .wb-prog { background: var(--ink); }
 .q-pin-tip { background: var(--ink); color: var(--white); border-radius: var(--r-md); }
 /* radii: 12 / 8 / 6 only */
-.q-card, .q-stat, .q-q, .qv #practice .ip-shot, .qv #practice .ip-case, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
+.q-card, .q-stat, .q-q, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
 .q-tabs { border-radius: var(--r-lg); padding: 4px; }
-.q-tab, .q-arr, .q-chip, .qv #practice .ip-case-go i, .qv #believe .wb-art { border-radius: var(--r-md); }
+.q-tab, .q-arr, .q-chip, .qv #believe .wb-art { border-radius: var(--r-md); }
 .q-chip span, .hb-ch-tags span { border-radius: var(--r-sm); }
 /* last strays: only 400/600, greys from the scale */
-.qv #practice .ip-case-go, .qv #engage .hb-check li, .qv #engage .hb-price b { font-weight: 600; }
+.qv #engage .hb-check li, .qv #engage .hb-price b { font-weight: 600; }
 .q-w:empty { background: var(--grey-100) !important; }
 /* anonymous reviewer avatar: centred person mark in a quiet circle (was picking up the caption column layout) */
 .q-q figcaption > .q-av { display: grid; place-items: center; gap: 0; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--grey-50); box-shadow: inset 0 0 0 1px var(--line); }
 .q-q figcaption > .q-av svg { display: block; width: 24px; height: 24px; stroke: var(--grey-500); stroke-width: 1.5; }
 
-/* case name sits above the interface, on the right */
-.ip-case-top { display: block; align-self: flex-end; margin: 0 0 12px; font-size: var(--fs-small); color: var(--mute); }
-
 /* arrow buttons are circles across the site */
-.q-arr, .qv #practice .ip-case-go i { border-radius: 50%; }
-
-/* client name above each case animation links to the client's site */
-.ip-site { text-decoration: none; transition: color .2s; }
-.ip-site::after { content: " ↗"; }
-@media (min-width: 901px) {
-  .ip-site:hover { color: var(--ink); }
-}
+.q-arr { border-radius: 50%; }
 
 /* ==========================================================================
    What makes complex product design work — card swap
@@ -553,24 +525,6 @@
 .qv #believe .wb-case-go { font-size: 15px; color: var(--ink); }
 @media (max-width: 900px) { .wb-swap { height: auto; } }
 
-/* ---------- practice frames: CardSwap-style tile with the case name in the head ---------- */
-.qv #practice .ip-shot {
-  aspect-ratio: auto; display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 18px;
-  background: linear-gradient(180deg, #fff, #f6f6f8);
-  box-shadow: 0 30px 60px -28px rgba(24,24,27,.35), 0 10px 24px -14px rgba(24,24,27,.2);
-}
-.qv #practice .ip-shot::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(24,24,27,.08), inset 0 1px 0 #fff; }
-.ip-head { display: flex; flex: none; align-items: center; gap: 10px; height: 30px; padding: 0 6px; color: var(--c-ink); }
-.ip-head .ip-ico { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink-a5); }
-.ip-head .ip-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ip-head .ip-site { position: relative; z-index: 3; font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: inherit; }
-.ip-head .ip-site::after { color: var(--mute); font-weight: 400; }
-.ip-media { position: relative; aspect-ratio: 760 / 520; overflow: hidden; border-radius: 12px; background: #f1f1f3; }
-.ip-media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(24,24,27,.06); }
-.ip-shot.q-reveal > .ip-media > .ip-stage { transform-origin: 0 0; }
-
-.ip-media::after { display: none; }
 
 /* ---------- engagement cards: big white tiles, details revealed on hover (dapper-style) ---------- */
 .qv #engage .hb-en-grid { gap: 8px; }
@@ -602,16 +556,6 @@
 .dp-go { border-radius: 50%; }
 /* eyebrows removed: titles start the cards */
 .qv #engage .dp h3 { margin-top: 0; }
-
-/* case blocks grow slightly on hover */
-/* case block: hover anywhere on the block scales it, turns the arrow black and tilts it */
-.qv #practice .ip-case { position: relative; transition: transform .32s cubic-bezier(.45, 0, .55, 1); will-change: transform; }
-.qv #practice .ip-case-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole block is the link */
-.qv #practice .ip-case-go i { transition: background-color .22s cubic-bezier(.45, 0, .55, 1), color .22s cubic-bezier(.45, 0, .55, 1), box-shadow .22s cubic-bezier(.45, 0, .55, 1), transform .22s cubic-bezier(.45, 0, .55, 1); }
-@media (min-width: 901px) {
-  .qv #practice .ip-case:hover { transform: scale(1.025); }
-  .qv #practice .ip-case:hover .ip-case-go i { background: var(--ink); color: var(--white); box-shadow: none; transform: rotate(45deg); }
-}
 
 /* believe stack: let the shadow and the swiped card breathe (clip only sideways) */
 .qv #believe { overflow-x: clip; overflow-y: visible; position: relative; z-index: 2; }
@@ -665,18 +609,6 @@ body::after {
 .q-card-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--c-white); color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--q-line); }
 .q-card-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (max-width: 900px) { .q-card-ic { width: 40px; height: 40px; } .q-card-ic svg { width: 20px; height: 20px; } }
-
-/* Case title arrow: same glyph, size and stroke as the .lnk arrow (About Us), turned diagonal */
-.ip-site::after, .ip-head .ip-site::after {
-  content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 8px; vertical-align: -1px;
-  background: currentColor; color: inherit;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: rotate(-45deg); transition: transform .2s;
-}
-@media (min-width: 901px) {
-  .ip-site:hover::after { transform: rotate(-45deg) translateX(2px); }
-}
 
 /* Engagement header: title and CTAs on one line */
 .qv #engage .hb-en-head { align-items: center; }
@@ -861,11 +793,6 @@ body::after {
 /* form fields: flat underline, no rounded corners on focus */
 .fld input, .fld textarea, .fld input:focus-visible, .fld textarea:focus-visible { border-radius: 0; outline: none; }
 
-/* AI practice mockups: no resting shadow, engage-style shadow on hover */
-.qv #practice .ip-shot { box-shadow: 0 30px 60px -36px rgba(24,24,27,0); transition: box-shadow .5s cubic-bezier(.16,1,.3,1); }
-@media (min-width: 901px) {
-  .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot { box-shadow: 0 30px 60px -36px rgba(24,24,27,.28); }
-}
 
 /* footer links: underline only as wide as the link text */
 .ftr-col a { align-self: flex-start; }
@@ -1092,35 +1019,16 @@ body::after {
 /* engagement cards: hover shadow back, same as the AI practice mockups */
 .qv #engage .dp { box-shadow: 0 30px 60px -36px transparent; transition: box-shadow .5s cubic-bezier(.16,1,.3,1); }
 @media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 30px 60px -36px var(--ink-a20); } }
-/* AI practice: title and text sit inside the white card, under the mockup */
-.qv #practice .ip-body { padding: clamp(18px, 2vw, 26px) clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 24px); }
-.qv #practice .ip-body .ip-th { margin-top: 0; }
-.qv #practice .ip-body .ip-d { margin-top: 10px; }
-.qv #practice .ip-col > .ip-case { margin-top: 16px; }
-/* AI practice v2: white card has no stroke; case line + button live inside it */
-.qv #practice .ip-shot::after { box-shadow: none; }
-.qv #practice .ip-body .ip-case { margin: 12px 0 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none !important; }
-.qv #practice .ip-body .ip-case p { color: var(--mute, var(--ink-70)); font-weight: 400; font-size: var(--fs-body, 16px); line-height: 1.55; }
-.qv #practice .ip-body .ip-case-go { margin-top: 16px; }
-.qv #practice .ip-col { position: relative; }
-.qv #practice .ip-shot { position: static; }
 .qv #practice .ip-shot::after { display: none; }
-.qv #practice .ip-case { position: static; will-change: auto; }
-.qv #practice .ip-body .ip-case-go::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: var(--r-lg); } /* the whole card is the link */
-.qv #practice .ip-body .ip-case-go:focus-visible { outline: none; }
-.qv #practice .ip-body .ip-case-go:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (min-width: 901px) { .qv #practice .ip-col:hover .ip-case-go i { background: var(--ink); color: var(--white); box-shadow: none; transform: rotate(45deg); } }
-/* hover shadow, visible: wider spread around the card, a tighter contact shadow under it */
+/* engagement cards: hover shadow, wider spread with a tighter contact shadow under it */
 @media (min-width: 901px) {
-  .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 28px 56px -20px rgba(24,24,27,.22), 0 10px 22px -10px rgba(24,24,27,.12); }
+  .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 28px 56px -20px rgba(24,24,27,.22), 0 10px 22px -10px rgba(24,24,27,.12); }
 }
 /* AI practice and engagement: drawn above the next section, so the hover shadow is not cut; the gap below is the shared section gap */
 .qv #practice.ip, .qv #engage.hb-en { padding-bottom: 0; z-index: 3; }
-/* AI practice cards: solid white like the engagement cards (the old white-to-#f6f6f8 gradient faded into the page) */
-.qv #practice .ip-shot { background: #fff; }
-/* softer hover shadow on both card sets */
+/* softer hover shadow */
 @media (min-width: 901px) {
-  .qv #practice .ip-col:is(:hover, :focus-within) .ip-shot, .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 20px 44px -24px rgba(24,24,27,.14), 0 6px 14px -8px rgba(24,24,27,.06); }
+  .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 20px 44px -24px rgba(24,24,27,.14), 0 6px 14px -8px rgba(24,24,27,.06); }
 }
 
 /* cases carousel v8: white cards like the AI practice cards */
@@ -1144,10 +1052,9 @@ body::after {
 /* principles: no links any more, hover only animates */
 .qv #believe .wb-tab { cursor: default; }
 /* case cards: title turns purple on hover */
-.hs-view .hs-card .hs-t, .qv #practice .ip-t { transition: color .22s cubic-bezier(.45,0,.55,1); }
+.hs-view .hs-card .hs-t { transition: color .22s cubic-bezier(.45,0,.55,1); }
 @media (min-width: 901px) {
-  .hs-view .hs-card:is(:hover, :focus-within) .hs-t,
-  .qv #practice .ip-col:is(:hover, :focus-within) .ip-t { color: var(--c-purple); }
+  .hs-view .hs-card:is(:hover, :focus-within) .hs-t { color: var(--c-purple); }
 }
 
 /* phones: no highlight to chase, every principle shows its dot and a black title */
@@ -1207,9 +1114,30 @@ body::after {
 .qv #about.q-why { padding-top: 0; }
 .q-rv .q-tabs { margin-left: 0; }
 
-/* ---------- practice cards: the interface floats on a solid colour, which shows around it ---------- */
-.qv #practice .ip-media { --ip-x: 6%; --ip-y: 12%; background: var(--ip-bg); }
-.qv #practice .ip-media[data-case="way2b1"] { --ip-bg: #7d97c9; }
-.qv #practice .ip-media[data-case="interior"] { --ip-bg: #a9bfae; }
+/* ---------- practice: one framed Way2B1 screen with a dark plate and the case CTA on top of its lower edge ---------- */
+.qv #practice .ip-one { max-width: 100%; }
+.qv #practice .ip-shot { position: relative; isolation: isolate; display: grid; border-radius: var(--r-lg); overflow: hidden; --ip-bg: #7d97c9; background: var(--ip-bg); box-shadow: 0 30px 60px -36px rgba(24, 24, 27, .28); }
+.qv #practice .ip-media { grid-area: 1 / 1; position: relative; z-index: -1; aspect-ratio: 1136 / 640; overflow: hidden; --ip-x: 6%; --ip-y: 12%; }  /* under the plate, which stays unpositioned so the link overlay reaches the whole frame */
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
-.qv #practice .ip-stage > :is(.dsv, .wy) { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
+.qv #practice .ip-stage > .wy { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
+.qv #practice .ip-plate { grid-area: 1 / 1; align-self: end; display: flex; align-items: center; gap: 16px; margin: 16px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--c-ink); color: var(--c-white); }
+.qv #practice .ip-plate .ip-ico { width: 40px; height: 40px; background: var(--wh-10); }
+.qv #practice .ip-plate .ip-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.qv #practice .ip-plate-tx { flex: 1; min-width: 0; }
+.qv #practice .ip-plate .ip-t { margin: 0; font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; color: var(--c-white); }
+.qv #practice .ip-plate p { margin: 6px 0 0; max-width: 60ch; font-size: var(--fs-body); font-weight: 400; line-height: 1.5; color: var(--wh-a70); }
+.qv #practice .ip-cta { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: var(--r-ctl); background: var(--c-white); color: var(--c-ink); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; transition: background-color .22s cubic-bezier(.45, 0, .55, 1); }
+.qv #practice .ip-cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s cubic-bezier(.45, 0, .55, 1); }
+.qv #practice .ip-cta::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* the whole frame is the link: .ip-shot is the nearest positioned ancestor */
+.qv #practice .ip-cta:focus-visible { outline: none; }
+.qv #practice .ip-cta:focus-visible::after { outline: 2px solid var(--c-white); outline-offset: -6px; border-radius: var(--r-lg); }
+@media (min-width: 901px) {
+  .qv #practice .ip-shot:hover .ip-cta { background: var(--ink-10); }
+  .qv #practice .ip-shot:hover .ip-cta svg { transform: rotate(45deg); }
+}
+@media (max-width: 900px) {
+  .qv #practice .ip-shot { grid-template-rows: auto auto; }
+  .qv #practice .ip-media { aspect-ratio: 1136 / 700; }
+  .qv #practice .ip-plate { grid-area: 2 / 1; flex-direction: column; align-items: flex-start; margin: 0; border-radius: 0; padding: 20px; gap: 14px; }
+  .qv #practice .ip-cta { align-self: stretch; justify-content: center; }
+}
