@@ -1120,7 +1120,7 @@ body::after {
 .qv #practice .ip-media { grid-area: 1 / 1; position: relative; z-index: -1; aspect-ratio: 1136 / 640; overflow: hidden; --ip-x: 6%; --ip-y: 12%; }  /* under the plate, which stays unpositioned so the link overlay reaches the whole frame */
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
 .qv #practice .ip-stage > .wy { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
-.qv #practice .ip-plate { grid-area: 1 / 1; align-self: end; display: flex; align-items: center; gap: 16px; margin: 16px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--c-ink); color: var(--c-white); }
+.qv #practice .ip-plate { grid-area: 1 / 1; align-self: end; justify-self: center; width: 60%; min-width: min(100%, 560px); display: flex; align-items: center; gap: 16px; margin: 0; padding: 20px 24px; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--c-ink); color: var(--c-white); }
 .qv #practice .ip-plate .ip-ico { width: 40px; height: 40px; background: var(--wh-10); }
 .qv #practice .ip-plate .ip-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .qv #practice .ip-plate-tx { flex: 1; min-width: 0; }
@@ -1138,6 +1138,6 @@ body::after {
 @media (max-width: 900px) {
   .qv #practice .ip-shot { grid-template-rows: auto auto; }
   .qv #practice .ip-media { aspect-ratio: 1136 / 700; }
-  .qv #practice .ip-plate { grid-area: 2 / 1; flex-direction: column; align-items: flex-start; margin: 0; border-radius: 0; padding: 20px; gap: 14px; }
+  .qv #practice .ip-plate { grid-area: 2 / 1; width: auto; min-width: 0; flex-direction: column; align-items: flex-start; border-radius: 0; padding: 20px; gap: 14px; }
   .qv #practice .ip-cta { align-self: stretch; justify-content: center; }
 }
