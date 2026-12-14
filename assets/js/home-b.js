@@ -8,7 +8,7 @@
   if (!sec) return;
 
   /* ---------- the interface is drawn at its own size (data-w on .ip-stage) and scaled to the frame ---------- */
-  const SHRINK = .88;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
+  const SHRINK = .84;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
   const shot = $('.ip-shot', sec);
   const media = $('.ip-media', shot), stage = $('.ip-stage', shot);
   const fit = () => shot.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4));

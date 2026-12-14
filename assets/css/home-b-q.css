@@ -739,10 +739,11 @@ body::after {
 /* Case covers (Figma): a solid background plus the whole UI drawn on a transparent 4:3 canvas, so nothing is cropped.
    On hover the two layers zoom together from the centre, so the UI stays inside the frame. */
 :is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-bg, :is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-ui { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; filter: none; transition: transform 1.2s var(--q-ease); }
-:is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-bg { inset: -8%; width: 116%; height: 116%; object-fit: cover; } /* oversized: the soft edge of the scaled-up 16x12 image stays outside the frame, so no light rim shows on hover */
-:is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-ui { object-fit: contain; }
+:is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-bg { inset: -8%; width: 116%; max-width: none; height: 116%; object-fit: cover; } /* oversized: the soft edge of the scaled-up 16x12 image stays outside the frame, so no light rim shows on hover */
+:is(.hb-pl-lay, .fc-media, .pg-media) > img.hb-ui { object-fit: contain; transform: scale(1.1); } /* the UI sits inside 12-88% of its canvas, so 1.1x (1.17x on hover) stays inside the frame */
 @media (min-width: 901px) {
-  :is(.hb-pl-card, .fc-card, .hs-card):hover :is(.hb-pl-lay, .fc-media) > img.hb-bg, :is(.hb-pl-card, .fc-card, .hs-card):hover :is(.hb-pl-lay, .fc-media) > img.hb-ui { transform: scale(1.06); }
+  :is(.hb-pl-card, .fc-card, .hs-card):hover :is(.hb-pl-lay, .fc-media) > img.hb-bg { transform: scale(1.06); }
+  :is(.hb-pl-card, .fc-card, .hs-card):hover :is(.hb-pl-lay, .fc-media) > img.hb-ui { transform: scale(1.166); }
 }
 @media (prefers-reduced-motion: reduce) { :is(.hb-pl-lay, .fc-media, .pg-media) > img { transition: none; } }
 
@@ -1114,9 +1115,10 @@ body::after {
 .qv #about.q-why { padding-top: 0; }
 .q-rv .q-tabs { margin-left: 0; }
 
-/* ---------- practice: one framed Way2B1 screen; the case button sits under the lead text ---------- */
-.qv #practice .ip-go { margin-top: 28px; }
-.qv #practice .ip-shot { position: relative; overflow: hidden; border-radius: var(--r-lg); box-shadow: 0 30px 60px -36px rgba(24, 24, 27, .28); }
-.qv #practice .ip-media { --ip-x: 6%; --ip-y: 12%; display: block; position: relative; aspect-ratio: 1136 / 740; overflow: hidden; background: #7d97c9; }
+/* ---------- practice: one framed Way2B1 screen, centred; the case button sits on the middle of its bottom edge ---------- */
+.qv #practice .ip-one { max-width: 720px; margin: 0 auto; padding-bottom: 24px; }  /* padding, not margin: the section has none below and a margin would open a gap onto the page background */
+.qv #practice .ip-shot { position: relative; }
+.qv #practice .ip-media { --ip-x: 8%; --ip-y: 10.7%; display: block; position: relative; aspect-ratio: 1136 / 718; overflow: hidden; border-radius: var(--r-lg); background: #7d97c9; box-shadow: 0 30px 60px -36px rgba(24, 24, 27, .28); }
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
 .qv #practice .ip-stage > .wy { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
+.qv #practice .ip-cta { --b-fg: var(--c-white); --b-bg: var(--c-ink); --b-line: var(--c-ink); background: var(--c-ink); position: absolute; inset-inline: 0; bottom: -24px; width: max-content; margin-inline: auto; }  /* 24px = half the button height; no transform, the magnetic hover owns it */
