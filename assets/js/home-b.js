@@ -11,12 +11,12 @@
   const SHRINK = .86;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
   const shot = $('.ip-shot', sec);
   const media = $('.ip-media', shot), stage = $('.ip-stage', shot), cta = $('.ip-cta', shot);
-  /* the frame has a notch cut out of the middle of its top edge for the button.
-     Its bottom corners are concentric with the button (button radius + gap), the top ones blend into the frame edge */
+  /* the frame has a notch cut out of the middle of its top edge for the button: roomy around the button
+     (more below and at the sides), with generously rounded corners; the top ones blend into the frame edge */
   const notch = () => {
     const w = media.clientWidth, h = media.clientHeight, r = parseFloat(getComputedStyle(media).borderTopLeftRadius) || 0;
-    const gap = 16, half = cta.offsetWidth / 2 + gap, d = cta.offsetHeight / 2 + gap, x0 = w / 2 - half, x1 = w / 2 + half;
-    const rb = (parseFloat(getComputedStyle(cta).borderTopLeftRadius) || 0) + gap, rt = d - rb;
+    const gap = 32, half = cta.offsetWidth / 2 + gap, d = cta.offsetHeight / 2 + gap, x0 = w / 2 - half, x1 = w / 2 + half;
+    const rb = gap, rt = d - rb;  /* rb + rt = d: no straight wall, the sides are one smooth S-curve */
     media.style.clipPath = `path('M${r} 0H${x0 - rt}A${rt} ${rt} 0 0 1 ${x0} ${rt}V${d - rb}A${rb} ${rb} 0 0 0 ${x0 + rb} ${d}H${x1 - rb}A${rb} ${rb} 0 0 0 ${x1} ${d - rb}V${rt}A${rt} ${rt} 0 0 1 ${x1 + rt} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z')`;
   };
   const fit = () => { shot.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4)); notch(); };
