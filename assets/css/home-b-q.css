@@ -1114,30 +1114,9 @@ body::after {
 .qv #about.q-why { padding-top: 0; }
 .q-rv .q-tabs { margin-left: 0; }
 
-/* ---------- practice: one framed Way2B1 screen with a dark plate and the case CTA on top of its lower edge ---------- */
-.qv #practice .ip-one { max-width: 100%; }
-.qv #practice .ip-shot { position: relative; isolation: isolate; display: grid; border-radius: var(--r-lg); overflow: hidden; --ip-bg: #7d97c9; background: var(--ip-bg); box-shadow: 0 30px 60px -36px rgba(24, 24, 27, .28); }
-.qv #practice .ip-media { grid-area: 1 / 1; position: relative; z-index: -1; aspect-ratio: 1136 / 640; overflow: hidden; --ip-x: 6%; --ip-y: 12%; }  /* under the plate, which stays unpositioned so the link overlay reaches the whole frame */
+/* ---------- practice: one framed Way2B1 screen; the case button sits under the lead text ---------- */
+.qv #practice .ip-go { margin-top: 28px; }
+.qv #practice .ip-shot { position: relative; overflow: hidden; border-radius: var(--r-lg); box-shadow: 0 30px 60px -36px rgba(24, 24, 27, .28); }
+.qv #practice .ip-media { --ip-x: 6%; --ip-y: 12%; display: block; position: relative; aspect-ratio: 1136 / 740; overflow: hidden; background: #7d97c9; }
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
 .qv #practice .ip-stage > .wy { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
-.qv #practice .ip-plate { grid-area: 1 / 1; align-self: end; justify-self: center; width: 60%; min-width: min(100%, 560px); display: flex; align-items: center; gap: 16px; margin: 0; padding: 20px 24px; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--c-ink); color: var(--c-white); }
-.qv #practice .ip-plate .ip-ico { width: 40px; height: 40px; background: var(--wh-10); }
-.qv #practice .ip-plate .ip-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.qv #practice .ip-plate-tx { flex: 1; min-width: 0; }
-.qv #practice .ip-plate .ip-t { margin: 0; font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; color: var(--c-white); }
-.qv #practice .ip-plate p { margin: 6px 0 0; max-width: 60ch; font-size: var(--fs-body); font-weight: 400; line-height: 1.5; color: var(--wh-a70); }
-.qv #practice .ip-cta { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: var(--r-ctl); background: var(--c-white); color: var(--c-ink); font-size: var(--fs-body); font-weight: 600; line-height: 1; text-decoration: none; transition: background-color .22s cubic-bezier(.45, 0, .55, 1); }
-.qv #practice .ip-cta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s cubic-bezier(.45, 0, .55, 1); }
-.qv #practice .ip-cta::after { content: ""; position: absolute; inset: 0; z-index: 2; } /* the whole frame is the link: .ip-shot is the nearest positioned ancestor */
-.qv #practice .ip-cta:focus-visible { outline: none; }
-.qv #practice .ip-cta:focus-visible::after { outline: 2px solid var(--c-white); outline-offset: -6px; border-radius: var(--r-lg); }
-@media (min-width: 901px) {
-  .qv #practice .ip-shot:hover .ip-cta { background: var(--ink-10); }
-  .qv #practice .ip-shot:hover .ip-cta svg { transform: rotate(45deg); }
-}
-@media (max-width: 900px) {
-  .qv #practice .ip-shot { grid-template-rows: auto auto; }
-  .qv #practice .ip-media { aspect-ratio: 1136 / 700; }
-  .qv #practice .ip-plate { grid-area: 2 / 1; width: auto; min-width: 0; flex-direction: column; align-items: flex-start; border-radius: 0; padding: 20px; gap: 14px; }
-  .qv #practice .ip-cta { align-self: stretch; justify-content: center; }
-}
