@@ -1122,3 +1122,10 @@ body::after {
 .qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
 .qv #practice .ip-stage > .wy { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
 .qv #practice .ip-cta { position: absolute; inset-inline: 0; top: -24px; width: max-content; margin-inline: auto; }  /* no transform, the magnetic hover owns it */
+
+/* tab groups: one dark pill behind the tabs that slides to the chosen one (JS sets --pill-x/y/w/h and adds .q-slide) */
+.q-tabs { position: relative; }
+.q-tab { position: relative; z-index: 1; }
+.q-tabs.q-slide::before { content: ""; position: absolute; left: 0; top: 0; width: var(--pill-w); height: var(--pill-h); transform: translate(var(--pill-x), var(--pill-y)); border-radius: var(--r-md); background: var(--ink); }
+.q-tabs.q-slide-go::before { transition: transform .45s var(--q-ease), width .45s var(--q-ease), height .45s var(--q-ease); }
+.q-tabs.q-slide .q-tab.on { background: none; }

@@ -16,11 +16,30 @@
     rev.forEach(el => io.observe(el));
   }
 
+  /* ---------- tab groups: the dark pill slides to the chosen tab ---------- */
+  const slides = $$('.q-tabs').map(box => {
+    const place = (animate) => {
+      const on = $('.q-tab.on', box); if (!on || !on.offsetWidth) return;
+      const still = !animate && box.classList.contains('q-slide-go');
+      if (still) box.classList.remove('q-slide-go');   // jump (resize, font load) without a glide
+      box.style.setProperty('--pill-x', on.offsetLeft + 'px'); box.style.setProperty('--pill-y', on.offsetTop + 'px');
+      box.style.setProperty('--pill-w', on.offsetWidth + 'px'); box.style.setProperty('--pill-h', on.offsetHeight + 'px');
+      box.classList.add('q-slide');
+      if (still) void box.offsetWidth;
+      if (!reduced) box.classList.add('q-slide-go');
+    };
+    place(false);
+    return place;
+  });
+  const replace = () => slides.forEach(place => place(false));
+  addEventListener('resize', replace); document.fonts && document.fonts.ready.then(replace);
+
   /* ---------- challenge tabs ---------- */
   const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp');
   chTabs.forEach((t, i) => t.addEventListener('click', () => {
     chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); });
     chPanes.forEach((x, n) => x.classList.toggle('on', n === i));
+    slides.forEach(place => place(true));
   }));
 
   /* ---------- why: numbers count up and bars fill once visible ---------- */
@@ -60,6 +79,7 @@
   const showPanel = (name) => {
     rts.forEach(t => { const on = t.dataset.p === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); });
     rps.forEach(p => { const on = p.dataset.p === name; p.hidden = !on; p.classList.toggle('on', on); });
+    slides.forEach(place => place(true));
     if (name === 'map') mapView.start(); else mapView.stop();
     if (name === 'topics') topView.start(); else topView.stop();
   };
