@@ -140,14 +140,17 @@
       chip.style.setProperty('--cx', x.toFixed(1)); chip.style.setProperty('--rot', rot.toFixed(2) + 'deg');
       raf = Math.abs(tx - x) > .1 ? requestAnimationFrame(loop) : 0;
     };
-    const hide = () => { if (cur) cur.classList.remove('on'); cur = null; shown = false; chip.classList.remove('show'); };
+    const all = $$('.ppl-a', box);
+    /* the avatar under the pointer comes to the front, the others tuck behind it in order of distance */
+    const stack = (a) => { const k = all.indexOf(a); all.forEach((x, n) => { x.style.zIndex = a ? all.length - Math.abs(n - k) : ''; }); };
+    const hide = () => { if (cur) cur.classList.remove('on'); cur = null; shown = false; chip.classList.remove('show'); stack(null); };
     box.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
       const a = e.target.closest('.ppl-a');
       if (!a) { hide(); return; }
       const b = box.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = Math.min(14, r.width / 4);
       tx = Math.max(r.left - b.left + pad, Math.min(r.right - b.left - pad, e.clientX - b.left));
-      if (a !== cur) { if (cur) cur.classList.remove('on'); cur = a; a.classList.add('on'); nm.textContent = a.dataset.who; rl.textContent = a.dataset.role; }
+      if (a !== cur) { if (cur) cur.classList.remove('on'); cur = a; a.classList.add('on'); stack(a); nm.textContent = a.dataset.who; rl.textContent = a.dataset.role; }
       if (!shown) { shown = true; x = tx; chip.classList.add('show'); }
       if (!raf) raf = requestAnimationFrame(loop);
     });
