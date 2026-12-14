@@ -11,13 +11,13 @@
   const SHRINK = .86;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
   const shot = $('.ip-shot', sec);
   const media = $('.ip-media', shot), stage = $('.ip-stage', shot), cta = $('.ip-cta', shot);
-  /* the frame has a notch cut out of the middle of its top edge for the button: 16px of air at the sides,
-     less below it; the top corners keep their radius (button radius - half its height), the bottom ones take the rest */
+  /* the frame has a notch cut out of the middle of its top edge for the button: the same 12px of air on all three
+     sides, and the top and bottom corners share one radius (half the notch depth), so the walls are a single S-curve */
   const notch = () => {
     const w = media.clientWidth, h = media.clientHeight, r = parseFloat(getComputedStyle(media).borderTopLeftRadius) || 0;
-    const gx = 16, gy = 10, half = cta.offsetWidth / 2 + gx, d = cta.offsetHeight / 2 + gy, x0 = w / 2 - half, x1 = w / 2 + half;
-    const rt = cta.offsetHeight / 2 - (parseFloat(getComputedStyle(cta).borderTopLeftRadius) || 0), rb = d - rt;
-    media.style.clipPath = `path('M${r} 0H${x0 - rt}A${rt} ${rt} 0 0 1 ${x0} ${rt}V${d - rb}A${rb} ${rb} 0 0 0 ${x0 + rb} ${d}H${x1 - rb}A${rb} ${rb} 0 0 0 ${x1} ${d - rb}V${rt}A${rt} ${rt} 0 0 1 ${x1 + rt} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z')`;
+    const gap = 12, half = cta.offsetWidth / 2 + gap, d = cta.offsetHeight / 2 + gap, x0 = w / 2 - half, x1 = w / 2 + half;
+    const k = d / 2;
+    media.style.clipPath = `path('M${r} 0H${x0 - k}A${k} ${k} 0 0 1 ${x0} ${k}A${k} ${k} 0 0 0 ${x0 + k} ${d}H${x1 - k}A${k} ${k} 0 0 0 ${x1} ${k}A${k} ${k} 0 0 1 ${x1 + k} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z')`;
   };
   const fit = () => { shot.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4)); notch(); };
   new ResizeObserver(fit).observe(sec); fit();
