@@ -8,11 +8,18 @@
   if (!sec) return;
 
   /* ---------- the interface is drawn at its own size (data-w on .ip-stage) and scaled to the frame ---------- */
-  const SHRINK = .84;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
+  const SHRINK = .86;  /* the interface sits smaller on its background, offset by --ip-x / --ip-y in the CSS */
   const shot = $('.ip-shot', sec);
-  const media = $('.ip-media', shot), stage = $('.ip-stage', shot);
-  const fit = () => shot.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4));
+  const media = $('.ip-media', shot), stage = $('.ip-stage', shot), cta = $('.ip-cta', shot);
+  /* the frame has a notch cut out of the middle of its top edge for the button; corner radius = the frame's own radius */
+  const notch = () => {
+    const w = media.clientWidth, h = media.clientHeight, r = parseFloat(getComputedStyle(media).borderTopLeftRadius) || 0;
+    const gap = 16, half = cta.offsetWidth / 2 + gap, d = cta.offsetHeight / 2 + gap, x0 = w / 2 - half, x1 = w / 2 + half;
+    media.style.clipPath = `path('M${r} 0H${x0 - r}A${r} ${r} 0 0 1 ${x0} ${r}V${d - r}A${r} ${r} 0 0 0 ${x0 + r} ${d}H${x1 - r}A${r} ${r} 0 0 0 ${x1} ${d - r}V${r}A${r} ${r} 0 0 1 ${x1 + r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${h - r}A${r} ${r} 0 0 1 ${w - r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z')`;
+  };
+  const fit = () => { shot.style.setProperty('--k', (media.clientWidth / +stage.dataset.w * SHRINK).toFixed(4)); notch(); };
   new ResizeObserver(fit).observe(sec); fit();
+  document.fonts.ready.then(fit);  /* the button width, and so the notch, depends on the web font */
 
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   // the demos only continue while the section is on screen and the tab is open
