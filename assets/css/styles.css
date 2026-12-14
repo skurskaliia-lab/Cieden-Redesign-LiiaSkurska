@@ -182,7 +182,8 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 .hdr.light .mnav a:not(.btn) { border-color: var(--line); }
 
 /* ---------- dropdown: rounded card under the pill, page behind is blurred ---------- */
-.dd-in { padding: 28px 32px 32px; }
+.dd-in { padding: 28px 36px 40px clamp(36px, 7vw, 120px); }
+.dd-grid { max-width: 960px; }
 .dd-grid:not(:has(.dd-grp + .dd-grp)) { grid-template-columns: minmax(0, 1fr); }
 .dd-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 36px 0; }
 .dd-grp { display: flex; flex-direction: column; gap: 6px; padding-right: 40px; }
@@ -1233,12 +1234,13 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 /* CSS loops stop while their section is off screen (main.js toggles .anim-off) */
 .anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
 
-/* nav menus: one floating card under the bar, shared by all of them. It grows or shrinks to the open menu and the
-   content cross-fades (main.js moves the .dd panes in, sizes the card and sets .open / .on) */
-.hdr .nv-pop { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: var(--r-lg); background: var(--hdr-bg, var(--hero-bg)); box-shadow: inset 0 0 0 1px var(--hdr-line), 0 24px 60px var(--ink-a20); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-6px); transition: opacity .2s ease, transform .25s cubic-bezier(.22, .8, .22, 1), visibility 0s linear .2s, width .3s cubic-bezier(.22, .8, .22, 1), height .3s cubic-bezier(.22, .8, .22, 1), background-color .35s ease; }
-.hdr .nv-pop.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: 0s; }
-.hdr .nv-pop.nv-still { transition-property: opacity, transform, visibility, background-color; }
-.hdr.light .nv-pop { --hdr-line: var(--ink-a10); box-shadow: inset 0 0 0 1px var(--hdr-line), 0 24px 60px var(--ink-a10); }
-.nv-pop > .dd { position: absolute; left: 0; top: 0; width: max-content; min-width: 320px; max-width: 880px; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+/* nav menus: the lower half of the bar. One panel hangs from the bar (the bar loses its bottom corners while it is open),
+   grows or shrinks to the open menu and the content cross-fades (main.js moves the .dd panes in and sets .open / .on) */
+.hdr .nv-pop { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--hdr-r, 0) var(--hdr-r, 0); background: var(--hdr-bg, var(--hero-bg)); box-shadow: inset 1px 0 0 var(--hdr-line), inset -1px 0 0 var(--hdr-line), inset 0 -1px 0 var(--hdr-line), 0 24px 60px var(--ink-a20); opacity: 0; visibility: hidden; pointer-events: none; transition: height .3s cubic-bezier(.22, .8, .22, 1), opacity .2s ease, visibility 0s linear .3s, background-color .35s ease; }
+.hdr .nv-pop.open { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.hdr .nv-pop.nv-still { transition-property: opacity, visibility, background-color; }
+.hdr:has(.nv-pop.open) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.hdr.light .nv-pop { box-shadow: inset 1px 0 0 var(--hdr-line), inset -1px 0 0 var(--hdr-line), inset 0 -1px 0 var(--hdr-line), 0 24px 60px var(--ink-a10); }
+.nv-pop > .dd { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
 .nv-pop > .dd.on { opacity: 1; visibility: visible; transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .hdr .nv-pop, .nv-pop > .dd { transition-duration: .01ms !important; } }

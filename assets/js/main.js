@@ -189,7 +189,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mnav.hidden) { setMenu(false); burger.focus(); } });
   matchMedia('(min-width: 1041px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-  /* nav menus share one floating card: the .dd panes move into it, it is sized to the open pane and the pane cross-fades */
+  /* nav menus hang from the bar as its lower half: the .dd panes move into one panel that grows to the open pane and cross-fades */
   const pop = document.createElement('div');
   pop.className = 'nv-pop';
   $$('.dd', hdr).forEach(dd => pop.append(dd));
@@ -197,16 +197,16 @@
   const fitPop = (still) => {
     const pane = $('.dd.on', pop); if (!pane) return;
     if (still) pop.classList.add('nv-still');
-    pop.style.width = pane.offsetWidth + 'px'; pop.style.height = Math.min(pane.offsetHeight, innerHeight - hdr.getBoundingClientRect().bottom - 24) + 'px';
-    if (still) { void pop.offsetWidth; pop.classList.remove('nv-still'); }
+    pop.style.height = Math.min(pane.offsetHeight, innerHeight - hdr.getBoundingClientRect().bottom - 24) + 'px';
+    if (still) { void pop.offsetHeight; pop.classList.remove('nv-still'); }
   };
   const syncPop = () => {
     const btn = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
-    if (!btn) { pop.classList.remove('open'); return; }
+    if (!btn) { pop.classList.remove('open'); pop.style.height = '0px'; return; }
     const pane = document.getElementById(btn.getAttribute('aria-controls'));
-    const first = !pop.classList.contains('open');
+    if (!pop.classList.contains('open')) hdr.style.setProperty('--hdr-r', getComputedStyle(hdr).borderBottomLeftRadius);   // the panel's lower corners match the bar's
     $$('.dd', pop).forEach(d => d.classList.toggle('on', d === pane));
-    fitPop(first); pop.classList.add('open');
+    fitPop(false); pop.classList.add('open');
   };
   new MutationObserver(syncPop).observe($('.nav'), { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
   addEventListener('resize', () => fitPop(true));
