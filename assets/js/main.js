@@ -77,13 +77,7 @@
   addEventListener('smoothscroll', onScroll);
   window.addEventListener('resize', onScroll);
 
-  const scrim = document.createElement('div');
-  scrim.className = 'nav-scrim';
-  document.body.appendChild(scrim);
   const ddBtns = $$('.nav-btn[aria-controls]');
-  new MutationObserver(() => scrim.classList.toggle('on', ddBtns.some(b => b.getAttribute('aria-expanded') === 'true')))
-    .observe(document.querySelector('.nav'), { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
-  scrim.addEventListener('click', () => ddBtns.forEach(b => b.setAttribute('aria-expanded', 'false')));
   const closeAll = (except) => ddBtns.forEach(b => b !== except && b.setAttribute('aria-expanded', 'false'));
   ddBtns.forEach(btn => {
     const item = btn.parentElement;
@@ -92,14 +86,14 @@
       closeAll(btn);
       btn.setAttribute('aria-expanded', String(!open));
     });
-    // hover intent: with no menu open, open at once; with another menu open, switch only after the pointer rests
-    // on this item, so crossing a neighbouring button on the way into the open panel never swaps or closes it
+    // hover: with no menu open, open at once; with another open, switch after a short rest on this item
+    // so a diagonal pass over a neighbouring button on the way into the card does not swap it
     let st = 0;
     item.addEventListener('mouseenter', () => {
       const open = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
       if (open === btn) return;
       const go = () => { closeAll(btn); btn.setAttribute('aria-expanded', 'true'); };
-      if (!open) go(); else st = setTimeout(go, 220);
+      if (!open) go(); else st = setTimeout(go, 90);
     });
     item.addEventListener('mouseleave', () => clearTimeout(st));
   });
@@ -109,10 +103,9 @@
   {
     let ht = 0;
     const inZone = (x, y) => {
-      const btn = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
-      if (!btn) return true;
-      const h = hdr.getBoundingClientRect(), d = btn.nextElementSibling && btn.nextElementSibling.getBoundingClientRect();
-      const top = h.top, bottom = d && d.height ? Math.max(h.bottom, d.bottom) : h.bottom;
+      if (!ddBtns.some(b => b.getAttribute('aria-expanded') === 'true')) return true;
+      const h = hdr.getBoundingClientRect(), d = pop.getBoundingClientRect();
+      const top = h.top, bottom = d.height ? Math.max(h.bottom, d.bottom) : h.bottom;
       const left = Math.min(h.left, d ? d.left : h.left), right = Math.max(h.right, d ? d.right : h.right);
       const m = 16; // forgiving edge: a small overshoot past the panel does not count as leaving
       return x >= left - m && x <= right + m && y >= top - m && y <= bottom + m;
@@ -195,6 +188,28 @@
   mnav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mnav.hidden) { setMenu(false); burger.focus(); } });
   matchMedia('(min-width: 1041px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* nav menus share one floating card: the .dd panes move into it, it is sized to the open pane and the pane cross-fades */
+  const pop = document.createElement('div');
+  pop.className = 'nv-pop';
+  $$('.dd', hdr).forEach(dd => pop.append(dd));
+  hdr.append(pop);
+  const fitPop = (still) => {
+    const pane = $('.dd.on', pop); if (!pane) return;
+    if (still) pop.classList.add('nv-still');
+    pop.style.width = pane.offsetWidth + 'px'; pop.style.height = Math.min(pane.offsetHeight, innerHeight - hdr.getBoundingClientRect().bottom - 24) + 'px';
+    if (still) { void pop.offsetWidth; pop.classList.remove('nv-still'); }
+  };
+  const syncPop = () => {
+    const btn = ddBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+    if (!btn) { pop.classList.remove('open'); return; }
+    const pane = document.getElementById(btn.getAttribute('aria-controls'));
+    const first = !pop.classList.contains('open');
+    $$('.dd', pop).forEach(d => d.classList.toggle('on', d === pane));
+    fitPop(first); pop.classList.add('open');
+  };
+  new MutationObserver(syncPop).observe($('.nav'), { subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
+  addEventListener('resize', () => fitPop(true));
 
   /* ---------- "Where can we help?" rows preselect the situation in the form ---------- */
   $$('[data-situation]').forEach(a => a.addEventListener('click', () => {
@@ -734,7 +749,7 @@
   $$('#main > *, .ftr').forEach(el => offIO.observe(el));
 
   /* ---------- Dot Button: every button gets a dot that grows into a fill on hover ---------- */
-  $$('.btn, .dd-feat em').forEach(b => {
+  $$('.btn').forEach(b => {
     if (!b.querySelector(':scope > .dot')) b.insertAdjacentHTML('beforeend', '<span class="dot" aria-hidden="true"></span>');
   });
 
