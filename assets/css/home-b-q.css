@@ -99,8 +99,6 @@
 .qv #reviews .rv-quote, .qv #reviews .rv { background: var(--q-card-2); }
 .q-av { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
 .q-av { display: grid; place-items: center; background: var(--q-slate-3); color: var(--q-slate); font: 500 18px/1 var(--q-sans); }
-.q-rate { margin: 28px 0 0; color: var(--q-text); font-size: 15px; }
-.q-rate b { font: 400 30px/1 var(--q-sans); letter-spacing: -.02em; color: var(--q-ink); margin-right: 8px; }
 
 /* ---------- faq ---------- */
 .qv #faq .faq summary { font: 400 19px/1.4 var(--q-sans); color: var(--q-ink); }
@@ -343,7 +341,7 @@
 
 /* headings and display text twice as heavy (Gilroy 400 → 600) */
 .qv .q-sec .h2, .q-card h3, .q-num, .q-chq, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3,
-.qv #believe .wb-tx b, .qv #believe .wb-card-h b, .q-rate b, .qv #faq .faq summary { font-weight: 600; }
+.qv #believe .wb-tx b, .qv #believe .wb-card-h b, .qv #faq .faq summary { font-weight: 600; }
 .qv .q-sec .h2 { letter-spacing: -.03em; }
 
 
@@ -371,7 +369,7 @@
 .qv #believe .wb-tx b { font-size: clamp(20px, 1.9vw, 26px); color: var(--grey-400); }
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
 .q-chq { font-size: var(--fs-h3); font-weight: 600; color: var(--ink); }
-.q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p, .q-rate { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
+.q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
 .q-num { font-weight: 600; letter-spacing: -.04em; }
 .q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
 .qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
