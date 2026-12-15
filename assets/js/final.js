@@ -71,7 +71,7 @@
     $$('main .q-split').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
 
     $$('.hb-eyebrow').forEach(el => io.observe(el));
-    $$('.hb-pl-img, .ip-shot, .wb-cards').forEach(el => { el.classList.add('q-reveal'); io.observe(el); });
+    $$('.hb-pl-img, .wb-cards').forEach(el => { el.classList.add('q-reveal'); io.observe(el); });
   } else {
     $$('.hb-eyebrow').forEach(el => el.classList.add('q-in'));
   }

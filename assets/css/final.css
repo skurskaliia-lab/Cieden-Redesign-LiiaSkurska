@@ -54,7 +54,7 @@ main { counter-reset: sec; }
 
 /* ---------- surfaces: borders instead of fills ---------- */
 .sec-tint { background: var(--paper-2); }
-.hb-en-card, .wb-card, .stat, .hb-pl-img, .ip-shot {
+.hb-en-card, .wb-card, .stat, .hb-pl-img {
   border-radius: var(--r-lg);
 }
 .hb-en-card { background: transparent; border: 1px solid var(--hair); transition: border-color .5s var(--ease-out), background .5s var(--ease-out); }
@@ -111,9 +111,6 @@ main { counter-reset: sec; }
 .q-reveal > * { transform: scale(1.12); transition: transform 1.8s var(--ease-out); transform-origin: 50% 70%; }
 .q-reveal.q-in { clip-path: inset(0 0 0 0); }
 .q-reveal.q-in > * { transform: none; }
-.ip-shot.q-reveal > .ip-stage { transform-origin: 0 0; }
-.ip-shot.q-reveal > * { transform: none; }  /* the stage is scaled by --k, keep it intact */
-.ip-shot.q-reveal { transition-duration: 1.6s; }
 
 /* project cards: image zooms gently, meta shifts */
 .hb-pl-img { overflow: hidden; }

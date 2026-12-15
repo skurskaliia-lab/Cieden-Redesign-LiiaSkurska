@@ -905,13 +905,23 @@ body::after {
 /* the team orbit already leaves air below its lowest avatars, so the numbers block follows it without a second gap */
 .qv #about.q-why { padding-top: 0; }
 
-/* ---------- practice: one framed Way2B1 screen; the case button sits in a notch cut out of the middle of its top edge ---------- */
-.qv #practice .ip-one { max-width: 960px; margin: 0 auto; padding-top: 24px; }  /* 24px = the half of the button that hangs above the frame */
-.qv #practice .ip-shot { position: relative; }
-.qv #practice .ip-media { --ip-x: 7%; --ip-y: 13%; display: block; position: relative; aspect-ratio: 1136 / 760; overflow: hidden; border-radius: var(--r-lg); background: #7d97c9; }  /* the notch is a clip-path set in home-b.js */
-.qv #practice .ip-stage { left: var(--ip-x); top: var(--ip-y); }
-.qv #practice .ip-stage > .wy { box-shadow: 0 40px 80px -24px rgba(24, 24, 27, .35), 0 12px 28px -12px rgba(24, 24, 27, .2); }
-.qv #practice .ip-cta { position: absolute; inset-inline: 0; top: -24px; width: max-content; margin-inline: auto; }  /* no transform, the magnetic hover owns it */
+/* ---------- practice: a symmetric bento. Wide tiles hold a live mock-up (Omnilert, Tandom), narrow ones the story ---------- */
+.ipb { --ip-pad: clamp(16px, 2vw, 28px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(400px, 36vw, 500px); gap: 16px; max-width: 1136px; margin: 0 auto; }
+.ipb-w { grid-column: span 7; }
+.ipb-n { grid-column: span 5; }
+.ipb-t { position: relative; min-width: 0; overflow: hidden; border-radius: var(--r-lg); }
+.ipb-w { background: var(--ink-10); }
+.ipb-n { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.6vw, 36px); background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); }
+.ipb-w .ip-stage { left: var(--ip-pad); top: var(--ip-pad); }   /* the interface bleeds off the right and bottom edges */
+.ipb-t h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
+.ipb-d { margin: 0; font: 400 var(--fs-body)/1.55 var(--q-sans); color: var(--ink-2); }
+.ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); }
+.ipb-n .cs-card-t { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; }
+@media (max-width: 900px) {
+  .ipb { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .ipb-w, .ipb-n { grid-column: auto; }
+  .ipb-w { aspect-ratio: 760 / 560; }
+}
 
 /* tab groups: one dark pill behind the tabs that slides to the chosen one (JS sets --pill-x/y/w/h and adds .q-slide) */
 .q-tabs { position: relative; }
@@ -931,14 +941,6 @@ body::after {
 @media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; transform: rotate(-45deg); } }
 .cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { .cs-card-go i { transition: none; } }
-
-/* practice: two columns under the demo */
-.qv #practice .ip-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); }
-.ip-col { display: flex; flex-direction: column; gap: 16px; }
-.ip-col-t { margin: 0; font: 600 clamp(26px, 2.4vw, 34px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
-.ip-col-d { margin: 0 0 16px; font: 400 var(--fs-lead)/1.55 var(--q-sans); color: var(--ink-2); }
-.ip-col .cs-card { flex: 1; min-height: 240px; }
-@media (max-width: 900px) { .qv #practice .ip-pair { grid-template-columns: 1fr; gap: 48px; } .ip-col .cs-card { min-height: 0; } }
 
 /* projects: big case cards that stack as you scroll (CSS sticky; with ScrollSmoother main.js pins them instead) */
 .qv #work.stk { padding: var(--sec-gap) 0; }
