@@ -824,6 +824,23 @@
       }));
       return () => probe.remove();
     });
+    mm.add('(min-width: 901px)', () => {
+      // case pages, Results and metrics: the 1st and 3rd columns trail the others and catch up as the grid scrolls into place.
+      // Driven by where the grid is on screen (not by fixed scroll offsets), so late-loading images above it cannot throw it off.
+      const grid = $('.rm-grid'), lag = grid ? [...grid.querySelectorAll('.rm-lag')] : [];
+      if (!lag.length) return;
+      const setY = gsap.quickSetter(lag, 'y', 'px');
+      let near = false;
+      const update = () => {
+        if (!near) return;
+        const vh = innerHeight, p = Math.min(1, Math.max(0, (vh - grid.getBoundingClientRect().top) / (vh - 72)));
+        setY(90 * (1 - p));
+      };
+      const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; }, { rootMargin: '0px 0px 120px 0px' });
+      io.observe(grid);
+      gsap.ticker.add(update);
+      return () => { gsap.ticker.remove(update); io.disconnect(); gsap.set(lag, { clearProps: 'transform' }); };
+    });
     addEventListener('load', () => ScrollTrigger.refresh());
 
     // one swipe = one step: when a scroll inside a pinned scene settles, glide on to the next state in that direction
