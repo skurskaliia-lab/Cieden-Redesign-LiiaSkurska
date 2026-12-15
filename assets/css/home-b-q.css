@@ -552,6 +552,18 @@ body::after {
   .orb-stage { min-height: 560px; }
   .orb-ic { width: 36px; height: 36px; }
 }
+/* ---------- Client globe: dotted Earth with pulsing client markers, driven by time + scroll like the team orbit ---------- */
+.gl { position: relative; color: var(--q-ink); }
+.gl-stage { padding: 96px 0 0; display: flex; flex-direction: column; align-items: center; }
+.gl-copy { max-width: 760px; padding: 0 24px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.gl-copy .h2 { margin: 0; }
+.gl-copy .lead { margin: 24px 0 0; max-width: 60ch; color: var(--ink-2); }
+.gl-copy > * { opacity: var(--gl-in, 1); transform: translateY(calc((1 - var(--gl-in, 1)) * 24px)); }
+.gl-cv { display: block; width: 100%; height: clamp(420px, 52vw, 760px); }
+@media (max-width: 900px) {
+  .gl-stage { padding-top: 64px; }
+  .gl-cv { height: 100vw; max-height: 520px; }
+}
 /* stats section lost its heading to the orbit: stats span the full width */
 .q-why-in { grid-template-columns: 1fr; }
 .q-why-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
