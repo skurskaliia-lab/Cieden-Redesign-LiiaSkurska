@@ -112,43 +112,49 @@
     ctx.save(); ctx.shadowColor = `rgba(${ink},.1)`; ctx.shadowBlur = R * 0.1; ctx.shadowOffsetY = R * 0.04;
     ctx.fillStyle = sea; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill(); ctx.restore();
 
-    // outlines: clip every ring at the horizon (z = 0) and follow the rim between the cut points
+    // outlines: cut every ring at the horizon (z = 0). The visible bits of a ring are joined along the rim:
+    // from where a piece leaves the disc, go round the rim the way the ring turns (all land rings run one way,
+    // lakes the other) to the nearest point where a piece comes back in.
     const trace = (rings) => {
       const p = new Path2D();
       rings.forEach(({ v, dir }) => {
         const n = v.length / 3, X = new Float32Array(n), Y = new Float32Array(n), Z = new Float32Array(n);
-        let front = 0;
+        let back = -1;
         for (let i = 0; i < n; i++) {
           const x = v[i * 3], y = v[i * 3 + 1], z = v[i * 3 + 2];
           const z1 = -x * sl + z * cl;
           X[i] = x * cl + z * sl; Y[i] = y * ct - z1 * st; Z[i] = y * st + z1 * ct;
-          if (Z[i] >= 0) front++;
+          if (Z[i] < 0) back = i;
         }
-        if (!front) return;
-        const out = [];
-        for (let i = 0; i < n; i++) {
-          const a = (i + n - 1) % n, za = Z[a], zb = Z[i];
-          if ((za >= 0) !== (zb >= 0)) {                       // edge crosses the horizon
-            const t = za / (za - zb), x = X[a] + (X[i] - X[a]) * t, y = Y[a] + (Y[i] - Y[a]) * t, d = Math.hypot(x, y) || 1;
-            out.push([x / d, y / d, 1]);
+        const put = (x, y, first) => { const px = cx + x * R, py = cy - y * R; if (first) p.moveTo(px, py); else p.lineTo(px, py); };
+        if (back < 0) { for (let i = 0; i < n; i++) put(X[i], Y[i], !i); p.closePath(); return; }     // whole ring in view
+        const pieces = []; let cur = null;                       // start on a hidden point so every piece is whole
+        for (let k = 1; k <= n; k++) {
+          const i = (back + k) % n, a = (i + n - 1) % n;
+          if ((Z[a] >= 0) !== (Z[i] >= 0)) {
+            const t = Z[a] / (Z[a] - Z[i]), x = X[a] + (X[i] - X[a]) * t, y = Y[a] + (Y[i] - Y[a]) * t, d = Math.hypot(x, y) || 1;
+            if (Z[i] >= 0) cur = { pts: [[x / d, y / d]] };            // comes into view
+            else { cur.pts.push([x / d, y / d]); pieces.push(cur); cur = null; }   // goes out of view
           }
-          if (zb >= 0) out.push([X[i], Y[i], 0]);
+          if (Z[i] >= 0 && cur) cur.pts.push([X[i], Y[i]]);
         }
-        let first = true;
-        const put = (x, y) => { const px = cx + x * R, py = cy - y * R; if (first) { p.moveTo(px, py); first = false; } else p.lineTo(px, py); };
-        out.forEach((pt, i) => {
-          const nx = out[(i + 1) % out.length];
-          put(pt[0], pt[1]);
-          if (pt[2] && nx[2]) {                                 // rim to rim: go along the circle, not straight
-            const a1 = Math.atan2(pt[1], pt[0]); let da = (Math.atan2(nx[1], nx[0]) - a1) % TAU;
-            const short = Math.atan2(Math.sin(da), Math.cos(da));
-            if (Math.abs(short) < 0.6) da = short;                 // a small bite out of the rim
-            else if (dir < 0 && da > 0) da -= TAU; else if (dir > 0 && da < 0) da += TAU;   // otherwise the rim runs the way the ring does
-            const m = Math.ceil(Math.abs(da) / 0.1);
-            for (let s = 1; s < m; s++) put(Math.cos(a1 + da * s / m), Math.sin(a1 + da * s / m));
+        pieces.forEach(q => { const f = q.pts[0], l = q.pts[q.pts.length - 1]; q.ea = Math.atan2(f[1], f[0]); q.xa = Math.atan2(l[1], l[0]); });
+        const used = new Set();
+        pieces.forEach(start => {
+          if (used.has(start)) return;
+          let q = start, guard = pieces.length + 1;
+          q.pts.forEach((pt, i) => put(pt[0], pt[1], q === start && !i));
+          used.add(q);
+          while (guard--) {
+            let best = null, bd = 9;                              // nearest way in, going round the rim the way the ring turns
+            pieces.forEach(r => { if (used.has(r) && r !== start) return; let d = dir < 0 ? q.xa - r.ea : r.ea - q.xa; d = ((d % TAU) + TAU) % TAU; if (d < bd) { bd = d; best = r; } });
+            const m = Math.ceil(bd / 0.1);
+            for (let s = 1; s < m; s++) { const ang = q.xa + (dir < 0 ? -bd : bd) * s / m; put(Math.cos(ang), Math.sin(ang)); }
+            if (!best || best === start) break;
+            q = best; used.add(q); q.pts.forEach(pt => put(pt[0], pt[1]));
           }
+          p.closePath();
         });
-        p.closePath();
       });
       return p;
     };
