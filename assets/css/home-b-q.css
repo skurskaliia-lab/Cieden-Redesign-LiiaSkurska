@@ -653,7 +653,7 @@ body::after {
 .wbt-team .trio { display: flex; animation: wb-bob 3.2s ease-in-out infinite; }
 .wbt-team .trio i { flex: none; width: 46px; height: 46px; margin-left: -10px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 0 0 3px #dcdde1; font: 600 12px/1 var(--q-sans); font-style: normal; }
 .wbt-team .trio i:first-child { margin-left: 0; background: var(--ink); color: #fff; }
-.wbt-team .trio i:nth-child(2) { background: #a9a9ad; color: var(--ink); }
+.wbt-team .trio i:nth-child(2) { background: var(--c-accent); color: #fff; }
 
 .wbt-proto { grid-column: 2; grid-row: 8 / 13; background: #fff; box-shadow: 0 14px 32px rgba(28, 28, 31, .08); padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .wbt-proto .pulse { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); margin: 0 0 14px; }
@@ -664,7 +664,7 @@ body::after {
 
 .wbt-mkt { grid-column: 2; grid-row: 2 / 8; padding: 18px 14px 12px; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--c-purple) 18%, transparent 52%) 0 0 / 100% 100%, linear-gradient(180deg, var(--c-orange), var(--c-purple), var(--c-orange)) 0 0 / 100% 200%; animation: wb-grad 12s linear infinite; }
 .wbt-mkt b { font-size: clamp(16px, 1.35vw, 20px); color: var(--c-white); }
-.wbt-mkt .mk-map { position: relative; flex: 1; margin: 12px 0; border-radius: 10px; background: rgba(255, 255, 255, .92); background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)); background-size: 1px 100%, 100% 1px; background-position: 50% 0, 0 50%; background-repeat: no-repeat; }
+.wbt-mkt .mk-map { position: relative; flex: 1; margin: 12px 0; border-radius: 10px; background: rgba(255, 255, 255, .92); background-image: linear-gradient(var(--ink-60), var(--ink-60)), linear-gradient(var(--ink-60), var(--ink-60)); background-size: 1px 100%, 100% 1px; background-position: 50% 0, 0 50%; background-repeat: no-repeat; }
 .wbt-mkt .mk-map i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #a9a9ad; }
 .wbt-mkt .mk-map em { position: absolute; padding: 5px 9px; translate: -50% -50%; border-radius: 999px; background: var(--ink); color: #fff; font: 600 11.5px/1 var(--q-sans); font-style: normal; animation: wb-bob 3.2s ease-in-out infinite; }
 .wbt-mkt small { align-self: flex-start; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: var(--ink); }
