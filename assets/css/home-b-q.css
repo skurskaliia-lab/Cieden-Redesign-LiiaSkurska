@@ -1050,3 +1050,23 @@ body::after {
 .q-tabs.q-slide::before { content: ""; position: absolute; left: 0; top: 0; width: var(--pill-w); height: var(--pill-h); transform: translate(var(--pill-x), var(--pill-y)); border-radius: var(--r-md); background: var(--ink); }
 .q-tabs.q-slide-go::before { transition: transform .45s var(--q-ease), width .45s var(--q-ease), height .45s var(--q-ease); }
 .q-tabs.q-slide .q-tab.on { background: none; }
+
+/* case card: grey card with a small label, a title and a round arrow (practice pair, projects stack) */
+.cs-card { position: relative; display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 2.4vw, 36px); border-radius: var(--r-lg); background: var(--grey-50); color: var(--ink); }
+.cs-card-k { margin: 0; font: 400 var(--fs-small)/1.3 var(--q-sans); text-transform: none; letter-spacing: .01em; color: var(--mute); }
+.cs-card-t { margin: 0; font: 600 var(--fs-h3)/1.3 var(--q-sans); letter-spacing: -.015em; color: var(--ink); }
+.cs-card-go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
+.cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cs-card-go i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--grey-200); transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
+.cs-card-go i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; transform: rotate(-45deg); } }
+.cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .cs-card-go i { transition: none; } }
+
+/* practice: two columns under the demo */
+.qv #practice .ip-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); margin-top: clamp(56px, 7vw, 96px); }
+.ip-col { display: flex; flex-direction: column; gap: 16px; }
+.ip-col-t { margin: 0; font: 600 clamp(26px, 2.4vw, 34px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
+.ip-col-d { margin: 0 0 16px; font: 400 var(--fs-lead)/1.55 var(--q-sans); color: var(--ink-2); }
+.ip-col .cs-card { flex: 1; min-height: 240px; }
+@media (max-width: 900px) { .qv #practice .ip-pair { grid-template-columns: 1fr; gap: 48px; } .ip-col .cs-card { min-height: 0; } }
