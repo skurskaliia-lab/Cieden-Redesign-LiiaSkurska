@@ -109,3 +109,31 @@
   };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
 })();
+
+/* projects: on desktop the "Explore case study" label replaces the cursor inside a case card, popping up where the mouse
+   enters and popping out where it leaves */
+(() => {
+  const stack = document.querySelector('#work .stk-stack');
+  const cards = stack ? [...stack.querySelectorAll('.stk-card')] : [];
+  if (!cards.length) return;
+  const desktop = matchMedia('(min-width: 901px)');
+  const cur = document.createElement('div');
+  cur.className = 'stk-cur';
+  cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<span>Explore case study</span>';
+  document.body.appendChild(cur);
+  stack.classList.add('has-cur');
+  let active = null;
+  const move = e => { cur.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`; };
+  cards.forEach(card => {
+    card.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      active = card; move(e); cur.classList.add('on');
+    });
+    card.addEventListener('pointermove', e => { if (active === card) move(e); });
+    card.addEventListener('pointerleave', e => {
+      if (active !== card) return;
+      active = null; move(e); cur.classList.remove('on');
+    });
+  });
+})();
