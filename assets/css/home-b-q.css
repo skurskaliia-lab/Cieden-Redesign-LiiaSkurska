@@ -77,6 +77,15 @@
 .qv #believe .wb-card figcaption b { font-weight: 400; color: var(--q-ink); }
 .qv #believe .wb-art { background: var(--c-white); box-shadow: inset 0 0 0 1px var(--q-line); }
 
+/* ---------- projects ---------- */
+.qv #work .hb-pl-img { background: var(--q-card); }
+.qv #work .hb-pl-k { font-family: var(--q-mono); font-size: 11.5px; letter-spacing: .05em; }
+.qv #work .hb-pl-meta b { font: 400 26px/1.2 var(--q-sans); letter-spacing: -.015em; }
+.qv #work .hb-pl-img img { transition: transform 1.2s var(--q-ease), filter .8s var(--q-ease); }
+@media (min-width: 901px) {
+  .qv #work .hb-pl-card:hover .hb-pl-img img { transform: scale(1.04); }
+}
+
 /* ---------- engagement ---------- */
 .qv #engage .hb-en-card { background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--q-line); }
 .qv #engage .hb-en-card h3 { font: 400 26px/1.2 var(--q-sans); letter-spacing: -.015em; }
@@ -329,11 +338,11 @@
 
 /* small labels / eyebrows in sentence case, not caps */
 .q-eyebrow, .q-mono, .hb-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k,
-.qv #believe .wb-card figcaption span, .qv #engage .hb-en-sub, .qv #engage .hb-en-k {
+.qv #believe .wb-card figcaption span, .qv #engage .hb-en-sub, .qv #engage .hb-en-k, .qv #work .hb-pl-k {
   text-transform: none; letter-spacing: .01em; }
 
 /* headings and display text twice as heavy (Gilroy 400 → 600) */
-.qv .q-sec .h2, .q-card h3, .q-num, .q-chq, .qv #practice .ip-t, .qv #engage .hb-en-card h3,
+.qv .q-sec .h2, .q-card h3, .q-num, .q-chq, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3,
 .qv #believe .wb-tx b, .qv #believe .wb-card-h b, .q-rate b, .qv #faq .faq summary { font-weight: 600; }
 .qv .q-sec .h2 { letter-spacing: -.03em; }
 
@@ -357,7 +366,7 @@
 .qv .q-sec { background: var(--white); color: var(--ink); }
 /* type: same scale and weights as page A */
 .qv .q-sec .h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; color: var(--ink); }
-.q-card h3, .qv #practice .ip-t, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.q-card h3, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
 .qv #believe .wb-tx b, .qv #faq .faq summary { font-size: var(--fs-h4); font-weight: 600; letter-spacing: -.01em; }
 .qv #believe .wb-tx b { font-size: clamp(20px, 1.9vw, 26px); color: var(--grey-400); }
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
@@ -367,7 +376,7 @@
 .q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
 .qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
-.q-card, .qv #believe .wb-card, .q-tabs { background: var(--grey-50); box-shadow: none; }
+.q-card, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .qv #engage .hb-en-card { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .q-tab.on { background: var(--ink); color: var(--white); box-shadow: none; }
 /* frames around live interfaces: neutral grey, no slate tint */
@@ -377,7 +386,7 @@
 .wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
 .wb-prog { background: var(--ink); }
 /* radii: 12 / 8 / 6 only */
-.q-card, .q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
+.q-card, .q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
 .q-tabs { border-radius: var(--r-lg); padding: 4px; }
 .q-tab, .qv #believe .wb-art { border-radius: var(--r-md); }
 .hb-ch-tags span { border-radius: var(--r-sm); }
@@ -482,6 +491,10 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 240px 240px;
 }
+
+/* project cards: short case summary under the metric */
+.qv #work .hb-pl-meta > span { color: var(--ink-2); }
+.qv #work .hb-pl-meta .hb-pl-desc { margin-top: 4px; max-width: 46ch; font-size: 15px; line-height: 1.55; color: var(--mute); }
 
 /* mobile: challenge tabs stay in one row, all three visible; long labels wrap inside their tab */
 @media (max-width: 900px) {
@@ -646,6 +659,9 @@ body::after {
   .wbt-goals span { font-size: 11px; padding: 6px 8px; }
   .wbt-proto .pulse { margin-bottom: 8px; }
 }
+
+/* ---------- Projects like yours: background + UI layers ---------- */
+.qv #work .hb-pl-lay { position: relative; isolation: isolate; clip-path: inset(0 0 1px 0 round var(--r-lg)); }
 /* Case covers (Figma): a solid background plus the whole UI drawn on a transparent 4:3 canvas, so nothing is cropped.
    On hover the two layers zoom together from the centre, so the UI stays inside the frame. */
 :is(.hb-pl-lay, .pg-media) > img.hb-bg, :is(.hb-pl-lay, .pg-media) > img.hb-ui { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; filter: none; transition: transform 1.2s var(--q-ease); }
