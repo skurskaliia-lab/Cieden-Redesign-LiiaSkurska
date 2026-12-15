@@ -809,6 +809,16 @@
       const st = ScrollTrigger.create({ trigger: '#how .hwx', start: 'top top', endTrigger: '#how', end: 'bottom bottom', pin: true, pinSpacing: false });
       // no snapping here: the cards simply move with the page, at the same speed as the rest of the site
     });
+    mm.add('(min-width: 901px)', () => {
+      // projects: the cards stack under the navbar; each stays pinned until the stack ends (what CSS sticky does without ScrollSmoother)
+      const stack = $('#work .stk-stack'), cards = stack ? [...stack.querySelectorAll('.stk-card')] : [];
+      if (cards.length < 2) return;
+      const top = i => ($('.hdr') ? $('.hdr').getBoundingClientRect().bottom : 70) + 20 + i * 16;
+      cards.slice(0, -1).forEach((c, i) => ScrollTrigger.create({
+        trigger: c, start: () => `top top+=${top(i)}`, endTrigger: stack, end: () => `bottom top+=${top(i) + c.offsetHeight}`,
+        pin: true, pinSpacing: false, invalidateOnRefresh: true
+      }));
+    });
     addEventListener('load', () => ScrollTrigger.refresh());
 
     // one swipe = one step: when a scroll inside a pinned scene settles, glide on to the next state in that direction
