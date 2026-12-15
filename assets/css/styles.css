@@ -164,6 +164,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 .hdr-in > .logo { justify-self: start; }
 .logo { display: inline-flex; color: var(--hero-ink); }
 .wordmark { position: relative; display: block; width: 126px; height: 35px; }
+.hdr .wordmark { width: 100px; height: 28px; }
 .wordmark::before, .wordmark::after { content: ""; position: absolute; inset: 0; background: no-repeat left center / contain; transition: opacity .35s ease; }
 .wordmark::before { background-image: url(../img/logo-white.svg); }
 .wordmark::after { background-image: url(../img/logo-black.svg); opacity: 0; }
