@@ -604,8 +604,8 @@ body::after {
 .wbt-proto strong { margin-top: 6px; font: 600 clamp(26px, 2.4vw, 36px)/1 var(--q-sans); letter-spacing: -.035em; }
 .wbt-proto span { margin-top: 6px; font-size: 12.5px; color: var(--mute); }
 
-.wbt-mkt { grid-column: 2; grid-row: 2 / 8; padding: 18px 14px 12px; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--c-orange), var(--c-purple), var(--c-orange)) 0 0 / 100% 200%; animation: wb-grad 12s linear infinite; }
-.wbt-mkt b { font-size: clamp(16px, 1.35vw, 20px); color: var(--ink); }
+.wbt-mkt { grid-column: 2; grid-row: 2 / 8; padding: 18px 14px 12px; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--c-purple) 18%, transparent 52%) 0 0 / 100% 100%, linear-gradient(180deg, var(--c-orange), var(--c-purple), var(--c-orange)) 0 0 / 100% 200%; animation: wb-grad 12s linear infinite; }
+.wbt-mkt b { font-size: clamp(16px, 1.35vw, 20px); color: var(--c-white); }
 .wbt-mkt .mk-map { position: relative; flex: 1; margin: 12px 0; border-radius: 10px; background: rgba(255, 255, 255, .92); background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)); background-size: 1px 100%, 100% 1px; background-position: 50% 0, 0 50%; background-repeat: no-repeat; }
 .wbt-mkt .mk-map i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #a9a9ad; }
 .wbt-mkt .mk-map em { position: absolute; padding: 5px 9px; translate: -50% -50%; border-radius: 999px; background: var(--ink); color: #fff; font: 600 11.5px/1 var(--q-sans); font-style: normal; animation: wb-bob 3.2s ease-in-out infinite; }
