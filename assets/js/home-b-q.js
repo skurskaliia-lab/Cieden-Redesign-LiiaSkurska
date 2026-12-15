@@ -137,3 +137,20 @@
     });
   });
 })();
+
+/* Our Services: every row needs to be wider than the screen twice over, so its set of links is repeated; the copies are
+   hidden from assistive tech and skipped by Tab */
+(() => {
+  const rows = [...document.querySelectorAll('.svc-row')];
+  if (!rows.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  rows.forEach(row => {
+    const set = row.querySelector('.svc-set');
+    for (let i = 0; i < 2; i++) {
+      const copy = set.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+      row.appendChild(copy);
+    }
+    row.classList.add('is-run');
+  });
+})();

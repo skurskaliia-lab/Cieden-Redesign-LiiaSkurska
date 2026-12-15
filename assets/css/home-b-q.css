@@ -578,6 +578,27 @@ body::after {
   .gl-who { flex-wrap: wrap; }
   .gl-loc { margin: 0; padding: 0; flex-basis: 100%; text-align: left; }
 }
+/* ---------- Our Services: three endless rows of service links and project pictures, the middle row runs the other way ---------- */
+.svc .q-head .lead { margin: 20px auto 0; max-width: 56ch; }
+.svc-rows { display: grid; gap: 12px; margin-top: 56px; }
+.svc-row { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.svc-set { list-style: none; margin: 0; padding: 0 12px 0 0; display: flex; flex: none; gap: 12px; }
+.svc-row.is-run .svc-set { animation: svc-run var(--dur, 70s) linear infinite; }
+.svc-row.svc-rev.is-run .svc-set { animation-direction: reverse; }
+.svc-row.is-run:hover .svc-set { animation-play-state: paused; }
+@keyframes svc-run { to { transform: translateX(-100%); } }
+.svc-pill { display: inline-flex; align-items: center; height: 64px; padding: 0 28px; border-radius: 999px; background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--q-ink); font: 400 var(--fs-body)/1 var(--q-sans); white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, box-shadow .25s; }
+.svc-pill:hover, .svc-pill:focus-visible { background: var(--c-purple); color: #fff; box-shadow: none; }
+.svc-pill:focus-visible { outline: 2px solid var(--q-ink); outline-offset: 2px; }
+.svc-img { flex: none; width: 112px; height: 64px; border-radius: 999px; overflow: hidden; background: var(--q-card); }
+.svc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) {
+  .svc-rows { margin-top: 36px; gap: 10px; }
+  .svc-set { gap: 10px; padding-right: 10px; }
+  .svc-pill { height: 52px; padding: 0 22px; }
+  .svc-img { width: 88px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .svc-row { overflow-x: auto; scrollbar-width: none; } }
 /* stats section lost its heading to the orbit: stats span the full width */
 .q-why-in { grid-template-columns: 1fr; }
 .q-why-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
