@@ -893,7 +893,8 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .stk-card[data-case="way2b1"] { --cs-1: #0a2540; --cs-2: #0f6b5c; --cs-3: #7fe0b3; }
 .stk-card[data-case="emr"] { --cs-1: #0b3d5c; --cs-2: #1477b8; --cs-3: #6fd0e8; }
 .stk-card[data-case="revvedup"] { --cs-1: #2a0d6b; --cs-2: var(--c-purple); --cs-3: var(--c-orange); }
-.stk-brand { grid-column: 1; margin: 0; font: 600 clamp(22px, 2.2vw, 32px)/1.1 var(--q-sans); letter-spacing: -.02em; }
+.stk-brand { grid-column: 1; display: flex; align-items: center; gap: 12px; margin: 0; font: 600 clamp(22px, 2.2vw, 32px)/1.1 var(--q-sans); letter-spacing: -.02em; }
+.stk-logo { display: block; height: clamp(28px, 2.8vw, 40px); width: auto; }
 .stk-cat { grid-column: 2; justify-self: end; margin: 0; text-align: right; font: 400 clamp(16px, 1.6vw, 22px)/1.2 var(--q-sans); }
 .stk-bl { grid-column: 1; grid-row: 3; align-self: end; display: flex; flex-direction: column; gap: 20px; }
 .stk-t { margin: 0; max-width: 17ch; font: 600 clamp(26px, 3.2vw, 48px)/1.12 var(--q-sans); letter-spacing: -.03em; }
