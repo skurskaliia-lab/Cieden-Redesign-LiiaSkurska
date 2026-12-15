@@ -813,11 +813,16 @@
       // projects: the cards stack under the navbar; each stays pinned until the stack ends (what CSS sticky does without ScrollSmoother)
       const stack = $('#work .stk-stack'), cards = stack ? [...stack.querySelectorAll('.stk-card')] : [];
       if (cards.length < 2) return;
-      const top = i => ($('.hdr') ? $('.hdr').getBoundingClientRect().bottom : 70) + 20 + i * 16;
+      // read the offsets from the CSS (--top, --step) so the pin matches the sticky fallback exactly
+      const probe = document.createElement('i');
+      probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;height:var(--top);width:var(--step)';
+      stack.appendChild(probe);
+      const top = i => probe.offsetHeight + i * probe.offsetWidth;
       cards.slice(0, -1).forEach((c, i) => ScrollTrigger.create({
         trigger: c, start: () => `top top+=${top(i)}`, endTrigger: stack, end: () => `bottom top+=${top(i) + c.offsetHeight}`,
         pin: true, pinSpacing: false, invalidateOnRefresh: true
       }));
+      return () => probe.remove();
     });
     addEventListener('load', () => ScrollTrigger.refresh());
 
