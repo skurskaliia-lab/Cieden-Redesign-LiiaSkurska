@@ -324,3 +324,34 @@
 /* article: the text starts close under the cover image; the first heading has no extra top margin */
 .pg-hero + .pg-sec:has(> .wrap > .pg-art) { padding-top: clamp(48px, 6vw, 80px); }
 .pg-art .pg-prose > :first-child { margin-top: 0; }
+
+/* ---------- case pages: Results and metrics (bento of 4 figures and 4 image slots) ---------- */
+.rm-head { margin-bottom: clamp(32px, 4vw, 56px); text-align: center; }
+.rm-head .h2 { margin: 0; }
+.rm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.rm-col { display: flex; flex-direction: column; gap: 20px; }
+.rm-t { border-radius: var(--r-lg); overflow: hidden; }
+.rm-stat { container-type: inline-size; display: flex; flex-direction: column; aspect-ratio: 392 / 542; padding: clamp(20px, 2.2vw, 32px); background: var(--q-card); color: var(--ink); }
+.rm-stat b { margin-bottom: 14px; font: 400 min(var(--rm-fs, 22cqi), 88px)/1 var(--q-sans); letter-spacing: -.04em; color: var(--c-purple); overflow-wrap: anywhere; }
+.rm-stat h3 { margin: 0; font: 600 clamp(17px, 1.6vw, 22px)/1.25 var(--q-sans); letter-spacing: -.015em; color: var(--c-purple); }
+.rm-stat p { margin: auto 0 0; font: 400 var(--fs-body)/1.5 var(--q-sans); color: var(--ink-2); }
+.rm-stat[data-tone="2"] { background: var(--c-purple); }
+.rm-stat[data-tone="3"] { background: var(--ink); }
+.rm-stat:is([data-tone="2"], [data-tone="3"]) :is(b, h3, p) { color: var(--c-white); }
+.rm-stat:is([data-tone="2"], [data-tone="3"]) p { color: var(--wh-a70); }
+.rm-img { aspect-ratio: 392 / 405; }
+/* placeholders until the real images arrive */
+.rm-ph[data-ph="1"] { background: linear-gradient(160deg, var(--ink), var(--c-purple)); }
+.rm-ph[data-ph="2"] { background: linear-gradient(200deg, var(--c-purple), var(--c-orange)); }
+.rm-ph[data-ph="3"] { background: linear-gradient(160deg, var(--purple-10), var(--c-purple)); }
+.rm-ph[data-ph="4"] { background: linear-gradient(200deg, var(--c-orange), var(--ink)); }
+@media (max-width: 900px) {
+  .rm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .rm-col { gap: 12px; }
+}
+@media (max-width: 600px) {
+  .rm-grid { display: flex; flex-direction: column; }
+  .rm-col { display: contents; }
+  .rm-stat { aspect-ratio: auto; min-height: 260px; }
+  .rm-img { aspect-ratio: 16 / 9; }
+}
