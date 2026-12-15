@@ -17,7 +17,8 @@
 :root {
   --c-ink: #1c1c1f;
   --c-white: #ffffff;
-  --c-purple: #7435ff;
+  --c-purple: #651fff;
+  --c-orange: #ff9102;
 
   --ink-5: #f4f4f4;   /* page background */
   --ink-10: #e8e8e9;   /* lines, subtle fills */
@@ -28,7 +29,7 @@
   --wh-5: #27272a;   /* surfaces on dark */
   --wh-10: #333335;
   --wh-20: #49494c;
-  --purple-10: #f1ebff; /* purple tint */
+  --purple-10: #f0e9ff; /* purple tint */
 
   --ink-a5:  rgb(28 28 31 / .05);
   --ink-a10: rgb(28 28 31 / .1);
@@ -42,8 +43,8 @@
   --wh-a40:  rgb(255 255 255 / .4);
   --wh-a60:  rgb(255 255 255 / .6);
   --wh-a70:  rgb(255 255 255 / .7);
-  --purple-a20: rgb(116 53 255 / .2);
-  --purple-a40: rgb(116 53 255 / .4);
+  --purple-a20: rgb(101 31 255 / .2);
+  --purple-a40: rgb(101 31 255 / .4);
 }
 
 :root {
