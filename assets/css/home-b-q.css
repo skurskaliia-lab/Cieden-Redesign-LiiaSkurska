@@ -587,7 +587,7 @@ body::after {
 .svc-row.svc-rev.is-run .svc-set { animation-direction: reverse; }
 .svc-row.is-run:hover .svc-set { animation-play-state: paused; }
 @keyframes svc-run { to { transform: translateX(-100%); } }
-.svc-pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--q-ink); font: 400 var(--fs-body)/1 var(--q-sans); white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, box-shadow .25s; }
+.svc-pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); color: var(--q-ink); font: 400 var(--fs-body)/1 var(--q-sans); white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, box-shadow .25s; }
 .svc-pill:hover, .svc-pill:focus-visible { background: var(--c-purple); color: #fff; box-shadow: none; }
 .svc-pill:focus-visible { outline: 2px solid var(--q-ink); outline-offset: 2px; }
 .svc-img { flex: none; width: 78px; height: 44px; border-radius: 999px; overflow: hidden; background: var(--q-card); }
@@ -911,6 +911,8 @@ body::after {
 .ipb-n { grid-column: span 5; }
 .ipb-t { position: relative; min-width: 0; overflow: hidden; border-radius: var(--r-lg); }
 .ipb-w { background: var(--ink-10); }
+.ipb-om { background: var(--c-ink) url(../img/practice/omnilert-bg.webp) center / cover no-repeat; }   /* the campus lawn behind the Omnilert interface */
+.ipb-tw { background: var(--c-ink) url(../img/practice/tandom-bg.webp) center / cover no-repeat; }   /* the loading dock photo behind the Tandom interface */
 .ipb-n { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.6vw, 36px); background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); }
 .ipb-w .ip-stage { left: var(--ip-pad); top: var(--ip-pad); }   /* the interface bleeds off the right and bottom edges */
 .ipb-t h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
