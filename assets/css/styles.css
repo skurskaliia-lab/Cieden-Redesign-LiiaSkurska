@@ -70,7 +70,7 @@
   --r-xl: 32px;   /* big containers: contact, comparison, case panels */
   --r-lg: 24px;   /* cards, frames, dropdown */
   --r-md: 16px;   /* cards inside cards, inputs, tab track */
-  --r-ctl: 12px;  /* buttons, tabs, chips */
+  --r-ctl: 20px;  /* buttons, tabs, tab track, chips (Figma Button / Tab / Chip) */
   --r-sm: 10px;   /* tags, icon tiles */
   --r-nav: 30px;  /* navbar pill (button radius 22 + 8 gap) */
   --r-full: 999px;
@@ -157,7 +157,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
    ========================================================================== */
 /* Floating, fully rounded pill. Its fill follows the section underneath (set from JS):
    dark over the hero / contact / footer, white over light sections. */
-:root { --rail-left: clamp(14px, 1.6vw, 40px); --pill-top: 10px; --pill-x: clamp(12px, 2.8vw, 40px); --pill-h: 60px; }
+:root { --rail-left: clamp(14px, 1.6vw, 40px); --pill-top: 10px; --pill-x: clamp(12px, 2.8vw, 40px); --pill-h: 64px; }
 .hdr {
   --hdr-line: var(--wh-a10);
   position: fixed; z-index: 50;
@@ -189,7 +189,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 .nav-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 
 /* action on the right: a filled rounded pill */
-.hdr-cta { justify-self: end; height: 42px; padding: 0 20px; font-size: 14.5px; }
+.hdr-cta { justify-self: end; height: 48px; padding: 0 24px; font-size: 15px; }
 
 /* light variant — over white / tinted sections */
 .hdr.light { --hdr-line: var(--ink-a5); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hdr-line), 0 2px 20px var(--ink-a5); }
@@ -846,10 +846,12 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .dd-grp a:not(.dd-lb):hover, .ftr-col a:hover, .ftr-bot > a:hover, .people a:hover, .contact .lnk:hover { color: var(--ink-5); background: none; }
 }
 .dd-grp a:not(.dd-lb) b { color: inherit; }
-/* on light */
-.lnk, .chal-cta { color: var(--ink-a70); }
+/* on light: Figma Link (accent colour, 18px regular, underline on hover) */
+.lnk { color: var(--acc); font-size: 18px; font-weight: 400; }
+.lnk .ic { display: none; }
+.chal-cta { color: var(--ink-a70); }
 @media (min-width: 901px) {
-  .lnk:hover, .chal-cta:hover { color: var(--ink); }
+  .chal-cta:hover { color: var(--ink); }
 }
 .hdr.light .nav-btn, .hdr.light .dd-grp a:not(.dd-lb) { color: var(--ink-a60); }
 .hdr.light .nav-btn[aria-expanded="true"] { color: var(--ink); background: var(--ink-a5); }
@@ -864,7 +866,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .btn { --b-fg: var(--ink-5); --b-bg: var(--c-ink); --b-line: var(--grey-500); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 12px; border-radius: var(--r-full); background: transparent; color: var(--b-fg); box-shadow: inset 0 0 0 1.5px var(--b-line); transition: color .45s cubic-bezier(.6, 0, .2, 1); }
 .btn-dark, .hdr.light .hdr-cta, .hdr.light .mnav .btn { --b-fg: var(--c-ink); --b-bg: var(--ink-5); --b-line: var(--grey-300); }
 .btn .ic { display: none; }
-.btn .dot { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; transition: background .45s cubic-bezier(.6, 0, .2, 1); }
+.btn .dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; transition: background .45s cubic-bezier(.6, 0, .2, 1); }
 .btn .dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--b-fg); z-index: -1; transform: scale(0); transition: transform .6s cubic-bezier(.6, 0, .2, 1); }
 .btn:focus-visible { color: var(--b-bg); box-shadow: inset 0 0 0 1.5px var(--b-fg); background: transparent; }
 @media (min-width: 901px) {
@@ -1138,7 +1140,6 @@ html { scroll-snap-type: y proximity; }
 .ais { margin-top: max(0px, calc(var(--sec-gap) - var(--hdr-h) - 40px)); }   /* heading sits one gap below How */
 #faq.sec { padding-top: calc(var(--sec-gap) - 12px); }    /* the review strip keeps 12px for its shadows */
 /* problem cards: links are black by default */
-#services .pc3 .lnk { color: var(--ink); }
 /* ---------- How we make design decisions: pinned block, one card at a time ---------- */
 #how { position: relative; display: flow-root; }   /* keeps the pinned block's scroll room inside the section */
 @media (min-width: 901px) {
@@ -1160,7 +1161,6 @@ html.has-smooth .ais-snap { display: none; }
 html.has-smooth .ais-stage { position: relative; top: auto; }
 @media (min-width: 901px) { html.has-smooth #how .hwx { position: relative; top: auto; } }
 /* Selected work: case studies link black by default */
-#work .pj-side .lnk { color: var(--ink); }
 /* How cards: "Read case study" top right, light on the dark panel, the only live link in a mockup */
 .hwx-panel .hw-cap .lnk { color: var(--ink-5); pointer-events: auto; cursor: pointer; font-size: var(--fs-small); }
 @media (min-width: 901px) {
@@ -1214,11 +1214,12 @@ html.has-smooth .ais-stage { position: relative; top: auto; }
 .variant { border-radius: var(--r-ctl); }
 
 /* navbar: a pill, corners concentric (nav 30 = button 22 + 8 gap) */
-:root { --pill-h: 60px; }
+:root { --pill-h: 64px; }
+@media (max-width: 900px) { :root { --pill-h: 60px; } }
 .hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: var(--r-nav); }
 .hdr-in { padding-right: 8px; border-radius: inherit; }
-.hdr-cta, .burger { border-radius: calc(var(--r-nav) - 8px); }
-.hdr-cta { height: 44px; }
+.hdr-cta { border-radius: var(--r-ctl); }
+.burger { border-radius: calc(var(--r-nav) - 8px); }
 .burger { width: 44px; height: 44px; }
 
 /* ==========================================================================
