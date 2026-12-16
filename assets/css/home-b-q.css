@@ -981,3 +981,6 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
   .stk-m b { font-size: 40px; }
 }
 
+
+/* product challenge: white tab track and white cards (the icon tiles keep their hairline) */
+.q-ch .q-tabs, .q-ch .q-card { background: var(--c-white); }
