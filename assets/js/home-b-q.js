@@ -36,9 +36,18 @@
   /* ---------- challenge tabs ---------- */
   const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp');
   chTabs.forEach((t, i) => t.addEventListener('click', () => {
-    chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); });
+    chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); x.tabIndex = n === i ? 0 : -1; });
     chPanes.forEach((x, n) => x.classList.toggle('on', n === i));
     slides.forEach(place => place(true));
+  }));
+
+  chTabs.forEach((tab, i) => tab.addEventListener('keydown', event => {
+    const count = chTabs.length;
+    const next = { ArrowRight: (i + 1) % count, ArrowLeft: (i + count - 1) % count, Home: 0, End: count - 1 }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    chTabs[next].focus();
+    chTabs[next].click();
   }));
 
   /* ---------- why: numbers count up and bars fill once visible ---------- */
