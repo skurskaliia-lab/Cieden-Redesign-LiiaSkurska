@@ -42,7 +42,7 @@
 .hb-why-grid .stat p { font-size: var(--fs-body); line-height: 1.6; }
 
 /* projects like yours: 2x2 image cards */
-.hb-pl-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: var(--h-gap); }
+.hb-pl-head { display: flex; align-items: end; align-items: last baseline; justify-content: space-between; gap: 24px; margin-bottom: var(--h-gap); }
 .hb-pl-head .h2 { margin: 0; }
 .hb-pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
 .hb-pl-card { display: flex; flex-direction: column; gap: 20px; color: var(--ink); }
