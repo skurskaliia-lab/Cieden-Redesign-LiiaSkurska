@@ -95,4 +95,4 @@ html:has(.bk[open]) { overflow: hidden; }
   .bk-slots { grid-template-columns: repeat(2, 1fr); }
   .bk-days:not(.is-month) .bk-day { min-height: 64px; }
 }
-@media (prefers-reduced-motion: reduce) { .bk *, .hero-book * { transition: none !important; } }
+[data-perf="lite"] .bk *, [data-perf="lite"] .hero-book * { transition: none !important; }

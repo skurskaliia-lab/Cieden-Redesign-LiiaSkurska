@@ -890,7 +890,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 @media (min-width: 901px) {
   .btn:hover .dot::before { transform: scale(90); }
 }
-@media (prefers-reduced-motion: reduce) { .btn .dot::before { transition-duration: .01ms; } }
+[data-perf="lite"] .btn .dot::before { transition-duration: .01ms; }
 
 /* ---------- AI in practice: sticky scene, scroll-linked motion between keyframes ---------- */
 .ais { position: relative; height: 420vh; margin-top: var(--sec-gap); }
@@ -944,7 +944,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .ais { height: 360vh; }
   .ais-scene { transform: scale(.5); }
 }
-@media (prefers-reduced-motion: reduce) { .ais-line { transition: none; } .ai-bar i { animation: none; } }
+[data-perf="lite"] .ais-line { transition: none; } [data-perf="lite"] .ai-bar i { animation: none; }
 
 /* dropdown contrast: group titles a step darker, items a step lighter */
 .dd .dd-lb { color: var(--grey-500); }
@@ -1108,13 +1108,12 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .faq details p { padding-right: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
-  .marquee-track { animation: none; }
-  .rv-track { animation: none; }
-  .rv-loop { overflow-x: auto; }
-  .rv-in { opacity: 1; transform: none; }
-}
+/* lite tier: reduced-motion setting or a slow device (assets/js/perf.js sets data-perf on <html>) */
+[data-perf="lite"], [data-perf="lite"] *, [data-perf="lite"] *::before, [data-perf="lite"] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+[data-perf="lite"] .marquee-track { animation: none; }
+[data-perf="lite"] .rv-track { animation: none; }
+[data-perf="lite"] .rv-loop { overflow-x: auto; }
+[data-perf="lite"] .rv-in { opacity: 1; transform: none; }
 
 /* ---------- one rhythm under every section heading: 24px to a lead line, 48px to content ---------- */
 :root { --h-gap-lead: 24px; --h-gap: 48px; }
@@ -1255,4 +1254,4 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .hdr.light .nv-pop { box-shadow: inset 1px 0 0 var(--hdr-line), inset -1px 0 0 var(--hdr-line), inset 0 -1px 0 var(--hdr-line), 0 24px 60px var(--ink-a10); }
 .nv-pop > .dd { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
 .nv-pop > .dd.on { opacity: 1; visibility: visible; transition-delay: 0s; }
-@media (prefers-reduced-motion: reduce) { .hdr .nv-pop, .nv-pop > .dd { transition-duration: .01ms !important; } }
+[data-perf="lite"] .hdr .nv-pop, [data-perf="lite"] .nv-pop > .dd { transition-duration: .01ms !important; }
