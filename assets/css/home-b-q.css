@@ -36,7 +36,22 @@
   .q-tab:hover { color: var(--q-ink); }
 }
 .q-tab.on { background: var(--q-ink); color: var(--c-white); }
-.q-chps {
+.q-chps { display: grid; }
+.q-chp { grid-area: 1 / 1; visibility: hidden; }
+.q-chp.on { visibility: visible; }
+.q-chq { margin: 0 auto 32px; max-width: 30ch; text-align: center; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--q-ink); }
+.q-chc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.q-card { display: flex; flex-direction: column; gap: 12px; min-height: 220px; padding: 24px; border-radius: var(--r-lg); background: var(--q-card); }
+.q-card h3 { margin: auto 0 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--q-ink); }
+.q-card p { margin: 0; color: var(--q-text); font-size: var(--fs-small); line-height: var(--lh-small); }
+.q-chp .q-chq, .q-chp .q-card, .q-chp .q-chl { opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity .6s var(--q-ease), transform .7s var(--q-ease), filter .6s var(--q-ease); }
+.q-chp.on .q-chq, .q-chp.on .q-card, .q-chp.on .q-chl { opacity: 1; transform: none; filter: none; }
+.q-chp.on .q-card { transition-delay: calc(80ms + var(--k) * 80ms); }
+.q-chp.on .q-chl { transition-delay: .35s; }
+.q-chl { display: flex; justify-content: center; width: max-content; margin: 28px auto 0; }
+
+/* Interactive challenges for the 3D hero variant. */
+.ch-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   gap: 16px clamp(28px, 5vw, 72px);
@@ -69,8 +84,8 @@
 .ch-team span { display: flex; }
 .ch-team img { object-fit: cover; border: 2px solid var(--c-white); }
 .ch-team img + img { margin-left: -10px; }
-.q-chp { display: contents; }
-.q-chp:not(.on) > *, .ch-answer[aria-hidden="true"] { visibility: hidden; }
+.ch-panel { display: contents; }
+.ch-panel:not(.on) > *, .ch-answer[aria-hidden="true"] { visibility: hidden; }
 .ch-options { grid-area: 2 / 1; display: grid; align-content: start; gap: 10px; }
 .ch-issue {
   display: flex;
@@ -119,18 +134,18 @@
 .ch-answer h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: 600; text-wrap: balance; }
 .ch-answer p { margin: 12px 0 20px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); text-wrap: pretty; }
 .ch-answer .lnk { margin-top: auto; min-height: 36px; }
-.q-ch :focus-visible { outline: 2px solid var(--c-purple); outline-offset: 3px; }
+html[data-hero="3d"] .q-ch :focus-visible { outline: 2px solid var(--c-purple); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
-  .q-chp.on .ch-answer:not([aria-hidden]) { animation: ch-reply .3s var(--q-ease); }
+  .ch-panel.on .ch-answer:not([aria-hidden]) { animation: ch-reply .3s var(--q-ease); }
   @keyframes ch-reply { from { opacity: 0; transform: translateY(6px); } }
 }
 @media (max-width: 800px) {
-  .q-chps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ch-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .ch-team { grid-area: 3 / 1; margin-top: 10px; }
   .ch-answers { grid-area: 4 / 1; }
   .ch-issue { padding: 14px 16px; font-size: var(--fs-body); }
-  .q-ch .q-tabs { margin-bottom: 24px; }
-  .q-ch .q-tab { font-size: clamp(11px, 3.2vw, var(--fs-small)); padding-inline: 2px; overflow-wrap: anywhere; }
+  html[data-hero="3d"] .q-ch .q-tabs { margin-bottom: 24px; }
+  html[data-hero="3d"] .q-ch .q-tab { font-size: clamp(11px, 3.2vw, var(--fs-small)); padding-inline: 2px; overflow-wrap: anywhere; }
 }
 
 /* ---------- why ---------- */
@@ -187,9 +202,9 @@
 .qv #faq .faq details p { color: var(--q-text); }
 
 @media (max-width: 900px) {
-  .q-why-in, .q-why-grid { grid-template-columns: 1fr; }
+  .q-chc, .q-why-in, .q-why-grid { grid-template-columns: 1fr; }
   .q-why-in { gap: 32px; }
-
+  .q-card { min-height: 0; }
   .q-tabs { width: 100%; }
   .q-tab { flex: 1 1 auto; }
   .q-rv-head { flex-direction: column; align-items: flex-start; }
@@ -422,7 +437,7 @@
   text-transform: none; letter-spacing: 0; }
 
 /* headings and display text twice as heavy (Gilroy 400 → 600) */
-.qv .q-sec .h2, .q-num, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3,
+.qv .q-sec .h2, .q-card h3, .q-num, .q-chq, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3,
 .qv #believe .wb-tx b, .qv #believe .wb-card-h b, .qv #faq .faq summary { font-weight: 600; }
 .qv .q-sec .h2 { letter-spacing: var(--ls-h2); }
 
@@ -446,16 +461,17 @@
 .qv .q-sec { background: var(--white); color: var(--ink); }
 /* type: same scale and weights as page A */
 .qv .q-sec .h2 { font-size: var(--fs-h2); font-weight: 600; line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); }
-.qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--ls-h3); line-height: var(--lh-h3); }
+.q-card h3, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--ls-h3); line-height: var(--lh-h3); }
 .qv #believe .wb-tx b, .qv #faq .faq summary { font-size: var(--fs-h4); font-weight: 600; letter-spacing: var(--ls-h4); line-height: var(--lh-h4); }
 .qv #believe .wb-tx b { font-size: var(--fs-h3); color: var(--grey-400); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
-.q-stat p, .qv .q-sec .lead, .hb-en-card > p { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); line-height: var(--lh-body); }
+.q-chq { font-size: var(--fs-h3); font-weight: 600; color: var(--ink); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
+.q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); line-height: var(--lh-body); }
 .q-num { font-weight: 600; letter-spacing: var(--ls-stat); }
 .q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); line-height: var(--lh-small); }
 .qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
-.qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
+.q-card, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .qv #engage .hb-en-card { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .q-tab.on { background: var(--ink); color: var(--white); box-shadow: none; }
 /* frames around live interfaces: neutral grey, no slate tint */
@@ -465,7 +481,7 @@
 .wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
 .wb-prog { background: var(--ink); }
 /* radii: 12 / 8 / 6 only */
-.q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
+.q-card, .q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
 .q-tabs { border-radius: var(--r-ctl); padding: 4px; }
 .q-tab { border-radius: var(--r-ctl); }
 .qv #believe .wb-art { border-radius: var(--r-md); }
@@ -604,7 +620,7 @@ body::after {
 /* Challenge card icons (Stratis UI line icons) */
 .q-card-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--c-white); color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--q-line); }
 .q-card-ic svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
-
+.q-card-ic .ic-cursor { rotate: -135deg; }
 @media (max-width: 900px) { .q-card-ic { width: 36px; height: 36px; } .q-card-ic svg { width: 16px; height: 16px; } }
 
 /* Engagement header: title and CTAs on one line */
@@ -1063,9 +1079,9 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 
 
 /* product challenge: white tab track and white cards (the icon tiles keep their hairline) */
-.q-ch .q-tabs { background: var(--c-white); }
+.q-ch .q-tabs, .q-ch .q-card { background: var(--c-white); }
 
 /* every white card carries the same hairline stroke */
-.q-cmp-box, .wbt-proto, .pg-card, .pg-pain, .pg-stat, .pg-quote, .cs-res > div, .calc-q { box-shadow: inset 0 0 0 1px var(--line); }
+.q-ch .q-card, .q-cmp-box, .wbt-proto, .pg-card, .pg-pain, .pg-stat, .pg-quote, .cs-res > div, .calc-q { box-shadow: inset 0 0 0 1px var(--line); }
 .qv #engage .dp { box-shadow: inset 0 0 0 1px var(--line); }
 @media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px var(--ink-a20); } }
