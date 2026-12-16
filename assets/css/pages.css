@@ -110,7 +110,7 @@
 /* ---------- stats ---------- */
 .pg-stats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 12px; }
 .pg-stat { background: var(--q-card); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 180px; }
-.pg-stat b { font: 600 clamp(40px, 4.4vw, 64px)/1 var(--q-sans); letter-spacing: -.045em; }
+.pg-stat b { font: 600 var(--fs-stat)/var(--lh-stat) var(--q-sans); letter-spacing: var(--ls-stat); }
 .pg-stat span { color: var(--ink-2); font-size: var(--fs-body); line-height: 1.5; }
 
 /* ---------- listing (cases, blog, podcast, concepts) ---------- */
@@ -162,7 +162,7 @@
 .pg-toc a.on { transform: translateX(11px); }
 .pg-toc a.on::before { transform: scale(1); opacity: 1; transition: transform .5s cubic-bezier(.34, 1.8, .5, 1) .08s, opacity .15s ease .08s; }
 @media (prefers-reduced-motion: reduce) { .pg-toc a, .pg-toc a::before { transition: none; } }
-.pg-prose { max-width: 720px; font-size: var(--fs-prose); line-height: 1.7; color: var(--ink-2); }
+.pg-prose { max-width: 720px; font-size: var(--fs-prose); line-height: var(--lh-prose); color: var(--ink-2); }
 .pg-prose > * + * { margin-top: 1.1em; }
 .pg-prose h2 { font: 600 var(--fs-h2)/var(--lh-h2) var(--q-sans); letter-spacing: var(--ls-h2); color: var(--ink); margin-top: 2.2em; scroll-margin-top: 120px; }
 .pg-prose h3 { font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); color: var(--ink); margin-top: 1.8em; }
