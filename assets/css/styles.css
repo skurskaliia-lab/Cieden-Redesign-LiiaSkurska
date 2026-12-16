@@ -857,7 +857,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 }
 .dd-grp a:not(.dd-lb) b { color: inherit; }
 /* on light: Figma Link (accent colour, 18px regular, underline on hover) */
-.lnk { color: var(--acc); }
+.lnk { color: var(--ink); }
 .lnk .ic { display: none; }
 .chal-cta { color: var(--ink-a70); }
 @media (min-width: 901px) {
