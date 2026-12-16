@@ -917,7 +917,7 @@ body::after {
 .ipb-w .ip-stage { left: var(--ip-pad); top: var(--ip-pad); }   /* the interface bleeds off the right and bottom edges */
 .ipb-t h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
 .ipb-d { margin: 0; font: 400 var(--fs-body)/1.55 var(--q-sans); color: var(--ink-2); }
-.ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); }
+.ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); background: var(--c-white); }
 .ipb-n .cs-card-t { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; }
 @media (max-width: 900px) {
   .ipb { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
