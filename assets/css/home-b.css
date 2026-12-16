@@ -55,7 +55,7 @@
 }
 .hb-pl-meta { display: flex; flex-direction: column; gap: 6px; }
 .hb-pl-k { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-.hb-pl-meta b { font: 600 var(--fs-h3)/1.15 var(--f-display); letter-spacing: -.015em; }
+.hb-pl-meta b { font: 600 var(--fs-h3)/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); }
 .hb-pl-meta span:last-child { color: var(--ink-2); }
 
 /* engagement models */
@@ -68,7 +68,7 @@
 .hb-en-card { display: flex; flex-direction: column; padding: 40px; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--grey-100); background: var(--white); }
 .hb-en-k { display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: var(--fs-small); }
 .hb-en-card svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.hb-en-card h3 { margin: 26px 0 14px; font: 600 var(--fs-h3)/1.2 var(--f-display); letter-spacing: -.015em; }
+.hb-en-card h3 { margin: 26px 0 14px; font: 600 var(--fs-h3)/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); }
 .hb-en-card > p { margin: 0; color: var(--ink-2); line-height: 1.65; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .hb-en-sub { margin: 28px 0 16px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 .hb-en-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }

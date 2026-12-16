@@ -51,9 +51,13 @@
 :root {
   /* type scale: one size per role, same on every page. Figma: Foundations > Typography.
      Excluded on purpose: mockups (.hb-ui, .scene-ui, .wbt-*), article-viz.css, blog covers. */
-  --fs-display: clamp(40px, min(5.4vw, 8.2svh), 80px);  /* H1 everywhere (hero too) */
-  --fs-h2: clamp(30px, 3.6vw, 48px);
+  --fs-display: 64px;                                   /* H1 everywhere (hero too); 56 / 40 below */
+  --fs-h2: 56px;                                        /* 48 / 36 below */
   --fs-h3: clamp(20px, 1.7vw, 24px);
+  /* line height and tracking per heading level (Figma: Foundations > Typography) */
+  --lh-display: 1.1;  --ls-display: -.03em;
+  --lh-h2: 1.14;      --ls-h2: -.02em;
+  --lh-h3: 1.2;       --ls-h3: -.02em;
   --fs-h4: 18px;
   --fs-lead: 18px;
   --fs-prose: 18px;                                     /* article text */
@@ -105,6 +109,8 @@
   --f-display: Gilroy, "Gilroy fallback", "Hanken Grotesk", system-ui, sans-serif;
   --f-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+@media (max-width: 1279px) { :root { --fs-display: 56px; --fs-h2: 48px; } }
+@media (max-width: 900px) { :root { --fs-display: 40px; --fs-h2: 36px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 /* no rubber-band past the top/bottom edge; if a browser still bounces, the revealed root is dark like the hero and footer */
@@ -136,7 +142,7 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 
 .eyebrow { display: block; font: 500 13px/1.2 var(--f-text); letter-spacing: .01em; color: var(--mute); margin-bottom: 16px; }
-.h2 { font: 600 clamp(32px, 4vw, 48px)/1.08 var(--f-display); letter-spacing: -.03em; text-wrap: balance; }
+.h2 { font: 600 var(--fs-h2)/var(--lh-h2) var(--f-display); letter-spacing: var(--ls-h2); text-wrap: balance; }
 .lead { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 470px; }
 
 
@@ -284,7 +290,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   padding: clamp(12px, 2.5vh, 32px) 0 clamp(12px, 2.5vh, 32px) var(--side);   /* equal top/bottom so content centres between navbar and logo strip */
 }
 .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(18px, 2.6vh, 28px); max-width: 560px; }
-.hero h1 { font: 600 clamp(38px, min(4.5vw, 8.2svh), 72px)/1.04 var(--f-display); letter-spacing: -.035em; text-wrap: balance; }
+.hero h1 { font: 600 var(--fs-display)/var(--lh-display) var(--f-display); letter-spacing: var(--ls-display); text-wrap: balance; }
 .hero-lead { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: var(--hero-mute); max-width: 470px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
@@ -776,7 +782,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .pj-card { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; gap: 20px; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 .pj-card.on { opacity: 1; }
 .pj-art { aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--pj); display: grid; place-items: center; padding: 24px; }
-.pj-art span { font: 600 var(--fs-h3)/1.2 var(--f-display); letter-spacing: -.015em; color: var(--ink); text-align: center; }
+.pj-art span { font: 600 var(--fs-h3)/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); color: var(--ink); text-align: center; }
 .pj-card figcaption { display: flex; flex-direction: column; gap: 10px; }
 .pj-meta { font-size: var(--fs-small); color: var(--grey-400); }
 .pj-card p { font-size: var(--fs-body); line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
@@ -955,7 +961,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
    ========================================================================== */
 .hero h1 { font-size: var(--fs-display); }
 .h2, .contact .h2, .pc3-h, .hwx-line .h2, .ais-text, .stat-row .stats4 .stat-n { font-size: var(--fs-h2); }
-.pc3 h3, .phase h3, .cd-title, .wk h3 { font-size: var(--fs-h3); line-height: 1.2; }
+.pc3 h3, .phase h3, .cd-title, .wk h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
 .stat-row .stats4 .stat h3, .faq summary { font-size: var(--fs-h4); }
 .lead, .hero-lead, .contact .lead, .hwx-line .lead { font-size: var(--fs-lead); }
 .pc3 p, .phase p, .stat-row .stats4 .stat p, .faq details p, .rv-quote p, .cd-more p { font-size: var(--fs-body); }
@@ -1048,7 +1054,6 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .hero { min-height: 0; }
   .hero-in { grid-template-columns: 1fr; padding: 40px var(--side) 0; gap: 8px; }
   .hero-copy { max-width: none; }
-  .hero h1 { font-size: clamp(36px, 9.4vw, 56px); }
   .hero-scene { margin-inline: calc(var(--side) * -1); height: clamp(380px, 112vw, 620px); align-self: auto; }
   .scene-poster { top: 50%; left: 50%; right: auto; height: auto; width: min(108%, 640px); transform: translate(-50%, -50%); }
   .scene-canvas { left: 0; right: 0; width: 100%; }
