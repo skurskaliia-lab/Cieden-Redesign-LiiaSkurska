@@ -85,9 +85,7 @@
 .ch-team img { object-fit: cover; border: 2px solid var(--c-white); }
 .ch-team img + img { margin-left: -10px; }
 .ch-answer[aria-hidden="true"] { visibility: hidden; }
-.ch-list { grid-area: 2 / 1; display: grid; gap: 24px; }
-.ch-options { display: grid; gap: 10px; }
-.ch-group { margin: 0 0 2px 20px; font-size: var(--fs-small); line-height: var(--lh-body); font-weight: 600; color: var(--ink-60); }
+.ch-options { grid-area: 2 / 1; display: grid; align-content: start; gap: 10px; }
 .ch-issue {
   display: flex;
   align-items: center;
@@ -131,28 +129,22 @@
   background: var(--c-white);
   border-radius: 6px var(--r-lg) var(--r-lg);
   box-shadow: 0 8px 24px var(--ink-a5);
-  transform: translateY(var(--ch-y, 0px));
 }
 .ch-answer { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: start; }
 .ch-answer h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: 600; text-wrap: balance; }
-.ch-answer p { margin: 12px 0 20px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); text-wrap: pretty; }
+.ch-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ch-tags li { padding: 6px 14px; border-radius: var(--r-ctl); background: var(--ink-5); font-size: var(--fs-small); font-weight: 600; line-height: var(--lh-body); }
+.ch-answer p { margin: 16px 0 20px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink-2); text-wrap: pretty; }
 .ch-answer .lnk { margin-top: auto; min-height: 36px; }
 html[data-hero="3d"] .q-ch :focus-visible { outline: 2px solid var(--c-purple); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
-  .ch-answers { transition: transform .45s var(--q-ease); }
   .ch-answer:not([aria-hidden]) { animation: ch-reply .3s var(--q-ease); }
   @keyframes ch-reply { from { opacity: 0; transform: translateY(6px); } }
 }
 @media (max-width: 800px) {
-  /* one column: the reply follows the group that holds the chosen option */
-  .ch-layout { display: flex; flex-direction: column; gap: 14px; }
-  .ch-list { display: contents; }
-  .ch-options:nth-child(2) { order: 2; }
-  .ch-options:nth-child(3) { order: 4; }
-  .ch-team, .ch-answers { order: calc(var(--ch-at, 0) * 2 + 1); }
-  .ch-options + .ch-options { margin-top: 10px; }
-  .ch-team { margin-top: 10px; }
-  .ch-answers { transform: none; }
+  .ch-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ch-team { grid-area: 3 / 1; margin-top: 10px; }
+  .ch-answers { grid-area: 4 / 1; }
   .ch-issue { padding: 14px 16px; font-size: var(--fs-body); }
 }
 
