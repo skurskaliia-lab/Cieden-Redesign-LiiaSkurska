@@ -657,8 +657,8 @@ body::after {
 .wbt-mkt { grid-column: 2; grid-row: 2 / 8; padding: 18px 14px 12px; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--c-purple) 18%, transparent 52%) 0 0 / 100% 100%, linear-gradient(180deg, var(--c-orange), var(--c-purple), var(--c-orange)) 0 0 / 100% 200%; animation: wb-grad 12s linear infinite; }
 .wbt-mkt b { font-size: clamp(16px, 1.35vw, 20px); color: var(--c-white); }
 .wbt-mkt .mk-map { position: relative; flex: 1; margin: 12px 0; border-radius: 10px; background: rgba(255, 255, 255, .92); background-image: linear-gradient(var(--ink-60), var(--ink-60)), linear-gradient(var(--ink-60), var(--ink-60)); background-size: 1px 100%, 100% 1px; background-position: 50% 0, 0 50%; background-repeat: no-repeat; }
-.wbt-mkt .mk-map i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #a9a9ad; }
-.wbt-mkt .mk-map em { position: absolute; padding: 5px 9px; translate: -50% -50%; border-radius: var(--r-full); background: var(--ink); color: #fff; font: 600 11.5px/1 var(--q-sans); font-style: normal; animation: wb-bob 3.2s ease-in-out infinite; }
+.wbt-mkt .mk-map i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--c-ink); }
+.wbt-mkt .mk-map em { position: absolute; padding: 5px 9px; translate: -50% -50%; border-radius: var(--r-full); background: var(--c-orange); color: var(--c-ink); font: 600 11.5px/1 var(--q-sans); font-style: normal; animation: wb-bob 3.2s ease-in-out infinite; }
 .wbt-mkt small { align-self: flex-start; padding: 6px 10px; border-radius: 8px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: var(--ink); }
 
 .wbt-ds { grid-column: 3; grid-row: 6 / 12; background: var(--ink); color: #f4f4f4; padding: 18px; display: flex; flex-direction: column; }
@@ -951,12 +951,12 @@ body::after {
 /* soft shape behind the content, like the layered artwork on the reference */
 .stk-card::before { content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -14%; bottom: -46%; border-radius: 50%; background: linear-gradient(180deg, var(--wh-a20), transparent 70%); }
 html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(--i, 0) * var(--step)); }
-/* one palette per case: fintech = deep green/navy, healthcare = clinical blue, SaaS = brand purple */
+/* one palette per case: fintech = deep green/navy, healthcare = clinical blue, interior design = warm wood, safety = signal green */
 .stk-card[data-case="way2b1"] { --cs-1: #0a2540; --cs-2: #0f6b5c; --cs-3: #7fe0b3; }
 .stk-card[data-case="emr"] { --cs-1: #0b3d5c; --cs-2: #1477b8; --cs-3: #6fd0e8; }
-.stk-card[data-case="revvedup"] { --cs-1: #2a0d6b; --cs-2: var(--c-purple); --cs-3: var(--c-orange); }
-.stk-card[data-case="glucotrack"] { --cs-1: #2b1208; --cs-2: #b8470f; --cs-3: #ffb27a; }
-.stk-brand { grid-column: 1; display: flex; align-items: center; gap: 12px; margin: 0; font: 600 var(--fs-h2)/var(--lh-h2) var(--q-sans); letter-spacing: var(--ls-h2); }
+.stk-card[data-case="interior"] { --cs-1: #3a2a1f; --cs-2: #8a5a3b; --cs-3: #e8c9a0; }
+.stk-card[data-case="omnilert"] { --cs-1: #07110d; --cs-2: #0f5132; --cs-3: #5be39a; }
+.stk-brand { grid-column: 1; display: flex; align-items: center; gap: 12px; margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); }
 .stk-logo { display: block; height: clamp(28px, 2.8vw, 40px); width: auto; }
 .stk-cat { grid-column: 2; justify-self: end; margin: 0; text-align: right; font: 400 var(--fs-lead)/var(--lh-lead) var(--q-sans); }
 .stk-bl { grid-column: 1; grid-row: 3; align-self: end; display: flex; flex-direction: column; gap: 20px; }
