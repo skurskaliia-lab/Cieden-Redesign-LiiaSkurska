@@ -3,12 +3,12 @@
 
 /* ---------- hero pill: work email + Book a call ---------- */
 .hero-book { position: relative; width: 100%; max-width: 380px; margin: 6px auto 0; }
-.hero-book-row { display: flex; align-items: center; gap: 8px; height: 52px; padding: 5px; border-radius: 999px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--ink-10); }
+.hero-book-row { display: flex; align-items: center; gap: 8px; height: 52px; padding: 5px; border-radius: var(--r-full); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--ink-10); }
 .hero-book-row:focus-within { box-shadow: inset 0 0 0 2px var(--c-ink); }
 .hero-book input { flex: 1 1 0; width: 0; min-width: 0; height: 100%; padding: 0 0 0 16px; border: 0; background: transparent; color: var(--c-ink); font: 400 var(--fs-body)/1 var(--f-text); }
 .hero-book input::placeholder { color: var(--ink-60); }
 .hero-book input:focus { outline: none; }
-.hero-book-go { flex: none; height: 100%; padding: 0 20px; border: 0; border-radius: 999px; background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-small)/1 var(--f-text); white-space: nowrap; cursor: pointer; transition: background .25s; }
+.hero-book-go { flex: none; height: 100%; padding: 0 20px; border: 0; border-radius: var(--r-full); background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-small)/1 var(--f-text); white-space: nowrap; cursor: pointer; transition: background .25s; }
 .hero-book-go:hover { background: var(--wh-10); }
 .hero-book-go:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
 .hero-book .form-err { position: absolute; left: 0; right: 0; top: 100%; margin: 10px 0 0; padding-left: 16px; font-size: var(--fs-small); color: var(--ink-5); text-align: left; }
@@ -32,8 +32,8 @@ html:has(.bk[open]) { overflow: hidden; }
 .bk :is(button, input, textarea):focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
 
 /* ---------- day picker ---------- */
-.bk-seg { display: flex; width: max-content; margin: 0 auto 24px; padding: 4px; border-radius: 999px; background: var(--ink-10); }
-.bk-seg button { height: 40px; padding: 0 24px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-60); font: 600 var(--fs-body)/1 var(--f-text); cursor: pointer; }
+.bk-seg { display: flex; width: max-content; margin: 0 auto 24px; padding: 4px; border-radius: var(--r-full); background: var(--ink-10); }
+.bk-seg button { height: 40px; padding: 0 24px; border: 0; border-radius: var(--r-full); background: transparent; color: var(--ink-60); font: 600 var(--fs-body)/1 var(--f-text); cursor: pointer; }
 .bk-seg button[aria-pressed="true"] { background: var(--c-white); color: var(--c-ink); }
 .bk-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .bk-nav { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--c-white); color: var(--c-ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--ink-10); }
@@ -82,7 +82,7 @@ html:has(.bk[open]) { overflow: hidden; }
 .bk-guests-row input:focus-visible { outline: none; }
 .bk-err { margin: 0 0 12px; font-size: var(--fs-small); color: var(--c-purple); }
 .bk-err[hidden] { display: none; }
-.bk-go { width: 100%; height: 56px; border: 0; border-radius: 999px; background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-body)/1 var(--f-text); cursor: pointer; transition: background .25s; }
+.bk-go { width: 100%; height: 56px; border: 0; border-radius: var(--r-full); background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-body)/1 var(--f-text); cursor: pointer; transition: background .25s; }
 .bk-go:hover { background: var(--wh-10); }
 
 /* ---------- done ---------- */
