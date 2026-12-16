@@ -64,7 +64,6 @@
   --fs-stat: 80px;                                      /* numbers that are page content; 64 / 44 below */
   --fs-btn: 15px;
   --fs-tab: 15px;
-  --fs-link: 18px;
   /* line height and tracking per text style (Figma: Foundations > Typography) */
   --lh-display: 1.1;  --ls-display: -.03em;
   --lh-h2: 1.14;      --ls-h2: -.02em;
@@ -79,7 +78,6 @@
   --lh-eyebrow: 1.4;
   --lh-btn: 1;
   --lh-tab: 1.2;
-  --lh-link: 1.2;
   /* radius scale (Figma "Radius" variables) */
   --r-xl: 32px;   /* big containers: contact, comparison, case panels */
   --r-lg: 24px;   /* cards, frames, dropdown */
@@ -150,7 +148,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: var(--r-full); font: 600 var(--fs-btn)/var(--lh-btn) var(--f-text); white-space: nowrap; cursor: pointer; border: 0; background: transparent; transition: box-shadow .25s, color .25s, background .25s; }
 /* round stroke buttons — the stroke firms up on hover, the label swipes */
 
-.lnk { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--fs-link); line-height: var(--lh-link); }
+.lnk { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--fs-btn); line-height: var(--lh-btn); }
 @media (min-width: 901px) {
   .lnk:hover .ic { transform: translateX(3px); }
 }
@@ -859,7 +857,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 }
 .dd-grp a:not(.dd-lb) b { color: inherit; }
 /* on light: Figma Link (accent colour, 18px regular, underline on hover) */
-.lnk { color: var(--acc); font-weight: 400; }
+.lnk { color: var(--acc); }
 .lnk .ic { display: none; }
 .chal-cta { color: var(--ink-a70); }
 @media (min-width: 901px) {
