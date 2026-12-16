@@ -1010,6 +1010,8 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .hwx-line, .hwx-line.on { transform: none; }
 .hw-p.hwx-panel, .hwx-card.on .hwx-panel { transform: none; }
 #how .rv-in { transform: none; }
+/* projects: the stack is pinned from where it sits on the page, so its reveal must not slide it (a 20px offset at measuring time pinned the cards against the navbar) */
+#work .rv-in { transform: none; }
 
 /* Oak dining table card is interactive: role switch */
 .hwx-panel[data-v="0"] .hw-seg, .hwx-panel[data-v="0"] .hw-seg button { pointer-events: auto; cursor: pointer; }
