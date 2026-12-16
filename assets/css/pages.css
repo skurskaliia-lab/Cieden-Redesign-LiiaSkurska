@@ -89,7 +89,7 @@
 .pg-plan.hot { background: var(--ink-a5); box-shadow: none; }
 .pg-plan.hot .pg-price { border-color: var(--ink-a10); }
 .qv .pg-band .btn { --b-fg: var(--ink-5); --b-bg: var(--c-ink); --b-line: var(--wh-a40); }
-.pg-tag { align-self: flex-start; font-size: var(--fs-caption); font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--ink-a10); }
+.pg-tag { align-self: flex-start; font-size: var(--fs-caption); font-weight: 600; padding: 6px 10px; border-radius: var(--r-full); background: var(--ink-a10); }
 
 /* ---------- quote ---------- */
 .pg-quote { background: var(--q-card); border-radius: var(--r-lg); padding: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
@@ -115,7 +115,7 @@
 
 /* ---------- listing (cases, blog, podcast, concepts) ---------- */
 .pg-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-.pg-filter button { font: 600 14px/1 var(--q-sans); padding: 10px 16px; border: 0; border-radius: 999px; background: var(--q-card); color: var(--ink); transition: background .2s, color .2s; }
+.pg-filter button { font: 600 14px/1 var(--q-sans); padding: 10px 16px; border: 0; border-radius: var(--r-full); background: var(--q-card); color: var(--ink); transition: background .2s, color .2s; }
 @media (min-width: 901px) {
   .pg-filter button:hover { background: var(--grey-100); }
 }
@@ -135,7 +135,7 @@
   .pg-item:hover .pg-thumb-fit .pg-thumb-bg { transform: scale(1.3); }
 }
 .pg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.pg-tags span { font-size: var(--fs-caption); font-weight: 500; padding: 5px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
+.pg-tags span { font-size: var(--fs-caption); font-weight: 500; padding: 5px 9px; border-radius: var(--r-full); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); }
 .pg-item h3 { font: 600 var(--fs-h3)/1.25 var(--q-sans); letter-spacing: -.015em; transition: color .2s; }
 .pg-item p { color: var(--ink-2); font-size: var(--fs-body); line-height: 1.55; }
 .pg-meta { display: flex; gap: 14px; font-size: var(--fs-caption); color: var(--mute); }
@@ -218,7 +218,7 @@
 .calc-opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
 .calc-opts label { position: relative; }
 .calc-opts input { position: absolute; opacity: 0; pointer-events: none; }
-.calc-opts span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-body); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.calc-opts span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: var(--r-full); background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-body); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
 .calc-opts input:checked + span { background: var(--q-ink); color: var(--ink-5); box-shadow: none; }
 .calc-opts input:focus-visible + span { outline: 2px solid var(--q-ink); outline-offset: 2px; }
 .calc-out { background: var(--ink-a5); color: var(--ink); border-radius: var(--r-lg); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
@@ -245,7 +245,7 @@
 
 /* ---------- forms (handbook / newsletter) ---------- */
 .pg-sub { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
-.pg-sub input { flex: 1 1 240px; height: 48px; border-radius: 999px; padding: 0 20px; background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); font: 400 15px var(--q-sans); color: var(--ink); }
+.pg-sub input { flex: 1 1 240px; height: 48px; border-radius: var(--r-full); padding: 0 20px; background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--line); font: 400 15px var(--q-sans); color: var(--ink); }
 .pg-band .pg-sub input { background: var(--wh-a10); box-shadow: inset 0 0 0 1px var(--wh-a20); color: var(--ink-5); }
 .pg-band .pg-sub .btn { margin-top: 0; }
 
