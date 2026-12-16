@@ -31,7 +31,9 @@
     #main > section:not(.hero) { position: relative; z-index: 2; }
     #services { border-radius: var(--r-xl) var(--r-xl) 0 0; box-shadow: 0 -30px 60px -20px rgba(0,0,0,.45); }
     /* 3d hero: three lines of copy from the left edge of the page, the studio on the right; phones stack them */
-    html[data-hero="3d"] .hero.hv { align-items: flex-start; text-align: left; }
+    /* the same colour as the nav pill, so no seams around the scene; equal top and bottom padding centres the copy on the studio */
+    html[data-hero="3d"] .hero.hv { --hero-bg: var(--c-ink); background: var(--c-ink); align-items: flex-start; text-align: left; }
+    @media (min-width: 901px) { html[data-hero="3d"] .hero.hv { padding-bottom: calc(var(--pill-top) + var(--pill-h)); } }
     html[data-hero="3d"] .hv-copy { max-width: none; padding: 0 var(--side); }
     html[data-hero="3d"] .hv-copy h1, html[data-hero="3d"] .hv-copy .hero-lead, html[data-hero="3d"] .hero-book { margin-left: 0; }
     html[data-hero="3d"] .hv-copy h1 { white-space: nowrap; }
