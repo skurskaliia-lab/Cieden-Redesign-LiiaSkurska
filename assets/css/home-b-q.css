@@ -30,8 +30,8 @@
 @media (prefers-reduced-motion: reduce) { [data-q] { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* ---------- challenge ---------- */
-.q-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 40px; padding: 5px; width: max-content; max-width: 100%; border-radius: 10px; background: var(--q-card); }
-.q-tab { appearance: none; border: 0; margin: 0; padding: 10px 18px; border-radius: 7px; background: none; font: 400 14.5px/1.2 var(--q-sans); color: var(--q-mute); cursor: pointer; transition: background .35s var(--q-ease), color .35s; }
+.q-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 40px; padding: 5px; width: max-content; max-width: 100%; border-radius: var(--r-md); background: var(--q-card); }
+.q-tab { appearance: none; border: 0; margin: 0; padding: 10px 18px; border-radius: var(--r-ctl); background: none; font: 400 14.5px/1.2 var(--q-sans); color: var(--q-mute); cursor: pointer; transition: background .35s var(--q-ease), color .35s; }
 @media (min-width: 901px) {
   .q-tab:hover { color: var(--q-ink); }
 }
@@ -385,8 +385,9 @@
 .wb-prog { background: var(--ink); }
 /* radii: 12 / 8 / 6 only */
 .q-card, .q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
-.q-tabs { border-radius: var(--r-lg); padding: 4px; }
-.q-tab, .qv #believe .wb-art { border-radius: var(--r-md); }
+.q-tabs { border-radius: var(--r-md); padding: 4px; }
+.q-tab { border-radius: var(--r-ctl); }
+.qv #believe .wb-art { border-radius: var(--r-md); }
 .hb-ch-tags span { border-radius: var(--r-sm); }
 /* last strays: only 400/600, greys from the scale */
 .qv #engage .hb-check li, .qv #engage .hb-price b { font-weight: 600; }
@@ -450,7 +451,7 @@
 
 /* ---------- engagement cards: big white tiles, details revealed on hover (dapper-style) ---------- */
 .qv #engage .hb-en-grid { gap: 8px; }
-.qv #engage .dp { position: relative; padding: 36px 36px 36px; min-height: 480px; background: var(--c-white); box-shadow: none; border: 0; border-radius: 12px; outline: none;
+.qv #engage .dp { position: relative; padding: 36px 36px 36px; min-height: 480px; background: var(--c-white); box-shadow: none; border: 0; border-radius: var(--r-lg); outline: none;
   transition: box-shadow .6s var(--ease-out, cubic-bezier(.16,1,.3,1)); }
 .qv #engage .dp h3 { margin: 22px 0 0; font-size: clamp(28px, 2.6vw, 40px); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; max-width: 12ch;
   transition: transform .7s cubic-bezier(.16,1,.3,1); }
@@ -458,7 +459,7 @@
 .dp-more { margin-top: auto; padding: 32px 88px 0 0; }
 .qv #engage .dp-more > p { padding-bottom: 22px; }
 .qv #engage .dp-more .hb-en-sub { display: block; margin: 22px 0 14px; }
-.dp-go { position: absolute; right: 36px; bottom: 36px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--ink, var(--c-ink)); color: var(--c-white);
+.dp-go { position: absolute; right: 36px; bottom: 36px; display: grid; place-items: center; width: 56px; height: 56px; background: var(--ink, var(--c-ink)); color: var(--c-white);
   transition: transform .6s cubic-bezier(.16,1,.3,1), background .3s ease; }
 .qv #engage .dp-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s cubic-bezier(.16,1,.3,1); }
 
@@ -504,19 +505,19 @@ body::after {
 
 /* ---------- compare: traditional vs AI-native (white rounded panel) ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.q-cmp-box { padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px); border-radius: 24px; background: var(--c-white); }
+.q-cmp-box { padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px); border-radius: var(--r-xl); background: var(--c-white); }
 .q-cmp .q-head .h2 { max-width: 20ch; }
 .q-cmp .q-eyebrow { margin-bottom: 18px; }
 .q-cmp-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .q-cmp-h { padding: 0 0 14px; text-align: center; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; color: var(--ink); }
-.q-cmp-it { display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 16px 22px 16px 16px; border-radius: 12px; background: var(--grey-50); font-size: var(--fs-h4); font-weight: 600; line-height: 1.35; color: var(--ink); }
+.q-cmp-it { display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 16px 22px 16px 16px; border-radius: var(--r-md); background: var(--grey-50); font-size: var(--fs-h4); font-weight: 600; line-height: 1.35; color: var(--ink); }
 .q-cmp-it.q-cmp-old { color: var(--ink-a70); }
-.q-cmp-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; }
+.q-cmp-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); }
 .q-cmp-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .q-cmp-old .q-cmp-ic { background: var(--c-white); color: var(--mute); box-shadow: inset 0 0 0 1px var(--line); }
 .q-cmp-new .q-cmp-ic { background: var(--ink); color: var(--c-white); }
 @media (max-width: 900px) {
-  .q-cmp-box { border-radius: 18px; }
+  .q-cmp-box { border-radius: var(--r-lg); }
   .q-cmp-grid { grid-template-columns: 1fr; gap: 10px; }
   /* on phones show the traditional list first, then the AI-native one */
   .q-cmp-grid > .q-cmp-old { order: 1; }
@@ -528,7 +529,7 @@ body::after {
 }
 
 /* Challenge card icons (Stratis UI line icons) */
-.q-card-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--c-white); color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--q-line); }
+.q-card-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--c-white); color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--q-line); }
 .q-card-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (max-width: 900px) { .q-card-ic { width: 40px; height: 40px; } .q-card-ic svg { width: 20px; height: 20px; } }
 
@@ -742,8 +743,8 @@ body::after {
 
 /* ---------- contact: a separate CTA card, inset 20px from the screen edges, before the footer ---------- */
 .qv main { background: var(--q-bg); padding-bottom: 20px; }
-.qv #contact.contact { margin: 0 20px; border-radius: 32px; padding-bottom: var(--sec-gap); }
-@media (max-width: 640px) { .qv main { padding-bottom: 12px; } .qv #contact.contact { margin: 0 12px; border-radius: 24px; } }
+.qv #contact.contact { margin: 0 20px; border-radius: var(--r-xl); padding-bottom: var(--sec-gap); }
+@media (max-width: 640px) { .qv main { padding-bottom: 12px; } .qv #contact.contact { margin: 0 12px; border-radius: var(--r-lg); } }
 
 /* ---------- footer: light, navbar width ---------- */
 .qv main { padding-bottom: 0; }
@@ -804,7 +805,7 @@ body::after {
 }
 /* the strip clips its content, so the info card is shown by main.js in a floating copy */
 .q-why-mq .lg-tip { display: none; }
-.lg-pop { position: fixed; z-index: 60; width: max-content; max-width: 300px; padding: 16px 20px; border-radius: 12px; background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line, var(--ink-10)), 0 18px 40px -18px var(--ink-a20); pointer-events: none; opacity: 0; translate: -50% 6px; transition: opacity .25s, translate .3s cubic-bezier(.16,1,.3,1); }
+.lg-pop { position: fixed; z-index: 60; width: max-content; max-width: 300px; padding: 16px 20px; border-radius: var(--r-md); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line, var(--ink-10)), 0 18px 40px -18px var(--ink-a20); pointer-events: none; opacity: 0; translate: -50% 6px; transition: opacity .25s, translate .3s cubic-bezier(.16,1,.3,1); }
 .lg-pop.on { opacity: 1; translate: -50% 0; }
 .lg-pop b { display: block; font: 600 18px/1.25 var(--f-display, inherit); letter-spacing: -.01em; color: var(--ink, var(--c-ink)); }
 .lg-pop span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--mute, var(--ink-60)); }
@@ -916,7 +917,7 @@ body::after {
 .ipb-w .ip-stage { left: var(--ip-pad); top: var(--ip-pad); }   /* the interface bleeds off the right and bottom edges */
 .ipb-t h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
 .ipb-d { margin: 0; font: 400 var(--fs-body)/1.55 var(--q-sans); color: var(--ink-2); }
-.ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); border-radius: var(--r-md); background: none; box-shadow: inset 0 0 0 1px var(--line); }
 .ipb-n .cs-card-t { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; }
 @media (max-width: 900px) {
   .ipb { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
@@ -927,7 +928,7 @@ body::after {
 /* tab groups: one dark pill behind the tabs that slides to the chosen one (JS sets --pill-x/y/w/h and adds .q-slide) */
 .q-tabs { position: relative; }
 .q-tab { position: relative; z-index: 1; }
-.q-tabs.q-slide::before { content: ""; position: absolute; left: 0; top: 0; width: var(--pill-w); height: var(--pill-h); transform: translate(var(--pill-x), var(--pill-y)); border-radius: var(--r-md); background: var(--ink); }
+.q-tabs.q-slide::before { content: ""; position: absolute; left: 0; top: 0; width: var(--pill-w); height: var(--pill-h); transform: translate(var(--pill-x), var(--pill-y)); border-radius: var(--r-ctl); background: var(--ink); }
 .q-tabs.q-slide-go::before { transition: transform .45s var(--q-ease), width .45s var(--q-ease), height .45s var(--q-ease); }
 .q-tabs.q-slide .q-tab.on { background: none; }
 
@@ -940,7 +941,7 @@ body::after {
 .cs-card-go i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--grey-200); transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
 .cs-card-go i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; transform: rotate(-45deg); } }
-.cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+.cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
 @media (prefers-reduced-motion: reduce) { .cs-card-go i { transition: none; } }
 
 /* projects: big case cards that stack as you scroll (CSS sticky; with ScrollSmoother main.js pins them instead) */

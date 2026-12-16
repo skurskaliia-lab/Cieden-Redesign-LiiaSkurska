@@ -62,10 +62,14 @@
   --fs-caption: 12px;
   --fs-eyebrow: 13px;
   --fs-stat: clamp(44px, 5.4vw, 80px);                  /* numbers that are page content */
-  /* radius scale */
-  --r-lg: 24px;   /* cards, containers, dropdown */
-  --r-md: 16px;   /* cards inside cards */
-  --r-sm: 10px;   /* small controls, tags */
+  /* radius scale (Figma "Radius" variables) */
+  --r-xl: 32px;   /* big containers: contact, comparison, case panels */
+  --r-lg: 24px;   /* cards, frames, dropdown */
+  --r-md: 16px;   /* cards inside cards, inputs, tab track */
+  --r-ctl: 12px;  /* buttons, tabs, chips */
+  --r-sm: 10px;   /* tags, icon tiles */
+  --r-nav: 30px;  /* navbar pill (button radius 22 + 8 gap) */
+  --r-full: 999px;
   /* one grey family: opacity steps of ink over white (see --ink-N) */
   --grey-50: var(--ink-10);
   --grey-100: var(--ink-20);
@@ -555,7 +559,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .phase-get { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
 .phase-get b { color: var(--ink); }
 /* How we start: dark rounded container */
-#start > .wrap { background: var(--c-ink); color: var(--ink-5); border-radius: 28px; padding: clamp(32px, 5vw, 72px); }
+#start > .wrap { background: var(--c-ink); color: var(--ink-5); border-radius: var(--r-xl); padding: clamp(32px, 5vw, 72px); }
 #start .eyebrow { color: var(--grey-300); }
 #start .phase { box-shadow: inset 0 0 0 1px var(--grey-700); }
 @media (min-width: 901px) {
@@ -573,7 +577,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 @media (min-width: 901px) {
   #start .lnk:hover { color: var(--ink-5); }
 }
-@media (max-width: 900px) { #start > .wrap { width: calc(100% - 2 * 12px); padding: 28px 20px; border-radius: 22px; } }
+@media (max-width: 900px) { #start > .wrap { width: calc(100% - 2 * 12px); padding: 28px 20px; border-radius: var(--r-lg); } }
 .row-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 36px; }
 
 /* ==========================================================================
@@ -1191,30 +1195,24 @@ html.has-smooth .ais-stage { position: relative; top: auto; }
 @media print { .variant { display: none; } }
 
 /* ==========================================================================
-   Sharper corners everywhere: crisp and premium, never square
+   Corner radii: every element takes one of the --r-* tokens
    ========================================================================== */
-:root { --r-lg: 12px; --r-md: 8px; --r-sm: 6px; --r-ctl: 8px; }
-.hdr-in, .hdr { border-radius: 14px; }
-.hdr:has(.burger[aria-expanded="true"]) { border-radius: 14px; }
-.btn, .nav-btn, .burger, .mnav .btn, .hdr-cta { border-radius: var(--r-ctl); }
+.btn, .nav-btn, .mnav .btn, .rv-sound, .floor-menu button, .variant a, .skip { border-radius: var(--r-ctl); }
 .scene-zoom, .scene-tip, .floor-menu button span { border-radius: var(--r-sm); }
-.floor-menu button { border-radius: var(--r-ctl); }
-.chips span, .tags span, .sit label span, .flow-tag { border-radius: var(--r-sm); }
+.chips span, .tags span, .flow-tag { border-radius: var(--r-sm); }
+.sit label span { border-radius: var(--r-ctl); }
 .pc3, .phase, .rv, .hw, .hw-p, .lab, #start > .wrap, .pj-art, .pj-card { border-radius: var(--r-lg); }
 .rv-who, .rv-quote .rv-who, .hw-c, .hw-col, .lab-task, .flow, .pj-card figcaption { border-radius: var(--r-md); }
-.rv-sound { border-radius: var(--r-ctl); }
-.ai-el { border-radius: 10px; }
-.variant { border-radius: 12px; }
-.variant a { border-radius: var(--r-ctl); }
-@media (max-width: 900px) { .hdr, .hdr-in { border-radius: 12px; } }
+.ai-el { border-radius: var(--r-sm); }
+.variant { border-radius: var(--r-ctl); }
 
-/* navbar: concentric corners. outer 12 = inner 8 + 4 gap, so the button sits 4px from the edge */
-:root { --pill-h: 52px; }
-.hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 12px; }
-.hdr-in { padding-right: 4px; }
-.hdr-cta { height: 44px; border-radius: 8px; }
-.burger { width: 44px; height: 44px; border-radius: 8px; }
-@media (max-width: 900px) { :root { --pill-h: 52px; } .hdr, .hdr-in { border-radius: 12px; } .hdr-in { padding-right: 4px; } }
+/* navbar: a pill, corners concentric (nav 30 = button 22 + 8 gap) */
+:root { --pill-h: 60px; }
+.hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: var(--r-nav); }
+.hdr-in { padding-right: 8px; border-radius: inherit; }
+.hdr-cta, .burger { border-radius: calc(var(--r-nav) - 8px); }
+.hdr-cta { height: 44px; }
+.burger { width: 44px; height: 44px; }
 
 /* ==========================================================================
    One typeface for the whole site: Gilroy (400 / 600 / 700, local files)
@@ -1226,18 +1224,6 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 
 /* A/B switch hidden (kept in the markup; remove this rule to show it again) */
 .variant { display: none !important; }
-
-/* navbar fully rounded, still concentric: pill 26 = button 22 + 4 gap */
-.hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 26px; }
-.hdr-cta, .burger { border-radius: 22px; }
-@media (max-width: 900px) { .hdr, .hdr-in { border-radius: 26px; } }
-
-/* navbar: 8px breathing room around the button, corners stay concentric (30 = 22 + 8) */
-:root { --pill-h: 60px; }
-.hdr-in { padding-right: 8px; }
-.hdr, .hdr:has(.burger[aria-expanded="true"]) { border-radius: 30px; }
-@media (max-width: 900px) { :root { --pill-h: 60px; } .hdr, .hdr-in { border-radius: 30px; } .hdr-in { padding-right: 8px; } }
-
 
 /* CSS loops stop while their section is off screen (main.js toggles .anim-off) */
 .anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
