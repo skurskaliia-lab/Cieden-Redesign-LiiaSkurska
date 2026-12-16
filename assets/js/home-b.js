@@ -1,4 +1,4 @@
-// home-b only: the live Omnilert and Tandom mock-ups in "Real workflows redesigned around AI"
+// home-b only: the live Omnilert and Tandom mock-ups in "AI-native design for real product challenges"
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
