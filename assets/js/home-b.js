@@ -7,13 +7,13 @@
   const sec = $('#practice');
   if (!sec) return;
 
-  /* ---------- the interfaces are drawn at 760x520 and scaled to the tile; they start one padding in and run off its edges ---------- */
+  /* ---------- the interfaces are drawn at 760x520 and scaled to the tile: they start 10.5% in and show 81% of their width, the rest runs off the edges (Figma: Cover / Enterprise EMR) ---------- */
+  const OFFSET = .105, SHOWN = .81;
   const shots = $$('.ip-shot', sec);
-  const fit = () => shots.forEach(s => {
-    const pad = parseFloat(getComputedStyle(s.parentNode).getPropertyValue('--ip-pad')) || 0;
-    s.style.setProperty('--k', ((s.clientWidth - pad) / 760).toFixed(4));
-  });
+  const fit = () => shots.forEach(s => s.style.setProperty('--k', (s.clientWidth * (1 - OFFSET) / (760 * SHOWN)).toFixed(4)));
   new ResizeObserver(fit).observe(sec); fit();
+  const enter = new IntersectionObserver((es, io) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('ip-in'); io.unobserve(en.target); } }), { threshold: .3 });
+  shots.forEach(s => enter.observe(s));
 
   /* ---------- Omnilert: locations list ---------- */
   const LOC = [
