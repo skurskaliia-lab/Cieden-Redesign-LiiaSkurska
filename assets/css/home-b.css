@@ -15,14 +15,14 @@
 /* ==========================================================================
    home-b v3: block order and layouts after inside-build, in the site's own palette
    ========================================================================== */
-.hb-eyebrow { display: block; margin-bottom: 14px; font: 500 12.5px/1.2 var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.hb-eyebrow { display: block; margin-bottom: 14px; font: 400 var(--fs-caption)/var(--lh-caption) var(--f-text); letter-spacing: 0; text-transform: uppercase; color: var(--mute); }
 
 /* challenge: three quotes, services reveal on hover */
 .hb-ch .h2 { margin: 0 0 var(--h-gap); }
 .hb-ch-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .hb-ch-list li { border-bottom: 1px solid var(--line); }
 .hb-ch-row { display: block; padding: 30px 0; color: var(--ink); }
-.hb-ch-q { display: block; font: 600 clamp(24px, 2.6vw, 36px)/1.2 var(--f-display); letter-spacing: -.02em; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.hb-ch-q { display: block; font: 600 var(--fs-h3)/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
 .hb-ch-tags { display: flex; flex-wrap: wrap; gap: 8px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .45s cubic-bezier(.2, .7, .2, 1), opacity .3s ease, margin .45s; }
 .hb-ch-tags span { padding: 8px 16px; border-radius: var(--r-full); box-shadow: inset 0 0 0 1px var(--grey-200); font-size: var(--fs-small); color: var(--ink-2); background: var(--white); }
 .hb-ch-row:focus-visible .hb-ch-tags { max-height: 60px; opacity: 1; margin-top: 18px; }
@@ -38,7 +38,7 @@
 .hb-why-grid .stat { padding: 40px 32px 40px 0; border-bottom: 1px solid var(--line); }
 .hb-why-grid .stat:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--line); }
 .hb-why-grid .stat h3 { font-size: var(--fs-h4); }
-.hb-why-grid .stat p { font-size: var(--fs-body); line-height: 1.6; }
+.hb-why-grid .stat p { font-size: var(--fs-body); line-height: var(--lh-body); }
 
 /* projects like yours: 2x2 image cards */
 .hb-pl-head { display: flex; align-items: end; align-items: last baseline; justify-content: space-between; gap: 24px; margin-bottom: var(--h-gap); }
@@ -66,7 +66,7 @@
 .hb-en-k { display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: var(--fs-small); }
 .hb-en-card svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hb-en-card h3 { margin: 26px 0 14px; font: 600 var(--fs-h3)/var(--lh-h3) var(--f-display); letter-spacing: var(--ls-h3); }
-.hb-en-card > p { margin: 0; color: var(--ink-2); line-height: 1.65; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.hb-en-card > p { margin: 0; color: var(--ink-2); line-height: var(--lh-body); padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .hb-en-sub { margin: 28px 0 16px; font-size: var(--fs-caption); letter-spacing: 0; text-transform: uppercase; color: var(--mute); line-height: var(--lh-caption); }
 .hb-en-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .hb-check li { display: flex; gap: 12px; font-weight: 600; }

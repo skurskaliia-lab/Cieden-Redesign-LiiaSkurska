@@ -42,8 +42,8 @@
 .q-chq { margin: 0 auto 32px; max-width: 30ch; text-align: center; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--q-ink); }
 .q-chc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .q-card { display: flex; flex-direction: column; gap: 12px; min-height: 220px; padding: 24px; border-radius: var(--r-lg); background: var(--q-card); }
-.q-card h3 { margin: auto 0 0; font: 400 21px/1.25 var(--q-sans); letter-spacing: -.012em; color: var(--q-ink); }
-.q-card p { margin: 0; color: var(--q-text); font-size: 14.5px; line-height: 1.55; }
+.q-card h3 { margin: auto 0 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--q-ink); }
+.q-card p { margin: 0; color: var(--q-text); font-size: var(--fs-small); line-height: var(--lh-small); }
 .q-chp .q-chq, .q-chp .q-card, .q-chp .q-chl { opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity .6s var(--q-ease), transform .7s var(--q-ease), filter .6s var(--q-ease); }
 .q-chp.on .q-chq, .q-chp.on .q-card, .q-chp.on .q-chl { opacity: 1; transform: none; filter: none; }
 .q-chp.on .q-card { transition-delay: calc(80ms + var(--k) * 80ms); }
@@ -64,7 +64,7 @@
 /* ---------- what we believe in ---------- */
 .qv #believe .wb-tx b { font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--q-slate-2); }
 .qv #believe .wb-tab.on .wb-tx b { color: var(--q-ink); }
-.qv #believe .wb-n { font-family: var(--q-mono); font-size: 11.5px; }
+.qv #believe .wb-n { font-family: var(--q-mono); font-size: var(--fs-caption); line-height: var(--lh-caption); }
 .qv #believe .wb-tab { position: relative; }
 .wb-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--q-ink); transform: scaleX(0); transform-origin: 0 50%; }
 .wb-tab.run .wb-prog { animation: wb-time 7s linear forwards; }
@@ -72,15 +72,15 @@
 .qv #believe .wb-card { background: var(--q-card); }
 .qv #believe .wb-card.on { animation: q-unblur .7s var(--q-ease); }
 @keyframes q-unblur { from { filter: blur(8px); } to { filter: none; } }
-.qv #believe .wb-card-h b { font: 400 18px/1.2 var(--q-sans); }
-.qv #believe .wb-card figcaption span { font-family: var(--q-mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; }
+.qv #believe .wb-card-h b { font: 400 var(--fs-lead)/var(--lh-lead) var(--q-sans); }
+.qv #believe .wb-card figcaption span { font-family: var(--q-mono); font-size: var(--fs-caption); letter-spacing: 0; text-transform: uppercase; line-height: var(--lh-caption); }
 .qv #believe .wb-card figcaption b { font-weight: 400; color: var(--q-ink); }
 .qv #believe .wb-art { background: var(--c-white); box-shadow: inset 0 0 0 1px var(--q-line); }
 
 /* ---------- projects ---------- */
 .qv #work .hb-pl-img { background: var(--q-card); }
-.qv #work .hb-pl-k { font-family: var(--q-mono); font-size: 11.5px; letter-spacing: .05em; }
-.qv #work .hb-pl-meta b { font: 400 26px/1.2 var(--q-sans); letter-spacing: -.015em; }
+.qv #work .hb-pl-k { font-family: var(--q-mono); font-size: var(--fs-caption); letter-spacing: 0; line-height: var(--lh-caption); }
+.qv #work .hb-pl-meta b { font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); }
 .qv #work .hb-pl-img img { transition: transform 1.2s var(--q-ease), filter .8s var(--q-ease); }
 @media (min-width: 901px) {
   .qv #work .hb-pl-card:hover .hb-pl-img img { transform: scale(1.04); }
@@ -90,7 +90,6 @@
 .qv #engage .hb-en-card { background: var(--q-card-2); box-shadow: inset 0 0 0 1px var(--q-line); }
 .qv #engage .hb-en-card h3 { font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); }
 .qv #engage .hb-en-sub, .qv #engage .hb-en-k { font-family: var(--q-mono); font-size: var(--fs-caption); letter-spacing: 0; text-transform: uppercase; line-height: var(--lh-caption); }
-.qv #engage .hb-check li, .qv #engage .hb-price b { font-weight: 500; }
 
 /* ---------- reviews ---------- */
 .q-rv-head { display: flex; align-items: end; align-items: last baseline; justify-content: space-between; gap: 24px; margin-bottom: var(--h-gap); }
@@ -370,7 +369,7 @@
 .qv #believe .wb-tab.on .wb-tx b { color: var(--ink); }
 .q-chq { font-size: var(--fs-h3); font-weight: 600; color: var(--ink); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); }
 .q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); line-height: var(--lh-body); }
-.q-num { font-weight: 600; letter-spacing: -.04em; }
+.q-num { font-weight: 600; letter-spacing: var(--ls-stat); }
 .q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); line-height: var(--lh-small); }
 .qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
@@ -408,7 +407,7 @@
 .qv #believe .wb-n { padding: 0; color: var(--mute); }
 .qv #believe .wb-tx b, .qv #believe .wb-tab.on .wb-tx b { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); max-width: 16ch; }
 @media (min-width: 901px) {
-  .qv #believe .wb-tab:hover .wb-tx b { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; letter-spacing: -.025em; color: var(--ink); max-width: 16ch; }
+  .qv #believe .wb-tab:hover .wb-tx b { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); max-width: 16ch; }
 }
 .qv #believe .wb-d { grid-template-rows: 1fr; }
 .qv #believe .wb-d > span { opacity: 1; padding-top: 20px; font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: 40ch; }
@@ -431,7 +430,7 @@
 }
 @media (max-width: 520px) {
   .qv #believe .wb-card-h { gap: 12px; }
-  .qv #believe .wb-card-h b { font-size: 18px; }
+  .qv #believe .wb-card-h b { font-size: var(--fs-lead); line-height: var(--lh-lead); }
   .qv #believe .wb-card-h .lnk { white-space: nowrap; }
 }
 
@@ -439,13 +438,13 @@
 .wb-swap { height: 600px; min-width: 0; }
 .qv #believe .card-swap { font-family: var(--f-display); }
 .qv #believe .card-swap .wb-card { display: block; margin: 0; padding: 0; opacity: 1; visibility: visible; transform: none; transition: none; animation: none; background: var(--swap-tile); border-radius: inherit; box-shadow: none; }
-.qv #believe .card-swap-title { font-size: 15px; font-weight: 600; }
+.qv #believe .card-swap-title { font-size: var(--fs-btn); font-weight: 600; line-height: var(--lh-btn); }
 .qv #believe .card-swap-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .qv #believe .card-swap-media .wb-art { position: absolute; inset: 0; aspect-ratio: auto; border-radius: inherit; background: var(--c-white); box-shadow: none; }
 .qv #believe .card-swap:focus { outline: none; }
 .wb-case { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; }
 .wb-case-k { font-size: var(--fs-small); color: var(--mute); }
-.qv #believe .wb-case-go { font-size: 15px; color: var(--ink); }
+.qv #believe .wb-case-go { font-size: var(--fs-small); color: var(--ink); line-height: var(--lh-small); }
 @media (max-width: 900px) { .wb-swap { height: auto; } }
 
 
@@ -607,10 +606,10 @@ body::after {
 .qv #believe .wb-list { display: block; counter-reset: wb; border-top: 1px solid var(--line); }
 .qv #believe .wb-list li { grid-area: auto; opacity: 1; transform: none; filter: none; pointer-events: auto; border-bottom: 1px solid var(--line); counter-increment: wb; transition: none; }
 .qv #believe .wb-tab { display: grid; grid-template-columns: 44px 1fr; gap: 0; padding: clamp(14px, 2vh, 20px) 0; cursor: pointer; outline-offset: 4px; }
-.qv #believe .wb-tab::before { content: counter(wb, decimal-leading-zero); padding-top: .5em; font: 500 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--grey-400); transition: color .3s ease; }
+.qv #believe .wb-tab::before { content: counter(wb, decimal-leading-zero); padding-top: .5em; font: 400 var(--fs-caption)/var(--lh-caption) ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--grey-400); transition: color .3s ease; }
 .qv #believe .wb-tx b, .qv #believe .wb-tab.on .wb-tx b { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); max-width: none; color: var(--ink); transition: color .3s ease; }
 @media (min-width: 901px) {
-  .qv #believe .wb-tab:hover .wb-tx b { font-size: clamp(18px, 1.45vw, 22px); line-height: 1.25; letter-spacing: -.015em; max-width: none; color: var(--ink); transition: color .3s ease; }
+  .qv #believe .wb-tab:hover .wb-tx b { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); max-width: none; color: var(--ink); transition: color .3s ease; }
 }
 .qv #believe .wb-d > span { padding-top: 6px; font-size: var(--fs-small); line-height: var(--lh-small); max-width: 56ch; color: var(--mute); opacity: 1; }
 .qv #believe .wb-tab.on::before { color: var(--ink); }
@@ -799,8 +798,8 @@ body::after {
 .q-why-mq .lg-tip { display: none; }
 .lg-pop { position: fixed; z-index: 60; width: max-content; max-width: 300px; padding: 16px 20px; border-radius: var(--r-md); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line, var(--ink-10)), 0 18px 40px -18px var(--ink-a20); pointer-events: none; opacity: 0; translate: -50% 6px; transition: opacity .25s, translate .3s cubic-bezier(.16,1,.3,1); }
 .lg-pop.on { opacity: 1; translate: -50% 0; }
-.lg-pop b { display: block; font: 600 18px/1.25 var(--f-display, inherit); letter-spacing: -.01em; color: var(--ink, var(--c-ink)); }
-.lg-pop span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--mute, var(--ink-60)); }
+.lg-pop b { display: block; font: 600 var(--fs-h4)/var(--lh-h4) var(--f-display, inherit); letter-spacing: var(--ls-h4); color: var(--ink, var(--c-ink)); }
+.lg-pop span { display: block; margin-top: 6px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--mute, var(--ink-60)); }
 @media (max-width: 900px) { .q-why-mq .lg img { filter: none; opacity: .8; } }
 
 /* principles section: heading above the list and the cards */
@@ -929,7 +928,7 @@ body::after {
 
 /* case card: grey card with a small label, a title and a round arrow (practice pair, projects stack) */
 .cs-card { position: relative; display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 2.4vw, 36px); border-radius: var(--r-lg); background: color-mix(in srgb, var(--ink) 10%, var(--white)); color: var(--ink); }
-.cs-card-k { margin: 0; font: 400 var(--fs-small)/1.3 var(--q-sans); text-transform: none; letter-spacing: .01em; color: var(--mute); }
+.cs-card-k { margin: 0; font: 400 var(--fs-small)/var(--lh-small) var(--q-sans); text-transform: none; letter-spacing: 0; color: var(--mute); }
 .cs-card-k { display: flex; align-items: center; gap: 8px; }
 .cs-card-ic { width: 16px; height: 16px; border-radius: var(--r-full); }
 .cs-card-t { margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--ink); }
