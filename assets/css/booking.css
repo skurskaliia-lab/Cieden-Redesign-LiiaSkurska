@@ -8,7 +8,7 @@
 .hero-book input { flex: 1 1 0; width: 0; min-width: 0; height: 100%; padding: 0 0 0 16px; border: 0; background: transparent; color: var(--c-ink); font: 400 var(--fs-body)/1 var(--f-text); }
 .hero-book input::placeholder { color: var(--ink-60); }
 .hero-book input:focus { outline: none; }
-.hero-book-go { flex: none; height: 100%; padding: 0 20px; border: 0; border-radius: var(--r-full); background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-small)/1 var(--f-text); white-space: nowrap; cursor: pointer; transition: background .25s; }
+.hero-book-go { flex: none; height: 100%; padding: 0 20px; border: 0; border-radius: var(--r-full); background: var(--c-ink); color: var(--ink-5); font: 600 var(--fs-btn)/var(--lh-btn) var(--f-text); white-space: nowrap; cursor: pointer; transition: background .25s; }
 .hero-book-go:hover { background: var(--wh-10); }
 .hero-book-go:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
 .hero-book .form-err { position: absolute; left: 0; right: 0; top: 100%; margin: 10px 0 0; padding-left: 16px; font-size: var(--fs-small); color: var(--ink-5); text-align: left; }
