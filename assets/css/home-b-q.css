@@ -983,3 +983,8 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 
 /* product challenge: white tab track and white cards (the icon tiles keep their hairline) */
 .q-ch .q-tabs, .q-ch .q-card { background: var(--c-white); }
+
+/* every white card carries the same hairline stroke */
+.q-ch .q-card, .q-cmp-box, .wbt-proto, .pg-card, .pg-pain, .pg-stat, .pg-quote, .cs-res > div, .calc-q { box-shadow: inset 0 0 0 1px var(--line); }
+.qv #engage .dp { box-shadow: inset 0 0 0 1px var(--line); }
+@media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px var(--ink-a20); } }
