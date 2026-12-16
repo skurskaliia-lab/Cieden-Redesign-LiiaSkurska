@@ -75,7 +75,7 @@
 .hb-check li { display: flex; gap: 12px; font-weight: 600; }
 .hb-check li::before { content: ""; flex: none; width: 10px; height: 5px; margin: 6px 4px 0; border-left: 1.6px solid var(--ink); border-bottom: 1.6px solid var(--ink); transform: rotate(-45deg); }
 .hb-price li { display: grid; grid-template-columns: 24px 1fr; column-gap: 14px; }
-.hb-price li svg { grid-row: span 2; width: 20px; height: 20px; }
+.hb-price li svg { grid-row: span 2; width: 18px; height: 18px; fill: currentColor; stroke: none; }
 .hb-price b { font-weight: 600; }
 .hb-price span { color: var(--mute); font-size: var(--fs-small); margin-top: 2px; }
 
