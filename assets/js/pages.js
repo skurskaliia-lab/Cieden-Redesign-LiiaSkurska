@@ -19,11 +19,18 @@
     const grid = document.getElementById(bar.dataset.filter);
     if (!grid) return;
     const items = $$('.pg-item', grid);
+    const hasTag = (it, f) => f === 'all' || (it.dataset.tags || '').split(',').includes(f);
+    $$('button', bar).forEach(b => {
+      const n = document.createElement('span');
+      n.className = 'pg-count';
+      n.textContent = items.filter(it => hasTag(it, b.dataset.f)).length;
+      b.appendChild(n);
+    });
     $$('button', bar).forEach(b => b.addEventListener('click', () => {
       const f = b.dataset.f;
       $$('button', bar).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       items.forEach(it => {
-        it.hidden = f !== 'all' && !(it.dataset.tags || '').split(',').includes(f);
+        it.hidden = !hasTag(it, f);
         if (!it.hidden) it.classList.add('q-in');
       });
       refresh();
