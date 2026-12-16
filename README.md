@@ -23,7 +23,7 @@ assets/js/main.js        smooth scroll, menus, reviews, form, counters
 assets/js/home-b.js      live Omnilert / Tandom mock-ups, principles
 assets/js/final.js       loader, reveals, parallax, indicator
 assets/js/hero-v1.js     hero variant "code" (default)
-assets/js/hero-3d.js     hero variant "3d", ?hero=3d (three.js r170, vendored)
+assets/js/hero-3d.js     hero variant "3d", ?hero=3d: the interactive studio (three.js r170, vendored)
 assets/js/hero-pin.js    pin and fade shared by the hero variants
 ```
 

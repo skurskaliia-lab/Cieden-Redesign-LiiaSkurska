@@ -1,134 +1,339 @@
-// Hero variant "3d": the Cieden studio as a purple wireframe on a dark grid, to the right of the copy.
-// The model is assets/models/studio.glb; every surface is replaced by its outline. It sways slowly and
-// follows the pointer a little. Without WebGL the hero shows the copy only.
+// Hero variant "3d": the interactive Cieden studio (three floors, stairs, screens, people).
+// The static render stays as the poster until the model is ready,
+// and remains the fallback when WebGL is unavailable.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { pinHero } from './hero-pin.js';
 
 const hero = document.querySelector('.hv1');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 hero.querySelector('canvas.hv-art')?.remove();
+const host = document.createElement('div');
+host.className = 'hero-scene';
+host.innerHTML = '<img class="scene-poster" src="assets/img/hero-building.webp" width="1654" height="1376" alt="The Cieden studio: three floors joined by stairs, with screens, plants and a person at a desk.">';
+hero.append(host);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const webglOK = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
-
-// the camera looks at the studio from the front-right and slightly from above
+/* ---------- views ---------- */
+// Same direction the original camera looks from; target points are floor centres.
 const BASE_DIR = new THREE.Vector3(0.4736, 0.1845, 0.8612).normalize();
-// light pools, plants and the small figures are too dense to read as an outline
-const SKIP = /pool|glow|light on the floor|plant|leaves|moss|shadow|figurine|_head|_print|guitar|keys|^(mila|builder|engineer|designer)/i;
-const skipped = o => { for (let q = o; q; q = q.parent) if (SKIP.test(q.name)) return true; return SKIP.test(o.material.name || ''); };
-
-// outline of one mesh; instanced meshes (stairs, slats) get one merged outline for all their instances
-const outline = (mesh, lineMat) => {
-  const edges = new THREE.EdgesGeometry(mesh.geometry, 28);
-  if (!mesh.isInstancedMesh) return new THREE.LineSegments(edges, lineMat);
-  const src = edges.attributes.position.array, n = src.length / 3, out = new Float32Array(src.length * mesh.count);
-  const m = new THREE.Matrix4(), v = new THREE.Vector3();
-  for (let i = 0; i < mesh.count; i++) {
-    mesh.getMatrixAt(i, m);
-    for (let j = 0; j < n; j++) { v.fromArray(src, j * 3).applyMatrix4(m).toArray(out, (i * n + j) * 3); }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(out, 3));
-  return new THREE.LineSegments(g, lineMat);
+const ICONS = {
+  all: '<path d="M4 9.5 12 5l8 4.5-8 4.5-8-4.5Z"/><path d="M4 14l8 4.5 8-4.5"/>',
+  design: '<path d="m14.5 5.5 4 4L9 19H5v-4l9.5-9.5Z"/><path d="m12.5 7.5 4 4"/>',
+  lab: '<rect x="3.5" y="4" width="6" height="5" rx="1.2"/><rect x="14.5" y="15" width="6" height="5" rx="1.2"/><path d="M9.5 6.5h3a2.5 2.5 0 0 1 2.5 2.5v6"/>',
+  build: '<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>'
 };
+const VIEWS = {
+  all:   { target: new THREE.Vector3(0.1, 0.6, -0.3), dist: null, label: 'Whole studio',
+           text: 'Drag to look around, or pick a floor.' },
+  design:{ target: new THREE.Vector3(0.0, 3.25, -0.4), dist: 0.62, label: 'Design floor',
+           text: 'Research, user flows and the interface your users will see.', floor: 'Experience' },
+  lab:   { target: new THREE.Vector3(0.0, 1.05, -0.2), dist: 0.62, label: 'Workflow lab',
+           text: 'AI drafts several flows for the same task. Users try them, we pick together.', floor: 'Intelligence' },
+  build: { target: new THREE.Vector3(0.0, -1.05, -0.2), dist: 0.62, label: 'Engineering',
+           text: 'Design engineers build it in code and keep the system healthy.', floor: 'Engineering' }
+};
+const FLOOR_OF = { Experience: 'design', Intelligence: 'lab', Engineering: 'build' };
+
+function webglOK() {
+  try { const c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); }
+  catch { return false; }
+}
 
 async function init() {
-  if (!webglOK()) return;
-  const host = document.createElement('div');
-  host.className = 'hv-3d';
-  host.setAttribute('role', 'img');
-  host.setAttribute('aria-label', 'Wireframe model of the Cieden studio: three floors joined by stairs.');
-  const canvas = document.createElement('canvas');
-  host.appendChild(canvas);
-  hero.prepend(host);
+  if (!host) return;
+  if (!webglOK()) { host.classList.add('no-3d'); return; }
 
-  const css = getComputedStyle(document.documentElement);
-  const bg = new THREE.Color(getComputedStyle(hero).backgroundColor);
-  const purple = new THREE.Color(css.getPropertyValue('--acc').trim());
+  /* ---------- renderer ---------- */
+  const canvas = document.createElement('canvas');
+  canvas.className = 'scene-canvas';
+  canvas.setAttribute('aria-label', 'Interactive 3D model of the Cieden studio. Drag to rotate.');
+  canvas.setAttribute('role', 'img');
+  host.appendChild(canvas);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.setClearColor(0x000000, 0);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 400);
 
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('assets/models/studio.glb');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 200);
+
+  // lighting = the original studio rig
+  scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+  const key = new THREE.DirectionalLight(0xfff1e7, 2.7); key.position.set(2, 9, 6);
+  const rim = new THREE.DirectionalLight(0xb3a2c4, 0.9); rim.position.set(-6, 4, -3);
+  const fill = new THREE.DirectionalLight(0xd1d7ff, 1.6); fill.position.set(6, 6, -5);
+  scene.add(key, rim, fill);
+
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const [gltf, hdr] = await Promise.all([
+    loader.loadAsync('assets/models/studio.glb'),
+    new RGBELoader().loadAsync('assets/models/studio.hdr').catch(() => null)
+  ]);
+  if (hdr) {
+    scene.environment = pmrem.fromEquirectangular(hdr).texture;
+    scene.environmentIntensity = 0.45;
+    scene.environmentRotation.set(0, 0.7, 0);
+    hdr.dispose();
+  }
+  pmrem.dispose();
+
   const model = gltf.scene;
-  const lineMat = new THREE.LineBasicMaterial({ color: purple, fog: false });
-  const fill = new THREE.MeshBasicMaterial({ color: bg, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  const drop = [], lines = [];
+  // lights baked into the export are replaced by the rig above
+  const drop = [];
   model.traverse(o => {
-    if (o.isLight) { drop.push(o); return; }
+    if (o.isLight) drop.push(o);
     if (!o.isMesh) return;
-    if (skipped(o) || (o.material.transparent && o.material.opacity < 1)) { drop.push(o); return; }
-    lines.push([o, outline(o, lineMat)]);
-    o.material = fill;
+    if (/stair.?shadow/i.test(o.name)) { drop.push(o); return; }
+    const m = o.material;
+    // light pools / glows were additive in the original
+    if (/pool|glow|light on the floor/i.test(m.name || '')) {
+      m.blending = THREE.AdditiveBlending; m.depthWrite = false; m.transparent = true;
+    }
+    // no violet anywhere: desaturate purple-ish material colours (screen textures are left as they are)
+    for (const k of ['color', 'emissive']) {
+      const col = m[k];
+      if (!col) continue;
+      const hsl = {}; col.getHSL(hsl);
+      if (hsl.s > 0.15 && hsl.h > 0.66 && hsl.h < 0.92) col.setHSL(hsl.h, 0, hsl.l);
+    }
     if (o.isSkinnedMesh) o.frustumCulled = false;
   });
   drop.forEach(o => o.parent && o.parent.remove(o));
-  lines.forEach(([o, l]) => o.add(l));
   scene.add(model);
 
+  // floor groups for hover / picking
+  const floors = {};
+  model.traverse(o => { if (FLOOR_OF[o.name] && !floors[o.name]) floors[o.name] = o; });
+  const floorY = {
+    // y ranges in world space (floors sit at -2, 0, 2)
+    build: [-3, -0.05], lab: [-0.05, 1.95], design: [1.95, 6]
+  };
+
+  /* ---------- camera & controls ---------- */
   const box = new THREE.Box3().setFromObject(model);
   const sphere = box.getBoundingSphere(new THREE.Sphere());
-  const grid = new THREE.GridHelper(sphere.radius * 14, 56, purple, purple);
-  grid.position.y = box.min.y - 0.02;
-  Object.assign(grid.material, { transparent: true, opacity: 0.4, fog: true });
-  scene.add(grid);
-  scene.fog = new THREE.Fog(bg, sphere.radius * 3, sphere.radius * 6.5);
 
-  const target = sphere.center.clone();
-  let dist = 25;
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.rotateSpeed = 0.55;
+  controls.enablePan = false;
+  controls.enableZoom = false;            // wheel scrolls the page; pinch / ctrl+wheel zooms (below)
+  controls.minPolarAngle = THREE.MathUtils.degToRad(48);
+  controls.maxPolarAngle = THREE.MathUtils.degToRad(96);
+  const baseAz = Math.atan2(BASE_DIR.x, BASE_DIR.z);
+  controls.minAzimuthAngle = baseAz - THREE.MathUtils.degToRad(80);
+  controls.maxAzimuthAngle = baseAz + THREE.MathUtils.degToRad(80);
+
+  let fitDist = 25;
+  const ALL_K = 1.2;   // the overview sits a little further back than a tight fit, so the building reads smaller
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // on wide screens the canvas covers the whole hero: the studio sits in the right part, next to the copy
-    const wide = matchMedia('(min-width: 901px)').matches, part = wide ? 0.54 : 1;
+    // on wide screens the canvas covers the whole hero: frame the building in the right part,
+    // next to the copy, by shifting the view instead of shrinking the canvas
+    const wide = matchMedia('(min-width: 901px)').matches;
+    const part = wide ? 0.5 : 1;
     if (wide) camera.setViewOffset(w, h, -w * (1 - part) / 2, 0, w, h); else camera.clearViewOffset();
-    const vFov = THREE.MathUtils.degToRad(camera.fov), hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect * part);
-    dist = sphere.radius / Math.sin(Math.min(vFov, hFov) / 2) * 1.02;
-    camera.far = dist * 8;
+    // distance that fits the building's bounding sphere in both directions
+    const vFov = THREE.MathUtils.degToRad(camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect * part);
+    fitDist = sphere.radius / Math.sin(Math.min(vFov, hFov) / 2) * 0.86;
+    controls.minDistance = fitDist * 0.45;
+    controls.maxDistance = fitDist * ALL_K * 1.25;
+    camera.near = 0.1; camera.far = fitDist * 4;
     camera.updateProjectionMatrix();
+    VIEWS.all.dist = fitDist * ALL_K;
   };
-
-  const baseAz = Math.atan2(BASE_DIR.x, BASE_DIR.z), basePolar = Math.acos(BASE_DIR.y);
-  const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
-  let t = 0, last = performance.now(), visible = true, running = false;
-  const frame = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!reduced) t += dt;
-    // the pointer and the idle sway ease in, nothing jumps
-    ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 3); ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 3);
-    const az = baseAz + Math.sin(t * 0.25) * 0.14 + ptr.sx * 0.22;
-    const polar = basePolar + ptr.sy * 0.1;
-    camera.position.copy(target).add(new THREE.Vector3().setFromSphericalCoords(dist, polar, az));
-    camera.lookAt(target);
-    renderer.render(scene, camera);
-    running = visible && !reduced;
-    if (running) requestAnimationFrame(frame);
-  };
-  const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
   fit();
-  new ResizeObserver(() => { fit(); wake(); }).observe(host);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }, { threshold: 0.05 }).observe(hero);
-  if (!reduced) {
-    hero.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = hero.getBoundingClientRect();
-      ptr.x = (e.clientX - r.left) / r.width * 2 - 1; ptr.y = (e.clientY - r.top) / r.height * 2 - 1;
-    });
-    hero.addEventListener('pointerleave', () => { ptr.x = 0; ptr.y = 0; });
-  }
-  wake();
 
-  // scroll: the studio drifts up and fades while the next section slides over
-  pinHero(hero, p => {
-    host.style.opacity = String(1 - p);
-    host.style.transform = `translateY(${-p * 40}px) scale(${1 + p * 0.06})`;
+  const setView = (v, instant = false) => {
+    const dist = v === VIEWS.all ? fitDist * ALL_K : fitDist * v.dist;
+    // floors keep the visitor's horizontal angle (gently pulled toward the front); 'all' resets it
+    let dir = camera.position.clone().sub(controls.target).normalize();
+    if (instant || v === VIEWS.all || dir.lengthSq() < 1e-6) dir = BASE_DIR.clone();
+    else { dir.lerp(BASE_DIR, 0.5); dir.y = Math.max(dir.y, 0.12); dir.normalize(); }
+    const to = { target: v.target.clone(), pos: v.target.clone().add(dir.multiplyScalar(dist)) };
+    if (instant || reduced) {
+      controls.target.copy(to.target); camera.position.copy(to.pos); controls.update(); return;
+    }
+    tween = { t: 0, fromT: controls.target.clone(), fromP: camera.position.clone(), to };
+    wake();
+  };
+  let tween = null;
+  setView(VIEWS.all, true);
+
+  /* ---------- UI: floor menu + tooltip ---------- */
+  const ui = document.createElement('div');
+  ui.className = 'scene-ui';
+  ui.innerHTML = `
+    <div class="floor-menu" role="toolbar" aria-label="Choose a floor">
+      ${Object.entries(VIEWS).map(([k, v]) => `<button type="button" data-view="${k}" aria-pressed="${k === 'all'}" aria-label="${v.label}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg><span>${v.label}</span></button>`).join('')}
+    </div>
+    <p class="scene-hint" aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 4 7.5l3 3M13 9.5l3 3-3 3M4 7.5h8.5a3.5 3.5 0 0 1 3.5 3.5M16 12.5H7.5A3.5 3.5 0 0 1 4 9"/></svg><span>${VIEWS.all.text}</span></p>
+    <div class="scene-zoom"><button type="button" data-zoom="-1" aria-label="Zoom in">+</button><button type="button" data-zoom="1" aria-label="Zoom out">−</button></div>
+    <div class="scene-tip" hidden></div>`;
+  host.appendChild(ui);
+  const hint = ui.querySelector('.scene-hint span');
+  // phones: the page scrolls over the model until it is tapped; then one finger rotates it
+  const coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  let touchOn = false;
+  const setTouch = (on) => {
+    if (!coarse || touchOn === on) return;
+    touchOn = on;
+    controls.enabled = on;
+    canvas.style.touchAction = on ? 'none' : 'pan-y';   // OrbitControls forces 'none'; keep page scroll until tapped
+    host.classList.toggle('touch-on', on);
+    hint.textContent = on ? 'Drag to rotate. Tap outside the model to scroll.' : 'Tap the model to rotate it.';
+    if (!on) resumeLater();
+  };
+  if (coarse) {
+    controls.enabled = false;
+    canvas.style.touchAction = 'pan-y';
+    hint.textContent = 'Tap the model to rotate it.';
+    document.addEventListener('pointerdown', e => { if (touchOn && !host.contains(e.target)) setTouch(false); }, { passive: true });
+  }
+  const tip = ui.querySelector('.scene-tip');
+  const menuBtns = [...ui.querySelectorAll('[data-view]')];
+  let current = 'all';
+  const choose = (k) => {
+    current = k;
+    menuBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === k)));
+    hint.textContent = coarse && !touchOn && k === 'all' ? 'Tap the model to rotate it.' : VIEWS[k].text;
+    setView(VIEWS[k]);
+    if (k === 'all') resumeLater(1200); else stopIdle();
+  };
+  menuBtns.forEach(b => b.addEventListener('click', () => choose(b.dataset.view)));
+
+  const zoomBy = (f) => {
+    const dir = camera.position.clone().sub(controls.target);
+    const d = THREE.MathUtils.clamp(dir.length() * f, controls.minDistance, controls.maxDistance);
+    tween = { t: 0, fromT: controls.target.clone(), fromP: camera.position.clone(),
+      to: { target: controls.target.clone(), pos: controls.target.clone().add(dir.setLength(d)) } };
+    stopIdle(); wake(); resumeLater(4000);
+  };
+  ui.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => zoomBy(+b.dataset.zoom > 0 ? 1.25 : 0.8)));
+  // trackpad pinch (ctrl+wheel) zooms; a normal wheel keeps scrolling the page
+  canvas.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const dir = camera.position.clone().sub(controls.target);
+    const d = THREE.MathUtils.clamp(dir.length() * (1 + e.deltaY * 0.01), controls.minDistance, controls.maxDistance);
+    camera.position.copy(controls.target).add(dir.setLength(d)); stopIdle(); wake(); resumeLater(4000);
+  }, { passive: false });
+
+  // hover: which floor is under the pointer
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let hoverFloor = null, dragging = false, downAt = null;
+  const pick = (e) => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObject(model, true)[0];
+    if (!hit) return null;
+    const y = hit.point.y;
+    return Object.keys(floorY).find(k => y >= floorY[k][0] && y < floorY[k][1]) || null;
+  };
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || dragging) return;
+    const f = pick(e);
+    hoverFloor = f;
+    if (f && f !== current) {
+      const r = host.getBoundingClientRect();
+      tip.hidden = false;
+      tip.innerHTML = `<b>${VIEWS[f].label}</b><span>${VIEWS[f].text}</span><em>Click to zoom in</em>`;
+      tip.style.transform = `translate(${e.clientX - r.left + 16}px, ${e.clientY - r.top + 16}px)`;
+      canvas.style.cursor = 'pointer';
+    } else {
+      tip.hidden = true;
+      canvas.style.cursor = 'grab';
+    }
   });
+  canvas.addEventListener('pointerleave', () => { tip.hidden = true; hoverFloor = null; });
+  canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; tip.hidden = true; });
+  canvas.addEventListener('pointerup', e => {
+    if (!downAt) return;
+    const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
+    downAt = null;
+    if (moved > 5) return;                 // it was a drag
+    if (coarse && !touchOn) { setTouch(true); return; }   // first tap on a phone: unlock rotation
+    const f = pick(e);
+    if (f && f !== current) choose(f);
+    else if (!f && current !== 'all') choose('all');
+  });
+  controls.addEventListener('start', () => { dragging = true; tween = null; canvas.style.cursor = 'grabbing'; stopIdle(); });
+  controls.addEventListener('end', () => { dragging = false; canvas.style.cursor = 'grab'; resumeLater(); });
+  controls.addEventListener('change', wake);
+
+  /* ---------- render loop (on demand) ---------- */
+  let running = false, visible = true, last = performance.now();
+  // a gentle idle sway until the visitor touches the model
+  let idle = !reduced, idleT = 0;
+  let resumeTimer = 0;
+  function stopIdle() { idle = false; clearTimeout(resumeTimer); }
+  // after any interaction, a short pause, then glide back to the overview and pick the sway up again
+  function resumeLater(delay = 2500) {
+    if (reduced) return;
+    stopIdle();
+    resumeTimer = setTimeout(() => {
+      if (dragging || current !== 'all') return;
+      setView(VIEWS.all);
+      if (tween) tween.dur = 1.8;
+      idleT = 0; idle = true; wake();
+    }, delay);
+  }
+  function wake() { if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    let active = false;
+    if (tween) {
+      tween.t = Math.min(1, tween.t + dt / (tween.dur || 0.9));
+      const k = ease(tween.t);
+      controls.target.lerpVectors(tween.fromT, tween.to.target, k);
+      camera.position.lerpVectors(tween.fromP, tween.to.pos, k);
+      if (tween.t >= 1) tween = null;
+      active = true;
+    } else if (idle && current === 'all') {
+      idleT += dt;
+      const off = camera.position.clone().sub(controls.target);
+      const sph = new THREE.Spherical().setFromVector3(off);
+      const ramp = Math.min(1, idleT / 3), soft = ramp * ramp * (3 - 2 * ramp);   // the sway fades in, no jolt
+      sph.theta = baseAz + Math.sin(idleT * 0.25) * 0.12 * soft;
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+      active = true;
+    }
+    active = controls.update() || active;
+    renderer.render(scene, camera);
+    if ((active || dragging) && visible) requestAnimationFrame(loop); else running = false;
+  }
+
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) wake(); else setTouch(false); }, { threshold: 0.05 }).observe(hero);
+  new ResizeObserver(() => { fit(); if (current === 'all' && !dragging) setView(VIEWS.all, true); wake(); }).observe(host);
+
+  // compile, size to the final layout, render, then reveal
+  await renderer.compileAsync?.(scene, camera);
+  await new Promise(r => requestAnimationFrame(r));
+  fit(); setView(VIEWS.all, true);
+  renderer.render(scene, camera);
+  await new Promise(r => requestAnimationFrame(r));
+  host.classList.add('is-live');
+  wake();
 }
 
-init().catch(err => console.warn('3D hero unavailable.', err));
+// scroll: the studio drifts up and fades while the next section slides over
+pinHero(hero, p => {
+  host.style.opacity = String(1 - p);
+  host.style.transform = `translateY(${-p * 40}px) scale(${1 + p * 0.06})`;
+});
+
+init().catch(err => { host && host.classList.add('no-3d'); console.warn('3D scene unavailable, showing the static image.', err); });
