@@ -601,7 +601,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 /* ==========================================================================
    REVIEWS
    ========================================================================== */
-.rv-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+.rv-head { display: flex; justify-content: space-between; align-items: end; align-items: last baseline; gap: 24px; margin-bottom: 40px; }
 .rv-tip { color: var(--mute); font-size: 14px; }
 
 /* endless strip: two identical sets, the track slides by exactly one set */

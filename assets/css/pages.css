@@ -10,7 +10,7 @@
    and the last pg-sec before the dark contact block keeps one gap below it */
 .pg main > :is(.sec, #faq, #work):has(+ .pg-sec) { padding-bottom: 0; }
 .pg-sec:has(+ .contact) { padding-bottom: var(--sec-gap); }
-.pg-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: clamp(32px, 4vw, 56px); }
+.pg-head { display: flex; justify-content: space-between; align-items: end; align-items: last baseline; gap: 32px; margin-bottom: clamp(32px, 4vw, 56px); }
 .pg-head .h2 { max-width: 20ch; }
 .pg-head p { max-width: 46ch; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.6; }
 
