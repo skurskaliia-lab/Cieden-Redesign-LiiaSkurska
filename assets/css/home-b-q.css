@@ -927,13 +927,15 @@ body::after {
 /* case card: grey card with a small label, a title and a round arrow (practice pair, projects stack) */
 .cs-card { position: relative; display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 2.4vw, 36px); border-radius: var(--r-lg); background: color-mix(in srgb, var(--ink) 10%, var(--white)); color: var(--ink); }
 .cs-card-k { margin: 0; font: 400 var(--fs-small)/1.3 var(--q-sans); text-transform: none; letter-spacing: .01em; color: var(--mute); }
+.cs-card-k { display: flex; align-items: center; gap: 8px; }
+.cs-card-ic { width: 16px; height: 16px; border-radius: var(--r-full); }
 .cs-card-t { margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--ink); }
 .cs-card-go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
 .cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .cs-card-go i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
-.cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-45deg); transition: transform .4s var(--q-ease); }
+.cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--q-ease); }
 @media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; }
-  .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: none; } }
+  .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: rotate(-45deg); } }
 .cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
 @media (prefers-reduced-motion: reduce) { .cs-card-go i { transition: none; } }
 
