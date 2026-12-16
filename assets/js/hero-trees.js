@@ -5,7 +5,7 @@
 import { pinHero } from './hero-pin.js';
 
 const hero = document.querySelector('.hv1');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = document.documentElement.dataset.perf === 'lite';
 hero.querySelector('canvas.hv-art')?.remove();
 
 const LAYERS = ['far', 'mid', 'near'];
