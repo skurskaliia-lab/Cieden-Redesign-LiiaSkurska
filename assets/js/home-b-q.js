@@ -34,12 +34,53 @@
   addEventListener('resize', replace); document.fonts && document.fonts.ready.then(replace);
 
   /* ---------- challenge tabs ---------- */
-  const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp');
+  const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp, .q-ch .ch-panel');
   chTabs.forEach((t, i) => t.addEventListener('click', () => {
-    chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); });
+    chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); x.tabIndex = n === i ? 0 : -1; });
     chPanes.forEach((x, n) => x.classList.toggle('on', n === i));
     slides.forEach(place => place(true));
   }));
+
+  chTabs.forEach((tab, i) => tab.addEventListener('keydown', event => {
+    const count = chTabs.length;
+    const next = { ArrowRight: (i + 1) % count, ArrowLeft: (i + count - 1) % count, Home: 0, End: count - 1 }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    chTabs[next].focus();
+    chTabs[next].click();
+  }));
+
+  // Only carry the chosen issue into the form on an explicit contact click.
+  const contact = $('.cform');
+  let lastIssue = '', lastTopic = '';
+  $$('.ch-panel').forEach(panel => {
+    const issues = $$('.ch-issue', panel);
+    const answers = $$('.ch-answer', panel);
+    issues.forEach((issue, i) => {
+      issue.addEventListener('click', () => {
+        issues.forEach((option, n) => option.setAttribute('aria-pressed', String(n === i)));
+        answers.forEach((answer, n) => {
+          if (n === i) answer.removeAttribute('aria-hidden');
+          else answer.setAttribute('aria-hidden', 'true');
+        });
+      });
+      $('.lnk', answers[i]).addEventListener('click', event => {
+        if (!contact || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const message = $('textarea[name="message"]', contact);
+        const topics = $$('input[name="situation"]', contact);
+        const current = topics.find(input => input.checked);
+        const topic = topics.find(input => input.value === panel.dataset.topic);
+        if (topic && (!current || current.value === lastTopic)) {
+          topic.checked = true;
+          lastTopic = topic.value;
+        }
+        if (message && (!message.value.trim() || message.value === lastIssue)) {
+          lastIssue = issue.textContent.trim();
+          message.value = lastIssue;
+        }
+      });
+    });
+  });
 
   /* ---------- why: numbers count up and bars fill once visible ---------- */
   const nums = $$('.q-num [data-to]');
