@@ -58,7 +58,7 @@ html:has(.bk[open]) { overflow: hidden; }
 .bk-slots button:hover { background: var(--c-ink); color: var(--ink-5); }
 
 /* ---------- details form ---------- */
-.bk-h { margin: 0 0 8px; font: 600 var(--fs-h3)/1.2 var(--f-text); }
+.bk-h { margin: 0 0 8px; font: 600 var(--fs-h3)/var(--lh-h3) var(--f-text); }
 .bk-when { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin: 0 0 24px; font-size: var(--fs-body); color: var(--ink-70); }
 .bk-change { padding: 0; border: 0; background: none; color: var(--ink-70); font: 600 var(--fs-body)/1.2 var(--f-text); text-decoration: underline; cursor: pointer; }
 .bk-f, .bk-needs, .bk-guests-row { display: block; margin: 0 0 12px; padding: 14px 20px; border: 0; border-radius: var(--r-lg); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--ink-10); }
