@@ -335,7 +335,8 @@
 .rm-col { display: flex; flex-direction: column; gap: 20px; }
 .rm-t { border-radius: var(--r-lg); overflow: hidden; }
 .rm-stat { container-type: inline-size; display: flex; flex-direction: column; aspect-ratio: 392 / 542; padding: clamp(20px, 2.2vw, 32px); background: var(--q-card); color: var(--ink); }
-.rm-stat b { margin-bottom: 14px; font: 600 var(--fs-h2)/var(--lh-h2) var(--q-sans); letter-spacing: var(--ls-h2); color: var(--c-purple); overflow-wrap: anywhere; }
+.rm-stat b { margin-bottom: 14px; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--c-purple); overflow-wrap: anywhere; }
+@container (min-width: 300px) { .rm-stat b { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--ls-h2); } }
 .rm-stat h3 { margin: 0; font: 600 var(--fs-h4)/var(--lh-h4) var(--q-sans); letter-spacing: var(--ls-h4); color: var(--c-purple); }
 .rm-stat p { margin: auto 0 0; font: 400 var(--fs-body)/var(--lh-body) var(--q-sans); color: var(--ink-2); }
 .rm-stat[data-tone="2"] { background: var(--c-purple); }
@@ -353,7 +354,7 @@
   .rm-col { gap: 12px; }
 }
 @media (max-width: 600px) {
-  .rm-grid { display: flex; flex-direction: column; }
+  .rm-grid { display: flex; flex-direction: column; align-items: stretch; }
   .rm-col { display: contents; }
   .rm-stat { aspect-ratio: auto; min-height: 260px; }
   .rm-img { aspect-ratio: 16 / 9; }
