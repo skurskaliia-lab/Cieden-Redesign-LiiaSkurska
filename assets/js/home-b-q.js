@@ -34,11 +34,18 @@
   addEventListener('resize', replace); document.fonts && document.fonts.ready.then(replace);
 
   /* ---------- challenge tabs ---------- */
-  const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp, .q-ch .ch-panel');
+  const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp');
   chTabs.forEach((t, i) => t.addEventListener('click', () => {
     chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); x.tabIndex = n === i ? 0 : -1; });
     chPanes.forEach((x, n) => x.classList.toggle('on', n === i));
     slides.forEach(place => place(true));
+  }));
+
+  /* challenge attachments: the hover stroke starts at the edge the pointer came in from */
+  $$('.q-ch .q-att').forEach(a => a.addEventListener('pointerenter', e => {
+    const r = a.getBoundingClientRect();
+    const deg = Math.atan2(e.clientX - (r.left + r.width / 2), (r.top + r.height / 2) - e.clientY) * 180 / Math.PI;
+    a.style.setProperty('--q-from', deg.toFixed(1) + 'deg');
   }));
 
   chTabs.forEach((tab, i) => tab.addEventListener('keydown', event => {
@@ -53,32 +60,46 @@
   // Only carry the chosen issue into the form on an explicit contact click.
   const contact = $('.cform');
   let lastIssue = '', lastTopic = '';
-  $$('.ch-panel').forEach(panel => {
-    const issues = $$('.ch-issue', panel);
-    const answers = $$('.ch-answer', panel);
-    issues.forEach((issue, i) => {
-      issue.addEventListener('click', () => {
-        issues.forEach((option, n) => option.setAttribute('aria-pressed', String(n === i)));
-        answers.forEach((answer, n) => {
-          if (n === i) answer.removeAttribute('aria-hidden');
-          else answer.setAttribute('aria-hidden', 'true');
-        });
+  const chLayout = $('.ch-layout');
+  const issues = $$('.ch-issue');
+  // on desktop the reply card slides level with the chosen group, without running past the list
+  const alignReply = () => {
+    const group = $('.ch-issue[aria-pressed="true"]', chLayout).closest('.ch-options');
+    const list = $('.ch-list', chLayout), reply = $('.ch-answers', chLayout);
+    const y = Math.max(0, Math.min(group.offsetTop - list.offsetTop, list.offsetHeight - reply.offsetHeight));
+    chLayout.style.setProperty('--ch-y', y + 'px');
+  };
+  if (chLayout) addEventListener('resize', alignReply);
+  issues.forEach(issue => {
+    const answer = document.getElementById(issue.getAttribute('aria-controls'));
+    const group = issue.closest('.ch-options');
+    issue.addEventListener('click', () => {
+      // on phones the answer sits under the chosen group, so keep the tapped option where it was
+      const top = issue.getBoundingClientRect().top;
+      issues.forEach(option => {
+        const reply = document.getElementById(option.getAttribute('aria-controls'));
+        option.setAttribute('aria-pressed', String(option === issue));
+        if (option === issue) reply.removeAttribute('aria-hidden');
+        else reply.setAttribute('aria-hidden', 'true');
       });
-      $('.lnk', answers[i]).addEventListener('click', event => {
-        if (!contact || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const message = $('textarea[name="message"]', contact);
-        const topics = $$('input[name="situation"]', contact);
-        const current = topics.find(input => input.checked);
-        const topic = topics.find(input => input.value === panel.dataset.topic);
-        if (topic && (!current || current.value === lastTopic)) {
-          topic.checked = true;
-          lastTopic = topic.value;
-        }
-        if (message && (!message.value.trim() || message.value === lastIssue)) {
-          lastIssue = issue.textContent.trim();
-          message.value = lastIssue;
-        }
-      });
+      chLayout.style.setProperty('--ch-at', $$('.ch-options', chLayout).indexOf(group));
+      alignReply();
+      scrollBy(0, issue.getBoundingClientRect().top - top);
+    });
+    $('.lnk', answer).addEventListener('click', event => {
+      if (!contact || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const message = $('textarea[name="message"]', contact);
+      const topics = $$('input[name="situation"]', contact);
+      const current = topics.find(input => input.checked);
+      const topic = topics.find(input => input.value === group.dataset.topic);
+      if (topic && (!current || current.value === lastTopic)) {
+        topic.checked = true;
+        lastTopic = topic.value;
+      }
+      if (message && (!message.value.trim() || message.value === lastIssue)) {
+        lastIssue = issue.textContent.trim();
+        message.value = lastIssue;
+      }
     });
   });
 
