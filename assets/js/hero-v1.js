@@ -290,7 +290,7 @@ const heroArtCode = () => {
   const hero = document.querySelector('.hv1'); if (!hero) return;
   const cv = hero.querySelector('.hv-art');
   const copy = hero.querySelector('.hv-copy'), mouse = hero.querySelector('.hv-mouse');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.dataset.perf === 'lite';
   const mobile = matchMedia('(max-width: 900px)').matches;
   // phones with few cores or little memory draw the canvas at a lower resolution and frame rate
   const lite = mobile && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);

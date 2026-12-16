@@ -72,7 +72,7 @@
     });
     for (const k in vars) root.style.setProperty(k, vars[k]);
 
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = document.documentElement.dataset.perf === 'lite';
     const now = performance.now();
     const deck = slots.map((el, index) => ({
       el, shade: el.querySelector('.card-swap-shade'), index, pos: index, from: index, hold: 0, nudge: 0, phase: 'rest',

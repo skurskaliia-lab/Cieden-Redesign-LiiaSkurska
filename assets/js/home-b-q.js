@@ -3,7 +3,7 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.dataset.perf === 'lite';
   const mobile = matchMedia('(max-width: 900px)').matches;   // no hover effects in the mobile layout
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -97,7 +97,7 @@
   });
   set(0);
   if (!col) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.dataset.perf === 'lite';
   new IntersectionObserver(([e]) => { if (e.isIntersecting) col.classList.add('in'); }, { threshold: .25 }).observe(col);
   if (reduce) return;
   let near = false;
@@ -117,7 +117,7 @@
   const cards = stack ? [...stack.querySelectorAll('.stk-card')] : [];
   if (!cards.length) return;
   const desktop = matchMedia('(min-width: 901px)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = document.documentElement.dataset.perf === 'lite';
   const cur = document.createElement('div');
   cur.className = 'stk-cur';
   cur.setAttribute('aria-hidden', 'true');
@@ -147,7 +147,7 @@
    hidden from assistive tech and skipped by Tab */
 (() => {
   const rows = [...document.querySelectorAll('.svc-row')];
-  if (!rows.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!rows.length || document.documentElement.dataset.perf === 'lite') return;
   rows.forEach(row => {
     const set = row.querySelector('.svc-set');
     for (let i = 0; i < 2; i++) {

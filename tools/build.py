@@ -113,6 +113,7 @@ def page(slug, title, desc, body, active=None):
   <meta name="description" content="{E(desc)}">
   <meta name="theme-color" content="#f4f4f4">
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/js/perf.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home-b.css">
   <link rel="stylesheet" href="assets/css/home-b-q.css">

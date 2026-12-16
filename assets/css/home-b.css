@@ -206,7 +206,7 @@
   .wb-tab { grid-template-columns: 40px 1fr; padding: 20px 0; }
   .wb-card { padding: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .wb-line { stroke-dashoffset: 0; } .wb-res-cols i { opacity: 1; transform: none; } }
+[data-perf="lite"] .wb-line { stroke-dashoffset: 0; } [data-perf="lite"] .wb-res-cols i { opacity: 1; transform: none; }
 
 /* sharper corners (see styles.css): app windows and small controls on this page */
 
@@ -313,7 +313,7 @@
 .ip-cur::after { content: ""; position: absolute; left: -7px; top: -7px; width: 18px; height: 18px; border-radius: 50%; background: rgba(28, 28, 31, .18); transform: scale(0); opacity: 0; }
 .ip-cur.tap::after { animation: ip-tap .45s ease-out; }
 @keyframes ip-tap { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ip-cur { display: none; } }
+[data-perf="lite"] .ip-cur { display: none; }
 .om { inset: 16px; padding: 10px 10px 10px 4px; border-radius: 14px; background: var(--om-bg); box-shadow: 0 0 0 1px #d9d9d2, 0 8px 24px rgba(28, 28, 31, .06); }
 .om .om-row { height: 31px; }
 /* ---------- Tandom · agent creation (from the case video): chat → task plan → integrations ---------- */
@@ -372,4 +372,4 @@
 .tw[data-b="done"] .tw-int { opacity: .55; }
 .tw[data-b="done"] .tw-trig { opacity: 1; transform: none; }
 .tw-go.press { transform: scale(.94); }
-@media (prefers-reduced-motion: reduce) { .tw * { transition: none !important; animation: none !important; } }
+[data-perf="lite"] .tw * { transition: none !important; animation: none !important; }

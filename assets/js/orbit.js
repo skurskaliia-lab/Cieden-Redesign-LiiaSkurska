@@ -6,7 +6,7 @@
   if (!sec) return;
   const stage = sec.querySelector('.orb-stage');
   const icons = [...sec.querySelectorAll('.orb-ic')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.dataset.perf === 'lite';
   const N = icons.length;
   const BASE = 0.12;                      // rad/s idle drift
 

@@ -14,7 +14,9 @@ const host = document.createElement('div');
 host.className = 'hero-scene';
 host.innerHTML = '<img class="scene-poster" src="assets/img/hero-building.webp" width="1654" height="1376" alt="The Cieden studio: three floors joined by stairs, with screens, plants and a person at a desk.">';
 hero.append(host);
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = document.documentElement.dataset.perf === 'lite';
+// slow devices and Save-Data keep the static render and never download the model (see perf.js)
+const weak = () => document.documentElement.dataset.device === 'weak';
 
 /* ---------- views ---------- */
 // Same direction the original camera looks from; target points are floor centres.
@@ -44,7 +46,7 @@ function webglOK() {
 
 async function init() {
   if (!host) return;
-  if (!webglOK()) { host.classList.add('no-3d'); return; }
+  if (weak() || !webglOK()) { host.classList.add('no-3d'); return; }
 
   /* ---------- renderer ---------- */
   const canvas = document.createElement('canvas');
@@ -291,7 +293,8 @@ async function init() {
       idleT = 0; idle = true; wake();
     }, delay);
   }
-  function wake() { if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  let dropped = false;
+  function wake() { if (!running && visible && !dropped) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
   const ease = t => 1 - Math.pow(1 - t, 3);
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -326,6 +329,15 @@ async function init() {
   fit(); setView(VIEWS.all, true);
   renderer.render(scene, camera);
   await new Promise(r => requestAnimationFrame(r));
+  // the frame-rate check in perf.js can find the device slow while the model loads or after it is shown
+  const toPoster = () => {
+    dropped = true;
+    host.classList.remove('is-live'); host.classList.add('no-3d');
+    canvas.remove(); ui.remove();
+    renderer.dispose();
+  };
+  if (weak()) { toPoster(); return; }
+  addEventListener('perf:weak', toPoster, { once: true });
   host.classList.add('is-live');
   wake();
 }
