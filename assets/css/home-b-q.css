@@ -20,7 +20,7 @@
 .q-head .h2 { margin: 0; }
 .q-center { text-align: center; }
 .q-center .h2 { margin-inline: auto; max-width: 22ch; }
-.qv .q-sec .lnk { color: var(--q-ink); font-family: var(--q-sans); font-weight: 500; }
+.qv .q-sec .lnk { color: var(--acc); font-family: var(--q-sans); font-weight: 400; }
 .qv .q-sec .lead { color: var(--q-text); font-family: var(--q-sans); }
 .qv .q-sec .btn-dark { --b-fg: var(--q-ink); --b-line: var(--q-slate-3); }
 
@@ -30,7 +30,7 @@
 @media (prefers-reduced-motion: reduce) { [data-q] { opacity: 1; transform: none; filter: none; transition: none; } }
 
 /* ---------- challenge ---------- */
-.q-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 40px; padding: 5px; width: max-content; max-width: 100%; border-radius: var(--r-md); background: var(--q-card); }
+.q-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 40px; padding: 5px; width: max-content; max-width: 100%; border-radius: var(--r-ctl); background: var(--q-card); }
 .q-tab { appearance: none; border: 0; margin: 0; padding: 10px 18px; border-radius: var(--r-ctl); background: none; font: 400 14.5px/1.2 var(--q-sans); color: var(--q-mute); cursor: pointer; transition: background .35s var(--q-ease), color .35s; }
 @media (min-width: 901px) {
   .q-tab:hover { color: var(--q-ink); }
@@ -372,7 +372,7 @@
 .q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
 .q-num { font-weight: 600; letter-spacing: -.04em; }
 .q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
-.qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
+.qv .q-sec .lnk { font-weight: 400; color: var(--acc); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
 .q-card, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .qv #engage .hb-en-card { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
@@ -385,7 +385,7 @@
 .wb-prog { background: var(--ink); }
 /* radii: 12 / 8 / 6 only */
 .q-card, .q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
-.q-tabs { border-radius: var(--r-md); padding: 4px; }
+.q-tabs { border-radius: var(--r-ctl); padding: 4px; }
 .q-tab { border-radius: var(--r-ctl); }
 .qv #believe .wb-art { border-radius: var(--r-md); }
 .hb-ch-tags span { border-radius: var(--r-sm); }
@@ -418,7 +418,7 @@
 @media (min-width: 901px) {
   .wb-arr:hover { background: var(--ink); color: var(--white); box-shadow: none; }
 }
-.wb-arr svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wb-arr svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .wb-count { min-width: 64px; text-align: center; font-size: var(--fs-small); color: var(--mute); font-variant-numeric: tabular-nums; }
 .wb-count b { font-weight: 600; color: var(--ink); }
 .wb-track { flex: 1; max-width: 160px; height: 1.5px; margin-left: 8px; border-radius: 2px; background: var(--grey-50); overflow: hidden; }
@@ -459,24 +459,16 @@
 .dp-more { margin-top: auto; padding: 32px 88px 0 0; }
 .qv #engage .dp-more > p { padding-bottom: 22px; }
 .qv #engage .dp-more .hb-en-sub { display: block; margin: 22px 0 14px; }
-.dp-go { position: absolute; right: 36px; bottom: 36px; display: grid; place-items: center; width: 56px; height: 56px; background: var(--ink, var(--c-ink)); color: var(--c-white);
-  transition: transform .6s cubic-bezier(.16,1,.3,1), background .3s ease; }
-.qv #engage .dp-go svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s cubic-bezier(.16,1,.3,1); }
 
 @media (min-width: 901px) {
   /* hover only adds emphasis; all text is always visible */
   .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 30px 60px -36px var(--ink-a20); }
-  .dp:is(:hover, :focus-within) .dp-go { transform: scale(1.06); }
-  .dp:is(:hover, :focus-within) .dp-go svg { transform: rotate(45deg); }
 }
 @media (max-width: 900px) {
   .qv #engage .dp { min-height: 0; padding: 28px 24px 96px; }
   .dp-more { padding: 28px 0 0; }
-  .dp-go { right: 24px; bottom: 24px; width: 48px; height: 48px; }
-  .qv #engage .dp, .qv #engage .dp *, .dp-go, .dp-go svg { transition: none !important; }
+  .qv #engage .dp, .qv #engage .dp * { transition: none !important; }
 }
-/* arrow buttons are always round */
-.dp-go { border-radius: 50%; }
 /* eyebrows removed: titles start the cards */
 .qv #engage .dp h3 { margin-top: 0; }
 
@@ -938,9 +930,10 @@ body::after {
 .cs-card-t { margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--ink); }
 .cs-card-go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
 .cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.cs-card-go i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--grey-200); transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
-.cs-card-go i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; transform: rotate(-45deg); } }
+.cs-card-go i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
+.cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-45deg); transition: transform .4s var(--q-ease); }
+@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; }
+  .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: none; } }
 .cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
 @media (prefers-reduced-motion: reduce) { .cs-card-go i { transition: none; } }
 
