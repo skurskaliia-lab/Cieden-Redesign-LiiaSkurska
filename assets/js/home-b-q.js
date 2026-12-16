@@ -110,30 +110,35 @@
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
 })();
 
-/* projects: on desktop the "Explore case study" label replaces the cursor inside a case card, popping up where the mouse
-   enters and popping out where it leaves */
+/* projects: on desktop an "Explore case study" label pops up beside the cursor inside a case card, trails it with a soft
+   lag, and pops out when the mouse leaves. The real cursor stays visible. */
 (() => {
   const stack = document.querySelector('#work .stk-stack');
   const cards = stack ? [...stack.querySelectorAll('.stk-card')] : [];
   if (!cards.length) return;
   const desktop = matchMedia('(min-width: 901px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cur = document.createElement('div');
   cur.className = 'stk-cur';
   cur.setAttribute('aria-hidden', 'true');
   cur.innerHTML = '<span>Explore case study</span>';
   document.body.appendChild(cur);
-  stack.classList.add('has-cur');
-  let active = null;
-  const move = e => { cur.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`; };
+  let active = null, x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+  const draw = () => { cur.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+  const tick = () => {
+    x += (tx - x) * .16; y += (ty - y) * .16; draw();
+    raf = Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1 ? requestAnimationFrame(tick) : 0;
+  };
+  const aim = e => { tx = e.clientX; ty = e.clientY; if (still) { x = tx; y = ty; draw(); } else if (!raf) raf = requestAnimationFrame(tick); };
   cards.forEach(card => {
     card.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse' || !desktop.matches) return;
-      active = card; move(e); cur.classList.add('on');
+      active = card; x = tx = e.clientX; y = ty = e.clientY; draw(); cur.classList.add('on');
     });
-    card.addEventListener('pointermove', e => { if (active === card) move(e); });
+    card.addEventListener('pointermove', e => { if (active === card) aim(e); });
     card.addEventListener('pointerleave', e => {
       if (active !== card) return;
-      active = null; move(e); cur.classList.remove('on');
+      active = null; aim(e); cur.classList.remove('on');
     });
   });
 })();
