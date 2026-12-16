@@ -20,7 +20,7 @@
 .q-head .h2 { margin: 0; }
 .q-center { text-align: center; }
 .q-center .h2 { margin-inline: auto; max-width: 22ch; }
-.qv .q-sec .lnk { color: var(--acc); font-family: var(--q-sans); font-weight: 600; }
+.qv .q-sec .lnk { color: var(--ink); font-family: var(--q-sans); font-weight: 600; }
 .qv .q-sec .lead { color: var(--q-text); font-family: var(--q-sans); }
 .qv .q-sec .btn-dark { --b-fg: var(--q-ink); --b-line: var(--q-slate-3); }
 
@@ -372,7 +372,7 @@
 .q-card p, .q-stat p, .qv .q-sec .lead, .hb-en-card > p { font-size: var(--fs-body); font-weight: 400; color: var(--ink-2); }
 .q-num { font-weight: 600; letter-spacing: -.04em; }
 .q-mono, .q-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k, .qv #believe .wb-n, .qv #believe .wb-card figcaption span { font-size: var(--fs-small); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--mute); }
-.qv .q-sec .lnk { font-weight: 600; color: var(--acc); }
+.qv .q-sec .lnk { font-weight: 600; color: var(--ink); }
 /* surfaces: filled cards = grey-50, raised cards = outlined on the page colour */
 .q-card, .qv #believe .wb-card, .qv #work .hb-pl-img, .q-tabs { background: var(--grey-50); box-shadow: none; }
 .q-stat, .qv #engage .hb-en-card { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
