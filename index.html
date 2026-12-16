@@ -6,6 +6,7 @@
   <title>Cieden — Product design and engineering for AI-ready B2B workflows</title>
   <meta name="description" content="Cieden redesigns complex B2B workflows around AI and proves their economics, reliability and control model in working software before companies commit to scale.">
   <meta name="theme-color" content="#1c1c1f">
+  <script>{ const v = new URLSearchParams(location.search).get('hero'); document.documentElement.dataset.hero = v === 'trees' || v === '3d' ? v : 'code'; }</script>
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -29,6 +30,11 @@
     /* the next section slides over the pinned hero */
     #main > section:not(.hero) { position: relative; z-index: 2; }
     #services { border-radius: var(--r-xl) var(--r-xl) 0 0; box-shadow: 0 -30px 60px -20px rgba(0,0,0,.45); }
+    /* temporary review switcher */
+    .hv-switch { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-full); background: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+    .hv-switch a { padding: 6px 12px; border-radius: var(--r-full); font-size: var(--fs-small); font-weight: 600; color: var(--c-white); text-decoration: none; }
+    .hv-switch a[aria-current] { background: var(--c-white); color: var(--ink); }
+    .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
     /* phones: native scroll, so plain CSS sticky pins the hero */
     @media (max-width: 900px) { .hero.hv { position: sticky; top: 0; } }
   </style>
@@ -102,8 +108,29 @@
       </form>
       <a class="hv-mouse" href="#services" aria-label="Scroll down"><span></span></a>
     </div>
-    <!-- downloaded early and run before the other scripts, so the branches show up soon after the headline -->
-    <script src="assets/js/hero-v1.js" defer fetchpriority="high"></script>
+    <!-- Hero variants for review: ?hero=trees, ?hero=3d; without it the code hero shows. Only the chosen variant's script is downloaded. -->
+    <script>
+      (() => {
+        const v = document.documentElement.dataset.hero;
+        if (v === '3d') {
+          const map = document.createElement('script');
+          map.type = 'importmap';
+          map.textContent = JSON.stringify({ imports: { three: './assets/vendor/three/three.module.min.js', 'three/addons/': './assets/vendor/three/addons/' } });
+          document.head.appendChild(map);
+        }
+        const s = document.createElement('script');
+        s.src = 'assets/js/hero-' + (v === 'code' ? 'v1' : v) + '.js';
+        if (v === '3d') s.type = 'module';
+        document.body.appendChild(s);
+        // temporary review switcher: delete this block, the .hv-switch styles and the unused variants once one hero is chosen
+        const nav = document.createElement('nav');
+        nav.className = 'hv-switch';
+        nav.setAttribute('aria-label', 'Hero variant (review only)');
+        nav.innerHTML = [['trees', 'Trees'], ['3d', '3D'], ['code', 'Code']]
+          .map(([k, t]) => '<a href="?hero=' + k + '"' + (k === v ? ' aria-current="page"' : '') + '>' + t + '</a>').join('');
+        document.body.appendChild(nav);
+      })();
+    </script>
   </section>
 
   <!-- ========== CHALLENGE (home-b / qoves) ========== -->
