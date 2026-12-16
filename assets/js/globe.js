@@ -56,14 +56,18 @@
   const cnt = Object.fromEntries(Object.entries(CNT).map(([k, r]) => [k, { rings: r.map(ring), a: 0 }]));
   Object.entries(PINS).forEach(([k, p]) => { const v = []; vec(p[0], p[1], v); p.push(v); });
 
-  // ---- reviews, in the order they are shown: one per region in turn, west to east
+  // ---- reviews, in the order they are shown (see below)
   const all = [...sec.querySelectorAll('.gl-all li')].map(li => {
     const t = s => (li.querySelector(s) || {}).textContent || '';
     return { c: li.dataset.c, img: li.dataset.img, q: li.querySelector('blockquote').textContent.trim(), n: t('.n'), r: t('.r'), l: t('.l') };
   });
   const regions = Object.keys(PINS).sort((a, b) => PINS[a][1] - PINS[b][1]);
-  const seq = [];
-  for (let round = 0; seq.length < all.length; round++) regions.forEach(k => { const m = all.filter(r => r.c === k)[round]; if (m) seq.push(m); });
+  const sweep = [];
+  for (let round = 0; sweep.length < all.length; round++) regions.forEach(k => { const m = all.filter(r => r.c === k)[round]; if (m) sweep.push(m); });
+  // the first five reviews have a photo; after that photo and text-only reviews alternate for as long as photos last
+  const photos = sweep.filter(r => r.img), plain = sweep.filter(r => !r.img);
+  const seq = photos.splice(0, 5);
+  while (photos.length || plain.length) { if (plain.length) seq.push(plain.shift()); if (photos.length) seq.push(photos.shift()); }
 
   // ---- state
   let w = 0, h = 0, dpr = 1, ink = '28,28,31', visible = false, lon0 = 0, lat0 = 0.4, last = 0, nextAt = 0, cur = -1;
