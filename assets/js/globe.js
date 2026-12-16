@@ -9,7 +9,7 @@
   const card = sec.querySelector('.gl-card'), q = card.querySelector('.gl-q'), av = card.querySelector('.gl-av');
   const nm = card.querySelector('.gl-wt b'), rl = card.querySelector('.gl-wt span'), lc = card.querySelector('.gl-loc');
   const count = sec.querySelector('.wb-count'), bar = sec.querySelector('.wb-track i');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = document.documentElement.dataset.perf === 'lite';
   const RAD = Math.PI / 180, DWELL = 6500, PAUSE = 14000, TAU = Math.PI * 2;
 
   // region -> [lat, lon, country]
