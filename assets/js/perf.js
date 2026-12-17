@@ -27,6 +27,8 @@
      The median frame time ignores one-off spikes such as image decoding. */
   const SLOW_MS = 1000 / 40;   // a typical frame slower than 40 fps
   const probe = () => {
+    // the 3D studio compiles its shaders while it loads: measure only once it is on screen
+    if (root.dataset.scene === 'loading') { addEventListener('scene:ready', () => setTimeout(probe, 1000), { once: true }); return; }
     if (document.hidden) { document.addEventListener('visibilitychange', probe, { once: true }); return; }
     const times = [];
     let start = 0, prev = 0;
