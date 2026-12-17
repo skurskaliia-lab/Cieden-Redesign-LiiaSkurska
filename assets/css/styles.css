@@ -1109,7 +1109,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .faq details p { padding-right: 0; }
 }
 
-/* lite tier: the visitor's reduced-motion setting (assets/js/perf.js sets data-perf on <html>) */
+/* lite tier: only for testing, with ?perf=lite (assets/js/perf.js sets data-perf on <html>) */
 [data-perf="lite"], [data-perf="lite"] *, [data-perf="lite"] *::before, [data-perf="lite"] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 [data-perf="lite"] .marquee-track { animation: none; }
 [data-perf="lite"] .rv-track { animation: none; }

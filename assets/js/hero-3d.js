@@ -15,8 +15,6 @@ host.className = 'hero-scene';
 host.innerHTML = '<img class="scene-poster" src="assets/img/hero-building.webp" width="1654" height="1376" alt="The Cieden studio: three floors joined by stairs, with screens, plants and a person at a desk.">';
 hero.append(host);
 const reduced = document.documentElement.dataset.perf === 'lite';
-// slow devices and Save-Data keep the static render and never download the model (see perf.js)
-const weak = () => document.documentElement.dataset.device === 'weak';
 
 /* ---------- views ---------- */
 // Same direction the original camera looks from; target points are floor centres.
@@ -46,9 +44,7 @@ function webglOK() {
 
 async function init() {
   if (!host) return;
-  if (weak() || !webglOK()) { host.classList.add('no-3d'); return; }
-  // the frame-rate check in perf.js waits until the model is shown (see sceneReady)
-  document.documentElement.dataset.scene = 'loading';
+  if (!webglOK()) { host.classList.add('no-3d'); return; }
   // the poster is framed differently from the live model: hide it so the model fades in once, already in place
   host.classList.add('has-3d');
 
@@ -304,8 +300,7 @@ async function init() {
       idleT = 0; idle = true; wake();
     }, delay);
   }
-  let dropped = false;
-  function wake() { if (!running && visible && !dropped) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  function wake() { if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
   const ease = t => 1 - Math.pow(1 - t, 3);
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -340,24 +335,8 @@ async function init() {
   fit(); setView(VIEWS.all, true);
   renderer.render(scene, camera);
   await new Promise(r => requestAnimationFrame(r));
-  // the frame-rate check in perf.js can find the device slow while the model loads or after it is shown
-  const toPoster = () => {
-    dropped = true;
-    host.classList.remove('is-live'); host.classList.add('no-3d');
-    canvas.remove(); ui.remove();
-    renderer.dispose();
-  };
-  if (weak()) { toPoster(); return; }
-  addEventListener('perf:weak', toPoster, { once: true });
   host.classList.add('is-live');
   wake();
-  sceneReady();
-}
-
-function sceneReady() {
-  if (document.documentElement.dataset.scene !== 'loading') return;
-  delete document.documentElement.dataset.scene;
-  dispatchEvent(new Event('scene:ready'));
 }
 
 // scroll: the studio drifts up and fades while the next section slides over
@@ -366,4 +345,4 @@ pinHero(hero, p => {
   host.style.transform = `translateY(${-p * 40}px) scale(${1 + p * 0.06})`;
 });
 
-init().catch(err => { host && host.classList.add('no-3d'); sceneReady(); console.warn('3D scene unavailable, showing the static image.', err); });
+init().catch(err => { host && host.classList.add('no-3d'); console.warn('3D scene unavailable, showing the static image.', err); });
