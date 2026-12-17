@@ -584,13 +584,13 @@ body::after {
 .svc-pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: var(--r-full); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); color: var(--q-ink); font: 400 var(--fs-body)/var(--lh-body) var(--q-sans); white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, box-shadow .25s; }
 .svc-pill:hover, .svc-pill:focus-visible { background: var(--c-purple); color: #fff; box-shadow: none; }
 .svc-pill:focus-visible { outline: 2px solid var(--q-ink); outline-offset: 2px; }
-.svc-img { flex: none; width: 78px; height: 44px; border-radius: var(--r-full); overflow: hidden; background: var(--q-card); }
+.svc-img { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--q-card); }
 .svc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) {
   .svc-rows { gap: 8px; }
   .svc-set { gap: 8px; padding-right: 8px; }
   .svc-pill { height: 38px; padding: 0 18px; }
-  .svc-img { width: 68px; height: 38px; }
+  .svc-img { width: 38px; height: 38px; }
 }
 [data-perf="lite"] .svc-row { overflow-x: auto; scrollbar-width: none; }
 /* stats section lost its heading to the orbit: stats span the full width */
@@ -938,8 +938,9 @@ body::after {
 .qv #work.stk { padding: var(--sec-gap) 0; }
 .stk-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-bottom: var(--h-gap); }
 .stk-head .h2 { margin: 0; }
-.stk-stack { --top: calc(var(--pill-top, 12px) + var(--pill-h, 58px) + 24px); --step: 0px; display: grid; gap: clamp(24px, 4vw, 48px); }
-.stk-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 0 24px; min-height: max(400px, calc(100svh - var(--top) - 2 * var(--step) - 20px)); padding: clamp(24px, 3.4vw, 56px); border-radius: var(--r-lg); color: var(--c-white); box-shadow: 0 -18px 40px -28px var(--ink-a40); }
+/* each card fits the screen: the same gap below the navbar and above the bottom edge */
+.stk-stack { --stk-gap: clamp(24px, 5vh, 48px); --top: calc(var(--pill-top, 12px) + var(--pill-h, 58px) + var(--stk-gap)); --step: 0px; display: grid; gap: clamp(24px, 4vw, 48px); }
+.stk-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 0 24px; min-height: max(400px, calc(100svh - var(--top) - 2 * var(--step) - var(--stk-gap))); padding: clamp(24px, 3.4vw, 56px); border-radius: var(--r-lg); color: var(--c-white); box-shadow: 0 -18px 40px -28px var(--ink-a40); }
 /* soft shape behind the content, like the layered artwork on the reference */
 /* case artwork, shared by the stacked case cards and the AI practice placeholders */
 .stk-card, .ipb-w { background: radial-gradient(60% 75% at 88% 12%, var(--cs-3), transparent 62%), radial-gradient(75% 85% at 6% 108%, var(--cs-2), transparent 66%), linear-gradient(140deg, var(--cs-1), var(--cs-2)); }
@@ -969,7 +970,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .stk-m b { font: 600 var(--fs-stat)/var(--lh-stat) var(--q-sans); letter-spacing: var(--ls-stat); }
 .stk-m span { max-width: 28ch; font: 400 var(--fs-body)/var(--lh-body) var(--q-sans); }
 @media (max-width: 900px) {
-  .stk-card { grid-template-rows: auto 1fr auto auto; min-height: max(360px, calc(100svh - var(--top) - 2 * var(--step) - 20px)); padding: 22px; gap: 0 16px; }
+  .stk-card { grid-template-rows: auto 1fr auto auto; min-height: max(360px, calc(100svh - var(--top) - 2 * var(--step) - var(--stk-gap))); padding: 22px; gap: 0 16px; }
   .stk-bl { grid-column: 1 / -1; grid-row: 3; }
   .stk-m { grid-column: 1 / -1; grid-row: 4; align-items: flex-start; text-align: left; margin-top: 20px; }
   .stk-m b { font-size: var(--fs-stat); line-height: var(--lh-stat); letter-spacing: var(--ls-stat); }
@@ -984,29 +985,32 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .qv #engage .dp { box-shadow: inset 0 0 0 1px var(--line); }
 @media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px var(--ink-a20); } }
 
-/* hover: a purple-to-orange stroke runs round the tile ("In practice" case cards), speeding up and slowing down;
-   the "Most chosen" plan badge carries the same stroke, always running */
+/* the "Most chosen" plan badge carries a purple-to-orange stroke, always running */
 @property --q-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-fe { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-w { syntax: "<length>"; inherits: false; initial-value: 2.5px; }
-.cs-card { position: relative; }
-.cs-card::before, .pg-tag::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
+.pg-tag::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
   background: conic-gradient(from var(--q-a), var(--c-purple), var(--c-orange) 30%, var(--c-purple) 55%, var(--c-orange) 80%, var(--c-purple));
   -webkit-mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
-  mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude;
-  opacity: 0; transition: opacity .3s; }
-/* a hairline grows both ways from the point where the pointer came in (--q-from, set in JS), closes on the far side, then thickens */
-@keyframes q-draw { from { --q-sw: 0deg; --q-fe: 28deg; } to { --q-sw: 360deg; --q-fe: 0deg; } }
-@keyframes q-thick { from { --q-w: .5px; } to { --q-w: 2.5px; } }
+  mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude; }
 @keyframes q-spin { from { --q-a: 0deg; } to { --q-a: 360deg; } }
-@media (hover: hover) and (min-width: 901px) {
-  .cs-card:hover::before { opacity: 1; animation: q-draw .35s cubic-bezier(.25, .6, .3, 1) both, q-thick .5s cubic-bezier(.37, 0, .63, 1) .32s both, q-spin 2s cubic-bezier(.45, .05, .55, .95) infinite; }
-}
 .pg-tag::before { opacity: 1; --q-sw: 360deg; --q-fe: 0deg; --q-w: 1.5px; animation: q-spin 3s linear infinite; }
-
 @media (prefers-reduced-motion: reduce) {
-  .cs-card::before, .pg-tag::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+  .pg-tag::before { animation: none !important; }
 }
-html[data-perf="lite"] .cs-card::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+
+/* glowing edge (AI-native tiles and their "In practice" cards): a slice of accent-to-orange border lights up on the side
+   facing the pointer and turns after it. --glow-start (angle) and --glow-on (0/1) come from home-b-q.js */
+.glow { --glow-start: 0; --glow-on: 0; --glow-spread: 40; --glow-w: 3px; }
+.glow::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--glow-w); border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(circle, var(--c-accent) 10%, transparent 20%),
+    radial-gradient(circle at 40% 40%, var(--c-orange) 5%, transparent 15%),
+    radial-gradient(circle at 60% 60%, var(--c-purple) 10%, transparent 20%),
+    radial-gradient(circle at 40% 60%, color-mix(in srgb, var(--c-accent), var(--c-orange)) 10%, transparent 20%),
+    repeating-conic-gradient(from 236.84deg, var(--c-accent) 0%, var(--c-orange) 5%, color-mix(in srgb, var(--c-accent), var(--c-orange)) 10%, var(--c-purple) 15%, var(--c-accent) 20%);
+  -webkit-mask: conic-gradient(from calc((var(--glow-start) - var(--glow-spread)) * 1deg), transparent 0deg, #000, transparent calc(var(--glow-spread) * 2deg)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
+  mask: conic-gradient(from calc((var(--glow-start) - var(--glow-spread)) * 1deg), transparent 0deg, #000, transparent calc(var(--glow-spread) * 2deg)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude;
+  opacity: var(--glow-on); transition: opacity .3s ease; }
 
