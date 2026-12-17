@@ -47,6 +47,8 @@ function webglOK() {
 async function init() {
   if (!host) return;
   if (weak() || !webglOK()) { host.classList.add('no-3d'); return; }
+  // the frame-rate check in perf.js waits until the model is shown (see sceneReady)
+  document.documentElement.dataset.scene = 'loading';
   // the poster is framed differently from the live model: hide it so the model fades in once, already in place
   host.classList.add('has-3d');
 
@@ -349,6 +351,13 @@ async function init() {
   addEventListener('perf:weak', toPoster, { once: true });
   host.classList.add('is-live');
   wake();
+  sceneReady();
+}
+
+function sceneReady() {
+  if (document.documentElement.dataset.scene !== 'loading') return;
+  delete document.documentElement.dataset.scene;
+  dispatchEvent(new Event('scene:ready'));
 }
 
 // scroll: the studio drifts up and fades while the next section slides over
@@ -357,4 +366,4 @@ pinHero(hero, p => {
   host.style.transform = `translateY(${-p * 40}px) scale(${1 + p * 0.06})`;
 });
 
-init().catch(err => { host && host.classList.add('no-3d'); console.warn('3D scene unavailable, showing the static image.', err); });
+init().catch(err => { host && host.classList.add('no-3d'); sceneReady(); console.warn('3D scene unavailable, showing the static image.', err); });
