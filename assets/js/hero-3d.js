@@ -47,6 +47,8 @@ function webglOK() {
 async function init() {
   if (!host) return;
   if (weak() || !webglOK()) { host.classList.add('no-3d'); return; }
+  // the poster is framed differently from the live model: hide it so the model fades in once, already in place
+  host.classList.add('has-3d');
 
   /* ---------- renderer ---------- */
   const canvas = document.createElement('canvas');
