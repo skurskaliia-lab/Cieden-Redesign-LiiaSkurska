@@ -97,6 +97,13 @@
     });
     item.addEventListener('mouseleave', () => clearTimeout(st));
   });
+  // an item with no menu of its own (Case studies, Pricing) closes the open menu on hover,
+  // after the same short rest, so a diagonal pass on the way into the card does not close it
+  $$('.nav-list > .nav-item').filter(item => !$('.nav-btn[aria-controls]', item)).forEach(item => {
+    let st = 0;
+    item.addEventListener('mouseenter', () => { st = setTimeout(() => closeAll(), 90); });
+    item.addEventListener('mouseleave', () => clearTimeout(st));
+  });
   document.addEventListener('click', e => { if (!e.target.closest('.nav-item')) closeAll(); });
   // hover menus stay open while the pointer is anywhere over the header pill, the open panel or the gap between them;
   // checked by geometry, so element enter/leave quirks can never close a menu under the cursor
