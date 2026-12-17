@@ -42,7 +42,7 @@
   }));
 
   /* challenge attachments and case cards: the hover stroke starts at the edge the pointer came in from */
-  $$('.q-ch .q-att, .cs-card').forEach(a => a.addEventListener('pointerenter', e => {
+  $$('.cs-card').forEach(a => a.addEventListener('pointerenter', e => {
     const r = a.getBoundingClientRect();
     const deg = Math.atan2(e.clientX - (r.left + r.width / 2), (r.top + r.height / 2) - e.clientY) * 180 / Math.PI;
     a.style.setProperty('--q-from', deg.toFixed(1) + 'deg');
