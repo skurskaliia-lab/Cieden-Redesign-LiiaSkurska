@@ -826,7 +826,6 @@ body::after {
       linear-gradient(180deg, var(--ink-a70) 0, transparent 140px),
       linear-gradient(0deg, var(--ink-a70) 0, transparent 160px); }
   .qv .hero-scene .scene-ui { z-index: 2; inset: calc(var(--pill-top) + var(--pill-h) + 24px) 0 96px; }
-  .qv .hero-scene .scene-hint { left: 66%; }
   .qv .hero-scene .scene-loading { left: 66%; }
   .qv .hero-copy { z-index: 3; }
   .qv .hero-foot { z-index: 3; }

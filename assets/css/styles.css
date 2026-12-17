@@ -345,7 +345,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .floor-menu button:hover { color: var(--ink-5); box-shadow: inset 0 0 0 1px var(--wh-a40); }
 }
 .floor-menu button[aria-pressed="true"] { background: var(--ink-5); color: var(--accent); box-shadow: none; }
-.scene-hint { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; display: flex; align-items: center; gap: 8px; max-width: min(560px, 86%); padding: 7px 14px; border-radius: var(--r-full); background: var(--ink-a60); backdrop-filter: blur(8px); font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); color: var(--hero-mute); text-align: left; pointer-events: none !important; }
+.scene-hint { position: absolute; left: var(--scene-cx, 50%); bottom: 8px; translate: -50% 0; display: flex; align-items: center; gap: 8px; max-width: min(560px, var(--scene-w, 86%)); padding: 7px 14px; border-radius: var(--r-full); background: var(--ink-a60); backdrop-filter: blur(8px); font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); color: var(--hero-mute); text-align: left; pointer-events: none !important; }
 .scene-hint svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .scene-zoom { position: absolute; right: var(--side); bottom: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--wh-a10); background: var(--wh-a5); backdrop-filter: blur(8px); }
 .scene-zoom button { width: 40px; height: 38px; border: 0; background: none; color: var(--hero-ink); font: 400 var(--fs-h3)/var(--lh-h3) var(--f-text); cursor: pointer; }
@@ -1076,7 +1076,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
   .floor-menu button { width: 40px; height: 40px; }
   .floor-menu button span { display: none; }
   .scene-zoom { display: none; }
-  .scene-hint { bottom: 10px; font-size: var(--fs-caption); max-width: calc(100% - 2 * var(--side)); line-height: var(--lh-caption); }
+  .scene-hint { bottom: 10px; font-size: var(--fs-caption); line-height: var(--lh-caption); }
   .hero-grid { left: -30%; right: -30%; height: 40%; }
   .hero-glow { background: radial-gradient(70% 40% at 55% 72%, var(--wh-a5), transparent 70%); }
 

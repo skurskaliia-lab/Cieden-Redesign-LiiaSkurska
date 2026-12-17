@@ -136,17 +136,24 @@ async function init() {
   controls.maxAzimuthAngle = baseAz + THREE.MathUtils.degToRad(80);
 
   let fitDist = 25;
-  const ALL_K = 1.2;   // the overview sits a little further back than a tight fit, so the building reads smaller
+  const ALL_K = 1.08;  // the overview sits a little further back than a tight fit, so the building reads smaller
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // on wide screens the canvas covers the whole hero: frame the building in the right part,
-    // next to the copy, by shifting the view instead of shrinking the canvas
+    // the building is framed between its left edge (the middle of the hero on wide screens, next to the copy)
+    // and the floor buttons on the right, by shifting the view instead of shrinking the canvas
     const wide = matchMedia('(min-width: 901px)').matches;
-    const part = wide ? 0.5 : 1;
-    if (wide) camera.setViewOffset(w, h, -w * (1 - part) / 2, 0, w, h); else camera.clearViewOffset();
+    const x0 = wide ? w / 2 : 0;
+    const menu = host.querySelector('.floor-menu');
+    const x1 = menu ? menu.offsetLeft - (wide ? 24 : 8) : w;   // the UI layer spans the host's full width
+    const part = Math.max(0.2, (x1 - x0) / w);
+    const cx = x0 + (x1 - x0) / 2;
+    camera.setViewOffset(w, h, w / 2 - cx, 0, w, h);
+    // the hint below the building follows the same centre and width
+    host.style.setProperty('--scene-cx', `${cx}px`);
+    host.style.setProperty('--scene-w', `${x1 - x0}px`);
     // distance that fits the building's bounding sphere in both directions
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect * part);
