@@ -931,14 +931,14 @@ body::after {
 .cs-card-go { margin-top: auto; display: flex; align-items: center; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
 .cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 /* round arrow button in the top-right corner: grey stroke, no fill; on hover the arrow only turns to the diagonal */
-.cs-card-go i { position: absolute; top: var(--cs-pad); right: var(--cs-pad); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink-20); transition: box-shadow .9s ease; }
-/* aurora stroke: a ring of the brand gradient, as thick as the card's glowing edge (--glow-w), that slowly fades and turns in on card hover */
-.cs-card-go i::before { content: ""; position: absolute; inset: 0; padding: var(--glow-w, 1px); border-radius: inherit; background: conic-gradient(var(--aurora-ring)); opacity: 0; transform: rotate(-90deg); transition: opacity .9s ease, transform 1.4s var(--q-ease);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.cs-card-go i { --arc-spread: 75; position: absolute; top: var(--cs-pad); right: var(--cs-pad); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink-20); }
+/* aurora arc on card hover: one smooth aurora sweep as thick as the card's glowing edge, lit on the side facing the pointer
+   (--arc-start is eased round by home-b-q.js) and fading softly out at both ends */
+.cs-card-go i::before { content: ""; position: absolute; inset: 0; padding: var(--glow-w, 1px); border-radius: inherit; background: conic-gradient(var(--aurora-ring)); opacity: 0; transition: opacity 1.2s var(--q-ease);
+  -webkit-mask: conic-gradient(from calc((var(--arc-start) - var(--arc-spread)) * 1deg), transparent 0deg, #000 calc(var(--arc-spread) * .8deg), #000 calc(var(--arc-spread) * 1.2deg), transparent calc(var(--arc-spread) * 2deg)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
+  mask: conic-gradient(from calc((var(--arc-start) - var(--arc-spread)) * 1deg), transparent 0deg, #000 calc(var(--arc-spread) * .8deg), #000 calc(var(--arc-spread) * 1.2deg), transparent calc(var(--arc-spread) * 2deg)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude; }
 .cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--q-ease); }
-@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { box-shadow: inset 0 0 0 1px transparent; }
-  .cs-card:is(:hover, :focus-within) .cs-card-go i::before { opacity: 1; transform: none; }
+@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i::before { opacity: 1; }
   .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: rotate(-45deg); } }
 .cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
 [data-perf="lite"] :is(.cs-card-go i, .cs-card-go i::before, .cs-card-go i svg) { transition: none; }
@@ -1011,7 +1011,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 
 /* glowing edge ("In practice" case cards in the AI-native block): a slice of accent-to-orange border lights up on the side
    facing the pointer and turns after it. --glow-start (angle) and --glow-on (0/1) come from home-b-q.js */
-.glow { --glow-start: 0; --glow-on: 0; --glow-spread: 40; --glow-w: 3px; }
+.glow { --glow-start: 0; --arc-start: 0; --glow-on: 0; --glow-spread: 40; --glow-w: 3px; }
 .glow::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--glow-w); border-radius: inherit; pointer-events: none;
   background:
     radial-gradient(circle, var(--c-accent) 10%, transparent 20%),
