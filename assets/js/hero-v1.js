@@ -99,8 +99,10 @@ const heroArtCode = () => {
       { oy: .2, a0: .42, bend: -.006, n: 13, len: 39, w: 27, seed: 47, apples: 3, reachX: 360 },   // right (mirrored): from the upper edge down towards the middle
     ].map(cfg => Object.assign(cfg, buildTree(cfg)));
 
+    const branchScale = () => W < 700 ? .44 : Math.max(.62, W / 1440);
+    const branchOffset = () => W < 700 ? H * .34 : 0;
     const drawBranch = (c, B, oy, p, t, dir) => {
-      const s = (W < 700 ? .44 : Math.max(.62, W / 1440)), N = B.nodes, P = new Array(N.length);
+      const s = branchScale(), N = B.nodes, P = new Array(N.length);
       // positions: each node turns relative to its parent; wind sways the thin parts more, scroll curls everything
       N.forEach((nd, i) => {
         const base = nd.parent < 0 ? { x: -20 * s, y: oy, a: 0 } : P[nd.parent];
@@ -165,23 +167,39 @@ const heroArtCode = () => {
     // Reuse the character-resolution light map. The original code shows
     // through at the soft edges and takes over again when the torch fades.
     const reveal = (map, quiet) => {
+      // The reference was rendered from both branches on a 1440 × 720 stage.
+      // Anchor each side to its own edge and share the code's mobile offsets.
+      const w = 1440 * branchScale(), h = w / 2, apart = branchOffset();
       const pixels = map.data;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const i = (r * cols + c) * 4;
         const light = pixels[i + 2];
         if (light < 14) { pixels[i + 3] = 0; continue; }
         const u = Math.min(1, (light - 14) / 123);
-        const shade = quiet(c, r);
+        const x = (c + .5) * cw, y = (r + .5) * cell;
+        const left = apart ? y >= H / 2 : x < W / 2;
+        const dy = Math.abs(y - H / 2 - (left ? apart : -apart));
+        const edge = Math.min(1, Math.max(0, (h / 2 - dy) / (h * .09)));
+        const side = apart ? Math.max(0, Math.min(1, (w * .57 - (left ? x : W - x)) / (w * .12), Math.abs(y - H / 2) / 40)) : 1;
+        const shade = quiet(c, r) * edge * side;
         pixels[i + 3] = 255 * u * u * (3 - 2 * u) * shade * shade * (1 - p);
       }
       mctx.setTransform(1, 0, 0, 1, 0, 0);
       mctx.globalCompositeOperation = 'source-over';
       mctx.putImageData(map, 0, 0);
-      const scale = Math.max(W / orchard.width, H / orchard.height);
-      const w = orchard.width * scale, h = orchard.height * scale;
-      // Keep the fruit in frame on portrait screens instead of cropping to sky.
-      const focus = W < H ? .16 : .5;
-      ctx.drawImage(orchard, (W - w) * focus, (H - h) / 2, w, h);
+      if (!apart && W >= 1440 * .62) {
+        ctx.drawImage(orchard, 0, (H - h) / 2, w, h);
+      } else {
+        for (const left of [true, false]) {
+          ctx.save();
+          ctx.beginPath();
+          if (apart) ctx.rect(0, left ? H / 2 : 0, W, H / 2);
+          else ctx.rect(left ? 0 : W / 2, 0, W / 2, H);
+          ctx.clip();
+          ctx.drawImage(orchard, left ? 0 : W - w, (H - h) / 2 + (left ? apart : -apart), w, h);
+          ctx.restore();
+        }
+      }
       ctx.globalCompositeOperation = 'destination-in';
       ctx.drawImage(mask, 0, 0, cols, rows, 0, 0, cols * cw, rows * cell);
       ctx.globalCompositeOperation = 'destination-over';
@@ -205,10 +223,10 @@ const heroArtCode = () => {
       mctx.setTransform(1, 0, 0, 1, 0, 0); mctx.fillStyle = '#000'; mctx.fillRect(0, 0, cols, rows);
       mctx.setTransform(1 / cw, 0, 0, 1 / cell, 0, 0);
       // left branch high, right branch low (mirrored); both swing outwards as the next section covers the hero
-      const s = (W < 700 ? .44 : Math.max(.62, W / 1440));
+      const s = branchScale();
       BRANCHES.forEach((B, k) => {
         // on phones the text takes the middle, so the left branch sits lower and the right one higher
-        const dir = k === 0 ? 1 : -1, apart = W < 700 ? H * .34 : 0;
+        const dir = k === 0 ? 1 : -1, apart = branchOffset();
         const oy = H / 2 - B.cy * s + dir * (apart + p * H * .55); mctx.save();
         if (k === 1) { mctx.translate(W, 0); mctx.scale(-1, 1); }
         mctx.translate(0, oy); mctx.rotate(dir * p * .3); mctx.translate(0, -oy);
@@ -368,7 +386,7 @@ const heroArtCode = () => {
         send('image', await createImageBitmap(image));
       } catch { /* The code-only fallback needs no bitmap. */ }
     };
-    image.src = 'assets/img/hero-orchard.webp';
+    image.src = 'assets/img/hero-orchard.webp?v=branches';
 
     hero.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch' && !e.isPrimary) return;
