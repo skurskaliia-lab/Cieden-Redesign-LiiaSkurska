@@ -168,6 +168,16 @@
           <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label>
         </div>
         <label class="fld"><span>What are you building or fixing?</span><textarea name="message" rows="3" placeholder="A few lines about your product and users"></textarea></label>
+        <fieldset class="sit">
+          <legend>How did you hear about us? <span>(optional)</span></legend>
+          <label><input type="radio" name="source" value="Referral from someone I know"><span>Referral from someone I know</span></label>
+          <label><input type="radio" name="source" value="ChatGPT / Perplexity / AI assistant"><span>ChatGPT / Perplexity / AI assistant</span></label>
+          <label><input type="radio" name="source" value="Google search"><span>Google search</span></label>
+          <label><input type="radio" name="source" value="Clutch"><span>Clutch</span></label>
+          <label><input type="radio" name="source" value="LinkedIn"><span>LinkedIn</span></label>
+          <label><input type="radio" name="source" value="Other"><span>Other</span></label>
+        </fieldset>
+        <label class="fld" hidden><span>Where did you hear about us?</span><input name="source_other" placeholder="A podcast, an event, a newsletter..."></label>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-ghost-light" type="submit">Send project details<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
       </form>

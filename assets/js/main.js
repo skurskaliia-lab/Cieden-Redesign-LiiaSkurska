@@ -556,6 +556,15 @@
   const form = $('.cform');
   if (form) {
     const err = $('.form-err', form);
+    /* "How did you hear about us?": "Other" opens an optional text field */
+    const other = form.source_other.closest('.fld');
+    form.addEventListener('change', e => { if (e.target.name === 'source') other.hidden = e.target.value !== 'Other'; });
+    const sourceLine = () => {
+      const src = (form.querySelector('input[name="source"]:checked') || {}).value;
+      if (!src) return '';
+      const more = src === 'Other' ? form.source_other.value.trim() : '';
+      return `Heard about us: ${more ? `Other (${more})` : src}`;
+    };
     form.addEventListener('submit', e => {
       e.preventDefault();
       const name = form.name.value.trim(), email = form.email.value.trim();
@@ -570,7 +579,7 @@
       }
       err.hidden = true;
       const sit = (form.querySelector('input[name="situation"]:checked') || {}).value;
-      const body = [`Name: ${name}`, `Email: ${email}`, sit ? `Situation: ${sit}` : '', '', form.message.value.trim()].filter((l, i) => l || i > 2).join('\n');
+      const body = [`Name: ${name}`, `Email: ${email}`, sit ? `Situation: ${sit}` : '', sourceLine(), '', form.message.value.trim()].filter((l, i) => l || i > 3).join('\n');
       window.location.href = `mailto:hello@cieden.com?subject=${encodeURIComponent('Project details from ' + name)}&body=${encodeURIComponent(body)}`;
     });
   }
