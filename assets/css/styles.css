@@ -15,7 +15,7 @@
    --ink-aN / --wh-aN real transparency: lines, overlays, shadows
    ========================================================================== */
 :root {
-  --c-ink: #1c1c1f;
+  --c-ink: #0c0c14;
   --c-white: #ffffff;
   --c-purple: #651fff;
   --c-accent: #7435ff;  /* Figma color/accent/default */
@@ -27,17 +27,17 @@
   --ink-40: #a4a4a5;   /* outlines, disabled */
   --ink-60: #777779;   /* muted text */
   --ink-70: #606062;   /* secondary text */
-  --wh-5: #27272a;   /* surfaces on dark */
-  --wh-10: #333335;
-  --wh-20: #49494c;
+  --wh-5: #181820;   /* surfaces on dark */
+  --wh-10: #24242c;
+  --wh-20: #3d3d43;
   --purple-10: #f0e9ff; /* purple tint */
 
-  --ink-a5:  rgb(28 28 31 / .05);
-  --ink-a10: rgb(28 28 31 / .1);
-  --ink-a20: rgb(28 28 31 / .2);
-  --ink-a40: rgb(28 28 31 / .4);
-  --ink-a60: rgb(28 28 31 / .6);
-  --ink-a70: rgb(28 28 31 / .7);
+  --ink-a5:  rgb(12 12 20 / .05);
+  --ink-a10: rgb(12 12 20 / .1);
+  --ink-a20: rgb(12 12 20 / .2);
+  --ink-a40: rgb(12 12 20 / .4);
+  --ink-a60: rgb(12 12 20 / .6);
+  --ink-a70: rgb(12 12 20 / .7);
   --wh-a5:   rgb(255 255 255 / .05);
   --wh-a10:  rgb(255 255 255 / .1);
   --wh-a20:  rgb(255 255 255 / .2);
@@ -102,7 +102,7 @@
   --hero-mute: var(--grey-300);
   --hero-line: var(--wh-a10);
 
-  --ink: #1c1c1f;
+  --ink: var(--c-ink);
   --ink-2: var(--grey-600);
   --mute: var(--grey-600);
   --line: var(--grey-50);
@@ -1016,7 +1016,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 
 /* inner cards back to light on the dark panel */
 .hwx-panel .hw-c, .hwx-panel .hw-col {
-  --ink: #1c1c1f; --ink-2: var(--ink-70); --mute: var(--ink-60); --white: var(--ink-5); --tint: var(--ink-10);
+  --ink: var(--c-ink); --ink-2: var(--ink-70); --mute: var(--ink-60); --white: var(--ink-5); --tint: var(--ink-10);
   --line: var(--ink-20); --grey-50: var(--ink-10); --grey-100: var(--ink-20); --grey-200: var(--ink-20); --grey-400: var(--ink-60);
   --accent: var(--c-ink); --accent-soft: var(--ink-20);
   background: var(--ink-5); color: var(--ink); box-shadow: none;
