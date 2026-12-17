@@ -124,7 +124,7 @@
 
 
 // What makes complex product design work: numbered principles on the left, a tile collage on the right.
-// Hover / focus / tap a principle to highlight it and lift its tile; tiles drift with a light parallax on scroll.
+// Hover / focus / tap a principle to highlight it and its tile; tiles drift with a light parallax on scroll.
 (() => {
   const sec = document.querySelector('#believe'); if (!sec) return;
   const tabs = [...sec.querySelectorAll('.wb-tab')];
