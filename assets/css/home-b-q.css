@@ -383,7 +383,7 @@
 .wb-list, .wb-list li, .hb-pl-head, .hb-en-card > p { border-color: var(--line); }
 .wb-prog { background: var(--ink); }
 /* radii: 12 / 8 / 6 only */
-.q-card, .q-stat, .qv #practice .ip-shot, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
+.q-card, .q-stat, .qv #believe .wb-card, .qv #work .hb-pl-img, .qv #engage .hb-en-card { border-radius: var(--r-lg); }
 .q-tabs { border-radius: var(--r-ctl); padding: 4px; }
 .q-tab { border-radius: var(--r-ctl); }
 .qv #believe .wb-art { border-radius: var(--r-md); }
@@ -472,7 +472,8 @@
 .qv #engage .dp h3 { margin-top: 0; }
 
 /* believe stack: let the shadow and the swiped card breathe (clip only sideways) */
-.qv #believe { overflow-x: clip; overflow-y: visible; position: relative; z-index: 2; }
+/* approach: drawn above #practice (z-index 3), so the highlighted tile shadow is not cut */
+.qv #believe.wb { overflow-x: clip; overflow-y: visible; position: relative; z-index: 4; }
 
 /* ---------- film grain over the whole page (static, one cached tile) ----------
    overlay blend: texture without lifting the dark surfaces to flat grey */
@@ -827,7 +828,6 @@ body::after {
 /* engagement cards: hover shadow back, same as the AI practice mockups */
 .qv #engage .dp { box-shadow: 0 30px 60px -36px transparent; transition: box-shadow .5s cubic-bezier(.16,1,.3,1); }
 @media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 30px 60px -36px var(--ink-a20); } }
-.qv #practice .ip-shot::after { display: none; }
 /* engagement cards: hover shadow, wider spread with a tighter contact shadow under it */
 @media (min-width: 901px) {
   .qv #engage .dp:is(:hover, :focus-within) { box-shadow: 0 28px 56px -20px rgba(24,24,27,.22), 0 10px 22px -10px rgba(24,24,27,.12); }
@@ -897,18 +897,11 @@ body::after {
 .qv #about.q-why { padding-top: 0; }
 
 /* ---------- practice: a symmetric bento. Wide tiles hold a live mock-up (Omnilert, Tandom), narrow ones the story ---------- */
-.ipb { --ip-ox: 10.5%; --ip-oy: 12%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(400px, 36vw, 500px); gap: 16px; max-width: 1136px; margin: 0 auto; }
+.ipb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(400px, 36vw, 500px); gap: 16px; max-width: 1136px; margin: 0 auto; }
 .ipb-w { grid-column: span 7; }
 .ipb-n { grid-column: span 5; }
 .ipb-t { position: relative; min-width: 0; overflow: hidden; border-radius: var(--r-lg); }
-.ipb-w { background: var(--ink-10); }
-.ipb-om { background: var(--c-ink) url(../img/practice/omnilert-bg.webp) center / cover no-repeat; }   /* the campus lawn behind the Omnilert interface */
-.ipb-tw { background: var(--c-ink) url(../img/practice/tandom-bg.webp) center / cover no-repeat; }   /* the loading dock photo behind the Tandom interface */
 .ipb-n { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.6vw, 36px); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); }
-/* like Figma "Cover / Enterprise EMR": the interface starts 10.5% / 12% in and bleeds off the right and bottom edges */
-.ipb-w .ip-stage { left: var(--ip-ox); top: var(--ip-oy); opacity: 0; translate: 0 28px; transition: opacity .9s var(--q-ease), translate 1.1s var(--q-ease); }
-.ipb-w.ip-in .ip-stage { opacity: 1; translate: 0 0; }
-[data-perf="lite"] .ipb-w .ip-stage { opacity: 1; translate: 0 0; transition: none; }
 .ipb-t h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
 .ipb-d { margin: 0; font: 400 var(--fs-body)/1.55 var(--q-sans); color: var(--ink-2); }
 .ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); border-radius: var(--r-md); background: none; box-shadow: inset 0 0 0 1px var(--line); }
@@ -946,15 +939,19 @@ body::after {
 .stk-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-bottom: var(--h-gap); }
 .stk-head .h2 { margin: 0; }
 .stk-stack { --top: calc(var(--pill-top, 12px) + var(--pill-h, 58px) + 24px); --step: 0px; display: grid; gap: clamp(24px, 4vw, 48px); }
-.stk-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 0 24px; min-height: max(400px, calc(100svh - var(--top) - 2 * var(--step) - 20px)); padding: clamp(24px, 3.4vw, 56px); border-radius: var(--r-lg); color: var(--c-white); background: radial-gradient(60% 75% at 88% 12%, var(--cs-3), transparent 62%), radial-gradient(75% 85% at 6% 108%, var(--cs-2), transparent 66%), linear-gradient(140deg, var(--cs-1), var(--cs-2)); box-shadow: 0 -18px 40px -28px var(--ink-a40); }
+.stk-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; gap: 0 24px; min-height: max(400px, calc(100svh - var(--top) - 2 * var(--step) - 20px)); padding: clamp(24px, 3.4vw, 56px); border-radius: var(--r-lg); color: var(--c-white); box-shadow: 0 -18px 40px -28px var(--ink-a40); }
 /* soft shape behind the content, like the layered artwork on the reference */
-.stk-card::before { content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -14%; bottom: -46%; border-radius: 50%; background: linear-gradient(180deg, var(--wh-a20), transparent 70%); }
+/* case artwork, shared by the stacked case cards and the AI practice placeholders */
+.stk-card, .ipb-w { background: radial-gradient(60% 75% at 88% 12%, var(--cs-3), transparent 62%), radial-gradient(75% 85% at 6% 108%, var(--cs-2), transparent 66%), linear-gradient(140deg, var(--cs-1), var(--cs-2)); }
+.ipb-w { isolation: isolate; }
+.stk-card::before, .ipb-w::before { content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -14%; bottom: -46%; border-radius: 50%; background: linear-gradient(180deg, var(--wh-a20), transparent 70%); }
 html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(--i, 0) * var(--step)); }
-/* one palette per case: fintech = deep green/navy, healthcare = clinical blue, interior design = warm wood, safety = signal green */
-.stk-card[data-case="way2b1"] { --cs-1: #0a2540; --cs-2: #0f6b5c; --cs-3: #7fe0b3; }
-.stk-card[data-case="emr"] { --cs-1: #0b3d5c; --cs-2: #1477b8; --cs-3: #6fd0e8; }
-.stk-card[data-case="interior"] { --cs-1: #3a2a1f; --cs-2: #8a5a3b; --cs-3: #e8c9a0; }
-.stk-card[data-case="omnilert"] { --cs-1: #07110d; --cs-2: #0f5132; --cs-3: #5be39a; }
+/* one palette per case: fintech = deep green/navy, healthcare = clinical blue, interior design = warm wood, safety = signal green, logistics AI = agent blue */
+:is(.stk-card, .ipb-w)[data-case="way2b1"] { --cs-1: #0a2540; --cs-2: #0f6b5c; --cs-3: #7fe0b3; }
+:is(.stk-card, .ipb-w)[data-case="emr"] { --cs-1: #0b3d5c; --cs-2: #1477b8; --cs-3: #6fd0e8; }
+:is(.stk-card, .ipb-w)[data-case="interior"] { --cs-1: #3a2a1f; --cs-2: #8a5a3b; --cs-3: #e8c9a0; }
+:is(.stk-card, .ipb-w)[data-case="omnilert"] { --cs-1: #07110d; --cs-2: #0f5132; --cs-3: #5be39a; }
+.ipb-w[data-case="tandom"] { --cs-1: #141a3a; --cs-2: #2f4fc4; --cs-3: #9fb4ff; }
 .stk-brand { grid-column: 1; display: flex; align-items: center; gap: 12px; margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); }
 .stk-logo { display: block; height: clamp(28px, 2.8vw, 40px); width: auto; }
 .stk-cat { grid-column: 2; justify-self: end; margin: 0; text-align: right; font: 400 var(--fs-lead)/var(--lh-lead) var(--q-sans); }
@@ -987,13 +984,14 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .qv #engage .dp { box-shadow: inset 0 0 0 1px var(--line); }
 @media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px var(--ink-a20); } }
 
-/* hover: a purple-to-orange stroke runs round the tile ("In practice" case cards), speeding up and slowing down */
+/* hover: a purple-to-orange stroke runs round the tile ("In practice" case cards), speeding up and slowing down;
+   the "Most chosen" plan badge carries the same stroke, always running */
 @property --q-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-fe { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-w { syntax: "<length>"; inherits: false; initial-value: 2.5px; }
 .cs-card { position: relative; }
-.cs-card::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
+.cs-card::before, .pg-tag::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
   background: conic-gradient(from var(--q-a), var(--c-purple), var(--c-orange) 30%, var(--c-purple) 55%, var(--c-orange) 80%, var(--c-purple));
   -webkit-mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
   mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude;
@@ -1005,9 +1003,10 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 @media (hover: hover) and (min-width: 901px) {
   .cs-card:hover::before { opacity: 1; animation: q-draw .35s cubic-bezier(.25, .6, .3, 1) both, q-thick .5s cubic-bezier(.37, 0, .63, 1) .32s both, q-spin 2s cubic-bezier(.45, .05, .55, .95) infinite; }
 }
+.pg-tag::before { opacity: 1; --q-sw: 360deg; --q-fe: 0deg; --q-w: 1.5px; animation: q-spin 3s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-card::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+  .cs-card::before, .pg-tag::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
 }
 html[data-perf="lite"] .cs-card::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
 
