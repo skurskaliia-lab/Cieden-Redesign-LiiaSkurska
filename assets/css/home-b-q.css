@@ -931,11 +931,17 @@ body::after {
 .cs-card-go { margin-top: auto; display: flex; align-items: center; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
 .cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 /* round arrow button in the top-right corner: grey stroke, no fill; on hover the arrow only turns to the diagonal */
-.cs-card-go i { position: absolute; top: var(--cs-pad); right: var(--cs-pad); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink-20); }
+.cs-card-go i { position: absolute; top: var(--cs-pad); right: var(--cs-pad); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink-20); transition: box-shadow .9s ease; }
+/* aurora stroke: a 1px ring of the brand gradient that slowly fades and turns in on card hover */
+.cs-card-go i::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: conic-gradient(var(--aurora-ring)); opacity: 0; transform: rotate(-90deg); transition: opacity .9s ease, transform 1.4s var(--q-ease);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
 .cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--q-ease); }
-@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: rotate(-45deg); } }
+@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { box-shadow: inset 0 0 0 1px transparent; }
+  .cs-card:is(:hover, :focus-within) .cs-card-go i::before { opacity: 1; transform: none; }
+  .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: rotate(-45deg); } }
 .cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
-[data-perf="lite"] .cs-card-go i svg { transition: none; }
+[data-perf="lite"] :is(.cs-card-go i, .cs-card-go i::before, .cs-card-go i svg) { transition: none; }
 
 /* projects: big case cards that stack as you scroll (CSS sticky; with ScrollSmoother main.js pins them instead) */
 .qv #work.stk { padding: var(--sec-gap) 0; }
