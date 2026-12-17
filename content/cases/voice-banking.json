@@ -1,0 +1,141 @@
+{
+  "tone": 4,
+  "title": "Voice user interface design for a unified, AI-native banking experience",
+  "desc": "Generative UI combined with a voice interface, so borrowers can switch between speaking and typing and take on less cognitive load.",
+  "client": "Voice banking",
+  "h1": "Voice user interface design for a unified, AI-native banking experience",
+  "meta": [
+    [
+      "Task",
+      "Prototype a multimodal loan journey (voice + text + Generative UI)"
+    ],
+    [
+      "Team",
+      "1 UX Engineer, 2 UX/UI Designers, 1 AI Service Designer, 1 Coordinator"
+    ],
+    [
+      "Duration",
+      "2.5 weeks (initial sprint) → 10-week refinement post-demo"
+    ],
+    [
+      "Scope",
+      "Discovery, multimodal patterns, Generative UI, live prototype, agent/tool orchestration, real-time voice testing, observability mock"
+    ]
+  ],
+  "related": [
+    "logistics-ai-agent",
+    "payroll"
+  ],
+  "blocks": [
+    {
+      "stats": [
+        [
+          "2.5 wks",
+          "from idea to a live, working demo"
+        ],
+        [
+          "11+",
+          "core actions covered, from voice-started loans to EMI exploration"
+        ],
+        [
+          "3 modes",
+          "voice, text and tap in one conversation"
+        ]
+      ]
+    },
+    {
+      "heading": "About the client",
+      "html": "<p>A leading consumer finance platform helping millions manage everyday money (from credit and investments to insurance and shopping) inside one super app.</p><p>Serving 200M+ customers, 4,000+ service locations, and 50+ financial offerings, it supports both digital natives and first-time users. Backed by a strong innovation center and deep AI/cloud partnerships, the company is now transitioning from fintech success to FinAI pioneer.</p>"
+    },
+    {
+      "heading": "What the client needed",
+      "html": "<p>The company had launched 100+ AI use cases, with another 100+ in progress, but their existing digital products still felt like traditional fintech. They partnered with us to prototype an AI-native loan experience that would:</p><ul><li>work fluidly across voice, text, and tap, with no dead ends;</li><li>reduce friction in sensitive steps like credit checks and loan applications;</li><li>build trust with clear states and explicit confirmations;</li><li>showcase Generative UI inside the conversation;</li><li>stay brand-agnostic and mobile-first;</li><li>demonstrate real-time orchestration across tools and modalities.</li></ul><p>We aimed to go beyond screens, building a conversational layer and a Generative UI system that would demonstrate how voice user interface design can enable complex financial interactions.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>voice, text, and UI drifted out of sync in early tests, breaking the illusion of a single conversation;</li><li>sub-second voice latency was required, as anything over 2-3s felt unusable;</li><li>financial forms had too many steps at once, risking cognitive overload;</li><li>users needed clarity about what the assistant was doing behind the scenes;</li><li>voice sessions sometimes failed to end cleanly, requiring rules for turn-taking;</li><li>existing GenAI+ voice SDKs lacked observability, complicating debugging and UX validation.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>a working multimodal loan prototype demonstrating real-world conversational finance;</li><li>seamless switching between voice → text → tap with preserved conversational context;</li><li>explicit consent flows for sensitive actions (credit checks, identity lookups);</li><li>Generative UI for EMIs, loan comparisons, and financial insights;</li><li>11+ core actions covered (from voice-start loan flow to EMI exploration);</li><li>latency and orchestration validated in live tests under production-like conditions.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "2.5 wks",
+          "From idea to live demo",
+          "A working multimodal loan prototype demonstrating real-world conversational finance."
+        ],
+        [
+          "11+",
+          "Core actions covered",
+          "From the voice-started loan flow to EMI exploration."
+        ],
+        [
+          "3 modes",
+          "Voice, text and tap",
+          "Seamless switching between voice, text and tap with preserved conversational context."
+        ],
+        [
+          "Live",
+          "Production-like tests",
+          "Latency and orchestration validated in live tests under production-like conditions."
+        ]
+      ]
+    },
+    {
+      "heading": "How we worked",
+      "html": "<p>We worked with the client’s innovation team at startup speed – just 2.5 weeks from idea to demo. The initial sprint focused on one high-impact use case: how an everyday loan journey could feel in an AI-native world.</p><p>We kicked off with discovery, scanning regulatory signals, market patterns, and multimodal UX trends using AI-accelerated research. This fed into a cross-functional brainstorming session that aligned us on clarity and control as core principles.</p><p>We skipped static mocks in favor of a live demo. Following the sprint, the prototype continued evolving through a 10-week refinement phase, transforming into a production-ready foundation for multimodal finance.</p><p>Execution happened in three fast-moving tracks that ran in parallel:</p><ul><li>tech feasibility: a coded POC in Next.js, Convex, and ElevenLabs, with an evolving agent-orchestration and observability framework for tool testing;</li><li>UX: defining rules for \"who has the floor,\" turn detection, and voice user interface design recovery patterns between voice, text, and tap;</li><li>UI: early experiments with Generative UI cards, quizzes, and calculators.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Multimodal interaction flow",
+      "html": "<p>FinPilot was designed around a single principle: the user should never need to think about which mode they are in. Requests could start in voice, continue with typing, and end with a quick tap, all within one conversation. To achieve this, we created a multimodal continuity model, defining how context is preserved and how the assistant behaves when modes switch:</p><ul><li>continuous context across all three modes, with no resets;</li><li>live text bar active during voice, enabling mid-speech corrections;</li><li>quick-action shortcuts for mode switching;</li><li>conversation bubbles combining spoken and typed turns;</li><li>behavioral rules for switching (e.g., when typing interrupts voice, when voice resumes after taps).</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Multilingual voice support",
+      "html": "<p>The client operates across diverse linguistic markets, so we validated whether the flow could remain stable as users switched languages mid-conversation.</p><p>We introduced a language-flex model: voice detection → immediate language state update → context carries forward without resetting the thread.</p>"
+    },
+    {
+      "heading": "Generative UI components",
+      "html": "<p>The UI was generated in response to the conversation. This required a generative layout model that defined how financial information expands and transforms based on user intent.</p><p>Instead of static forms, the assistant generated interface elements in real time: loan cards, calculators, and sliders appeared directly in the thread, turning financial details into touchable interactions users could follow at a glance:</p><ul><li>loan comparison cards with “recommended” labels and at-a-glance EMIs;</li><li>interactive EMI breakdowns and repayment timelines;</li><li>secure document cards surfaced only when needed;</li><li>expandable details using progressive disclosure to reduce overload.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Guided loan quiz",
+      "html": "<p>When users weren't sure which loan to pick, FinPilot shifted from open-ended conversation into a guided quiz, following a decision-scaffold pattern. Instead of filling out a long form, they just needed to answer five short questions with a visible progress bar</p><ul><li>single-choice steps replacing long, multi-screen forms;</li><li>real-time adaptation (answers fed directly into loan eligibility and EMI logic);</li><li>final recommendation tailored to user inputs.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Financial guidance",
+      "html": "<p>Financial information can overwhelm users, so the flow applied a focused-card model: instead of dashboards, the assistant surfaced one actionable insight at a time. Cards were generated contextually inside the conversation:</p><ul><li>smart tips with suggested next actions;</li><li>history snapshots showing month-over-month progress;</li><li>voice-triggered charts (e.g., “Show me my loan history”)</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Trust &amp; privacy",
+      "html": "<p>Sensitive financial steps needed a transparent-action pattern, making sure users always knew what the assistant was doing, why, and with what data. We designed trust-building behaviors directly into the flow:</p><ul><li>explicit consent prompts before credit checks;</li><li>sensitive data shown only after a user approval event;</li><li>consistent visual + voice cues during background actions.</li></ul>"
+    },
+    {
+      "heading": "Testing &amp; observability tools",
+      "html": "<p>To prototype quickly without sacrificing reliability, we built a testing and observability layer that let designers, engineers, and researchers inspect and trigger tools during live sessions.</p><p>These tools let us debug voice disconnects and validate complex flows long before wiring everything into an agent-driven path:</p><ul><li>Wizard-of-Oz trigger panel for invoking tools;</li><li>real-time logs for events, errors, latency, and tool calls;</li><li>manual override mode to test UI components independently;</li><li>voice session metrics for turn reliability and disconnect patterns;</li><li>full session replay for analyzing intent/behavior mismatches.</li></ul>"
+    }
+  ]
+}

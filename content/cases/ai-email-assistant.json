@@ -1,0 +1,107 @@
+{
+  "tone": 2,
+  "title": "AI email assistant: turning inbox overload into actionable workflows",
+  "desc": "Surfaces the emails that matter and pushes tasks straight into project tools.",
+  "client": "AI email assistant",
+  "h1": "AI email assistant: turning inbox overload into actionable workflows",
+  "meta": [
+    [
+      "Task",
+      "Design an AI-powered assistant to prioritize emails, automate responses, and integrate tasks across tools"
+    ],
+    [
+      "Team",
+      "1 Product Designer"
+    ],
+    [
+      "Duration",
+      "8 weeks"
+    ],
+    [
+      "Scope",
+      "UX/UI design, intelligent workflows, AI-powered features"
+    ]
+  ],
+  "related": [
+    "bookstore-data",
+    "ai-meeting-tool"
+  ],
+  "blocks": [
+    {
+      "heading": "About the product",
+      "html": "<p>Email remains the backbone of business communication, but for most professionals, it’s also the place where focus goes to die. Important messages are buried under noise, and tasks stay hidden inside endless threads.</p><p>The goal was to design an email AI assistant that sits on top of existing platforms and transforms inboxes into something smarter: less manual sorting and more connected workflows.</p>"
+    },
+    {
+      "heading": "Design focus",
+      "html": "<p>To be valuable in everyday work, the email assistant AI tool had to:</p><ul><li>spot priority messages automatically and let people filter by urgency;</li><li>summarize long emails into clear actions, not just text blocks;</li><li>draft replies while still leaving users in control;</li><li>connect email with calendars, HR, and project tools instead of being “just another app.”</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>urgency detection and auto-replies happen in the background, so the UI had to surface why a decision was made;</li><li>users needed to see suggestions and stay in charge, not feel like the AI was sending things on its own;</li><li>instead of a new app, the assistant had to feel like a natural extension of the inbox UI.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>fewer missed priorities, with urgent messages surfaced clearly in context;</li><li>long threads distilled into concise recaps and next steps;</li><li>replies drafted in the right tone, reducing cognitive load for users;</li><li>tasks and schedules flowing directly into existing tools without extra setup.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "Fewer",
+          "Missed priorities",
+          "Urgent messages are surfaced clearly in context."
+        ],
+        [
+          "Recaps",
+          "Long threads, short",
+          "Long threads distilled into concise recaps and next steps."
+        ],
+        [
+          "Tone",
+          "Replies in the right voice",
+          "Replies drafted in the right tone, reducing cognitive load for users."
+        ],
+        [
+          "Synced",
+          "Tasks and schedules",
+          "Flowing directly into existing tools without extra setup."
+        ]
+      ]
+    },
+    {
+      "heading": "Priority detection &amp; custom filtering",
+      "html": "<p>Most inboxes offer rules and labels, but they might be tedious to set up and rarely keep up with real work.</p><p>The idea was to let the AI email assistant do the sorting, but in a way that still felt controllable for the user by making sure they could always see why a message was flagged and adjust the logic:</p><ul><li>urgency labels: critical messages appear at the top of the inbox so nothing gets lost;</li><li>quick filters: people can slice their inbox by category instantly, no rule-writing required;</li><li>contextual scheduling: proposed calendar slots appear right inside urgent threads, reducing back-and-forth.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Email management",
+      "html": "<p>We wanted users to stay in flow instead of bouncing between apps. That meant turning each email into a small workspace:</p><ul><li>inline summaries: every new email comes with a short recap, so users see the key points immediately;</li><li>scenario suggestions: AI proposes possible actions, like scheduling a demo or consulting the marketing team;</li><li>tone control: users can tweak replies to sound more friendly or confident;</li><li>smart add-ons: contextual prompts suggest relevant attachments (pricing sheets, decks) based on context.</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Reply automation",
+      "html": "<p>Being away from the desk means either drowning in emails later or spending hours setting up filters. With reply automation, users can quickly set out-of-office preferences in plain language with no complex rule builders:</p><ul><li>smart forwarding: project-related emails get routed to the right teammate automatically;</li><li>priority notifications: only urgent senders trigger mobile alerts;</li><li>contextual auto-replies: AI drafts polite responses that explain when you’d be back and reassure follow-up.</li></ul>"
+    },
+    {
+      "heading": "Tasks assistance",
+      "html": "<p>Managing files and follow-ups through email is usually messy with multiple versions of the same document and long proposals without clear next steps hiding inside email threads. The AI assistant reduces this friction with:</p><ul><li>smart document handling: the system groups versions and offers smart naming for clarity;</li><li>quick context: AI generates company overviews and background details for new senders;</li><li>actionable insights: It also creates a concise plan of suggested actions instead of leaving users to parse long threads.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Task management integration",
+      "html": "<p>Emails often contain work that goes beyond communication. To avoid things slipping through the cracks, the assistant helps turn them into trackable tasks.</p><p>context capture: the AI gathers all versions of shared documents and can apply smart naming for quick recognition;</p><p>proactive suggestions: when a new proposal or request arrives, the assistant not only summarizes but also recommends next steps like “research sender” or “draft reply plan”;</p><ul><li>emergency handling: in cases like unexpected leave, the system suggests immediate actions (notify HR, reassign project) and longer-term measures (contingency planning).</li></ul>"
+    }
+  ]
+}

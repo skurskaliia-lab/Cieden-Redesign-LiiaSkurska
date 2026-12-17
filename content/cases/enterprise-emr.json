@@ -1,0 +1,183 @@
+{
+  "tone": 0,
+  "title": "Modernizing a Canadian enterprise EMR platform",
+  "desc": "A long-established Canadian practice management platform rebuilt as a modern EMR around complex clinical and administrative workflows.",
+  "client": "Enterprise EMR",
+  "h1": "Modernizing a Canadian enterprise EMR platform",
+  "meta": [
+    [
+      "Task",
+      "Move a complex enterprise desktop EMR to a modern, cloud-based, AI-first platform without slowing down power users"
+    ],
+    [
+      "Team",
+      "1 Product Designer, 2 UX/UI Designers"
+    ],
+    [
+      "Scope",
+      "Navigation, AI charting, billing, clinical metrics, tablet layouts and a design system across 7–9 portals"
+    ]
+  ],
+  "related": [
+    "custom-crm",
+    "interior-design"
+  ],
+  "blocks": [
+    {
+      "stats": [
+        [
+          "25+",
+          "years the platform has been in active use"
+        ],
+        [
+          "31,000+",
+          "chart entries created every day"
+        ],
+        [
+          "20+",
+          "healthcare specialties supported by one design system"
+        ]
+      ]
+    },
+    {
+      "heading": "About the client",
+      "html": "<p>Clinicmaster is a leading Canadian enterprise healthcare software provider serving multidisciplinary clinics across multiple provinces and expanding into the US market</p>"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<p>Transitioning a complex enterprise desktop application into a modern, cloud-based, AI-first EMR platform while maintaining high-velocity workflows for power users. This involved standardizing a fragmented UI across 7–9 distinct portals and establishing a cohesive design system for a 30-person development team.</p><p>This is a long-established practice management platform, used by clinics of all sizes — from large multi-provider practices to individual practitioners such as psychotherapists. It handles patient records, billing and financial workflows, and clinical charting during appointments, with recently integrated AI features that generate patient summaries and capture visit transcriptions to help populate charts automatically.</p><p>Over decades of active use and continuous feature growth, the navigation model hadn’t kept pace: each new window opened as a cascading layer on top of the previous one, making it easy to lose context, especially when activating additional features mid-task. The needed information often wasn’t immediately accessible, requiring users to navigate elsewhere to find it.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>Restructured navigation across a platform spanning patient records, billing, and AI-assisted charting</li><li>A scalable design system foundation built to support a platform used across 20+ healthcare specialties</li><li>A validated UX direction for both doctors and receptionists, ready for continued rollout</li><li>An intuitive, high-velocity, regulatory-compliant EMR interface that minimizes cognitive load, eliminates manual “mental math” for clinic staff, and establishes an AI-driven blueprint for future clinical workflows.</li></ul>"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "25+",
+          "Years in active use",
+          "The platform has been in active use for more than 25 years."
+        ],
+        [
+          "31,000+",
+          "Chart entries every day",
+          "Chart entries created every day on the platform."
+        ],
+        [
+          "20+",
+          "Healthcare specialties",
+          "Supported by one scalable design system foundation."
+        ],
+        [
+          "7–9",
+          "Portals covered",
+          "Navigation, AI charting, billing, clinical metrics, tablet layouts and a design system across 7–9 portals."
+        ]
+      ]
+    },
+    {
+      "heading": "Two key roles, one system",
+      "html": "<p>This platform supports the daily operations of medical and behavioral health practices — from scheduling and billing to clinical documentation. Doctors and receptionists share the same system but work in opposite directions: one toward the patient’s case, the other toward the patient’s calendar and account.</p><h3>Doctors</h3><p>Their day centers on charting: documenting each visit, reviewing AI-generated SOAP notes and summaries, and moving fast between patients without losing context on complex, branching forms.</p><ul><li>Clinical charting and visit documentation</li><li>AI-generated SOAP notes (doctor-reviewed)</li><li>Fast navigation between patients and case history</li></ul><h3>Receptionists</h3><p>Their day centers on the calendar: booking patients, managing contacts and insurance, and keeping billing moving without appointments slipping through the cracks.</p><ul><li>Scheduling and calendar management</li><li>Patient profile, contacts, and insurance details</li><li>Billing status and invoice creation</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "How we deliver value",
+      "html": "<p>When building enterprise healthcare products, we use an “AI-first, logic-first” approach: aligning business analysts, developers, and clinical stakeholders on deep functional requirements before finalizing high-fidelity designs in Figma. This eliminates costly development rework and keeps the product mapped directly to complex, real-world medical workflows.</p><ul><li>Research and regulation discovery: interviews, compliance, IA</li><li>AI ideation and concept stress-testing: concept mapping, edge cases</li><li>User research: usability tests, scripts</li><li>High-fidelity Figma production: design system, UI</li><li>Technical handoff and dev support: specs, sprint support</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Research and regulation discovery",
+      "html": "<ul><li>The clinical deep-dive: Before pushing pixels, we map the clinic’s full operational ecosystem.</li><li>“Zero mental math” architecture: information architecture is carefully designed around visual hierarchy, so nothing requires the user to calculate, cross-reference, or remember.</li><li>Regulatory compliance integration: Canadian provincial frameworks — PIPEDA, regional privacy structures, specialized billing logic — are built directly into the product blueprint from day one.</li></ul><p>Discovery combined stakeholder and user interviews with a structured review of competitor platforms and AI-assisted analysis of the gathered data. Interview calls were recorded and transcribed, with AI helping summarize key themes and surface recommendations directly from the conversations.</p><p>Findings were tracked through a formal roadmap that scored features by value, impact, and effort — including documented decisions about what not to build. Feature requirements were then captured as user stories grounded in real interview input, and translated into detailed interaction rules covering edge cases like session timeouts and draft auto-saving.</p><h3>What we learned</h3><ul><li>Navigation gets confusing once multiple windows stack up</li><li>AI summaries are trusted, but always need a quick review step</li><li>Clinicians spend up to 95% of their time creating clinical notes, which stands as their primary professional frustration.</li><li>Doctors lose context switching between tabs</li><li>Solo practitioners need a lighter, faster workflow than large clinics</li><li>Receptionists want billing and scheduling closer together</li><li>Finding a past chart takes too many clicks today</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "AI ideation and concept stress-testing",
+      "html": "<p>Accelerating the workflow: We actively integrate AI tools into our UX discovery phase to rapidly map, generate, and explore broad structural concepts before cementing them in design deliverables.</p><p>Edge-case stress-testing: We use AI models to run scenarios against complex healthcare pathways, predicting and resolving data-architecture challenges ahead of time to ensure a smooth flow of medical information.</p>"
+    },
+    {
+      "heading": "User research",
+      "html": "<p>We run structured usability testing and interview sessions directly with clinicians, using interactive scripts to capture their workflows, uncover hidden needs, and secure vital product feedback before engineering begins.</p><ul><li>User testing scripts — task-based scenarios with pass/fail tracking</li><li>Interview notes — recurring sessions with stakeholders and users</li><li>Feature roadmap — prioritized by value, impact, and effort</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "High-fidelity Figma production",
+      "html": "<p>High-density UI translation: we transform abstract data requirements into scannable, component-driven design systems optimized for power users.</p><p>The design system was built on Untitled UI as a base and adapted to the brand and product's needs, with documentation maintained in Confluence for engineering handoff.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Technical handoff and dev support",
+      "html": "<p>Comprehensive handoff packages: transitioning to code involves a highly detailed spec package. We deliver explicit interaction behaviors and work side-by-side with product teams to embed precise functional specs and layout requirements in Confluence.</p><p>Continuous engineering support: our job continues through active implementation. We stay fully embedded with the engineering team during development sprints — answering edge-case logic questions, participating in review cycles, and verifying that the final interactive build perfectly preserves both user intent and regional regulatory safety.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Key design solutions",
+      "html": "<p>Five areas where the old navigation model broke down most often — rebuilt so nothing requires a user to calculate, cross-reference, or remember.</p>"
+    },
+    {
+      "heading": "Records",
+      "html": "<ul><li>The problem: opening one chart detail at a time and having to go back and forth.</li><li>The UX solution: introduced a document tree paired with document details on the right side.</li><li>The innovation: added a collapsible Tools panel on the right with AI summary, transcript, coding, journal, and tasks.</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "AI charting and interactive template picker",
+      "html": "<ul><li>The problem: hidden or redundant functionality, feature repetition, and different behavior for manual charting versus AI charting — e.g. no access to historical chart notes or coding. AI charting tools speed up documentation but risk corrupting complex legal medical records if users accidentally combine incompatible advanced structures, like interactive FLEX forms.</li><li>The UX solution: combined all technical form types (FLEX forms, PDF forms) into a single template type, and moved transcript and AI case summary into the same panel.</li><li>The innovation: added a quick clinical-observations feature so a provider can flag details such as a patient’s body language, preventing AI-generated notes from overriding what was actually observed and said.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Calendar-integrated billing and coverage overlay",
+      "html": "<ul><li>The problem: accessing quick patient information — billing, coverage, treatment plan — meant leaving the calendar entirely.</li><li>The UX solution: combined a card overlay with a side panel, organized into tabs with quick, relevant info in each, inside a single dashboard view.</li><li>The innovation: booking status and payment badges now render right on the calendar card, so receptionists can resolve billing and coverage questions without opening a separate screen.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Services and products grouped by appointment",
+      "html": "<ul><li>The problem: Billing line items rendered as one flat, ungrouped list. Front-desk staff had no way to tell which services and products belonged to which visit, making it slow to review, invoice, or reconcile charges for a specific appointment.</li><li>The UX solution: Services and products are now grouped under the appointment they were rendered on, with each group showing its date, provider, clinic, status, and subtotal.</li><li>The innovation: summary cards for total charges, credits, paid, client owing, and payer owing sit above the list, and each group supports bulk selection for one-click invoicing across multiple selected services.</li></ul>"
+    },
+    {
+      "heading": "Clinical metrics and visualizations",
+      "html": "<ul><li>The problem: Vitals (quick entries like blood pressure or heart rate) and Outcome Measures (long-form 20-question standardized orthopedic tests) were siloed, preventing clinicians from seeing holistic patient recovery curves.</li><li>The UX solution: We combined these data streams into a unified “Clinical Metrics” ecosystem featuring dual-Y-axes longitudinal graphs.</li><li>The innovation: Clinicians can overlay a patient’s objective physiological data (e.g., heart rate) directly over subjective scores (e.g., Lower Extremity Functional Scale).</li><li>Zero Mental Math: Added automatic normative range shading and trend vectors (↑ 5%), enabling providers to instantly evaluate a patient’s “recovery trajectory” for insurance adjusters.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Tablet-optimized layouts",
+      "html": "<p>Alongside the desktop redesign, we adapted the highest-traffic patient screens — treatment plans, billable items, and appointments — into dedicated tablet layouts, so providers moving between rooms with an iPad get the same “zero mental math” clarity in a single-column, touch-friendly format.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Working as an embedded design partner",
+      "html": "<p>This product had been built over many years primarily by an engineering team working directly from business and stakeholder requirements. There was no dedicated design process in place: decisions about interface and user flow were made implicitly, during implementation, without structured validation.</p><p>Joining as a UX/UI consultant meant introducing design as a discipline from scratch. Research, concept validation, usability testing and a shared design system became part of the workflow where none of that had existed before. Decisions that had previously been made by assumption started to be grounded in what users actually needed.</p><h3>Before</h3><ul><li>Features were scoped and built directly from business and stakeholder requirements</li><li>No structured UX process or design validation before development</li><li>Design decisions made implicitly, during implementation</li><li>Engineering and product worked in parallel without a shared design reference</li></ul><h3>After</h3><ul><li>Design exploration and concept validation built into the workflow before development</li><li>Decisions grounded in user research, usability testing, and structured design thinking</li><li>A living design system used as the shared reference between design and engineering</li><li>Active participation in implementation cycles: reviewing builds, flagging UX regressions, and resolving edge cases during development</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "What made this approach work",
+      "html": "<ul><li>Reduced iteration waste: by establishing clear strategic logic and running concept stress-tests through AI tools first, we drastically cut down the traditional back-and-forth between business analysts and engineering teams during sprint grooming.</li><li>Clinical handoff precision: our Figma files are organized as explicit development specs. Developers don’t guess alignment or logic states — they receive predictable, fully mapped interactive states, input field validations, and error behaviors.</li><li>Clinical domain expertise: we speak fluent healthcare. We understand the difference between a CPT code, a provincial insurance policy countdown, and the operational pressure a front-desk coordinator faces. We design software that protects medical billing and respects provider time.</li></ul>"
+    }
+  ]
+}

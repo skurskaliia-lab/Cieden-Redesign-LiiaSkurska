@@ -1,0 +1,114 @@
+{
+  "tone": 3,
+  "title": "Inventory management UI that speeds up discrepancy verification and resolution",
+  "desc": "Inventory verification rebuilt as an image-driven workflow, so warehouse teams resolve discrepancies faster with less effort.",
+  "client": "Vimaan",
+  "h1": "Inventory management UI that speeds up discrepancy verification and resolution",
+  "meta": [
+    [
+      "Task",
+      "Redesign verification &amp; resolution flows for auditors and operators, while reimagining reporting and new use cases"
+    ],
+    [
+      "Team",
+      "1 BA/PM, 1 Product Designer, on client’s side: PO/PM, BA, engineers"
+    ],
+    [
+      "Duration",
+      "1 year 4 months"
+    ],
+    [
+      "Scope",
+      "Unified verification &amp; resolution flow, reporting redesign, image-based interactions, saved views &amp; advanced filtering, tablet-first patterns, implementation guidelines, dashboard concepts"
+    ]
+  ],
+  "related": [
+    "ai-email-assistant",
+    "bookstore-data"
+  ],
+  "blocks": [
+    {
+      "heading": "About the client",
+      "html": "<p>Vimaan is a Silicon Valley-based computer vision company helping warehouses and fulfillment centers achieve real-time inventory visibility. Founded in 2017, the company launched publicly in 2022 after raising $25M in seed and Series A funding.</p><p>Their hardware scanners and AI-powered software cover key warehouse workflows like 4-sided pallet scanning, ti-hi counting, dimensioning, cycle counting, and inventory visualization, enabling accurate inventory management across receiving, put-away, order picking, and shipping.</p><p>Their mission: give warehouses instant visibility and cut labor costs by automating time-consuming tasks such as barcode reading and bin utilization.</p>"
+    },
+    {
+      "heading": "What the client needed",
+      "html": "<p>Vimaan’s systems already flagged discrepancies between physical inventory and WMS records with high accuracy. But the experience of resolving them was fragmented: operators had to juggle between long reports, images with multiple scroll areas, and separate data tables.</p><p>They needed a more intuitive inventory management UI that would:</p><ul><li>simplify verification and resolution for auditors and operators;</li><li>remove scroll-heavy reporting layouts;</li><li>adapt interactions for multiple devices (pallet and shelf scanners);</li><li>provide scalable guidelines for future features.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>different use cases (pallets vs shelves) needed a consistent verification experience;</li><li>the design had to work for both remote auditors on desktops and operators on rugged tablets;</li><li>hardware constraints required close collaboration with engineering to align on feasibility.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>faster audits with streamlined, guided verification flow;</li><li>lower cognitive load thanks to side-by-side image/data and drill-in detail pages;</li><li>tablet-friendly design that works with gloves and rugged devices;</li><li>implementation guidelines that supported engineers in rolling out changes.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "Faster",
+          "Audits",
+          "A streamlined, guided verification flow."
+        ],
+        [
+          "Lower",
+          "Cognitive load",
+          "Side-by-side image and data with drill-in detail pages."
+        ],
+        [
+          "Gloves",
+          "Tablet-friendly",
+          "A design that works with gloves and rugged devices."
+        ],
+        [
+          "Guides",
+          "For engineers",
+          "Implementation guidelines supported engineers in rolling out changes."
+        ]
+      ]
+    },
+    {
+      "heading": "Our approach to inventory management UI",
+      "html": "<p>The project started with a narrow focus on report UX and grew into a longer partnership to unify auditor and operator experiences. To design a responsive inventory management UI within real technical and environmental constraints, we worked closely with Vimaan’s PO, BA, and engineers.</p><p>Collaboration highlights:</p><ul><li>frequent syncs to align on requirements and priorities;</li><li>context shared via specs, demo videos, and workflow workshops;</li><li>iterative design cycles in Figma with async feedback from devs and PMs;</li><li>responsive rules and interaction guidelines for smooth implementation.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Discrepancy verification flow",
+      "html": "<p>We transformed complex, multi-level tables into a guided flow where discrepancies appear side-by-side with the corresponding scan. Counters show how many and what types of issues exist, while grouped discrepancies let users resolve related problems together, sometimes clearing multiple errors with a single action.</p><p>This streamlined approach gave auditors and operators a faster, clearer way to work through discrepancies.</p><p>The design is tablet-first, with glove-friendly controls that adapt seamlessly to rugged warehouse devices as well as desktops.</p>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Image-based interactions",
+      "html": "<p>Pallet and shelf scans became fully interactive, letting users explore images and data in one place without breaking context:</p><ul><li>clicking a row highlights the exact box in the pallet image;</li><li>zoom, pan, and rotation tools allow close inspection of labels and contours;</li><li>shelf scans extend this with multi-angle navigation for more complex layouts.</li></ul>"
+    },
+    {
+      "heading": "Error type handling",
+      "html": "<p>We streamlined discrepancy resolution into predictable patterns, so operators always know how to act on missing, extra, or unidentified SKU, with instant feedback keeping the flow fast and error-proof.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Reporting",
+      "html": "<p>Reports were redesigned to be lightweight, role-specific, and actionable, where auditors and operators can scan information and drill into details without distraction:</p><ul><li>flat tables replaced nested scrolls, keeping information on a single plane;</li><li>filters, search, and saved views let each role zero in on what matters;</li><li>drill-in views connect high-level insights with detailed pallet or shelf reports.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "StorTrack shelf scanning",
+      "html": "<p>Shelf cycle counting required different interactions from pallet scanning, since users worked with multi-angle images. We extended the design to fit this use case:</p><ul><li>visual overlays highlight mismatches between expected and detected items;</li><li>resolution steps mirror pallet flows, reducing training and keeping actions familiar;</li><li>consistent labels and markers keep context across both scanning modes.</li></ul>"
+    }
+  ]
+}

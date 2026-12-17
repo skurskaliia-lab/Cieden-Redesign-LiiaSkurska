@@ -1,0 +1,107 @@
+{
+  "tone": 5,
+  "title": "De-risking complex wealth management UX design with AI prototyping",
+  "desc": "Platform for family offices and advisors that merged three tools into one. AI prototyping cut decision time from weeks to days.",
+  "client": "Way2B1",
+  "h1": "De-risking complex wealth management UX design with AI prototyping",
+  "meta": [
+    [
+      "Task",
+      "Use AI prototyping to align vision, validate business logic, and reduce risk before release"
+    ],
+    [
+      "Team",
+      "1 PM and 3 Product Designers, working closely with Way2B1’s CPO and engineering team (~6 devs)"
+    ],
+    [
+      "Duration",
+      "~2 years (ongoing collaboration)"
+    ],
+    [
+      "Scope",
+      "Functional prototypes (Cursor), advanced click-throughs (Figma Make), lightweight AI prototypes (V0, Lovable, Claude), AI-assisted process for UX copy, edge cases, ticket writing, API research, and prioritization"
+    ]
+  ],
+  "related": [
+    "sitenna",
+    "lykon"
+  ],
+  "blocks": [
+    {
+      "heading": "Overview",
+      "html": "<p>While our collaboration with Way2B1 spanned full wealth management digital platform design and management over two years, this case study highlights the AI prototyping initiatives that supported key product decisions.</p>"
+    },
+    {
+      "heading": "About the client",
+      "html": "<p>Way2B1 is a Silicon Valley fintech company helping family offices and wealth managers run their operations with more security. The platform connects families, advisors, and service providers in one place, making it simple to manage budgets and reporting without friction.</p><p>Featured in Forbes’ Family Office Software Roundup, it’s trusted by leading family offices to bring transparency to how wealth is managed.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "What the client needed",
+      "html": "<p>Way2B1 was in the midst of a major re-platform to modernize its unified product, which had previously combined three separate tools. The goal was to make everyday work smoother for families and advisors while keeping the highest standards of security and compliance.</p><p>To move forward with a successful wealth management digital platform design, the team needed a way to:</p><ul><li>align leadership, design, and engineering around the same product vision;</li><li>test key business logic early, especially in data-heavy workflows like budgets and investments;</li><li>show investors and internal stakeholders interactive prototypes instead of static decks;</li><li>plan scope efficiently for a small engineering team without losing momentum.</li></ul>"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>long-time users depended on the platform daily, so modernization had to preserve familiar workflows and logic;</li><li>the product served various user roles, each with their own goals and expectations;</li><li>strict security and compliance standards meant every concept had to be practical and privacy-safe;</li><li>buyers weren’t always the people using the product day to day, which limited direct feedback;</li><li>with a small engineering team, each design choice had to be technically feasible and deliverable with minimal, well-targeted effort.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>functional ‘vision concepts’ complemented static decks, giving stakeholders something real to react to;</li><li>prototypes cut decision time from weeks to days, turning weekly demos into quick feedback loops;</li><li>prototyping cadence reached 1-2 flows per week, allowing continuous validation of new ideas;</li><li>interactive flows became part of investor presentations and helped validate customer needs and expectations;</li><li>key business logic (budgets and transactions) was tested with realistic data before development began;</li><li>design, product, and engineering worked from shared live prototypes, reducing handoff friction;</li><li>a modular prototyping setup now allows faster iteration and easier exploration as the product scales.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "3 → 1",
+          "Tools merged into one platform",
+          "Family offices and advisors now manage their work in one platform instead of three separate tools."
+        ],
+        [
+          "Weeks → days",
+          "Faster decisions",
+          "Prototypes cut decision time from weeks to days, turning weekly demos into quick feedback loops."
+        ],
+        [
+          "1–2",
+          "Flows prototyped per week",
+          "Prototyping cadence reached 1–2 flows per week, allowing continuous validation of new ideas."
+        ],
+        [
+          "~2 yrs",
+          "Ongoing collaboration",
+          "1 PM and 3 product designers working closely with Way2B1’s CPO and engineering team (~6 devs)."
+        ]
+      ]
+    },
+    {
+      "heading": "Our approach to wealth management UX design",
+      "html": "<p>We joined Way2B1’s product team fully, working alongside their CPO and engineers. Over time, we became an embedded design department, aligning on strategy and supporting delivery from within.</p><p>As the collaboration matured, our design process kept evolving. In recent months, we introduced more cross-functional workshops and turned design demos into short test sessions, helping us collect feedback and refine direction quickly.</p><p>Our process evolved into a clear prototype ladder:</p><ul><li>lightning (30-120 min): AI click-throughs for micro-interactions and quick flows (V0, Lovable, Claude);</li><li>product-like (1-3 days): richer flows in Figma Make for stakeholder demos;</li><li>functional (several days): Cursor full-stack prototypes with mocked or connected data for realistic logic validation.</li></ul><p>AI supported the process at every step, from drafting UX copy and exploring edge cases to writing tickets, researching APIs, and summarizing workshops.</p>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Onboarding",
+      "html": "<p>We created a clickable prototype for a simple three-step document collection journey – Upload, Review, Schedule – supported by an AI assistant. It simulated the process advisors follow when requesting documents from clients at the start of a new engagement.</p><p>Users could upload or delegate files (e.g., to an accountant), see auto-summaries of what’s been captured, and book a meeting with their advisory team on web and mobile.</p><p>In early demos, the prototype helped Way2B1:</p><ul><li>validate logic for multi-step data collection and categorization;</li><li>test how AI summaries could pre-fill structured info;</li><li>explore tone and guidance for high-trust onboarding flows.</li></ul><p>The concept was well-received by investors and enterprise stakeholders, giving them a realistic picture of how onboarding could feel inside the unified platform.</p>"
+    },
+    {
+      "heading": "Budgets",
+      "html": "<p>The budgets module needed to handle real financial logic without feeling heavy or technical, giving finance teams confidence and control from day one.</p><p>A functional prototype brought that logic to life, letting teams click through and see how budgets and approvals behave. Accountants and advisors tested it hands-on, spotting edge cases and helping shape how the system should think:</p><ul><li>backend logic ensured calculations matched real workflows;</li><li>allocations and approvals worked the way they do in practice, from quick internal spends to multi-million client sign-offs;</li><li>budgets, transactions, and related “Decisions” (invoices, reimbursements, change orders) lived in one clean layout.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Projects",
+      "html": "<p>The projects overview brought focus to what mattered most each day: timely insights and next steps. Users could see upcoming events like liquidity planning or tax deadlines and jump straight into the right project, keeping actions and context connected.</p><p>Inside each project, advisors had one clear view of progress, key metrics, and every decision, attachment, and update. An AI assistant summarized recent activity, highlighted pending tasks, and answered quick questions, giving teams clarity without digging through emails or spreadsheets.</p>"
+    }
+  ]
+}

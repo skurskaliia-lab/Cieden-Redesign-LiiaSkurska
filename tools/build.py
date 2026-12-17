@@ -12,13 +12,15 @@ What it does
      and content/blog/*.json (blog post template).
 
 To add a case study or a blog post, copy an existing JSON file, change the text
-and images, and run the script again. The listing pages pick new files up.
+and images, and run the script again. Add the card to case-studies.html.
+To rebuild just the long reads, run python3 tools/build_cases.py.
 """
 import html
 import json
 import re
 import sys
 from pathlib import Path
+from build_cases import build_cases
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'content'))
@@ -328,33 +330,6 @@ def render_page(p):
     return page(p['slug'], p['title'], p['desc'], body, active=p.get('active', p['slug'] + '.html'))
 
 
-def render_case(c, nxt):
-    facts = ''.join(f'<div data-q style="--k:{i}"><small>{E(a)}</small><p>{E(b)}</p></div>' for i, (a, b) in enumerate(c['meta']))
-    body = f'''
-  <section class="q-sec pg-hero">
-    <div class="wrap">
-      <nav class="pg-crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="case-studies.html">Case studies</a><span aria-hidden="true">/</span><span>{E(c["client"])}</span></nav>
-      <div data-q><span class="pg-kicker">{E(" · ".join(c["tags"]))}</span><h1 class="pg-h1">{dim(c["h1"])}</h1></div>
-      <div class="cs-meta">{facts}</div>
-      <div class="cs-cover" data-q><img src="{c["cover"]}" alt="{E(c["client"])} app screens"></div>
-    </div>
-  </section>
-'''
-    body += sec('<div class="cs-res">' + ''.join(f'<div data-q style="--k:{i}"><b>{E(a)}</b><span>{E(b)}</span></div>' for i, (a, b) in enumerate(c['results'])) + '</div>')
-    for s in c['sections']:
-        prose = ''.join(f'<p>{E(x)}</p>' if isinstance(x, str) else '<ul>' + ''.join(f'<li>{E(li)}</li>' for li in x) + '</ul>' for x in s['text'])
-        body += sec(f'<div class="cs-sec"><h2 data-q>{E(s["h"])}</h2><div class="pg-prose" data-q>{prose}</div></div>')
-        imgs = s.get('images', [])
-        if len(imgs) == 1:
-            body += sec(f'<figure class="cs-img" data-q><img src="{imgs[0]}" alt="{E(s["h"])}" loading="lazy"></figure>', 'cs-fig')
-        elif len(imgs) == 2:
-            body += sec('<div class="cs-duo">' + ''.join(f'<figure class="cs-img" data-q><img src="{x}" alt="{E(s["h"])}" loading="lazy"></figure>' for x in imgs) + '</div>', 'cs-fig')
-    for q in c.get('quotes', []):
-        body += quote(q['q'], q['name'], q['role'], q.get('img', ''))
-    body += sec(f'''<a class="cs-next" href="{case_href(nxt)[0]}" data-q><div><small>Next case</small><h3>{E(nxt["name"])}: {E(nxt["result"])}</h3><span class="lnk">Read the case</span></div><span class="pg-thumb"><img src="{nxt.get("img") or "assets/home-b/work/layers/%s-bg.webp" % nxt["id"]}" alt="" loading="lazy"></span></a>''')
-    return page('case-' + c['id'], c['title'], c['desc'], body, active='case-studies.html')
-
-
 def render_post(b):
     toc, prose, n = [], '', 0
     for blk in b['blocks']:
@@ -396,13 +371,10 @@ def render_post(b):
 def main():
     built = []
     for p in P.pages(sys.modules[__name__]):
-        built.append(render_page(p))
-    case_files = sorted((ROOT / 'content' / 'cases').glob('*.json'))
-    order = [c['id'] for c in CATALOG['cases']]
-    for f in case_files:
-        c = json.loads(f.read_text())
-        i = order.index(c['id'])
-        built.append(render_case(c, CATALOG['cases'][(i + 1) % len(order)]))
+        # The hand-maintained listing includes projects missing from the legacy catalog.
+        if p['slug'] != 'case-studies':
+            built.append(render_page(p))
+    built.extend(build_cases())
     for f in sorted((ROOT / 'content' / 'blog').glob('*.json')):
         built.append(render_post(json.loads(f.read_text())))
     print(f'built {len(built)} pages:', ', '.join(built))
