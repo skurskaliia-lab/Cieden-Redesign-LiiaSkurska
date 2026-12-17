@@ -1000,7 +1000,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
   .pg-tag::before { animation: none !important; }
 }
 
-/* glowing edge (AI-native tiles and their "In practice" cards): a slice of accent-to-orange border lights up on the side
+/* glowing edge ("In practice" case cards in the AI-native block): a slice of accent-to-orange border lights up on the side
    facing the pointer and turns after it. --glow-start (angle) and --glow-on (0/1) come from home-b-q.js */
 .glow { --glow-start: 0; --glow-on: 0; --glow-spread: 40; --glow-w: 3px; }
 .glow::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--glow-w); border-radius: inherit; pointer-events: none;
