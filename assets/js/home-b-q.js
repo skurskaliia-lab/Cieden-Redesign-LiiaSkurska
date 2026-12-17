@@ -42,30 +42,17 @@
   }));
 
   /* ---------- glowing edge: the border slice facing the pointer lights up and eases round after it
-     (vanilla port of the GlowingEffect pattern: proximity 64px, spread 40deg, 2s ease-out turn).
-     A round arrow button inside the card gets its own lit arc, turned towards the pointer the same way. ---------- */
+     (vanilla port of the GlowingEffect pattern: proximity 64px, spread 40deg, 2s ease-out turn) ---------- */
   const glows = $$('.glow');
   if (glows.length && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const PROXIMITY = 64, INACTIVE = 0.01;
     const TURN_MS = reduced || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2000;
     const ease = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);   // close to cubic-bezier(.16, 1, .3, 1)
-    const turner = () => ({ angle: 0, from: 0, to: 0, t0: 0 });
-    const state = new Map(glows.map(el => [el, { edge: turner(), btn: el.querySelector('.cs-card-go i'), arc: turner() }]));
+    const state = new Map(glows.map(el => [el, { angle: 0, from: 0, to: 0, t0: 0 }]));
     const seen = new Set();
     const io = new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
     glows.forEach(el => io.observe(el));
     let px = -1e4, py = -1e4, frame = 0;
-    // eases st.angle towards the pointer as seen from the centre of r; returns true while still turning
-    const turn = (st, r, now, on) => {
-      if (on) {
-        const target = Math.atan2(py - (r.top + r.height / 2), px - (r.left + r.width / 2)) * 180 / Math.PI + 90;
-        const to = st.angle + ((((target - st.angle + 180) % 360) + 360) % 360 - 180);
-        if (Math.abs(to - st.to) > .5) { st.from = st.angle; st.to = to; st.t0 = now; }
-      }
-      const t = TURN_MS ? Math.min(1, (now - st.t0) / TURN_MS) : 1;
-      st.angle = st.from + (st.to - st.from) * ease(t);
-      return t < 1;
-    };
     const tick = (now) => {
       frame = 0;
       seen.forEach(el => {
@@ -74,13 +61,15 @@
         const near = px > r.left - PROXIMITY && px < r.right + PROXIMITY && py > r.top - PROXIMITY && py < r.bottom + PROXIMITY;
         const on = near && Math.hypot(px - cx, py - cy) >= 0.5 * Math.min(r.width, r.height) * INACTIVE;
         el.style.setProperty('--glow-on', on ? '1' : '0');
-        let busy = turn(st.edge, r, now, on);
-        el.style.setProperty('--glow-start', st.edge.angle.toFixed(2));
-        if (st.btn) {
-          busy = turn(st.arc, st.btn.getBoundingClientRect(), now, on) || busy;
-          el.style.setProperty('--arc-start', st.arc.angle.toFixed(2));
+        if (on) {
+          const target = Math.atan2(py - cy, px - cx) * 180 / Math.PI + 90;
+          const to = st.angle + ((((target - st.angle + 180) % 360) + 360) % 360 - 180);
+          if (Math.abs(to - st.to) > .5) { st.from = st.angle; st.to = to; st.t0 = now; }
         }
-        if (busy) frame = frame || requestAnimationFrame(tick);
+        const t = TURN_MS ? Math.min(1, (now - st.t0) / TURN_MS) : 1;
+        st.angle = st.from + (st.to - st.from) * ease(t);
+        el.style.setProperty('--glow-start', st.angle.toFixed(2));
+        if (t < 1) frame = frame || requestAnimationFrame(tick);
       });
     };
     const kick = () => { frame = frame || requestAnimationFrame(tick); };
