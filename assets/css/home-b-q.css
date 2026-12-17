@@ -927,9 +927,9 @@ body::after {
 /* the meta line keeps room for the arrow button in the top-right corner */
 .cs-card-k { display: flex; align-items: center; gap: 8px; min-height: 38px; padding-right: 54px; }
 .cs-card-ic { width: 16px; height: 16px; border-radius: var(--r-full); }
-.cs-card-t { margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--ink); }
-.cs-card-go { margin-top: auto; display: flex; align-items: center; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
-.cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cs-card-t { margin: auto 0 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--ink); }
+/* the whole card is the link (its label is screen-reader only); the title sits at the bottom */
+.cs-card-go { position: absolute; inset: 0; border-radius: inherit; color: var(--ink); }
 /* round arrow button in the top-right corner: grey stroke, no fill; on hover the arrow only turns to the diagonal */
 .cs-card-go i { --arc-spread: 75; position: absolute; top: var(--cs-pad); right: var(--cs-pad); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ink-20); }
 /* aurora arc on card hover: one smooth aurora sweep as thick as the card's glowing edge, lit on the side facing the pointer
@@ -940,7 +940,7 @@ body::after {
 .cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--q-ease); }
 @media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i::before { opacity: 1; }
   .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: rotate(-45deg); } }
-.cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
+.cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 [data-perf="lite"] :is(.cs-card-go i, .cs-card-go i::before, .cs-card-go i svg) { transition: none; }
 
 /* projects: big case cards that stack as you scroll (CSS sticky; with ScrollSmoother main.js pins them instead) */
