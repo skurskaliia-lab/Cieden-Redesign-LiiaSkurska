@@ -1040,6 +1040,8 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 
 @media (max-width: 900px) {
   .q-dcs { grid-template-columns: 1fr; }
+  .q-dc-t { font-size: calc(var(--fs-h2) - 4px); }
+  .q-dc-btn { text-wrap: balance; }
   .q-dc-face { min-height: 280px; padding: 24px; }
 }
 /* reduced motion: no tilt, the faces cross-fade instead of turning */
