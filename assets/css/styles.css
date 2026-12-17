@@ -211,31 +211,19 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 .hdr.light .burger span { background: var(--ink); }
 .hdr.light .mnav a:not(.btn) { border-color: var(--line); }
 
-/* ---------- dropdown: rounded card under the pill, page behind is blurred ---------- */
+/* ---------- dropdown: rounded card under the pill ----------
+   Every menu is built the same way: up to two equal columns, a plain-text group label (not a link),
+   and every item is a title + a one-line description, so the menus line up when you move between them. */
 .dd-in { padding: 28px 36px 40px clamp(36px, 7vw, 120px); }
-.dd-grid { max-width: 960px; }
-.dd-grid:not(:has(.dd-grp + .dd-grp)) { grid-template-columns: minmax(0, 1fr); }
-.dd-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 36px 0; }
+.dd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 960px; }
 .dd-grp { display: flex; flex-direction: column; gap: 6px; padding-right: 40px; }
 .dd-grp + .dd-grp { padding-left: 40px; border-left: 1px solid var(--hdr-line); }
-.dd-grid[style*="--cols:3"] > .dd-grp:nth-child(3n+1), .dd-grid[style*="--cols:2"] > .dd-grp:nth-child(2n+1) { padding-left: 0; border-left: 0; }
 .dd-lb { display: block; font: 400 var(--fs-small)/var(--lh-small) var(--f-text); letter-spacing: 0; color: var(--hero-mute); margin: 0 0 10px; }
 .dd-grp a:not(.dd-lb) { font: 400 var(--fs-body)/var(--lh-body) var(--f-text); padding: 8px 0; width: fit-content; }
 .dd-grp a:not(.dd-lb) b { display: block; font-weight: 600; }
 .dd-grp a:not(.dd-lb) span { display: block; margin-top: 3px; font-size: var(--fs-small); font-weight: 400; color: var(--hero-mute); max-width: 36ch; line-height: var(--lh-small); }
 .hdr.light .dd-lb { color: var(--mute); }
 .hdr.light .dd-grp a:not(.dd-lb) span { color: var(--mute); }
-
-/* dropdown category titles are links too: grey, slightly smaller; white (dark bar) / black (light bar) on hover */
-a.dd-lb { width: fit-content; transition: color .25s ease; }
-a.dd-lb:focus-visible { color: var(--ink-5); }
-@media (min-width: 901px) {
-  a.dd-lb:hover { color: var(--ink-5); }
-}
-.hdr.light a.dd-lb:focus-visible { color: var(--ink); }
-@media (min-width: 901px) {
-  .hdr.light a.dd-lb:hover { color: var(--ink); }
-}
 
 /* dim the page a little while a menu is open (no blur) */
 
@@ -952,13 +940,9 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .dd .dd-grp a:not(.dd-lb) { color: var(--c-white); }
 .hdr.light .dd .dd-lb { color: var(--grey-400); }
 .hdr.light .dd .dd-grp a:not(.dd-lb) { color: var(--ink-a70); }
-.dd a.dd-lb:focus-visible { color: var(--ink-5); }
 @media (min-width: 901px) {
-  .dd a.dd-lb:hover, .dd .dd-grp a:not(.dd-lb):hover { color: var(--ink-5); }
-}
-.hdr.light .dd a.dd-lb:focus-visible { color: var(--ink); }
-@media (min-width: 901px) {
-  .hdr.light .dd a.dd-lb:hover, .hdr.light .dd .dd-grp a:not(.dd-lb):hover { color: var(--ink); }
+  .dd .dd-grp a:not(.dd-lb):hover { color: var(--ink-5); }
+  .hdr.light .dd .dd-grp a:not(.dd-lb):hover { color: var(--ink); }
 }
 
 .hdr .dd .dd-lb, .hdr .dd-grp a:not(.dd-lb) span { transition: color .3s ease; }
