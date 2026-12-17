@@ -126,39 +126,34 @@
 
 })();
 
-// (What we believe in: the old card pictures were replaced by the principles collage below)
-
-
-// What makes complex product design work: numbered principles on the left, a tile collage on the right.
-// Hover / focus / tap a principle to highlight it and its tile; tiles drift with a light parallax on scroll.
+// Our approach: a click on a principle opens its description and shows its case on the right.
+// Each case picture is drawn at 560x385, scaled to the panel and stepped through one function while it is in view.
 (() => {
   const sec = document.querySelector('#believe'); if (!sec) return;
-  const tabs = [...sec.querySelectorAll('.wb-tab')];
-  const col = sec.querySelector('.wb-col');
-  const tiles = col ? [...col.querySelectorAll('.wbt[data-t]')] : [];
-  const set = i => {
-    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
-    tiles.forEach(t => t.classList.toggle('hl', +t.dataset.t === i));
+  const items = [...sec.querySelectorAll('.ap-it')];
+  const panels = [...sec.querySelectorAll('.ap-pn')];
+  const arts = [...sec.querySelectorAll('.ap-art')];
+  const MAX = [4, 7, 4, 5, 3, 4];
+  const still = document.documentElement.dataset.perf === 'lite' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, step = 0, hold = 0, vis = false;
+  const fit = () => arts.forEach(a => { if (a.clientWidth) a.style.setProperty('--ws', (a.clientWidth / 560).toFixed(4)); });
+  const paint = () => { const st = panels[cur].querySelector('.wbs'); if (st) st.dataset.s = String(still ? MAX[cur] : step); };
+  const open = i => {
+    if (i === cur) return;
+    cur = i; step = 0; hold = 0;
+    items.forEach((it, k) => { it.classList.toggle('on', k === i); it.querySelector('button').setAttribute('aria-expanded', String(k === i)); });
+    panels.forEach((pn, k) => { pn.hidden = k !== i; });
+    fit(); paint();
   };
-  tabs.forEach((t, i) => {
-    t.setAttribute('tabindex', '0');
-    if (!matchMedia('(max-width: 900px)').matches) t.addEventListener('mouseenter', () => set(i));
-    t.addEventListener('focus', () => set(i));
-    t.addEventListener('click', () => set(i));
-  });
-  set(0);
-  if (!col) return;
-  const reduce = document.documentElement.dataset.perf === 'lite';
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) col.classList.add('in'); }, { threshold: .25 }).observe(col);
-  if (reduce) return;
-  let near = false;
-  const loop = () => {
-    const r = sec.getBoundingClientRect();
-    const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);   // -1..1, 0 = centred
-    col.style.setProperty('--py', Math.max(-1, Math.min(1, p)).toFixed(4));
-    if (near) requestAnimationFrame(loop);
-  };
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) loop(); }, { rootMargin: '100px' }).observe(sec);
+  items.forEach((it, i) => it.querySelector('button').addEventListener('click', () => open(i)));
+  new ResizeObserver(fit).observe(sec); fit(); paint();
+  if (still) return;
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: .2 }).observe(sec);
+  setInterval(() => {
+    if (!vis) return;
+    if (step < MAX[cur]) step++; else if (++hold > 2) { step = 0; hold = 0; }
+    paint();
+  }, 1100);
 })();
 
 /* projects: on desktop an "Explore case study" label pops up beside the cursor inside a case card, trails it with a soft
