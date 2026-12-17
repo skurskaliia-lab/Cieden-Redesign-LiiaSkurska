@@ -860,12 +860,9 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .q-dc-face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; gap: 16px; min-height: 340px; padding: 28px; border-radius: var(--r-lg); overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: box-shadow .5s var(--q-ease); }
 .q-dc:hover .q-dc-face { box-shadow: 0 30px 60px -30px var(--ink-a40); }
 
-.q-dc-front { --dc-scrim: linear-gradient(to top, var(--ink-a60), transparent 60%); justify-content: flex-end; color: var(--c-white); background: var(--dc-scrim), var(--aurora); }
+.q-dc-front { --dc-scrim: linear-gradient(to top, var(--ink-a20), transparent 50%); justify-content: flex-end; color: var(--c-white); background: var(--dc-scrim), var(--aurora); }
 .q-dc-front::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--aurora-grain); }
-.q-dc:nth-child(2) .q-dc-front { background: var(--dc-scrim), radial-gradient(60% 55% at 90% 12%, var(--au-blue) 10%, transparent 70%), radial-gradient(55% 60% at 8% 70%, var(--c-orange) 5%, transparent 70%), var(--c-accent); }
-.q-dc:nth-child(3) .q-dc-front { background: var(--dc-scrim), radial-gradient(60% 60% at 50% 0%, var(--au-pink) 10%, transparent 70%), radial-gradient(50% 55% at 100% 90%, var(--au-blue) 10%, transparent 70%), var(--c-accent); }
 .q-dc-shine { position: absolute; inset: 0; pointer-events: none; opacity: var(--dc-on); transition: opacity .4s; background: radial-gradient(circle at var(--dc-x) var(--dc-y), var(--wh-a40), transparent 55%); mix-blend-mode: soft-light; }
-.q-dc-q { position: relative; margin: 0 0 auto; max-width: 24ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--wh-a70); }
 .q-dc-t { position: relative; }
 .q-dc-btn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .q-dc-btn:focus { outline: none; }
