@@ -996,7 +996,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 /* glowing edge ("In practice" case cards in the AI-native block): a slice of accent-to-orange border lights up on the side
    facing the pointer and turns after it. --glow-start (angle) and --glow-on (0/1) come from home-b-q.js */
 .glow { --glow-start: 0; --glow-on: 0; --glow-spread: 40; --glow-w: 3px; }
-.glow::after, .hb-en-card.is-glinting::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--glow-w); border-radius: inherit; pointer-events: none;
+.glow::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--glow-w); border-radius: inherit; pointer-events: none;
   background:
     radial-gradient(circle, var(--c-accent) 10%, transparent 20%),
     radial-gradient(circle at 40% 40%, var(--c-orange) 5%, transparent 15%),
@@ -1050,18 +1050,28 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
   .q-dc.is-flipped .q-dc-front { visibility: hidden; }
 }
 
-/* One pass along the same masked Aurora edge as the AI practice cards. */
-@property --glint-angle { syntax: "<number>"; inherits: false; initial-value: 230; }
+/* One diagonal wave, clipped to the perimeter of each card. */
 @keyframes engagement-glint {
-  0% { --glint-angle: 230; opacity: 0; }
-  20% { opacity: 1; }
-  76% { opacity: 1; }
-  100% { --glint-angle: 590; opacity: 0; }
+  from { background-position: 100% 0%; }
+  to { background-position: 0% 100%; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #engage .hb-en-card.is-glinting::after {
-    --glow-w: 3px; --glow-spread: 42; --glow-start: var(--glint-angle);
-    --glow-on: 0; transition: none;
-    animation: engagement-glint 1.65s ease-in-out both;
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 3px;
+    pointer-events: none;
+    background: linear-gradient(to bottom left,
+      transparent 42%, var(--au-pink) 47%, var(--c-orange) 49%,
+      var(--au-blue) 51%, var(--c-accent) 53%, transparent 58%)
+      100% 0% / 250% 250% no-repeat;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: engagement-glint 1.5s cubic-bezier(.33,0,.67,1) 1 both;
   }
 }
