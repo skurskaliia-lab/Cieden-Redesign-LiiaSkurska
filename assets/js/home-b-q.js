@@ -33,13 +33,28 @@
   const replace = () => slides.forEach(place => place(false));
   addEventListener('resize', replace); document.fonts && document.fonts.ready.then(replace);
 
-  /* ---------- challenge tabs ---------- */
-  const chTabs = $$('.q-ch .q-tab'), chPanes = $$('.q-ch .q-chp');
-  chTabs.forEach((t, i) => t.addEventListener('click', () => {
-    chTabs.forEach((x, n) => { x.classList.toggle('on', n === i); x.setAttribute('aria-selected', String(n === i)); x.tabIndex = n === i ? 0 : -1; });
-    chPanes.forEach((x, n) => x.classList.toggle('on', n === i));
-    slides.forEach(place => place(true));
-  }));
+  /* ---------- challenge depth cards: tilt towards the pointer, click / Enter / Space flips the card ---------- */
+  const still = reduced || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.q-dc').forEach(card => {
+    const btn = $('.q-dc-btn', card), back = $('.q-dc-back', card);
+    const set = (open) => { card.classList.toggle('is-flipped', open); btn.setAttribute('aria-expanded', String(open)); back.setAttribute('aria-hidden', String(!open)); };
+    set(false);
+    card.addEventListener('click', () => set(!card.classList.contains('is-flipped')));
+    if (still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const MAX_ROT = 14;   // degrees, as in the Depth Card defaults
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.classList.add('dc-live');
+      card.style.setProperty('--dc-ry', ((x - .5) * 2 * MAX_ROT).toFixed(2) + 'deg');
+      card.style.setProperty('--dc-rx', ((.5 - y) * 2 * MAX_ROT).toFixed(2) + 'deg');
+      card.style.setProperty('--dc-x', (x * 100).toFixed(1) + '%'); card.style.setProperty('--dc-y', (y * 100).toFixed(1) + '%');
+      card.style.setProperty('--dc-s', '1.03'); card.style.setProperty('--dc-on', '1');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('dc-live');
+      ['--dc-rx', '--dc-ry', '--dc-x', '--dc-y', '--dc-s', '--dc-on'].forEach(k => card.style.removeProperty(k));
+    });
+  });
 
   /* ---------- glowing edge: the border slice facing the pointer lights up and eases round after it
      (vanilla port of the GlowingEffect pattern: proximity 64px, spread 40deg, 2s ease-out turn).
@@ -87,15 +102,6 @@
     document.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
     addEventListener('scroll', kick, { passive: true });
   }
-
-  chTabs.forEach((tab, i) => tab.addEventListener('keydown', event => {
-    const count = chTabs.length;
-    const next = { ArrowRight: (i + 1) % count, ArrowLeft: (i + count - 1) % count, Home: 0, End: count - 1 }[event.key];
-    if (!Number.isInteger(next)) return;
-    event.preventDefault();
-    chTabs[next].focus();
-    chTabs[next].click();
-  }));
 
   /* ---------- why: numbers count up and bars fill once visible ---------- */
   const nums = $$('.q-num [data-to]');
