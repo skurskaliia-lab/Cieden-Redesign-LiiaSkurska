@@ -1,0 +1,166 @@
+{
+  "tone": 2,
+  "title": "Sitenna: modernized telecom site acquisition &amp; management platform",
+  "desc": "Telecom site acquisition platform for mobile operators and landlords. 18 months of discovery, UX/UI and a design system cut site acquisition from months to weeks.",
+  "client": "Sitenna",
+  "h1": "Sitenna: modernized telecom site acquisition &amp; management platform",
+  "meta": [
+    [
+      "Task",
+      "To design interconnected high-end software to eliminate paperwork"
+    ],
+    [
+      "Team",
+      "UX/UI designer and design director"
+    ],
+    [
+      "Duration",
+      "18 months"
+    ],
+    [
+      "Scope",
+      "Discovery phase, UX audit, product UX/UI design, and design system"
+    ]
+  ],
+  "related": [
+    "lykon",
+    "enterprise-emr"
+  ],
+  "blocks": [
+    {
+      "stats": [
+        [
+          "$5.1M",
+          "in funding secured following the redesign"
+        ],
+        [
+          "Weeks",
+          "instead of months to complete site acquisition"
+        ],
+        [
+          "2024",
+          "UX Design Awards nomination for the multi-role experience"
+        ]
+      ]
+    },
+    {
+      "heading": "About the client",
+      "html": "<p>Sitenna is the company that sped up the 5G network setup from 24 months to just a few weeks. No paperwork, no unclear algorithms, and no switching between dozens of tools. The platform was launched in the UK in 2021 and quickly became the top software provider for a government-backed infrastructure project. It now hosts over 1 million assets and is used by major telecom companies like BT, EE, and BAI.</p>"
+    },
+    {
+      "heading": "Overview",
+      "html": "<p>Sitenna team reached a point where they wanted to reduce manual processes and consolidate all necessary tools onto a single platform. Additionally, they felt that their brand identity was not being effectively conveyed and that their website could generate more leads.</p><p>Therefore, the client chose Cieden as a trusted partner to design a high-end software tool along with a website and the brand identity behind it. Following this transformation, the project was nominated for the UX Design Awards 2024 (Product) for its innovative approach to digitalizing telecom infrastructure workflows.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>enhance and optimize a user flow;</li><li>develop a truly meaningful brand identity that aids in fostering trust with customers;</li><li>validate core design and functionality ideas with minimal time involvement required from Sitenna team;</li><li>automate the time-consuming process of offline contract signing to ensure every user can intuitively understand the workflow and easily use features for custom queries;</li><li>develop website design that will effectively promote the platform to different customer personas.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>Sitenna secured $5.1M in funding following the redesign;</li><li>design nominated for UX Design Awards 2024 for the multi-role, end-to-end experience. See the entry;</li><li>time to complete site acquisition reduced from months to weeks through end-to-end digital workflows;</li><li>manual contract and offer processes were replaced with intuitive, in-platform tools;</li><li>built-in task management and document storage eliminated the need for third-party tools;</li><li>interactive dashboards improved navigation and decision-making for telecom teams;</li><li>a redesigned website supports SEO, paid campaigns, and multiple customer personas with 3D visuals and strong brand alignment.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "$5.1M",
+          "Funding secured",
+          "Sitenna secured $5.1M in funding following the redesign."
+        ],
+        [
+          "Weeks",
+          "Instead of months",
+          "Time to complete site acquisition reduced from months to weeks through end-to-end digital workflows."
+        ],
+        [
+          "2024",
+          "UX Design Awards nomination",
+          "The design was nominated for the multi-role, end-to-end experience."
+        ],
+        [
+          "In-app",
+          "Contracts and offers",
+          "Manual contract and offer processes were replaced with intuitive, in-platform tools."
+        ]
+      ]
+    },
+    {
+      "heading": "Results",
+      "html": "<p>Design rooted in business analysis becomes a solution to business challenges. That's why our designers always collaborate with BAs and adopt some of their analytical skills themselves. When it's like this, designers don't spend their time googling basics and don't deliver mediocre.</p>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Main focus of our UX/UI design",
+      "html": "<p>Taking into account the outcomes of our brand sprint as well as deep user needs research and analysis of the competitive environment, we were emphasizing the following work aspects:</p><ul><li>solving the end user’s problems as well as helping the company in attaining its business goals through effective and engaging product design;</li><li>highlighting the brand’s visual identity while demonstrating the software functionality and conveying their innovative yet unconventional business approach;</li><li>building a comprehensive design system to enable the client easily scale up their product based on their current business needs;</li><li>implementing the best practices of the Lean design approach while focusing on user experiences, and making sure the design adds value and meets the fundamental business objectives;</li><li>establishing a strong brand personality while making their visual identity coherent and consistent throughout different communication channels: from a website and their marketing materials to the product design itself.</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Main focus of our UX/UI design",
+      "html": "<p>Working with Sitenna, we knew from the first few seconds that our design should not change how the core features work. What we really should have done was find every single step where the user flow is confusing, and eliminate unnecessary manual work. Let's see how it ended up.</p>"
+    },
+    {
+      "heading": "Project environment",
+      "html": "<p>In the Sitenna platform, every user aka mobile network operator has a full-scale project environment to work with landlords and move through the site acquisition process. No matter how many projects a user has — administering them is very smooth and effortless. They can search for sites in a selected zone or radius and send requests to start acquiring the relevant ones, view and accept proposals, perform site assessments, schedule visits, and so much more.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "In-built task management",
+      "html": "<p>A suitable task management feature facilitates and automates daily workflows. There is no need to use external project management services as everything a user needs for effective work is already built in Sitenna. It takes only a few clicks to create a task and set deadlines, priorities, and statuses. In addition, it’s possible to attach any documents related to a certain task for better convenience. And to save time even more, a user can select multiple tasks and make changes to all of them at once.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Handy offer management",
+      "html": "<p>Our team dedicated a lot of effort to automate the offer management feature. We simplified the time-consuming paperwork and manual tasks by enabling the creation, editing, and management of offers directly within Sitenna’s system. Now, managing offers is digital, fast, and easy.</p><p>Other features available for users include:</p><ul><li>assigning offers;</li><li>viewing their status, details, and full site characteristics;</li><li>exchanging offers with site sellers;</li><li>signing agreement documents to finalize the site rental.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Automated communication through forms",
+      "html": "<p>Sitenna’s forms are a new way to automate workflows and communication between mobile network operators and landlords. As the major idea of the product is to save the time needed for site acquisition, forms can automate the offer process and grant quick communication between parties. Instead of writing individual messages to each site landlord, it’s possible to create form templates with the request for certain site details and information. All the information can be easily gathered and stored in the document repository.</p>"
+    },
+    {
+      "heading": "Efficient document management",
+      "html": "<p>With the file repository, users across roles can get the most out of a convenient document repository to safely store and manage documents, files, images, and reports inside Sitenna’s system with no need to use an external storage system. It’s possible to create folders, mark files as favorites for quick and easy search as well as manage people’s access to any of the files.</p>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Interactive dashboard",
+      "html": "<p>The intuitive and feature-rich dashboard simplifies all the workflows and offers a multidimensional site view. Here, the user can set up convenient filters based on different inputs like location, rental price, search area, distance, etc. to simplify the search. The map allows customers to view sites in the selected area, add favorites not to lose the most matching options as well as tag them to see their status, and skim through the lists more easily and faster.</p>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Site management for landlords",
+      "html": "<p>Not only mobile network operators can benefit from an extensive range of software perks. Landlords can also appreciate the same functionality and some extra features that enable them to automate the process of their site visits. Moreover, our team created \"Ratecards,\" a feature that simplifies how landlords manage rent, customize prices, and add services. It filters and updates rates in bulk, saving time.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Engaging website as an addition",
+      "html": "<p>Sitenna aimed to develop a website that effectively targets all their customer personas. To achieve this, our team initiated a brand sprint, followed by an analysis of their main competitors' websites. We also collaborated with external SEO specialists to ensure the site attracts both organic and paid traffic effortlessly. The final step was the design process, which included creating 3D animation. This has now become the central element of Sitenna’s brand identity.</p>"
+    },
+    {
+      "heading": "Documentation and dev support",
+      "html": "<p>We provided Sitenna with a design system that included styles, colors, icons, inputs, patterns, navigation, and other integral components ready to be used by developers. To prevent any issues working with a dev team, we consulted the CTO and the technical lead and supported with any project-related decisions. As a result, it allowed Sitenna to seamlessly develop a solution with a sleek and modern design that corresponded to their initial request.</p>"
+    }
+  ]
+}

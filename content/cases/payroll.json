@@ -1,0 +1,96 @@
+{
+  "tone": 0,
+  "title": "Payroll management system design for data-rich clarity",
+  "desc": "Payroll redesigned around usability, with a component library that sped up development of market data and salary adjustment flows.",
+  "client": "Payroll system",
+  "h1": "Payroll management system design for data-rich clarity",
+  "meta": [
+    [
+      "Task",
+      "To surface large-scale data through a clean, scalable, and user-centric interface"
+    ],
+    [
+      "Team",
+      "1 UX Researcher and 1 UX/UI Designer"
+    ],
+    [
+      "Duration",
+      "Ongoing collaboration"
+    ],
+    [
+      "Scope",
+      "A full-cycle UX/UI engagement delivering a user-validated, scalable payroll management interface optimized for complex data handling and workflow efficiency"
+    ]
+  ],
+  "related": [
+    "vimaan",
+    "ai-email-assistant"
+  ],
+  "blocks": [
+    {
+      "heading": "Overview",
+      "html": "<p>Payroll Management – a market pricing tool where payroll professionals can not only find all the data they need but also manage data in all the possible ways. Payroll Management aims to reduce the additional operational work for payroll managers by automating lots of work and performing mass action thus saving tons of time of manual work for experts.</p><p>Working on this product was a rare case when a customer approaches us with research that was conducted upfront – the customer has run a couple of user interviews where the aim was to validate the product value. Also, there were certain designs done earlier by the third party but when the client faced design challenges with complex and comprehensive interface needs he approached us for help. And we were happy to tackle those challenges. Not only the challenge was solved but we also validated the design solutions with actual users – payroll managers that currently work for the competitors.</p>"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>Complex business logic</li><li>The requirement to provide the possibility to view data from multiple different angles</li><li>The necessity to show tons of data still keeping the interface clean and easily scalable</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Discovery phase",
+      "html": "<p>Stakeholder interview, deep dive into the project domain, and studying current solutions. Studying user interviews that were conducted upfront by the client. This activity helped us to learn more about the industry as well as to develop great empathy towards our users.</p>"
+    },
+    {
+      "heading": "Rapid prototyping",
+      "html": "<p>Low fidelity wireframing with weekly sync-ups with our client.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "User testing",
+      "html": "<p>We tested our interaction design on target users – payroll managers. User testing helps to improve the design by seeing how users actually use our product. We used Remote Moderated (Qualitative) User Testing Method and ran user testing with 6 users. According to NNG to get valid data 5-7 users is enough for Qualitative User Testing.</p>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Result",
+      "html": "<p>Fully clickable prototype verified with target users and all the deliverables ready for development.</p>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "6",
+          "Users in moderated testing",
+          "Remote moderated user testing with target users – payroll managers."
+        ],
+        [
+          "2025",
+          "G2 awards",
+          "The platform became a high performer known for its ease of use and exceptional support."
+        ],
+        [
+          "Weekly",
+          "Sync-ups with the client",
+          "Low-fidelity wireframing with weekly sync-ups."
+        ],
+        [
+          "Ready",
+          "For development",
+          "A fully clickable prototype verified with target users and all deliverables ready for development."
+        ]
+      ]
+    },
+    {
+      "heading": "Proven impact with 2025 G2 awards",
+      "html": "<p>These wins confirm that our user-focused approach helped the platform become a high performer known for its ease of use and exceptional support.</p>"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "tone": 2,
+  "title": "Custom Project Management Platform for an Interior Design Firm",
+  "desc": "Selections, approvals, project tracking and contractor handoffs for interior design teams, designed and built as one platform.",
+  "client": "Residential design firm",
+  "h1": "Custom Project Management Platform for an Interior Design Firm",
+  "meta": [
+    [
+      "Task",
+      "Design and build a multi-role web platform that replaces scattered spreadsheets, email threads, and manual exports with a centralized workflow for selection management, approvals, and project coordination"
+    ],
+    [
+      "Team",
+      "1 Product Manager, 1 Design Engineer"
+    ],
+    [
+      "Duration",
+      "6–8 weeks"
+    ],
+    [
+      "Scope",
+      "Discovery, UX audit, permissions matrix analysis, user research, UX/UI design, and product development"
+    ]
+  ],
+  "related": [
+    "revvedup",
+    "voice-banking"
+  ],
+  "blocks": [
+    {
+      "heading": "About the client",
+      "html": "<p>The client is a US-based boutique residential architecture and interior design firm. The firm provides full-service residential design, including architectural planning, interior design, and project management through construction administration. Its team includes the firm owner, an office manager, four project managers, and a network of contractors. Each project manager handles around 12 active projects, so the firm coordinates roughly 160 residential projects at any given time.</p>"
+    },
+    {
+      "heading": "What the client needed",
+      "html": "<p>The client needed end-to-end product delivery to turn a fragmented residential design workflow into a centralized multi-role web platform. In practice, that meant designing interior design project management software that could support the day-to-day needs of project managers, homeowner clients, admins, and contractors without exposing each role to unnecessary data. The platform needed to:</p><ul><li>centralize product selections, approvals, and project-level communication;</li><li>replace email-based client reviews with a structured approval loop;</li><li>show project managers what was overdue and who needed to act next;</li><li>support role-based access across admins, project managers, clients, and contractors;</li><li>generate contractor-ready exports without manual cleanup or unnecessary pricing exposure;</li><li>handle pricing visibility across different user roles;</li><li>reduce manual version control and the risk of teams working from outdated files.</li></ul><p>Beyond solving daily workflow issues, the product needed to become a scalable foundation for how the firm manages residential design projects across teams, clients, and contractors.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>The workflow was scattered across spreadsheets, emails, PDFs, exports, and manually renamed files, making it difficult to track the latest selections and project updates.</li><li>The platform had to support four user roles with different access levels, permissions, and security requirements.</li><li>The project required deeper discovery, UX audit, user research, and permissions analysis to separate current workflow needs from future product ideas.</li><li>The product had to cover the full delivery cycle, from discovery and UX/UI design to development of a functional multi-role SaaS platform.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>Researched and validated the core residential design workflows.</li><li>Designed and developed a multi-role SaaS platform for admins, project managers, homeowner clients, and contractors.</li><li>Built a structured approval loop for reviewing, commenting on, and approving product selections.</li><li>Centralized selection management, replacing scattered spreadsheets, PDFs, and manual version control.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "4 roles",
+          "One multi-role platform",
+          "Admins, project managers, homeowner clients, and contractors."
+        ],
+        [
+          "Loop",
+          "Structured approvals",
+          "A structured loop for reviewing, commenting on, and approving product selections."
+        ],
+        [
+          "1 place",
+          "For all selections",
+          "Centralized selection management replaced scattered spreadsheets, PDFs, and manual version control."
+        ],
+        [
+          "Validated",
+          "Core workflows",
+          "Researched and validated the core residential design workflows."
+        ]
+      ]
+    },
+    {
+      "heading": "How we worked",
+      "html": "<p>We worked as one team across discovery, design, and development. The same people who ran the research were also involved in building the platform, which helped keep product decisions, workflow logic, and implementation aligned.</p><p>The project started with discovery. We cross-referenced four source documents, ran a full UX audit of the v1 prototype, and identified more than 30 prioritized issues across permissions, information architecture, and role-specific content.</p><p>We followed with user research: four task-based interviews with two project managers, one homeowner client, and one contractor. These interviews were synthesized into confirmed priorities and a validated backlog split.</p><p>Work then moved across four connected tracks:</p><ul><li>audit and analysis, including a permissions matrix review and capability-gap mapping;</li><li>user research across all four user types;</li><li>UX/UI design for Admin, Project Manager, Client, and Contractor experiences;</li><li>development by the same team that ran discovery, with no handoff gap between product thinking and implementation.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Key design solutions",
+      "html": "<p>One of the biggest product challenges was supporting four very different users in one platform. Each of them needed a different level of visibility and control.</p><p>We redesigned the platform around the actual responsibilities of each role:</p><ul><li>Admin: firm-wide visibility, user management, and full template control;</li><li>Project Manager: access scoped to their own projects, with the ability to act on behalf of clients when delegated;</li><li>Client: a jargon-free, mobile-friendly view with retail pricing only;</li><li>Contractor: multi-project navigation with approved items only and no pricing exposed at the API level.</li></ul><p>This role-based structure made the product feel less like a generic dashboard and more like project management software for interior designers working across clients, contractors, and internal teams.</p>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Dashboard and operational visibility",
+      "html": "<p>The original dashboard showed status, but it did not clearly show what needed action. We redesigned it around a more practical question: what needs attention right now, and whose turn is it?</p><p>Overdue items surface prominently. Status labels tell users what to do, not just what state a project is in. At the project level, quick stats show the split between approved, pending, and revision-requested items.</p><p>This gave project managers better operational visibility across active residential design projects and reduced the need to piece together updates from email threads and exported files.</p>"
+    },
+    {
+      "heading": "Structured approvals and selection management",
+      "html": "<p>The platform needed to do more than store information. It had to support the actual approval loop that drives interior design workflow: propose selections, gather feedback, request revisions, and move approved items forward.</p><p>We built a structured review flow where clients can comment on and approve product selections in context instead of reviewing disconnected PDFs over email. This made selection management clearer for both clients and project managers and reduced ambiguity around what had been reviewed, approved, or sent back for revision.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Contractor-ready exports and version clarity",
+      "html": "<p>Before the redesign, every contractor export required manual project manager work: remove pricing, filter approved items, and rename files with the latest date. That cleanup had to happen again for every request.</p><p>We rebuilt exports as dynamic outputs tied to the live approval state:</p><ul><li>contractor exports include approved items only;</li><li>pricing is excluded;</li><li>items are grouped by room;</li><li>files are generated automatically instead of assembled manually.</li></ul><p>Client-facing exports were also reframed as decision-focused outputs, showing pending items in a clearer to-do format. This improved version clarity and reduced the risk of teams working from outdated documents.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Final outcome",
+      "html": "<p>Every residential design project follows a similar loop: propose selections, get approvals, and hand work off to contractors. Without dedicated interior design project management software, that loop tends to run across emails, spreadsheets, and PDFs.</p><p>This platform replaced that fragmented process with a centralized workflow where ownership is explicit, manual work is automated, and each user role sees only what it needs. The role-based architecture, repeatable workflow structure, and platform foundation were also designed to support future growth without requiring a rebuild.</p>"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "tone": 1,
+  "title": "Redesigning a support ticket UI &amp; UX for scalable efficiency in Slack",
+  "desc": "Slack-first ticketing for IT, HR and customer service teams. A 7.5-month redesign of the Kanban board, automations, reports and dark mode.",
+  "client": "Foqal",
+  "h1": "Redesigning a support ticket UI &amp; UX for scalable efficiency in Slack",
+  "meta": [
+    [
+      "Task",
+      "Redesign Foqal’s core ticketing system, starting with the Kanban board and ticket detail view"
+    ],
+    [
+      "Team",
+      "1 UX/UI Designer, 1 BA/PM"
+    ],
+    [
+      "Duration",
+      "~7.5 months (2 phases)"
+    ],
+    [
+      "Scope",
+      "Discovery interviews, user insights, ticketing system UX/UI redesign, dark mode introduction"
+    ]
+  ],
+  "related": [
+    "way2b1",
+    "sitenna"
+  ],
+  "blocks": [
+    {
+      "heading": "About the client",
+      "html": "<p>Foqal is a California-based modern support platform helping IT, HR, and customer service teams scale without growing headcount. Instead of replacing existing workflows, Foqal plugs into them, bringing structure and real-time visibility to every request.</p><p>The product connects directly with tools like Slack, email, and internal systems. With 20+ integrations and flexible logic, Foqal helps teams resolve requests faster and keep context intact (no extra tools needed!).</p><p>Their approach is simple: keep what works, make it smarter.</p>"
+    },
+    {
+      "heading": "What the client needed",
+      "html": "<p>Foqal had powerful backend logic and deep Slack integration, but the UX hadn’t kept pace. The Kanban board, the heart of the product, didn’t reflect the platform’s power and was confusing to new users.</p><p>Their founder Vlad Shlosberg reached out to us with a focused challenge:</p><ul><li>rebuild the ticket board to make it more compact and easier to scan;</li><li>fix drag-and-drop bugs that blocked basic workflows;</li><li>help users understand what actions were possible (bulk edits, filters, views);</li><li>personalize the interface for different roles and working styles;</li><li>unify and simplify complex areas like automation and settings;</li><li>add dark mode for accessibility and user preference.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>drag-and-drop caused tickets to disappear or act unpredictably;</li><li>status indicators were inconsistent and hard to interpret;</li><li>bulk actions existed, but few users could find or use them;</li><li>ticket info was scattered across tabs and drawers, slowing response times;</li><li>the automations UI felt fragmented, with 3 different ways to build logic;</li><li>many used Slack exclusively because the web UI felt too heavy.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>fully redesigned Kanban board became the go-to workspace;</li><li>ticket layout was cleaned up, with smarter defaults and more flexible views;</li><li>filters, views, and bulk actions saved teams hours each week;</li><li>reports now felt more useful, with shareable filters and customizable widgets;</li><li>automations were easier to build and reuse, with no more jumping tabs;</li><li>goal-based onboarding adapted to each team’s tools and workflows;</li><li>dark mode was added for teams working late or just wanting a calmer UI.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "7.5 mo",
+          "Redesign",
+          "Of the Kanban board, automations, reports and dark mode."
+        ],
+        [
+          "Hours",
+          "Saved every week",
+          "Filters, views, and bulk actions saved teams hours each week."
+        ],
+        [
+          "Kanban",
+          "The go-to workspace",
+          "The fully redesigned Kanban board became the go-to workspace."
+        ],
+        [
+          "Dark mode",
+          "Added for late shifts",
+          "For teams working late or just wanting a calmer UI."
+        ]
+      ]
+    },
+    {
+      "heading": "Results",
+      "html": "<p>We started with discovery interviews and async user feedback. Working closely with Vlad and his team, we quickly moved from wireframes to functional prototypes.</p><p>The design team had direct access to active users, letting us test, iterate, and refine decisions in short, focused loops. We prioritized usability over aesthetics at first, validating what actually helped users move faster and then layered in visual clarity.</p><p>Each phase included:</p><ul><li>discovery and user insights via interviews, support ticket reviews, and call notes;</li><li>flow mapping for tickets, automations, and dashboard usage;</li><li>lo-fi to hi-fi prototypes tested with stakeholders and internal users;</li><li>close collaboration with developers to stay implementation-ready.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Kanban board",
+      "html": "<p>The Kanban board was Foqal’s most-used screen, but the original experience felt hard to trust. We turned it into a fast, modular workspace teams wanted to use:</p><ul><li>drag-and-drop that works smoothly, even at full board scale;</li><li>configurable views with filters and flexible grouping (e.g. by team, queue, or priority) to match how different teams work;</li><li>compact, scannable cards that surface the right info for each team;</li><li>live syncing and status indicators for real-time updates;</li><li>bulk selection with clear UI for actions like assigning or closing tickets.</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Ticket details &amp; chat",
+      "html": "<p>Originally, important elements like request details, actions, and channel indicators were tucked away in drawers and panels, and users weren’t always sure what to do next. Here's what changed:</p><ul><li>request metadata (status, priority, requester, SLA) is grouped in a clean right-side panel;</li><li>ticket actions (assign, escalate, snooze, etc.) live in a consistent dropdown;</li><li>channel icons and assignee avatars give instant context at a glance;</li><li>formatting tools, AI actions, and file uploads are always accessible from the message bar.</li></ul><p>The result: a more focused experience that lets teams respond without losing their place or their context.</p>"
+    },
+    {
+      "heading": "Settings &amp; automations",
+      "html": "<p>The settings module was one of the most powerful parts of the platform, but also the most complex and overwhelming. In phase two, we tackled this area head-on with:</p><ul><li>a unified automation hub that brings everything in one dedicated space;</li><li>visual builder for editing logic with drag-and-drop blocks, labeled triggers, and live condition previews;</li><li>reusable templates for common workflows, speeding up setup;</li><li>custom request types that let teams define their own workflows.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Reports that work for users",
+      "html": "<p>Reporting wasn’t just a nice-to-have. Foqal’s users needed data to spot trends, manage SLAs, and hold teams accountable::</p><ul><li>multiple reports with fully customizable layouts, not just a single view;</li><li>drag-and-drop widgets you can resize and rearrange on a freeform grid;</li><li>chart, table, and metric blocks with flexible filtering and trendlines;</li><li>shareable views with access levels (private, team, public);</li><li>dynamic data updates across priorities, statuses, agents, and timeframes.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Goal-based onboarding",
+      "html": "<p>The new onboarding gets personal fast. It starts with a quick quiz about goals, tools, and roles, then adapts the flow to fit, connecting channels like Zendesk or Intercom on the go, and skipping generic tutorials in favor of pre-configured steps. Everything feels tailored from the start, so instead of just checking boxes, users get momentum.</p>"
+    }
+  ]
+}

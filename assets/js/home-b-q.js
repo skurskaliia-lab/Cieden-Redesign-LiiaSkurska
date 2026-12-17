@@ -210,3 +210,45 @@
     row.classList.add('is-run');
   });
 })();
+
+/* Use actual scroll direction even when ScrollSmoother is still catching up. */
+(() => {
+  const cards = [...document.querySelectorAll('#engage .hb-en-card')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!cards.length || motion.matches) return;
+  const waiting = new Set(cards);
+  let lastY = scrollY;
+  let down = false;
+
+  function reveal() {
+    if (!down || motion.matches) return;
+    for (const card of waiting) {
+      const { top, bottom } = card.getBoundingClientRect();
+      if (top > innerHeight * 0.73 || bottom < innerHeight * 0.25) continue;
+      waiting.delete(card);
+      card.classList.add('is-glinting');
+      const finish = event => {
+        if (event.animationName !== 'engagement-glint') return;
+        card.classList.remove('is-glinting');
+        card.removeEventListener('animationend', finish);
+        card.removeEventListener('animationcancel', finish);
+      };
+      card.addEventListener('animationend', finish);
+      card.addEventListener('animationcancel', finish);
+    }
+    if (!waiting.size) {
+      removeEventListener('scroll', track);
+      removeEventListener('smoothscroll', track);
+    }
+  }
+
+  function track() {
+    const y = Math.max(0, scrollY);
+    if (y !== lastY) down = y > lastY;
+    lastY = y;
+    reveal();
+  }
+
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('smoothscroll', track);
+})();

@@ -7,6 +7,7 @@
   <meta name="description" content="How two Cieden designers and AI agents designed Omnilert’s customer-facing safety platform, built its production design system and shipped both into the live app in 12 weeks.">
   <meta name="theme-color" content="#f4f4f4">
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/js/perf.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/home-b.css">
   <link rel="stylesheet" href="assets/css/home-b-q.css">
@@ -63,104 +64,98 @@
 <div id="smooth-wrapper"><div id="smooth-content">
 
 <main id="main">
+
   <section class="q-sec pg-hero">
     <div class="wrap">
       <nav class="pg-crumbs" aria-label="Breadcrumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="case-studies.html">Case studies</a><span aria-hidden="true">/</span><span>Omnilert</span></nav>
       <div data-q><h1 class="pg-h1">Omnilert: a complete safety platform designed and delivered in 12 weeks</h1></div>
       <div class="cs-meta"><div data-q style="--k:0"><small>Task</small><p>Design Omnilert’s customer-facing application from zero, build its production design system, and integrate both into the live app under a parity contract.</p></div><div data-q style="--k:1"><small>Team</small><p>2 Cieden designers, one focused on UX and discovery, the other on design-to-code and AI-agent orchestration, working alongside Omnilert’s backend engineers.</p></div><div data-q style="--k:2"><small>Duration</small><p>12 weeks, fixed deadline</p></div><div data-q style="--k:3"><small>Scope</small><p>Product discovery, end-to-end UX/UI, design system foundations, Storybook library, live-app integration, parity QA, safety procedure, documentation, and workshops.</p></div></div>
-      <div class="cs-cover" data-q><img src="assets/img/pages/case-omnilert/01.webp" alt="Omnilert safety platform: dashboard with live camera feed, detection events and response time charts"></div>
+      <div class="cs-cover" data-q><span class="cs-art" data-art="5" aria-hidden="true"></span></div>
     </div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>About the client</h2><div class="pg-prose" data-q><p>Omnilert (GDCM) runs a real-time, multi-account safety-alerting platform, monitoring sites and appliances, dispatching live notifications, and giving operators one surface across many accounts. That complexity is why the interface has to hold up under real pressure, every time.</p><p>Omnilert already had the backend, APIs, and business logic, but no customer-facing UI or self-service product customers could use to configure and run the platform.</p></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>About the client</h2><div class="pg-prose" data-q><p>Omnilert (GDCM) runs a real-time, multi-account safety-alerting platform, monitoring sites and appliances, dispatching live notifications, and giving operators one surface across many accounts. That complexity is why the interface has to hold up under real pressure, every time.</p><p>Omnilert already had the backend, APIs, and business logic, but no customer-facing UI or self-service product customers could use to configure and run the platform.</p></div></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>What the client needed</h2><div class="pg-prose" data-q><p>Omnilert’s product complexity was growing fast. Its backend engineers had been carrying the UI without dedicated frontend capability, and visual debt was piling up. They needed a real design system implementation, not another deliverable. A partner who could:</p><ul><li>design the full customer-facing application from zero through product discovery and end-to-end UX/UI;</li><li>build and ship a production-ready, enterprise design system, not another Figma file;</li><li>integrate it directly into the live app, with 100% parity on every component;</li><li>do it on a fixed 12-week clock, without requiring Omnilert to build a separate frontend team.</li></ul></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>What the client needed</h2><div class="pg-prose" data-q><p>Omnilert’s product complexity was growing fast. Its backend engineers had been carrying the UI without dedicated frontend capability, and visual debt was piling up. They needed a real design system implementation, not another deliverable. A partner who could:</p><ul><li>design the full customer-facing application from zero through product discovery and end-to-end UX/UI;</li><li>build and ship a production-ready, enterprise design system, not another Figma file;</li><li>integrate it directly into the live app, with 100% parity on every component;</li><li>do it on a fixed 12-week clock, without requiring Omnilert to build a separate frontend team.</li></ul></div></div></div>
   </section>
+
   <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/02.webp" alt="Omnilert locations list shown in the light theme on a laptop" loading="lazy"></figure>
-    </div>
+    <div class="wrap"><div class="cs-gallery cs-pair"><figure class="cs-img" data-q><span class="cs-art" data-art="0" aria-hidden="true"></span></figure><figure class="cs-img" data-q><span class="cs-art" data-art="1" aria-hidden="true"></span></figure></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Challenges</h2><div class="pg-prose" data-q><ul><li>a hard 12-week deadline spanning full-product UX/UI and design-system delivery, with no client-side frontend team to absorb scope;</li><li>a 100% Figma-to-code parity contract verified inside the build loop, not after the fact;</li><li>the application repository belonged to the client; every pull request was trust extended;</li><li>everything had to ship in atomic, reviewable increments, never as black-box PRs;</li><li>no existing playbook assumes this: the work had to scale through method, not headcount.</li></ul></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Challenges</h2><div class="pg-prose" data-q><ul><li>a hard 12-week deadline spanning full-product UX/UI and design-system delivery, with no client-side frontend team to absorb scope;</li><li>a 100% Figma-to-code parity contract verified inside the build loop, not after the fact;</li><li>the application repository belonged to the client; every pull request was trust extended;</li><li>everything had to ship in atomic, reviewable increments, never as black-box PRs;</li><li>no existing playbook assumes this: the work had to scale through method, not headcount.</li></ul></div></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Results</h2><div class="pg-prose" data-q><ul><li>a complete customer-facing application designed from zero and integrated into the live product;</li><li>11 of 13 heavy page templates shipped as full component wrappers, plus a late composition pattern;</li><li>~471 Storybook stories across atoms through templates, light and dark;</li><li>~525 atomic pull requests authored (850+ repo-wide), each reviewable in minutes;</li><li>zero production incidents from a partner merge in twelve weeks;</li><li>after three workshops, Omnilert’s engineers began building their own designs in-app;</li><li>annotated Figma files became living documentation for a buildable product foundation the client could continue developing.</li></ul></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Results</h2><div class="pg-prose" data-q><ul><li>a complete customer-facing application designed from zero and integrated into the live product;</li><li>11 of 13 heavy page templates shipped as full component wrappers, plus a late composition pattern;</li><li>~471 Storybook stories across atoms through templates, light and dark;</li><li>~525 atomic pull requests authored (850+ repo-wide), each reviewable in minutes;</li><li>zero production incidents from a partner merge in twelve weeks;</li><li>after three workshops, Omnilert’s engineers began building their own designs in-app;</li><li>annotated Figma files became living documentation for a buildable product foundation the client could continue developing.</li></ul></div></div></div>
   </section>
-  <section class="sec q-sec pg-sec rm" aria-labelledby="rm-t">
-    <div class="wrap">
-      <div class="rm-head" data-q><span class="q-eyebrow">Outcomes</span><h2 class="h2" id="rm-t">Results and metrics</h2></div>
-      <div class="rm-grid">
+
+  <section class="sec q-sec pg-sec cs-fig">
+    <div class="wrap"><div class="cs-gallery cs-wide"><figure class="cs-img" data-q><span class="cs-art" data-art="2" aria-hidden="true"></span></figure></div></div>
+  </section>
+
+  <section class="sec q-sec pg-sec rm">
+    <div class="wrap"><div class="rm-head" data-q><h2 class="h2">Results and metrics</h2></div><div class="rm-grid">
         <div class="rm-col rm-lag"><div class="rm-t rm-img rm-ph" data-ph="1" aria-hidden="true" data-q></div><div class="rm-t rm-stat" data-tone="1" data-q><b>12 weeks</b><h3>Fixed deadline met</h3><p>A complete customer-facing application designed from zero and integrated into the live product.</p></div></div>
         <div class="rm-col"><div class="rm-t rm-stat" data-tone="2" data-q><b>~525</b><h3>Atomic pull requests</h3><p>Each reviewable in minutes, 850+ repo-wide.</p></div><div class="rm-t rm-img rm-ph" data-ph="2" aria-hidden="true" data-q></div></div>
         <div class="rm-col rm-lag"><div class="rm-t rm-img rm-ph" data-ph="3" aria-hidden="true" data-q></div><div class="rm-t rm-stat" data-tone="3" data-q><b>~471</b><h3>Storybook stories</h3><p>Across atoms through templates, light and dark.</p></div></div>
-        <div class="rm-col"><div class="rm-t rm-stat" data-tone="4" data-q><b>0</b><h3>Production incidents</h3><p>From a partner merge in twelve weeks.</p></div><div class="rm-t rm-img rm-ph" data-ph="4" aria-hidden="true" data-q></div></div>
-      </div>
-    </div>
+        <div class="rm-col"><div class="rm-t rm-stat" data-tone="4" data-q><b>0</b><h3>Production incidents</h3><p>From a partner merge in twelve weeks.</p></div><div class="rm-t rm-img rm-ph" data-ph="4" aria-hidden="true" data-q></div></div></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Our approach to AI-orchestrated delivery</h2><div class="pg-prose" data-q><p>This is what AI-orchestrated delivery looked like across a two-person Cieden team: one designer led product discovery and end-to-end UX, while the design-to-code lead orchestrated Claude Code and Cursor and worked alongside Omnilert’s backend engineers.</p><p>The approach rested on:</p><ul><li>clear role separation across UX/discovery, design-to-code, AI planning, and AI execution;</li><li>a detailed-ticket standard replacing ambiguity with measurable acceptance criteria;</li><li>a three-phase Figma-to-code methodology with a hard stop before any code is written;</li><li>visual gates that catch what code review can’t;</li><li>a five-layer safety procedure for every pull request into the client’s repository;</li><li>ongoing product and engineering alignment around unresolved decisions.</li></ul><p>This is AI design agency work at scale: agents extending what two senior designers ship.</p></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Our approach to AI-orchestrated delivery</h2><div class="pg-prose" data-q><p>This is what AI-orchestrated delivery looked like across a two-person Cieden team: one designer led product discovery and end-to-end UX, while the design-to-code lead orchestrated Claude Code and Cursor and worked alongside Omnilert’s backend engineers.</p><p>The approach rested on:</p><ul><li>clear role separation across UX/discovery, design-to-code, AI planning, and AI execution;</li><li>a detailed-ticket standard replacing ambiguity with measurable acceptance criteria;</li><li>a three-phase Figma-to-code methodology with a hard stop before any code is written;</li><li>visual gates that catch what code review can’t;</li><li>a five-layer safety procedure for every pull request into the client’s repository;</li><li>ongoing product and engineering alignment around unresolved decisions.</li></ul><p>This is AI design agency work at scale: agents extending what two senior designers ship.</p></div></div></div>
   </section>
+
   <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/03.webp" alt="" loading="lazy"></figure>
-    </div>
+    <div class="wrap"><div class="cs-gallery cs-split"><figure class="cs-img" data-q><span class="cs-art" data-art="3" aria-hidden="true"></span></figure><figure class="cs-img" data-q><span class="cs-art" data-art="4" aria-hidden="true"></span></figure></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Building the production design system</h2><div class="pg-prose" data-q><p>Alongside the design system, Cieden designed the full customer-facing application from zero. The first six weeks built the Figma-to-code design system work most users never see:</p><ul><li>monorepo, strict TypeScript, CI, and secure deploy infrastructure;</li><li>design tokens and a theme layer the rest of the system runs on;</li><li>a library of thin, reusable, production-ready wrapper components, plus Storybook split into its own package.</li></ul><p>By integration, the production design system was already running code, built to absorb thirteen templates without buckling. The product design covered dashboards, multi-account views, and flows for locations, servers, cameras, events, users, and integrations, including null, loading, error, incomplete-setup, responsive, light, and dark states.</p></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Building the production design system</h2><div class="pg-prose" data-q><p>Alongside the design system, Cieden designed the full customer-facing application from zero. The first six weeks built the Figma-to-code design system work most users never see:</p><ul><li>monorepo, strict TypeScript, CI, and secure deploy infrastructure;</li><li>design tokens and a theme layer the rest of the system runs on;</li><li>a library of thin, reusable, production-ready wrapper components, plus Storybook split into its own package.</li></ul><p>By integration, the production design system was already running code, built to absorb thirteen templates without buckling. The product design covered dashboards, multi-account views, and flows for locations, servers, cameras, events, users, and integrations, including null, loading, error, incomplete-setup, responsive, light, and dark states.</p></div></div></div>
   </section>
+
   <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/04.webp" alt="Omnilert dashboards and detail panels arranged in the dark theme" loading="lazy"></figure>
-    </div>
+    <div class="wrap"><div class="cs-gallery cs-stack"><figure class="cs-img" data-q><span class="cs-art" data-art="5" aria-hidden="true"></span></figure><figure class="cs-img" data-q><span class="cs-art" data-art="0" aria-hidden="true"></span></figure><figure class="cs-img" data-q><span class="cs-art" data-art="1" aria-hidden="true"></span></figure></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Designing a delivery model around AI agents</h2><div class="pg-prose" data-q><p>With no client-side frontend capability, a strict structure scaled execution without losing control:</p><ul><li>the UX/discovery designer made every product, scope, and visual call;</li><li>the design-to-code lead translated the system into code and coordinated implementation with Omnilert’s backend engineers;</li><li>an Opus-tier “master mind” planned and dispatched tickets, but never touched code;</li><li>Sonnet and Cursor executors implemented one atomic ticket at a time;</li><li>detailed tickets with measurable acceptance criteria returned 3–5x in saved rework.</li></ul><p>Design became the alignment layer for unresolved product and engineering decisions.</p></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Designing a delivery model around AI agents</h2><div class="pg-prose" data-q><p>With no client-side frontend capability, a strict structure scaled execution without losing control:</p><ul><li>the UX/discovery designer made every product, scope, and visual call;</li><li>the design-to-code lead translated the system into code and coordinated implementation with Omnilert’s backend engineers;</li><li>an Opus-tier “master mind” planned and dispatched tickets, but never touched code;</li><li>Sonnet and Cursor executors implemented one atomic ticket at a time;</li><li>detailed tickets with measurable acceptance criteria returned 3–5x in saved rework.</li></ul><p>Design became the alignment layer for unresolved product and engineering decisions.</p></div></div></div>
   </section>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Turning complex product surfaces into reusable templates</h2><div class="pg-prose" data-q><p>Every page got the same question, decided before a line of code was written:</p><ul><li>complex surfaces became heavy templates, a 30–50-line data-wiring file per page;</li><li>simpler, one-off surfaces became light compositions from generic scaffolds;</li><li>client Q-packets later unlocked roughly 50 previously locked design rules;</li><li>a late re-prioritization avoided a scramble and kept implementation complexity down.</li></ul></div></div></div>
+  </section>
+
   <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/05.webp" alt="" loading="lazy"></figure>
-    </div>
+    <div class="wrap"><div class="cs-gallery cs-wide"><figure class="cs-img" data-q><span class="cs-art" data-art="2" aria-hidden="true"></span></figure></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Turning complex product surfaces into reusable templates</h2><div class="pg-prose" data-q><p>Every page got the same question, decided before a line of code was written:</p><ul><li>complex surfaces became heavy templates, a 30–50-line data-wiring file per page;</li><li>simpler, one-off surfaces became light compositions from generic scaffolds;</li><li>client Q-packets later unlocked roughly 50 previously locked design rules;</li><li>a late re-prioritization avoided a scramble and kept implementation complexity down.</li></ul></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Creating parity and safety gates</h2><div class="pg-prose" data-q><p>The design system was created in Figma and delivered as code through Storybook, with parity QA inside the build loop.</p><p>Parity isn’t a feeling, it’s binary. Three visual gates and five repository safety layers made sure it held:</p><ul><li>throwaway Storybook stories rendering every variant side by side;</li><li>a Chromatic harness collapsing dozens of stacked PRs into one review;</li><li>multi-walk validation: Figma and live Storybook, re-walked until they matched;</li><li>a scope guard, full test suite, and five-file cap on every PR;</li><li>a rollback one-liner and a post-merge check on staging.</li></ul><p>The result: zero production incidents from a partner merge, across twelve weeks of high-volume traffic.</p></div></div></div>
   </section>
+
   <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><div class="cs-duo"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/06.webp" alt="Omnilert locations table in the dark theme" loading="lazy"></figure><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/07.webp" alt="Omnilert appliance detail panel in the dark theme" loading="lazy"></figure></div>
-    </div>
+    <div class="wrap"><div class="cs-gallery cs-pair"><figure class="cs-img" data-q><span class="cs-art" data-art="3" aria-hidden="true"></span></figure><figure class="cs-img" data-q><span class="cs-art" data-art="4" aria-hidden="true"></span></figure></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Creating parity and safety gates</h2><div class="pg-prose" data-q><p>The design system was created in Figma and delivered as code through Storybook, with parity QA inside the build loop.</p><p>Parity isn’t a feeling, it’s binary. Three visual gates and five repository safety layers made sure it held:</p><ul><li>throwaway Storybook stories rendering every variant side by side;</li><li>a Chromatic harness collapsing dozens of stacked PRs into one review;</li><li>multi-walk validation: Figma and live Storybook, re-walked until they matched;</li><li>a scope guard, full test suite, and five-file cap on every PR;</li><li>a rollback one-liner and a post-merge check on staging.</li></ul><p>The result: zero production incidents from a partner merge, across twelve weeks of high-volume traffic.</p></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>Making the handoff load-bearing</h2><div class="pg-prose" data-q><p>Knowledge transfer has to outlive the engagement, not just describe it:</p><ul><li>three 45-minute workshops with guides and prompts in English and Ukrainian;</li><li>hands-on builds: a modal, a list page, a detail page;</li><li>a cleanup pass pruning roughly 261 stale git references;</li><li>annotated design files that became living implementation documentation.</li></ul><p>Afterward, Omnilert’s engineers kept building their own designs into the app, routing changes through design review.</p><p>The final outcome was not just UI screens, but a product foundation the client could continue developing. A complete customer-facing platform, production design system, and live-app integration, shipped to a 100% parity contract in 12 weeks by two Cieden designers working with Omnilert’s backend engineers and AI agents. This is AI-assisted product design at Cieden.</p></div></div></div>
   </section>
+
   <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/08.webp" alt="Omnilert event detail with detected people highlighted on a camera view" loading="lazy"></figure>
-    </div>
+    <div class="wrap"><div class="cs-gallery cs-wide"><figure class="cs-img" data-q><span class="cs-art" data-art="5" aria-hidden="true"></span></figure></div></div>
   </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>Making the handoff load-bearing</h2><div class="pg-prose" data-q><p>Knowledge transfer has to outlive the engagement, not just describe it:</p><ul><li>three 45-minute workshops with guides and prompts in English and Ukrainian;</li><li>hands-on builds: a modal, a list page, a detail page;</li><li>a cleanup pass pruning roughly 261 stale git references;</li><li>annotated design files that became living implementation documentation.</li></ul><p>Afterward, Omnilert’s engineers kept building their own designs into the app, routing changes through design review.</p><p>The final outcome was not just UI screens, but a product foundation the client could continue developing. A complete customer-facing platform, production design system, and live-app integration, shipped to a 100% parity contract in 12 weeks by two Cieden designers working with Omnilert’s backend engineers and AI agents. This is AI-assisted product design at Cieden.</p></div></div>
-    </div>
+
+  <section class="sec q-sec pg-sec">
+    <div class="wrap"><div class="cs-sec"><h2 data-q>What this proves</h2><div class="pg-prose" data-q><p>Three lessons travel beyond this engagement.</p><p>The first: AI agents are leverage, not autonomy. Every run still costs time and tokens; the payoff comes from the discipline around them, not the agents working alone. Detailed tickets paid that back three to five times over, in saved rework.</p><p>The second: visible-now beats complete-later. A rendered visual gate, even an unfinished one, catches problems that code review and tests miss until it’s too late to fix cheaply.</p><p>The third: trust inside someone else’s repository gets built before the first pull request, not repaired after the first incident.</p><p>What’s left behind carries forward, too: a detailed-ticket library, bilingual prompt templates, and seven written engineering postmortems that Cieden takes into the next engagement, not just this one.</p><p>For Omnilert, this is design engineering with AI as a delivery advantage, not a headline: a customer-facing safety platform, production design system, and live integration shipped in 12 weeks, not another Figma file. Cieden offers the same UX/UI design services for B2B apps to products with backend capability but no customer-facing UI, backed by design system development services built to ship code.</p></div></div></div>
   </section>
-  <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/09.webp" alt="" loading="lazy"></figure>
-    </div>
-  </section>
-  <section class="sec q-sec pg-sec ">
-    <div class="wrap"><div class="cs-sec"><h2 data-q>What this proves</h2><div class="pg-prose" data-q><p>Three lessons travel beyond this engagement.</p><p>The first: AI agents are leverage, not autonomy. Every run still costs time and tokens; the payoff comes from the discipline around them, not the agents working alone. Detailed tickets paid that back three to five times over, in saved rework.</p><p>The second: visible-now beats complete-later. A rendered visual gate, even an unfinished one, catches problems that code review and tests miss until it’s too late to fix cheaply.</p><p>The third: trust inside someone else’s repository gets built before the first pull request, not repaired after the first incident.</p><p>What’s left behind carries forward, too: a detailed-ticket library, bilingual prompt templates, and seven written engineering postmortems that Cieden takes into the next engagement, not just this one.</p><p>For Omnilert, this is design engineering with AI as a delivery advantage, not a headline: a customer-facing safety platform, production design system, and live integration shipped in 12 weeks, not another Figma file. Cieden offers the same UX/UI design services for B2B apps to products with backend capability but no customer-facing UI, backed by design system development services built to ship code.</p></div></div>
-    </div>
-  </section>
-  <section class="sec q-sec pg-sec cs-fig">
-    <div class="wrap"><figure class="cs-img" data-q><img src="assets/img/pages/case-omnilert/10.webp" alt="" loading="lazy"></figure>
-    </div>
-  </section>
+
   <section id="work" class="sec q-sec hb-pl pg-sec">
-    <div class="wrap"><div class="pg-head" data-q><h2 class="h2">More projects</h2><a class="lnk" href="case-studies.html">All case studies</a></div><div class="hb-pl-grid"><a data-q style="--k:0" class="hb-pl-card pg-item" data-tags="ai,martech & sales,saas" href="case-revvedup.html"><span class="hb-pl-img hb-pl-lay"><img class="hb-bg" src="assets/home-b/work/layers/revvedup-bg.webp" alt="" loading="lazy" decoding="async"><img class="hb-ui" src="assets/home-b/work/layers/revvedup-ui.webp" alt="RevvedUp" loading="lazy" decoding="async"></span><span class="hb-pl-meta"><b>RevvedUp</b><span>From code-first MVP to AI sales platform</span><span class="hb-pl-desc">An account-based marketing MVP turned into a platform revenue teams use to run personalized, multi-channel campaigns.</span></span></a><a data-q style="--k:1" class="hb-pl-card pg-item" data-tags="ai,fintech" href="case-voice-banking.html"><span class="hb-pl-img hb-pl-lay"><img class="hb-bg" src="assets/home-b/work/layers/voice-banking-bg.webp" alt="" loading="lazy" decoding="async"><img class="hb-ui" src="assets/home-b/work/layers/voice-banking-ui.webp" alt="Voice banking" loading="lazy" decoding="async"></span><span class="hb-pl-meta"><b>Voice banking</b><span>Speak or type, in one flow</span><span class="hb-pl-desc">Generative UI combined with a voice interface, so borrowers can switch between speaking and typing and take on less cognitive load.</span></span></a></div>
-    </div>
+    <div class="wrap"><div class="pg-head" data-q><h2 class="h2">More projects</h2><a class="lnk" href="case-studies.html">All case studies</a></div><div class="hb-pl-grid"><a data-q style="--k:0" class="hb-pl-card pg-item" data-tags="ai,martech & sales,saas" href="case-revvedup.html"><span class="hb-pl-img hb-pl-lay"><img class="hb-bg" src="assets/home-b/work/layers/revvedup-bg.webp" alt="" loading="lazy" decoding="async"><img class="hb-ui" src="assets/home-b/work/layers/revvedup-ui.webp" alt="RevvedUp" loading="lazy" decoding="async"></span><span class="hb-pl-meta"><b>RevvedUp</b><span>From code-first MVP to AI sales platform</span><span class="hb-pl-desc">An account-based marketing MVP turned into a platform revenue teams use to run personalized, multi-channel campaigns.</span></span></a><a data-q style="--k:1" class="hb-pl-card pg-item" data-tags="ai,fintech" href="case-voice-banking.html"><span class="hb-pl-img hb-pl-lay"><img class="hb-bg" src="assets/home-b/work/layers/voice-banking-bg.webp" alt="" loading="lazy" decoding="async"><img class="hb-ui" src="assets/home-b/work/layers/voice-banking-ui.webp" alt="Voice banking" loading="lazy" decoding="async"></span><span class="hb-pl-meta"><b>Voice banking</b><span>Speak or type, in one flow</span><span class="hb-pl-desc">Generative UI combined with a voice interface, so borrowers can switch between speaking and typing and take on less cognitive load.</span></span></a></div></div>
   </section>
 
   <section id="contact" class="contact">

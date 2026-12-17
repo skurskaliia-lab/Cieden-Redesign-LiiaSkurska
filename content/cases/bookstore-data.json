@@ -1,0 +1,89 @@
+{
+  "tone": 4,
+  "title": "AI data management tool: transforming bookstore operations",
+  "desc": "Automated data entry, unified records and AI dashboards for online bookstores.",
+  "client": "Bookstore data platform",
+  "h1": "AI data management tool: transforming bookstore operations",
+  "meta": [
+    [
+      "Task",
+      "Design an AI-powered system to automate data entry, unify datasets, and make bookstore analytics more accessible"
+    ],
+    [
+      "Team",
+      "1 Product Designer"
+    ],
+    [
+      "Duration",
+      "6 weeks"
+    ],
+    [
+      "Scope",
+      "UX/UI design, AI-assisted workflows, automated visualization"
+    ]
+  ],
+  "related": [
+    "ai-meeting-tool",
+    "foqal"
+  ],
+  "blocks": [
+    {
+      "heading": "About the design concept",
+      "html": "<p>Running an online bookstore means dealing with data everywhere: inventory records, product descriptions, sales dashboards, and customer details. But keeping this data consistent takes countless hours of manual work. CRMs and CMS platforms demand endless input, and dashboards often fall short of delivering real insights.</p><p>The goal was to design an AI data management tool for bookstore data: a system that could handle repetitive tasks like data entry and even generate descriptions and dashboards, making complex analytics accessible to non-technical staff.</p>"
+    },
+    {
+      "label": "Product features",
+      "cards": [
+        [
+          "01",
+          "Catalog entry",
+          "Suggest an author, category and publisher as staff enter a new title."
+        ],
+        [
+          "02",
+          "Book descriptions",
+          "Draft consistent descriptions from the details in each record."
+        ],
+        [
+          "03",
+          "Data cleanup",
+          "Bring mixed units and formats into a single convention."
+        ],
+        [
+          "04",
+          "Reporting",
+          "Let staff ask questions about the catalog in everyday language."
+        ]
+      ]
+    },
+    {
+      "heading": "Autofill of data",
+      "html": "<p>Managing large catalogs means filling in endless records: categories, authors, publishing houses. Doing this manually is slow and prone to mistakes.</p><p>We designed an AI-powered autofill to handle repetitive entry directly in the table. Instead of typing cell by cell, users can select a column and let AI enrich missing values based on existing records or external references:</p><ul><li>column enrichment prompts: AI suggests missing details like book categories or publishing houses with one click;</li><li>smart references: users can specify which field (e.g., book name) should act as the reference point;</li><li>auto-updates: when reference data changes, the system can auto-update linked fields, keeping records consistent over time.</li></ul><p>For bookstore managers, this means faster onboarding of new titles and cleaner datasets that can be trusted across the whole system.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Description generation",
+      "html": "<p>Writing product descriptions for hundreds of books is time-consuming and inconsistent. Tone varies, details get missed, and external tools are often needed. With conversational AI, users can now generate descriptions inside the system, without relying on external writing tools.</p><p>inline AI writing: within the description column, users can select “Write for me” or create based on an example;</p><p>tone &amp; length control: users can adjust messaging style to fit categories (e.g., professional, curious, emotional);</p><p>error prompts: if a key field (like book title) is missing, the system highlights it before generating.</p>"
+    },
+    {
+      "heading": "AI-assisted calculations",
+      "html": "<p>Working with complex formulas often excluded non-technical staff and left room for human error.</p><p>Our solution: natural language calculations powered by AI. Instead of memorizing formulas, users simply describe what they need in plain words (e.g., “Calculate product performance index”), and the system generates the correct formula instantly:</p><ul><li>formula preview: the AI displays the generated formula and an explanation of how it works;</li><li>inline integration: results are inserted into the relevant table column, so users can immediately see the output in context.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Data unification",
+      "html": "<p>Inconsistent formats are one of the most common data headaches. Dimensions in inches mixed with centimeters, or weights in pounds next to kilograms, make analysis frustrating.</p><p>The AI data management tool detects these inconsistencies automatically and prompts users to unify them into a consistent format:</p><ul><li>proactive detection: the system surfaces mismatched units with a friendly notification;</li><li>one-click standardization: users can convert all entries into a chosen system (e.g., metric) without touching formulas;</li><li>adaptive automation: fields update dynamically when new references are added, keeping datasets clean without extra effort.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "AI-driven dashboards",
+      "html": "<p>Dashboards are often either too complex for non-technical users or too shallow to provide real value. The challenge was to make visualization both conversational and actionable. This AI-driven dashboard builder turns plain requests into clear visualizations and explanations:</p><ul><li>natural prompts: users type instructions like “Create a dashboard with revenue, retention rate, and leads by source;”</li><li>smart layout generation: the system selects the most suitable chart types and assembles widgets automatically;</li><li>inline analysis: each chart comes with a short AI-generated explanation highlighting trends and correlations;</li><li>guided exploration: the assistant suggests follow-ups and generates new views.</li></ul>"
+    }
+  ]
+}

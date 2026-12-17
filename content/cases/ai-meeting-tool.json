@@ -1,0 +1,114 @@
+{
+  "tone": 3,
+  "title": "AI meeting management: reducing friction with 6 smart features",
+  "desc": "Noise reduction and structured AI notes, so teams spend less time on admin around meetings.",
+  "client": "AI meeting tool",
+  "h1": "AI meeting management: reducing friction with 6 smart features",
+  "meta": [
+    [
+      "Task",
+      "Design an AI-powered meeting management tool to improve communication, note-taking, and scheduling"
+    ],
+    [
+      "Team",
+      "1 Product Designer"
+    ],
+    [
+      "Duration",
+      "4-week concept sprint"
+    ],
+    [
+      "Scope",
+      "UX/UI design, AI-assisted collaboration features, workflow automation"
+    ]
+  ],
+  "related": [
+    "foqal",
+    "way2b1"
+  ],
+  "blocks": [
+    {
+      "heading": "About the product",
+      "html": "<p>Meetings drive collaboration, but they’re often messy and inefficient. Participants spend too much time dealing with background noise, filler words, scattered notes, and back-and-forth around scheduling.</p><p>The goal was to build an AI meeting management tool that reduces this friction in everyday collaboration. The product integrates advanced speech and language technologies to improve how teams communicate and manage scheduling.</p>"
+    },
+    {
+      "heading": "Design focus",
+      "html": "<p>The platform aimed to address six recurring issues in online meetings:</p><ul><li>filler words and disfluencies that disrupt transcripts and recordings;</li><li>background noise that interferes with calls;</li><li>technical terminology that is difficult for participants to understand;</li><li>unstructured or incomplete notes;</li><li>limited access to meeting insights for non-technical users;</li><li>time wasted in back-and-forth scheduling.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>real-time audio improvements are invisible by nature and needed clear UX to communicate their impact;</li><li>meeting notes had to feel structured and useful, not just long transcripts;</li><li>data queries needed to remain simple for everyday users without overwhelming them with technical complexity.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>cleaner transcripts that were easier to skim and trust;</li><li>technical terms explained in plain language for non-experts;</li><li>structured notes with action items and summaries captured in real time;</li><li>scheduling that takes seconds, with AI handling cross-calendar complexity.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "Cleaner",
+          "Transcripts",
+          "Easier to skim and trust."
+        ],
+        [
+          "Plain",
+          "Technical terms",
+          "Explained in plain language for non-experts."
+        ],
+        [
+          "Live",
+          "Structured notes",
+          "Action items and summaries captured in real time."
+        ],
+        [
+          "Seconds",
+          "To schedule",
+          "AI handles cross-calendar complexity, so scheduling takes seconds."
+        ]
+      ]
+    },
+    {
+      "heading": "Speech optimization",
+      "html": "<p>Transcripts often get cluttered with “ums,” “you knows,” and redundant phrases. While they seem small, these disfluencies make reading notes frustrating and reduce clarity.</p><p>We designed AI-powered speech optimization to clean transcripts automatically, producing more professional notes without altering the speaker’s intent:</p><ul><li>inline detection: filler words surfaced visually in the transcript, so users immediately see what’s being cleaned;</li><li>smart removal: one-click “Remove” button applies batch clean-up while keeping the speaker’s intent intact.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Terminology support",
+      "html": "<p>In cross-functional meetings, jargon and technical terms can create barriers. What’s obvious to an engineer may be confusing for a marketer or client. Raw transcripts often amplify this problem: participants read back dense phrases without any context.</p><p>Our solution: terminology support built into the transcript UI. Users can highlight any word or phrase, then choose Explain this. The AI instantly generates a plain-language definition in a side panel:</p><ul><li>inline interaction: terminology appears in context, with a simple right-click menu (Copy, Translate, Explain this);</li><li>AI explanations: technical terms unpacked into human-friendly definitions;</li><li>actionable outputs: users can save explanations as notes or add follow-ups.</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Noise suppression",
+      "html": "<p>Background distractions are invisible but constant: chatter, typing, echoes. While AI can remove these sounds in real time, users often don’t realize what’s happening in the background or whether the feature is active:</p><ul><li>granular control: users can enable the type of suppression they need (voices, general noise, echo);</li><li>visual feedback: checkboxes and confirmation pop-ups show when filters are active.</li></ul>"
+    },
+    {
+      "heading": "Automated notes",
+      "html": "<p>Traditional meeting notes are either incomplete or overwhelming with long transcripts no one reads or bullet points scattered across apps. Teams needed a way to turn conversations into structured outcomes without the manual effort.</p><p>This note generation works around flexible templates and workflows. At the start of a meeting, users can select a template that fits the context: Customer discovery, Status update, Job interview, and more. During the session, the system listens and produces clear notes with summaries and next steps:</p><ul><li>template-driven capture: context-specific note styles (e.g. discovery vs. interview) ensure outputs are relevant;</li><li>task integration: notes convert directly into to-dos, complete with assignees and priorities;</li><li>editable by design: users can add context, keeping the AI as assistant, not replacement.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Data queries &amp; insights",
+      "html": "<p>Finding a single decision or tracking a project detail often means scrolling through endless transcripts or manually configuring complex filters. This makes meeting insights inaccessible to many team members, especially those less technical.</p><p>Now, instead of constructing advanced filters, participants can simply type a natural request (e.g., “All issues from Web App that are in progress, dev team has to finish them before 23 May.”), and the system translates this into a structured query.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "AI scheduling",
+      "html": "<p>Between different time zones and external participants, scheduling often takes longer than the meeting itself.</p><p>We added AI-assisted scheduling to the meeting workspace. After notes and tasks are generated, users can ask the system to propose a follow-up meeting:</p><ul><li>cross-calendar intelligence: AI checks availability and proposes the best-fit time;</li><li>external integration: scheduling links support coordination with people outside the org.</li><li>end-to-end workflow: from meeting notes → follow-up scheduling → calendar invites → video link, all in one flow.</li></ul>"
+    }
+  ]
+}

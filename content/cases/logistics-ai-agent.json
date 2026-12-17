@@ -1,0 +1,121 @@
+{
+  "tone": 3,
+  "title": "AI agent UI design that makes logistics automation feel human",
+  "desc": "A conversational interface for logistics automation that turns technical processes into plain interactions.",
+  "client": "Logistics AI agent",
+  "h1": "AI agent UI design that makes logistics automation feel human",
+  "meta": [
+    [
+      "Task",
+      "Redesign the AI workflow automation platform’s UX/UI and create a go-to-market MVP to attract investment and users"
+    ],
+    [
+      "Team",
+      "1 Product Designer, 1 BA/PM, working directly with the client's CEO and CTO"
+    ],
+    [
+      "Duration",
+      "~2 months (core product design + follow-on for landing page)"
+    ],
+    [
+      "Scope",
+      "UX/UI redesign using an existing component library, chat-based agent creation, real-time run visibility, integration and trigger setup, Webflow landing, and animation concepts"
+    ]
+  ],
+  "related": [
+    "payroll",
+    "vimaan"
+  ],
+  "blocks": [
+    {
+      "heading": "About the client",
+      "html": "<p>Tandom is an AI-native automation company focused on the complex logistics workflows that traditional robotic process automation and low-code solutions can’t handle – from freight quoting to rate confirmations. Unlike typical automation platforms that require coding or flowcharts, it lets anyone create powerful AI agents by chatting with the system.</p><p>With a team that previously scaled logistics tech to tens of millions in ARR, Tandom is now focused on building the automation layer for a $10T global industry, eliminating the $1T in wasted productivity caused by manual, exception-heavy work.</p>"
+    },
+    {
+      "heading": "What the client needed",
+      "html": "<p>The founders came to us with a very early MVP. Their idea was compelling: create agents through a natural chat, then watch and control step-by-step runs. But the user experience hadn’t yet caught up to the vision. The team needed our help to transform their initial concept into a product that felt as intelligent as the technology behind it.</p><p>They needed a scalable AI agent UI design that would:</p><ul><li>turn chat ideas into agents that semi-technical users can review and tweak;</li><li>show runs with real-time progress and easy error insights;</li><li>give flexible control: run manually, on a schedule, or from triggers like new emails;</li><li>simplify integrations, so connecting Gmail, Sheets, or portals feels safe;</li><li>deliver a professional marketing website that tells their unique story.</li></ul>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Challenges",
+      "html": "<ul><li>design had to stay flexible while working within the client’s existing component library (shadcn/ui);</li><li>users ran real work across spreadsheets, portals, and email, so progress and errors had to be fully visible, not “black box” magic;</li><li>the UX had to support automations even in tools with weak or no APIs;</li><li>a small founder team meant focusing on what shipped, not reinvention.</li></ul>"
+    },
+    {
+      "heading": "Results",
+      "html": "<ul><li>a realistic, clickable MVP positioned the product for its upcoming beta launch;</li><li>users could build automations from chat, then review and tweak them with editable, transparent steps;</li><li>real-time run views helped teams catch failures fast and retry or adjust them quickly;</li><li>connecting tools like Gmail and Sheets felt safer, with clear permissions and easy-to-manage access;</li><li>a single control panel made it easy to set up schedules, triggers, and notification preferences.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "label": "Results and metrics",
+      "cards": [
+        [
+          "MVP",
+          "Ready for beta",
+          "A realistic, clickable MVP positioned the product for its upcoming beta launch."
+        ],
+        [
+          "Chat",
+          "Build automations",
+          "Users can build automations from chat, then review and tweak them with editable, transparent steps."
+        ],
+        [
+          "Real-time",
+          "Run views",
+          "Teams catch failures fast and retry or adjust runs quickly."
+        ],
+        [
+          "1 panel",
+          "For control",
+          "Schedules, triggers, and notification preferences are set up in a single control panel."
+        ]
+      ]
+    },
+    {
+      "heading": "Our approach to AI agent UI design",
+      "html": "<p>Tandom brought us in early, when the MVP still felt like a proof of concept. We worked directly with the founders in short, high-trust loops, mapping gaps, refining flows, and designing fast without overcomplicating:</p><ul><li>cadence: 1-2 weekly feedback loops with “show, decide, ship” rituals;</li><li>method: lo-fi → hi-fi → clickable prototype; short validation cycles with the client’s domain experts;</li><li>delivery: production-ready Figma files mapped to shadcn/ui, motion concepts and implementation notes;</li><li>principles: chat-first, privacy-by-default, step-by-step transparency, and aimed for minimal cognitive load.</li></ul>"
+    },
+    {
+      "layout": "split"
+    },
+    {
+      "heading": "Agent creation",
+      "html": "<p>Tandom's core idea is letting users create AI agents by chatting, with no flowcharts, no code. But the early flow made it hard to understand what the system would do or how to adjust it. We redesigned the flow to feel more transparent and editable for semi-technical ops and finance users:</p><ul><li>every chat exchange generates a structured plan showing what the agent will do;</li><li>users can open any step to adjust inputs, outputs, or logic before running it;</li><li>guided integration prompts help users securely connect tools like Gmail or Meet;</li><li>built-in trigger setup lets agents run manually or on a defined schedule.</li></ul>"
+    },
+    {
+      "layout": "stack"
+    },
+    {
+      "heading": "Run tracking",
+      "html": "<p>Teams needed to see what their automations were doing, not just whether they worked. Our goal was to design a transparent run view that shows exactly what’s happening at every step through:</p><ul><li>real-time progress indicators for each action, with clear success and fail states;</li><li>visible error points with context to help users retry or correct quickly;</li><li>manual controls for stop, rerun, and history to keep every run easy to follow.</li></ul>"
+    },
+    {
+      "heading": "Settings",
+      "html": "<p>Agents could be triggered in different ways depending on the workflow. The updated settings view brought all options into one place and made scheduling easy to manage with:</p><ul><li>unified options for manual, scheduled, external, and chained runs;</li><li>clear controls for time, repeat frequency, and timezone;</li><li>simple fields for start and end dates.</li></ul>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Notifications",
+      "html": "<p>To keep users informed without digging into logs, agents now send in-app notifications when runs succeed, fail, or are about to start. Each message shows the agent name and trigger type, giving teams a quick overview of activity right inside the platform.</p>"
+    },
+    {
+      "layout": "pair"
+    },
+    {
+      "heading": "Integrations",
+      "html": "<p>Users could connect tools like Gmail, Sheets, and internal portals through short, guided steps. Each connection showed clear permission details and worked even for systems without APIs, using browser-based automation for a seamless setup.</p>"
+    },
+    {
+      "layout": "wide"
+    },
+    {
+      "heading": "Landing page",
+      "html": "<p>To help the team present Tandom to investors and early users, we created a Webflow landing page explaining the chat-to-agent concept through a short hero animation. The page outlined key product outcomes, highlighted real use cases, and gave the brand a clean, confident presence ahead of launch.</p>"
+    }
+  ]
+}
