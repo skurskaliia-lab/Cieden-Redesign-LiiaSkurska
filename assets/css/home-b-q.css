@@ -350,7 +350,11 @@
   --q-ink: var(--ink); --q-text: var(--ink-2); --q-mute: var(--mute);
   --q-slate: var(--grey-600); --q-slate-2: var(--grey-400); --q-slate-3: var(--grey-100);
 }
-.qv .q-sec { background: var(--white); color: var(--ink); }
+/* Keep the scroll layers on the same surface as the page. A one-pixel
+   underpaint closes fractional seams without shifting the pinned sections. */
+.qv #smooth-wrapper, .qv #smooth-content { background-color: var(--q-bg); }
+.qv .q-sec { background: var(--q-bg); color: var(--ink); }
+.qv .q-sec + .q-sec { box-shadow: 0 -1px 0 var(--q-bg); }
 /* type: same scale and weights as page A */
 .qv .q-sec .h2 { font-size: var(--fs-h2); font-weight: 600; line-height: var(--lh-h2); letter-spacing: var(--ls-h2); color: var(--ink); }
 .q-card h3, .qv #practice .ip-t, .qv #work .hb-pl-meta b, .qv #engage .hb-en-card h3, .qv #believe .wb-card-h b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--ls-h3); line-height: var(--lh-h3); }

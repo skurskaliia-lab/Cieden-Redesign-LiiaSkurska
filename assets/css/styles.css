@@ -137,7 +137,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 /* no rubber-band past the top/bottom edge; if a browser still bounces, the revealed root is dark like the hero and footer */
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr-h) + 12px); -webkit-text-size-adjust: 100%; background: var(--hero-bg); overscroll-behavior-y: none; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr-h) + 12px); -webkit-text-size-adjust: 100%; background: var(--white); overscroll-behavior-y: none; }
 body { margin: 0; overscroll-behavior-y: none; background: var(--white); color: var(--ink); font: 400 var(--fs-body)/var(--lh-body) var(--f-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 /* phones: the browser's own pull-down-to-refresh works; the overscroll shows the dark hero background */
 @media (max-width: 900px) { html, body { overscroll-behavior-y: auto; } }
