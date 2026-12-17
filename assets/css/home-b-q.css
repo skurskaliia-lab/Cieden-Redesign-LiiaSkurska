@@ -1087,42 +1087,13 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .qv #engage .dp { box-shadow: inset 0 0 0 1px var(--line); }
 @media (min-width: 901px) { .qv #engage .dp:is(:hover, :focus-within) { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px var(--ink-a20); } }
 
-/* ---------- challenge, code-hero variant: client message, reply from a named Cieden lead with the three service blocks attached ---------- */
-/* only the code hero (default page) shows the chat; the 3D hero keeps the quote and cards row */
-html:not([data-hero="code"]) .q-chat, html[data-hero="code"] .q-ch :is(.q-chq, .q-chc) { display: none; }
-.q-chat { display: flex; flex-direction: column; gap: 24px; max-width: 800px; margin: 0 auto; }
-.q-msg { display: flex; align-items: flex-end; gap: 12px; }
-.q-msg-out { justify-content: flex-end; }
-.q-msg-body { display: flex; flex-direction: column; gap: 6px; max-width: 82%; }
-.q-msg-out .q-msg-body { align-items: flex-end; }
-.q-msg-who { padding: 0 14px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--ink-60); }
-.q-msg-who b { font-weight: 600; color: var(--ink); }
-
-/* round avatars, same treatment as the team orbit */
-.q-msg-av { flex: none; display: flex; }
-.q-msg-ini { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c-white); color: var(--ink); font: 600 var(--fs-small)/1 var(--f-display); box-shadow: 0 8px 24px var(--ink-a10), inset 0 0 0 1px var(--ink-10); }
-.q-msg-team img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 8px 24px var(--ink-a10); }
-
-/* light bubbles, one tight corner pointing at the speaker */
-.q-bub { margin: 0; padding: 16px 20px; font-size: var(--fs-body); line-height: var(--lh-body); border-radius: var(--r-lg); background: var(--c-white); color: var(--ink); box-shadow: 0 1px 2px var(--ink-a5), 0 12px 32px var(--ink-a5); }
-.q-msg-in .q-bub { border-bottom-left-radius: 6px; }
-.q-msg-out .q-bub { border-bottom-right-radius: 6px; padding: 20px; box-shadow: inset 0 0 0 1px var(--ink-10), 0 12px 32px var(--ink-a5); }
-.q-msg-out .q-bub p { margin: 0; }
-
-/* the three service blocks travel with the reply as its attachments */
-.q-atts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-.q-att { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--r-md); background: var(--ink-5); }
-.q-att .q-card-ic { margin-bottom: 8px; }
-.q-att h3 { margin: 0; font: 600 var(--fs-h4)/var(--lh-h4) var(--f-display); letter-spacing: var(--ls-h4); color: var(--ink); }
-.q-att p { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-70); }
-
-/* hover: a purple-to-orange stroke runs round the tile (chat attachments and "In practice" case cards), speeding up and slowing down */
+/* hover: a purple-to-orange stroke runs round the tile ("In practice" case cards), speeding up and slowing down */
 @property --q-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-fe { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-w { syntax: "<length>"; inherits: false; initial-value: 2.5px; }
-.q-att, .cs-card { position: relative; }
-:is(.q-att, .cs-card)::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
+.cs-card { position: relative; }
+.cs-card::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
   background: conic-gradient(from var(--q-a), var(--c-purple), var(--c-orange) 30%, var(--c-purple) 55%, var(--c-orange) 80%, var(--c-purple));
   -webkit-mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
   mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude;
@@ -1132,29 +1103,11 @@ html:not([data-hero="code"]) .q-chat, html[data-hero="code"] .q-ch :is(.q-chq, .
 @keyframes q-thick { from { --q-w: .5px; } to { --q-w: 2.5px; } }
 @keyframes q-spin { from { --q-a: 0deg; } to { --q-a: 360deg; } }
 @media (hover: hover) and (min-width: 901px) {
-  :is(.q-att, .cs-card):hover::before { opacity: 1; animation: q-draw .35s cubic-bezier(.25, .6, .3, 1) both, q-thick .5s cubic-bezier(.37, 0, .63, 1) .32s both, q-spin 2s cubic-bezier(.45, .05, .55, .95) infinite; }
+  .cs-card:hover::before { opacity: 1; animation: q-draw .35s cubic-bezier(.25, .6, .3, 1) both, q-thick .5s cubic-bezier(.37, 0, .63, 1) .32s both, q-spin 2s cubic-bezier(.45, .05, .55, .95) infinite; }
 }
-
-/* calm entrance when a tab opens */
-@keyframes q-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.q-chp.on .q-msg-in { animation: q-rise .5s var(--q-ease) .05s both; }
-.q-chp.on .q-msg-out { animation: q-rise .5s var(--q-ease) .2s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .q-chp.on .q-msg-in, .q-chp.on .q-msg-out { animation: none; }
-  :is(.q-att, .cs-card)::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+  .cs-card::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
 }
-html[data-perf="lite"] .q-chp.on .q-msg-in, html[data-perf="lite"] .q-chp.on .q-msg-out { animation: none; }
-html[data-perf="lite"] :is(.q-att, .cs-card)::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+html[data-perf="lite"] .cs-card::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
 
-@media (max-width: 900px) {
-  .q-chat { gap: 16px; }
-  .q-msg { gap: 8px; }
-  .q-msg-body { max-width: 88%; }
-  .q-msg-ini, .q-msg-team img { width: 32px; height: 32px; }
-  .q-bub { padding: 12px 16px; }
-  .q-msg-out .q-bub { padding: 14px; }
-  .q-atts { grid-template-columns: 1fr; gap: 6px; }
-  .q-att { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding: 14px; }
-  .q-att .q-card-ic { grid-row: span 2; margin: 0; }
-}
