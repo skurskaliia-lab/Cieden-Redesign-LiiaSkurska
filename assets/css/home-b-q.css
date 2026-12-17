@@ -902,7 +902,9 @@ body::after {
 .ipb-n { grid-column: span 5; }
 .ipb-t { position: relative; min-width: 0; overflow: hidden; border-radius: var(--r-lg); }
 .ipb-n { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.6vw, 36px); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); }
-.ipb-t h3 { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; color: var(--ink); }
+/* AI-native tile headings and the case card titles share one size */
+.ipb-t h3, .stk-t { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; }
+.ipb-t h3 { color: var(--ink); }
 .ipb-d { margin: 0; font: 400 var(--fs-body)/1.55 var(--q-sans); color: var(--ink-2); }
 .ipb-n .cs-card { flex: 1; justify-content: flex-end; margin-top: 8px; padding: clamp(18px, 1.8vw, 24px); border-radius: var(--r-md); background: none; box-shadow: inset 0 0 0 1px var(--line); }
 .ipb-n .cs-card-t { font-size: var(--fs-body); font-weight: 600; line-height: 1.4; }
@@ -957,7 +959,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .stk-logo { display: block; height: clamp(28px, 2.8vw, 40px); width: auto; }
 .stk-cat { grid-column: 2; justify-self: end; margin: 0; text-align: right; font: 400 var(--fs-lead)/var(--lh-lead) var(--q-sans); }
 .stk-bl { grid-column: 1; grid-row: 3; align-self: end; display: flex; flex-direction: column; gap: 20px; }
-.stk-t { margin: 0; max-width: 17ch; font: 600 var(--fs-h2)/var(--lh-h2) var(--q-sans); letter-spacing: var(--ls-h2); }
+.stk-t { max-width: 24ch; }
 /* the whole card is the link; the label follows the mouse (see home-b-q.js) */
 .stk-go { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .stk-go:focus-visible { outline: 2px solid var(--c-white); outline-offset: -6px; }
