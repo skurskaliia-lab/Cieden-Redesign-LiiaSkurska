@@ -1,6 +1,4 @@
-// Code hero: wind and scroll move the monochrome branches as before.
-// The same trailing light reveals a sunset orchard while the pointer moves.
-// Keep rendering inside the worker when available. Image loading stays on the page.
+// Monochrome branches and the cursor's trailing code light sit over a CSS gradient.
 const heroArtCode = () => {
   // still: one frame per change; fps: frame rate cap
   const heroArt = (cv, { still, reduced, fps = 30 }) => {
@@ -162,48 +160,6 @@ const heroArtCode = () => {
     const cellNoise = (i, t) => { const o = h1(i) * 7, k = Math.floor(t * 1.1 + o), f = t * 1.1 + o - k, a = h1(i * 1.7 + k * 31.1), b = h1(i * 1.7 + (k + 1) * 31.1); return a + (b - a) * f * f * (3 - 2 * f); };
     const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
     const torch = makeGoo();
-    let orchard = null;
-
-    // Reuse the character-resolution light map. The original code shows
-    // through at the soft edges and takes over again when the torch fades.
-    const reveal = (map, quiet) => {
-      // The reference was rendered from both branches on a 1440 × 720 stage.
-      // Anchor each side to its own edge and share the code's mobile offsets.
-      const w = 1440 * branchScale(), h = w / 2, apart = branchOffset();
-      const pixels = map.data;
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        const i = (r * cols + c) * 4;
-        const light = pixels[i + 2];
-        if (light < 14) { pixels[i + 3] = 0; continue; }
-        const u = Math.min(1, (light - 14) / 123);
-        const x = (c + .5) * cw, y = (r + .5) * cell;
-        const left = apart ? y >= H / 2 : x < W / 2;
-        const dy = Math.abs(y - H / 2 - (left ? apart : -apart));
-        const edge = Math.min(1, Math.max(0, (h / 2 - dy) / (h * .09)));
-        const side = apart ? Math.max(0, Math.min(1, (w * .57 - (left ? x : W - x)) / (w * .12), Math.abs(y - H / 2) / 40)) : 1;
-        const shade = quiet(c, r) * edge * side;
-        pixels[i + 3] = 255 * u * u * (3 - 2 * u) * shade * shade * (1 - p);
-      }
-      mctx.setTransform(1, 0, 0, 1, 0, 0);
-      mctx.globalCompositeOperation = 'source-over';
-      mctx.putImageData(map, 0, 0);
-      if (!apart && W >= 1440 * .62) {
-        ctx.drawImage(orchard, 0, (H - h) / 2, w, h);
-      } else {
-        for (const left of [true, false]) {
-          ctx.save();
-          ctx.beginPath();
-          if (apart) ctx.rect(0, left ? H / 2 : 0, W, H / 2);
-          else ctx.rect(left ? 0 : W / 2, 0, W / 2, H);
-          ctx.clip();
-          ctx.drawImage(orchard, left ? 0 : W - w, (H - h) / 2 + (left ? apart : -apart), w, h);
-          ctx.restore();
-        }
-      }
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(mask, 0, 0, cols, rows, 0, 0, cols * cw, rows * cell);
-      ctx.globalCompositeOperation = 'destination-over';
-    };
 
     const LEVELS = 7, buckets = Array.from({ length: LEVELS }, () => []), TL = 4, tbuckets = Array.from({ length: TL }, () => []);
     let p = 0, raf = 0, visible = true, t0 = performance.now(), last = t0, drawn = 0, born = 0;
@@ -245,8 +201,7 @@ const heroArtCode = () => {
           mctx.fillStyle = g; mctx.fillRect(x - rr, y - rr, rr * 2, rr * 2);
         });
       }
-      const map = mctx.getImageData(0, 0, cols, rows);
-      const data = map.data;
+      const data = mctx.getImageData(0, 0, cols, rows).data;
       // 2) draw one code character per lit cell, bucketed by brightness to keep fillStyle changes few
       buckets.forEach(b => b.length = 0); tbuckets.forEach(b => b.length = 0);
       const mid = W / 2, clear = W * (W < 700 ? .14 : .31);
@@ -271,7 +226,6 @@ const heroArtCode = () => {
         if (lv > 0) buckets[lv].push(r * cols + c);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (orchard && torch.on > .01) reveal(map, quiet);
       // the branches fade in over the first .7s instead of popping up after the headline
       if (!born) born = now;
       const shown = still ? 1 : Math.min(1, (now - born) / 700); ctx.globalAlpha = shown * shown * (3 - 2 * shown);
@@ -312,7 +266,6 @@ const heroArtCode = () => {
       copy(b) { box = b; kick(); },               // the text box at rest, relative to the hero
       progress(v) { p = v; kick(); },             // 0..1 while the next section covers the hero
       visible(v) { visible = v; kick(); },
-      image(bitmap) { orchard = bitmap; kick(); },
       pointer(x, y) { torch.move(x, y, performance.now()); kick(); },
       leave() { torch.want = 0; kick(); },
     };
@@ -344,7 +297,7 @@ const heroArtCode = () => {
     const worker = new Worker(URL.createObjectURL(new Blob([`(${heroArtCode})()`], { type: 'text/javascript' })));
     const off = cv.transferControlToOffscreen();
     worker.postMessage(['init', off, opts], [off]);
-    send = (...m) => worker.postMessage(m, m[0] === 'image' ? [m[1]] : []);
+    send = (...m) => worker.postMessage(m);
   } else {
     // older browsers: the same drawing code on the page
     const art = heroArtCode()(cv, opts); send = (name, ...a) => art[name](...a);
@@ -376,18 +329,6 @@ const heroArtCode = () => {
   new IntersectionObserver(([e]) => send('visible', e.isIntersecting)).observe(hero);
   if (mobile && !still) addEventListener('scroll', onScroll, { passive: true });
   if (!still) {
-    // Failure to decode leaves the original interactive code light intact.
-    const image = new Image();
-    image.decoding = 'async';
-    image.fetchPriority = 'low';
-    image.onload = async () => {
-      if (!canWorker) { send('image', image); return; }
-      try {
-        send('image', await createImageBitmap(image));
-      } catch { /* The code-only fallback needs no bitmap. */ }
-    };
-    image.src = 'assets/img/hero-orchard.webp?v=branches';
-
     hero.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch' && !e.isPrimary) return;
       const r = hero.getBoundingClientRect(); send('pointer', e.clientX - r.left, e.clientY - r.top);
