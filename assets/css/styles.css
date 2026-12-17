@@ -46,6 +46,18 @@
   --wh-a70:  rgb(255 255 255 / .7);
   --purple-a20: rgb(101 31 255 / .2);
   --purple-a40: rgb(101 31 255 / .4);
+
+  /* Aurora: the one brand gradient (round arrow buttons on hover, "Most chosen" stroke, glowing card
+     edge, image placeholders). Soft blue / pink / orange light around the accent, under a matte grain. */
+  --au-blue: #2f45ff;
+  --au-pink: #e45ad8;
+  --aurora:
+    radial-gradient(60% 55% at 12% 10%, var(--au-blue) 10%, transparent 70%),
+    radial-gradient(50% 55% at 94% 40%, var(--au-pink) 10%, transparent 70%),
+    radial-gradient(70% 50% at 70% 100%, var(--c-orange) 15%, transparent 70%),
+    var(--c-accent);
+  --aurora-ring: var(--c-accent), var(--au-pink) 22%, var(--c-orange) 42%, var(--au-blue) 68%, var(--c-accent);
+  --aurora-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 :root {
@@ -718,11 +730,12 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .ftr { background: var(--c-ink); color: var(--hero-mute); font-size: var(--fs-small); line-height: var(--lh-small); }
 .ftr-top { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; padding: 56px 0 64px; border-top: 1px solid var(--hero-line); }
 .ftr-brand p { margin-top: 16px; max-width: 240px; line-height: var(--lh-small); }
+.ftr-brand .ftr-ct { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .ftr h4 { font-size: var(--fs-btn); font-weight: 600; color: var(--ink-5); margin-bottom: 18px; line-height: var(--lh-btn); }
 .ftr-col { display: flex; flex-direction: column; gap: 12px; }
-.ftr-col a { color: var(--wh-a70); }
+.ftr-col a, .ftr-ct a { color: var(--wh-a70); }
 @media (min-width: 901px) {
-  .ftr-col a:hover { color: var(--ink-5); }
+  .ftr-col a:hover, .ftr-ct a:hover { color: var(--ink-5); }
 }
 .ftr-bot { display: flex; align-items: center; gap: 24px; padding: 24px 0 40px; flex-wrap: wrap; }
 .ftr-bot > a { color: var(--wh-a70); }
@@ -838,23 +851,23 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 
 
 /* ---------- links: muted at rest; on hover brighter + underline slides left → right ---------- */
-.nav-btn, .lnk, .chal-cta, .ftr-col a, .ftr-bot > a, .people a, .mnav a:not(.btn), .dd-grp a:not(.dd-lb) b, .dd-grp a:not(.dd-lb):not(:has(b)) { position: relative; }
-.lnk::after, .chal-cta::after, .ftr-col a::after, .ftr-bot > a::after, .people a::after, .mnav a:not(.btn)::after, .dd-grp a:not(.dd-lb) b::after, .dd-grp a:not(.dd-lb):not(:has(b))::after {
+.nav-btn, .lnk, .chal-cta, .ftr-col a, .ftr-ct a, .ftr-bot > a, .people a, .mnav a:not(.btn), .dd-grp a:not(.dd-lb) b, .dd-grp a:not(.dd-lb):not(:has(b)) { position: relative; }
+.lnk::after, .chal-cta::after, .ftr-col a::after, .ftr-ct a::after, .ftr-bot > a::after, .people a::after, .mnav a:not(.btn)::after, .dd-grp a:not(.dd-lb) b::after, .dd-grp a:not(.dd-lb):not(:has(b))::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; border-radius: 2px; background: currentColor;
   transform: scaleX(0); transform-origin: left center; transition: transform .4s cubic-bezier(.6, 0, .2, 1);
 }
 .dd-grp a:not(.dd-lb):not(:has(b))::after { bottom: 5px; }
 .lnk:focus-visible::after, .dd-grp a:not(.dd-lb):focus-visible b::after { transform: scaleX(1); }
 @media (min-width: 901px) {
-  .lnk:hover::after, .chal-cta:hover::after, .ftr-col a:hover::after, .ftr-bot > a:hover::after, .people a:hover::after, .mnav a:not(.btn):hover::after, .dd-grp a:not(.dd-lb):hover b::after, .dd-grp a:not(.dd-lb):not(:has(b)):hover::after { transform: scaleX(1); }
+  .lnk:hover::after, .chal-cta:hover::after, .ftr-col a:hover::after, .ftr-ct a:hover::after, .ftr-bot > a:hover::after, .people a:hover::after, .mnav a:not(.btn):hover::after, .dd-grp a:not(.dd-lb):hover b::after, .dd-grp a:not(.dd-lb):not(:has(b)):hover::after { transform: scaleX(1); }
 }
-.lnk, .chal-cta, .ftr-col a, .ftr-bot > a, .people a, .dd-grp a:not(.dd-lb) { transition: color .3s ease; }
+.lnk, .chal-cta, .ftr-col a, .ftr-ct a, .ftr-bot > a, .people a, .dd-grp a:not(.dd-lb) { transition: color .3s ease; }
 /* on dark */
-.nav-btn, .dd-grp a:not(.dd-lb), .ftr-col a, .ftr-bot > a, .people a, .contact .lnk { color: var(--wh-a70); }
+.nav-btn, .dd-grp a:not(.dd-lb), .ftr-col a, .ftr-ct a, .ftr-bot > a, .people a, .contact .lnk { color: var(--wh-a70); }
 .nav-btn[aria-expanded="true"] { color: var(--ink-5); background: var(--wh-a10); }
 @media (min-width: 901px) {
   .nav-btn:hover { color: var(--ink-5); background: var(--wh-a10); }
-  .dd-grp a:not(.dd-lb):hover, .ftr-col a:hover, .ftr-bot > a:hover, .people a:hover, .contact .lnk:hover { color: var(--ink-5); background: none; }
+  .dd-grp a:not(.dd-lb):hover, .ftr-col a:hover, .ftr-ct a:hover, .ftr-bot > a:hover, .people a:hover, .contact .lnk:hover { color: var(--ink-5); background: none; }
 }
 .dd-grp a:not(.dd-lb) b { color: inherit; }
 /* on light: Figma Link (accent colour, 18px regular, underline on hover) */

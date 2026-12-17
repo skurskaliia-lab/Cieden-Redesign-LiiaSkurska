@@ -744,9 +744,9 @@ body::after {
 .qv .ftr > .wrap { width: auto; max-width: none; margin-inline: var(--pill-x); padding-inline: 26px 8px; }
 .qv .ftr .ftr-top { border-top: 0; }
 .qv .ftr h4, .qv .ftr .logo { color: var(--q-ink); }
-.qv .ftr-col a, .qv .ftr-bot > a { color: var(--q-text); }
+.qv .ftr-col a, .qv .ftr-ct a, .qv .ftr-bot > a { color: var(--q-text); }
 @media (min-width: 901px) {
-  .qv .ftr-col a:hover, .qv .ftr-bot > a:hover { color: var(--q-ink); }
+  .qv .ftr-col a:hover, .qv .ftr-ct a:hover, .qv .ftr-bot > a:hover { color: var(--q-ink); }
 }
 .qv .ftr .social a { color: var(--q-ink); }
 @media (max-width: 640px) { .qv main { padding-bottom: 0; } .qv .ftr { padding-top: 12px; } .qv .ftr > .wrap { padding-inline: 20px; } }
@@ -756,7 +756,7 @@ body::after {
 
 
 /* footer links: underline only as wide as the link text */
-.ftr-col a { align-self: flex-start; }
+.ftr-col a, .ftr-ct a { align-self: flex-start; }
 
 /* believe mosaic: columns glide on scroll, outer ones one way, the middle one the other */
 @media (min-width: 901px) {
@@ -929,12 +929,15 @@ body::after {
 .cs-card-t { margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); color: var(--ink); }
 .cs-card-go { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 600 var(--fs-body)/1.2 var(--q-sans); color: var(--ink); text-decoration: none; }
 .cs-card-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.cs-card-go i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
+.cs-card-go i { position: relative; isolation: isolate; overflow: hidden; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); transition: color .3s ease, box-shadow .3s ease, transform .4s var(--q-ease); }
+/* matte aurora under the arrow, faded in on hover */
+.cs-card-go i::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--aurora-grain), var(--aurora); opacity: 0; transform: rotate(-120deg) scale(1.25); transition: opacity .35s ease, transform .8s var(--q-ease); }
 .cs-card-go i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--q-ease); }
-@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { background: var(--ink); color: var(--c-white); box-shadow: none; }
+@media (min-width: 901px) { .cs-card:is(:hover, :focus-within) .cs-card-go i { color: var(--c-white); box-shadow: none; }
+  .cs-card:is(:hover, :focus-within) .cs-card-go i::before { opacity: 1; transform: none; }
   .cs-card:is(:hover, :focus-within) .cs-card-go i svg { transform: rotate(-45deg); } }
 .cs-card-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: var(--r-sm); }
-[data-perf="lite"] .cs-card-go i { transition: none; }
+[data-perf="lite"] :is(.cs-card-go i, .cs-card-go i::before) { transition: none; }
 
 /* projects: big case cards that stack as you scroll (CSS sticky; with ScrollSmoother main.js pins them instead) */
 .qv #work.stk { padding: var(--sec-gap) 0; }
@@ -993,7 +996,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 @property --q-fe { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-w { syntax: "<length>"; inherits: false; initial-value: 2.5px; }
 .pg-tag::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
-  background: conic-gradient(from var(--q-a), var(--c-purple), var(--c-orange) 30%, var(--c-purple) 55%, var(--c-orange) 80%, var(--c-purple));
+  background: conic-gradient(from var(--q-a), var(--aurora-ring));
   -webkit-mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
   mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude; }
 @keyframes q-spin { from { --q-a: 0deg; } to { --q-a: 360deg; } }
@@ -1009,9 +1012,9 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
   background:
     radial-gradient(circle, var(--c-accent) 10%, transparent 20%),
     radial-gradient(circle at 40% 40%, var(--c-orange) 5%, transparent 15%),
-    radial-gradient(circle at 60% 60%, var(--c-purple) 10%, transparent 20%),
-    radial-gradient(circle at 40% 60%, color-mix(in srgb, var(--c-accent), var(--c-orange)) 10%, transparent 20%),
-    repeating-conic-gradient(from 236.84deg, var(--c-accent) 0%, var(--c-orange) 5%, color-mix(in srgb, var(--c-accent), var(--c-orange)) 10%, var(--c-purple) 15%, var(--c-accent) 20%);
+    radial-gradient(circle at 60% 60%, var(--au-pink) 10%, transparent 20%),
+    radial-gradient(circle at 40% 60%, var(--au-blue) 10%, transparent 20%),
+    repeating-conic-gradient(from 236.84deg, var(--c-accent) 0%, var(--au-pink) 5%, var(--c-orange) 10%, var(--au-blue) 15%, var(--c-accent) 20%);
   -webkit-mask: conic-gradient(from calc((var(--glow-start) - var(--glow-spread)) * 1deg), transparent 0deg, #000, transparent calc(var(--glow-spread) * 2deg)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
   mask: conic-gradient(from calc((var(--glow-start) - var(--glow-spread)) * 1deg), transparent 0deg, #000, transparent calc(var(--glow-spread) * 2deg)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude;
   opacity: var(--glow-on); transition: opacity .3s ease; }

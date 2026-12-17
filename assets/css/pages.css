@@ -334,11 +334,11 @@
 .rm-stat:is([data-tone="2"], [data-tone="3"]) :is(b, h3, p) { color: var(--c-white); }
 .rm-stat:is([data-tone="2"], [data-tone="3"]) p { color: var(--wh-a70); }
 .rm-img { aspect-ratio: 392 / 405; }
-/* placeholders until the real images arrive */
-.rm-ph[data-ph="1"] { background: linear-gradient(160deg, var(--ink), var(--c-purple)); }
-.rm-ph[data-ph="2"] { background: linear-gradient(200deg, var(--c-purple), var(--c-orange)); }
-.rm-ph[data-ph="3"] { background: linear-gradient(160deg, var(--purple-10), var(--c-purple)); }
-.rm-ph[data-ph="4"] { background: linear-gradient(200deg, var(--c-orange), var(--ink)); }
+/* placeholders until the real images arrive: one aurora, each tile shows another corner of it */
+.rm-ph { --c: 0 0; background: var(--aurora-grain), var(--aurora); background-size: 160px, 180% 180%, 180% 180%, 180% 180%; background-repeat: repeat, no-repeat, no-repeat, no-repeat; background-position: 0 0, var(--c), var(--c), var(--c); }
+.rm-ph[data-ph="2"] { --c: 100% 0; }
+.rm-ph[data-ph="3"] { --c: 0 100%; }
+.rm-ph[data-ph="4"] { --c: 100% 100%; }
 @media (max-width: 900px) {
   .rm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .rm-col { gap: 12px; }
