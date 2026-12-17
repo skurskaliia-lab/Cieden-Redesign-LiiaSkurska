@@ -1,17 +1,9 @@
-// Preview hero v1: two apple branches with leaves, drawn in grey and white code at the screen edges.
-// A soft flashlight follows the cursor and reveals faint code.
-// On scroll the next section slides over the pinned hero and the branches curl in.
-// Phones get the same wind and scroll curl, and a soft light that wanders over the branches by itself
-// (no cursor there), only in a worker; older browsers get one still frame. The hero draws at 30 fps (20 on weak phones).
-// On phones the hero is pinned with CSS sticky and the progress comes from the scroll position.
-// The drawing (heroArtCode) runs in a worker where the browser supports OffscreenCanvas, so the page's
-// main thread stays free for scrolling. The rest of the file measures the page and passes events on.
-// Hero artwork: two apple branches with leaves, drawn in grey and white code at the screen edges,
-// and a soft flashlight that follows the cursor and reveals faint code. No DOM access here: it runs in a worker
-// (made from this function's own source, so it needs no second download), or on the page in older browsers.
+// Code hero: wind and scroll move the monochrome branches as before.
+// The same trailing light reveals a sunset orchard while the pointer moves.
+// Keep rendering inside the worker when available. Image loading stays on the page.
 const heroArtCode = () => {
-  // still: one frame per change; ambient: the light wanders by itself (phones); fps: frame rate cap
-  const heroArt = (cv, { still, reduced, ambient = false, fps = 30 }) => {
+  // still: one frame per change; fps: frame rate cap
+  const heroArt = (cv, { still, reduced, fps = 30 }) => {
     const ctx = cv.getContext('2d');
     const rAF = typeof requestAnimationFrame === 'function' ? f => requestAnimationFrame(f) : f => setTimeout(() => f(performance.now()), 16);
     const CODE = ('const tree=await design.grow({roots:research,branches:[ux,ui,engineering]});' +
@@ -168,6 +160,32 @@ const heroArtCode = () => {
     const cellNoise = (i, t) => { const o = h1(i) * 7, k = Math.floor(t * 1.1 + o), f = t * 1.1 + o - k, a = h1(i * 1.7 + k * 31.1), b = h1(i * 1.7 + (k + 1) * 31.1); return a + (b - a) * f * f * (3 - 2 * f); };
     const cellChar = (i, tick) => { const hh = (Math.imul(i, 2654435761) >>> 0); return CODE[(hh + (hh % 9 === 0 ? tick : 0)) % CODE.length]; };
     const torch = makeGoo();
+    let orchard = null;
+
+    // Reuse the character-resolution light map. The original code shows
+    // through at the soft edges and takes over again when the torch fades.
+    const reveal = (map, quiet) => {
+      const pixels = map.data;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 4;
+        const light = pixels[i + 2];
+        if (light < 14) { pixels[i + 3] = 0; continue; }
+        const u = Math.min(1, (light - 14) / 123);
+        const shade = quiet(c, r);
+        pixels[i + 3] = 255 * u * u * (3 - 2 * u) * shade * shade * (1 - p);
+      }
+      mctx.setTransform(1, 0, 0, 1, 0, 0);
+      mctx.globalCompositeOperation = 'source-over';
+      mctx.putImageData(map, 0, 0);
+      const scale = Math.max(W / orchard.width, H / orchard.height);
+      const w = orchard.width * scale, h = orchard.height * scale;
+      // Keep the fruit in frame on portrait screens instead of cropping to sky.
+      const focus = W < H ? .16 : .5;
+      ctx.drawImage(orchard, (W - w) * focus, (H - h) / 2, w, h);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(mask, 0, 0, cols, rows, 0, 0, cols * cw, rows * cell);
+      ctx.globalCompositeOperation = 'destination-over';
+    };
 
     const LEVELS = 7, buckets = Array.from({ length: LEVELS }, () => []), TL = 4, tbuckets = Array.from({ length: TL }, () => []);
     let p = 0, raf = 0, visible = true, t0 = performance.now(), last = t0, drawn = 0, born = 0;
@@ -198,8 +216,6 @@ const heroArtCode = () => {
       });
       // the light adds up in the blue channel: strongest at the pointer, fading out towards an area as large as the hero
       const R = Math.sqrt(W * H / Math.PI);
-      // phones: no cursor, so the light drifts slowly across the hero on its own
-      if (ambient && !reduced) torch.move(W * (.5 + .38 * Math.sin(t * .23)), H * (.5 + .36 * Math.sin(t * .31 + 1.3)), now);
       torch.step(dt, now, R);
       if (torch.on > .01) {
         mctx.globalCompositeOperation = 'lighter';
@@ -211,7 +227,8 @@ const heroArtCode = () => {
           mctx.fillStyle = g; mctx.fillRect(x - rr, y - rr, rr * 2, rr * 2);
         });
       }
-      const data = mctx.getImageData(0, 0, cols, rows).data;
+      const map = mctx.getImageData(0, 0, cols, rows);
+      const data = map.data;
       // 2) draw one code character per lit cell, bucketed by brightness to keep fillStyle changes few
       buckets.forEach(b => b.length = 0); tbuckets.forEach(b => b.length = 0);
       const mid = W / 2, clear = W * (W < 700 ? .14 : .31);
@@ -236,6 +253,7 @@ const heroArtCode = () => {
         if (lv > 0) buckets[lv].push(r * cols + c);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (orchard && torch.on > .01) reveal(map, quiet);
       // the branches fade in over the first .7s instead of popping up after the headline
       if (!born) born = now;
       const shown = still ? 1 : Math.min(1, (now - born) / 700); ctx.globalAlpha = shown * shown * (3 - 2 * shown);
@@ -258,6 +276,8 @@ const heroArtCode = () => {
           ctx.fillText(ch, c * cw + cw / 2, r * cell + cell / 2);
         }
       });
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
     };
     const kick = () => { if (!raf) raf = rAF(frame); };
 
@@ -274,6 +294,7 @@ const heroArtCode = () => {
       copy(b) { box = b; kick(); },               // the text box at rest, relative to the hero
       progress(v) { p = v; kick(); },             // 0..1 while the next section covers the hero
       visible(v) { visible = v; kick(); },
+      image(bitmap) { orchard = bitmap; kick(); },
       pointer(x, y) { torch.move(x, y, performance.now()); kick(); },
       leave() { torch.want = 0; kick(); },
     };
@@ -298,14 +319,14 @@ const heroArtCode = () => {
   // phones animate only when the drawing runs in a worker, so scrolling never waits for it
   const still = reduced || (mobile && !canWorker);
   // a frame takes about 20 ms to draw, so 60 fps came out uneven (frames every 33 or 50 ms): an even 30 fps looks smoother
-  const opts = { still, reduced, ambient: mobile, fps: lite ? 20 : 30 };
+  const opts = { still, reduced, fps: lite ? 20 : 30 };
 
   let send;
   if (canWorker) {
     const worker = new Worker(URL.createObjectURL(new Blob([`(${heroArtCode})()`], { type: 'text/javascript' })));
     const off = cv.transferControlToOffscreen();
     worker.postMessage(['init', off, opts], [off]);
-    send = (...m) => worker.postMessage(m);
+    send = (...m) => worker.postMessage(m, m[0] === 'image' ? [m[1]] : []);
   } else {
     // older browsers: the same drawing code on the page
     const art = heroArtCode()(cv, opts); send = (name, ...a) => art[name](...a);
@@ -337,11 +358,24 @@ const heroArtCode = () => {
   new IntersectionObserver(([e]) => send('visible', e.isIntersecting)).observe(hero);
   if (mobile && !still) addEventListener('scroll', onScroll, { passive: true });
   if (!still) {
+    // Failure to decode leaves the original interactive code light intact.
+    const image = new Image();
+    image.decoding = 'async';
+    image.fetchPriority = 'low';
+    image.onload = async () => {
+      if (!canWorker) { send('image', image); return; }
+      try {
+        send('image', await createImageBitmap(image));
+      } catch { /* The code-only fallback needs no bitmap. */ }
+    };
+    image.src = 'assets/img/hero-orchard.webp';
+
     hero.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType === 'touch' && !e.isPrimary) return;
       const r = hero.getBoundingClientRect(); send('pointer', e.clientX - r.left, e.clientY - r.top);
     });
     hero.addEventListener('pointerleave', () => send('leave'));
+    hero.addEventListener('pointercancel', () => send('leave'));
   }
 
   const init = () => {
