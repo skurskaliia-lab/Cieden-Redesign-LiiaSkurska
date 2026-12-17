@@ -168,7 +168,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
    HEADER — same surface as the hero
    ========================================================================== */
 /* Floating, fully rounded pill. Its fill follows the section underneath (set from JS):
-   dark over the hero / contact / footer, white over light sections. */
+   dark over the hero / contact / footer, white over light sections. The dark pill has no outline stroke. */
 :root { --rail-left: clamp(14px, 1.6vw, 40px); --pill-top: 10px; --pill-x: clamp(12px, 2.8vw, 40px); --pill-h: 64px; }
 .hdr {
   --hdr-line: var(--wh-a10);
@@ -177,10 +177,10 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
   border-radius: 34px;
   background: var(--hdr-bg, var(--hero-bg));
   color: var(--hero-ink);
-  box-shadow: inset 0 0 0 1px var(--hdr-line), 0 2px 20px var(--ink-a20);
+  box-shadow: 0 2px 20px var(--ink-a20);
   transition: background-color .35s ease, color .35s ease, box-shadow .35s ease, border-radius .3s ease;
 }
-.hdr.scrolled { box-shadow: inset 0 0 0 1px var(--hdr-line), 0 6px 28px var(--ink-a20); }
+.hdr.scrolled { box-shadow: 0 6px 28px var(--ink-a20); }
 .hdr .logo, .hdr .nav-btn, .hdr .hdr-cta, .hdr .burger span { transition: color .35s ease, background-color .35s ease, box-shadow .35s ease; }
 .hdr-in { height: var(--pill-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 0 9px 0 26px; }
 .hdr-in > .logo { justify-self: start; }
@@ -1248,7 +1248,7 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 
 /* nav menus: the lower half of the bar. One panel hangs from the bar (the bar loses its bottom corners while it is open),
    grows or shrinks to the open menu and the content cross-fades (main.js moves the .dd panes in and sets .open / .on) */
-.hdr .nv-pop { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--hdr-r, 0) var(--hdr-r, 0); background: var(--hdr-bg, var(--hero-bg)); box-shadow: inset 1px 0 0 var(--hdr-line), inset -1px 0 0 var(--hdr-line), inset 0 -1px 0 var(--hdr-line), 0 24px 60px var(--ink-a20); opacity: 0; visibility: hidden; pointer-events: none; transition: height .3s cubic-bezier(.22, .8, .22, 1), opacity .2s ease, visibility 0s linear .3s, background-color .35s ease; }
+.hdr .nv-pop { position: absolute; left: 0; right: 0; top: 100%; height: 0; overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--hdr-r, 0) var(--hdr-r, 0); background: var(--hdr-bg, var(--hero-bg)); box-shadow: 0 24px 60px var(--ink-a20); opacity: 0; visibility: hidden; pointer-events: none; transition: height .3s cubic-bezier(.22, .8, .22, 1), opacity .2s ease, visibility 0s linear .3s, background-color .35s ease; }
 .hdr .nv-pop.open { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .hdr .nv-pop.nv-still { transition-property: opacity, visibility, background-color; }
 .hdr:has(.nv-pop.open) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
