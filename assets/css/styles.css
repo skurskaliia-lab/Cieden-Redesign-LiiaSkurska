@@ -207,7 +207,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 .nav { justify-self: center; }
 .nav-list { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
 .nav-item { position: relative; }
-.nav-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; background: none; border: 0; border-radius: var(--r-full); cursor: pointer; font: 400 var(--fs-small)/var(--lh-small) var(--f-text); color: var(--c-white); transition: color .3s ease, background .3s ease; }
+.nav-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; background: none; border: 0; border-radius: var(--r-full); cursor: pointer; font: 400 var(--fs-btn)/var(--lh-small) var(--f-text); color: var(--c-white); transition: color .3s ease, background .3s ease; }
 .chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .2s; }
 .nav-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 
@@ -1042,7 +1042,7 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 1180px) {
-  .nav-btn { padding: 0 9px; font-size: var(--fs-small); line-height: var(--lh-small); }
+  .nav-btn { padding: 0 9px; }
 }
 @media (max-width: 1040px) {
   .nav, .hdr-cta { display: none; }
