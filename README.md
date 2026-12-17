@@ -20,7 +20,6 @@ assets/css/styles.css    base styles
 assets/css/home-b.css    new blocks
 assets/css/final.css     final editorial layer
 assets/js/main.js        smooth scroll, menus, reviews, form, counters
-assets/js/home-b.js      live Omnilert / Tandom mock-ups, principles
 assets/js/final.js       loader, reveals, parallax, indicator
 assets/js/hero-v1.js     hero variant "code" (default)
 assets/js/hero-3d.js     hero variant "3d", ?hero=3d: the interactive studio (three.js r170, vendored)

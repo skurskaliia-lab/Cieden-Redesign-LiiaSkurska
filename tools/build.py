@@ -209,17 +209,14 @@ def hero(h1, lead, crumbs=(), facts=(), ctas=None, media='', kicker=''):
     if crumbs:
         parts = ['<a href="index.html">Home</a>'] + [f'<a href="{h}">{E(t)}</a>' if h else f'<span>{E(t)}</span>' for t, h in crumbs]
         cr = '<nav class="pg-crumbs" aria-label="Breadcrumbs">' + '<span aria-hidden="true">/</span>'.join(parts) + '</nav>'
-    # the hero shows only the title: lead text and buttons are no longer rendered (args kept for page data)
-    fx = ''
-    if facts:
-        fx = f'<div class="pg-facts" style="--n:{len(facts)}" data-q>' + ''.join(f'<div><small>{E(a)}</small><b>{E(b)}</b></div>' for a, b in facts) + '</div>'
+    # the hero shows only the title: lead text, buttons and the facts strip are no longer rendered (args kept for page data)
     k = f'<span class="pg-kicker">{E(kicker)}</span>' if kicker else ''
     return f'''
   <section class="q-sec pg-hero">
     <div class="wrap">
       {cr}
       <div class="pg-hero-title" data-q>{k}<h1 class="pg-h1">{dim(h1)}</h1></div>
-      {fx}{media}
+      {media}
     </div>
   </section>
 '''
