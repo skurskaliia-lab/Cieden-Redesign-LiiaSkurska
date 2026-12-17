@@ -46,6 +46,16 @@
           <label><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
       </div>
       <label class="bk-f"><span>Anything else that will help us prepare</span><textarea name="notes" rows="4"></textarea></label>
+      <div class="bk-needs" role="radiogroup" aria-labelledby="bkSrcT">
+        <p class="bk-needs-t" id="bkSrcT">How did you hear about us? <span>(optional)</span></p>
+          <label><input type="radio" name="source" value="Referral from someone I know"><span>Referral from someone I know</span></label>
+          <label><input type="radio" name="source" value="ChatGPT / Perplexity / AI assistant"><span>ChatGPT / Perplexity / AI assistant</span></label>
+          <label><input type="radio" name="source" value="Google search"><span>Google search</span></label>
+          <label><input type="radio" name="source" value="Clutch"><span>Clutch</span></label>
+          <label><input type="radio" name="source" value="LinkedIn"><span>LinkedIn</span></label>
+          <label><input type="radio" name="source" value="Other"><span>Other</span></label>
+      </div>
+      <label class="bk-f" hidden><span>Where did you hear about us?</span><input name="sourceOther" placeholder="A podcast, an event, a newsletter..."></label>
       <div class="bk-guests"></div>
       <button class="bk-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Invite additional guests</span></button>
       <p class="bk-err" role="alert" hidden></p>
@@ -186,21 +196,27 @@
     }
     err.hidden = true;
     const name = `${val('first')} ${val('last')}`;
+    const src = (form.querySelector('input[name="source"]:checked') || {}).value;
+    const srcMore = src === 'Other' ? val('sourceOther') : '';
     const body = [`Name: ${name}`, `Email: ${val('email')}`, `Company: ${val('company')}`, `Needs: ${needs.join(', ')}`,
-      `Requested time: ${whenText()} (${tzIana || tzName()})`, guests.length ? `Guests: ${guests.join(', ')}` : '', '', val('notes')]
-      .filter((l, i) => l || i > 6).join('\n');
+      `Requested time: ${whenText()} (${tzIana || tzName()})`, guests.length ? `Guests: ${guests.join(', ')}` : '',
+      src ? `Heard about us: ${srcMore ? `Other (${srcMore})` : src}` : '', '', val('notes')]
+      .filter((l, i) => l || i > 7).join('\n');
     $('.bk-done-name', dlg).textContent = val('first');
     $('.bk-done-when', dlg).textContent = whenText();
     go('done');
     window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Call request from ' + name)}&body=${encodeURIComponent(body)}`;
   });
-  $$('.bk-f input, .bk-f textarea, .bk-needs input', form).forEach(i => i.addEventListener('input', () => {
+  /* "How did you hear about us?": "Other" opens an optional text field */
+  const srcOther = form.sourceOther.closest('.bk-f');
+  form.addEventListener('change', (e) => { if (e.target.name === 'source') srcOther.hidden = e.target.value !== 'Other'; });
+  $$('.bk-f input, .bk-f textarea, input[name="need"]', form).forEach(i => i.addEventListener('input', () => {
     i.removeAttribute('aria-invalid'); err.hidden = true; if (i.name === 'need') $('.bk-needs', form).setAttribute('aria-invalid', 'false');
   }));
 
   /* ---------- open / close ---------- */
   const open = (name) => {
-    if (step === 'done') { form.reset(); guestsEl.replaceChildren(); addBtn.hidden = false; st.slot = null; }
+    if (step === 'done') { form.reset(); guestsEl.replaceChildren(); addBtn.hidden = false; srcOther.hidden = true; st.slot = null; }
     const [given, ...rest] = name.split(' ');
     form.first.value = given; form.last.value = rest.join(' ');
     st.view = 'week'; st.anchor = st.day; renderCal(); renderSlots(); go('time');

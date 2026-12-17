@@ -711,6 +711,7 @@ a.dd-lb:focus-visible { color: var(--ink-5); }
 .fld input::placeholder, .fld textarea::placeholder { color: var(--wh-a40); }
 .fld input:focus, .fld textarea:focus { outline: none; border-bottom-color: var(--ink-5); }
 .fld input[aria-invalid="true"] { border-bottom-color: var(--c-purple); }
+.fld[hidden] { display: none; }
 .form-err { color: var(--c-purple); font-size: var(--fs-small); line-height: var(--lh-small); }
 .cform .btn { align-self: flex-start; }
 

@@ -69,6 +69,8 @@ html:has(.bk[open]) { overflow: hidden; }
 .bk-f [aria-invalid="true"], .bk-needs[aria-invalid="true"] { color: var(--c-purple); }
 .bk-f:has([aria-invalid="true"]), .bk-needs[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--c-purple); }
 .bk-needs { padding-bottom: 8px; }
+.bk-needs-t span { font-weight: 400; color: var(--ink-60); }
+.bk-f[hidden] { display: none; }
 .bk-needs-t { margin: 0 0 4px; }
 .bk-needs label { display: flex; align-items: center; gap: 14px; min-height: 48px; border-top: 1px solid var(--ink-10); font-size: var(--fs-body); cursor: pointer; }
 .bk-needs input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--c-ink); }
