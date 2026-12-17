@@ -29,7 +29,7 @@ html, body { background: var(--paper); color: var(--ink); }
 h3, .ip-t, .hb-pl-meta b, .hb-en-card h3 { font-weight: 500; letter-spacing: -.02em; }
 .stat-n { font-weight: 300; letter-spacing: -.06em; font-size: clamp(64px, 7vw, 112px); }
 
-.q-mono, .hb-eyebrow, .hb-pl-k, .hb-en-sub, .wb-n, .wb-card figcaption > span, .hb-en-k {
+.q-mono, .hb-eyebrow, .hb-pl-k, .hb-en-sub, .hb-en-k {
   font-family: var(--f-mono); font-weight: 400; font-size: 11.5px; letter-spacing: .02em; text-transform: uppercase;
 }
 
@@ -54,7 +54,7 @@ main { counter-reset: sec; }
 
 /* ---------- surfaces: borders instead of fills ---------- */
 .sec-tint { background: var(--paper-2); }
-.hb-en-card, .wb-card, .stat, .hb-pl-img {
+.hb-en-card, .stat, .hb-pl-img {
   border-radius: var(--r-lg);
 }
 .hb-en-card { background: transparent; border: 1px solid var(--hair); transition: border-color .5s var(--ease-out), background .5s var(--ease-out); }
@@ -127,10 +127,6 @@ main { counter-reset: sec; }
 /* stats: hairline columns, numbers count up */
 .hb-why-grid .stat { border-left: 1px solid var(--hair); padding-left: 20px; }
 
-/* principles list */
-.wb-tab { border-color: var(--hair) !important; }
-.wb-tab b { font-weight: 400; letter-spacing: -.025em; }
-.wb-card { border: 1px solid var(--hair); background: rgba(255, 255, 255, .4); }
 
 /* FAQ */
 .faq details { border-color: var(--hair) !important; }
