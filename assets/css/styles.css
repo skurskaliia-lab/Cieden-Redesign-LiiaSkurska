@@ -47,7 +47,7 @@
   --purple-a20: rgb(101 31 255 / .2);
   --purple-a40: rgb(101 31 255 / .4);
 
-  /* Aurora: the one brand gradient ("Most chosen" stroke, glowing card edge, image placeholders). Soft blue / pink / orange light around the accent, under a matte grain. */
+  /* Aurora: the one brand gradient ("Most chosen" stroke, In practice arrow stroke on hover, glowing card edge, image placeholders). Soft blue / pink / orange light around the accent, under a matte grain. */
   --au-blue: #2f45ff;
   --au-pink: #e45ad8;
   --aurora:
