@@ -1116,13 +1116,13 @@ html:not([data-hero="code"]) .q-chat, html[data-hero="code"] .q-ch :is(.q-chq, .
 .q-att h3 { margin: 0; font: 600 var(--fs-h4)/var(--lh-h4) var(--f-display); letter-spacing: var(--ls-h4); color: var(--ink); }
 .q-att p { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--ink-70); }
 
-/* hover: a purple-to-orange stroke runs round the tile, speeding up and slowing down */
+/* hover: a purple-to-orange stroke runs round the tile (chat attachments and "In practice" case cards), speeding up and slowing down */
 @property --q-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-fe { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @property --q-w { syntax: "<length>"; inherits: false; initial-value: 2.5px; }
-.q-att { position: relative; }
-.q-att::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
+.q-att, .cs-card { position: relative; }
+:is(.q-att, .cs-card)::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: var(--q-w); border-radius: inherit; pointer-events: none;
   background: conic-gradient(from var(--q-a), var(--c-purple), var(--c-orange) 30%, var(--c-purple) 55%, var(--c-orange) 80%, var(--c-purple));
   -webkit-mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: source-in, xor;
   mask: conic-gradient(from calc(var(--q-from, 0deg) - var(--q-sw) / 2), transparent 0deg, #000 var(--q-fe), #000 calc(var(--q-sw) - var(--q-fe)), transparent var(--q-sw)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: intersect, exclude;
@@ -1132,7 +1132,7 @@ html:not([data-hero="code"]) .q-chat, html[data-hero="code"] .q-ch :is(.q-chq, .
 @keyframes q-thick { from { --q-w: .5px; } to { --q-w: 2.5px; } }
 @keyframes q-spin { from { --q-a: 0deg; } to { --q-a: 360deg; } }
 @media (hover: hover) and (min-width: 901px) {
-  .q-att:hover::before { opacity: 1; animation: q-draw .35s cubic-bezier(.25, .6, .3, 1) both, q-thick .5s cubic-bezier(.37, 0, .63, 1) .32s both, q-spin 2s cubic-bezier(.45, .05, .55, .95) infinite; }
+  :is(.q-att, .cs-card):hover::before { opacity: 1; animation: q-draw .35s cubic-bezier(.25, .6, .3, 1) both, q-thick .5s cubic-bezier(.37, 0, .63, 1) .32s both, q-spin 2s cubic-bezier(.45, .05, .55, .95) infinite; }
 }
 
 /* calm entrance when a tab opens */
@@ -1142,10 +1142,10 @@ html:not([data-hero="code"]) .q-chat, html[data-hero="code"] .q-ch :is(.q-chq, .
 
 @media (prefers-reduced-motion: reduce) {
   .q-chp.on .q-msg-in, .q-chp.on .q-msg-out { animation: none; }
-  .q-att::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+  :is(.q-att, .cs-card)::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
 }
 html[data-perf="lite"] .q-chp.on .q-msg-in, html[data-perf="lite"] .q-chp.on .q-msg-out { animation: none; }
-html[data-perf="lite"] .q-att::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
+html[data-perf="lite"] :is(.q-att, .cs-card)::before { animation: none !important; --q-sw: 360deg; --q-fe: 0deg; }
 
 @media (max-width: 900px) {
   .q-chat { gap: 16px; }
