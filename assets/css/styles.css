@@ -839,15 +839,14 @@ main > .sec:last-of-type, #faq { padding-bottom: var(--sec-gap); }
 
 
 /* ---------- links: muted at rest; on hover brighter + underline slides left → right ---------- */
-.nav-btn, .lnk, .chal-cta, .ftr-col a, .ftr-ct a, .ftr-bot > a, .people a, .mnav a:not(.btn), .dd-grp a:not(.dd-lb) b, .dd-grp a:not(.dd-lb):not(:has(b)) { position: relative; }
-.lnk::after, .chal-cta::after, .ftr-col a::after, .ftr-ct a::after, .ftr-bot > a::after, .people a::after, .mnav a:not(.btn)::after, .dd-grp a:not(.dd-lb) b::after, .dd-grp a:not(.dd-lb):not(:has(b))::after {
+.nav-btn, .lnk, .chal-cta, .ftr-col a, .ftr-ct a, .ftr-bot > a, .people a, .mnav a:not(.btn), .dd-grp a:not(.dd-lb) b { position: relative; }
+.lnk::after, .chal-cta::after, .ftr-col a::after, .ftr-ct a::after, .ftr-bot > a::after, .people a::after, .mnav a:not(.btn)::after, .dd-grp a:not(.dd-lb) b::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px; border-radius: 2px; background: currentColor;
   transform: scaleX(0); transform-origin: left center; transition: transform .4s cubic-bezier(.6, 0, .2, 1);
 }
-.dd-grp a:not(.dd-lb):not(:has(b))::after { bottom: 5px; }
 .lnk:focus-visible::after, .dd-grp a:not(.dd-lb):focus-visible b::after { transform: scaleX(1); }
 @media (min-width: 901px) {
-  .lnk:hover::after, .chal-cta:hover::after, .ftr-col a:hover::after, .ftr-ct a:hover::after, .ftr-bot > a:hover::after, .people a:hover::after, .mnav a:not(.btn):hover::after, .dd-grp a:not(.dd-lb):hover b::after, .dd-grp a:not(.dd-lb):not(:has(b)):hover::after { transform: scaleX(1); }
+  .lnk:hover::after, .chal-cta:hover::after, .ftr-col a:hover::after, .ftr-ct a:hover::after, .ftr-bot > a:hover::after, .people a:hover::after, .mnav a:not(.btn):hover::after, .dd-grp a:not(.dd-lb):hover b::after { transform: scaleX(1); }
 }
 .lnk, .chal-cta, .ftr-col a, .ftr-ct a, .ftr-bot > a, .people a, .dd-grp a:not(.dd-lb) { transition: color .3s ease; }
 /* on dark */
