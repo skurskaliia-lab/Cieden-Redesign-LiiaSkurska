@@ -762,8 +762,8 @@ body::after {
 
 /* reviews: room for the hover shadow inside the scrolling frame */
 .qv #reviews .rv-loop { padding: 16px 0 64px; margin-bottom: -48px; }
-/* the next section overlaps that room, so reviews sit above it or the shadow is cut */
-.qv #main > #reviews { z-index: 3; }
+/* the next section overlaps that room, so reviews (and the challenge depth cards) sit above it or the shadow is cut */
+.qv #main > #reviews, .qv #main > #services { z-index: 3; }
 
 /* hero title: three fixed lines on wide screens, natural wrapping on phones */
 @media (min-width: 901px) { .qv .hero h1 { white-space: nowrap; max-width: none; } .qv .hero-copy { max-width: none; } }
@@ -892,7 +892,7 @@ body::after {
 .ipb-t { position: relative; min-width: 0; overflow: hidden; border-radius: var(--r-lg); }
 .ipb-n { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 2.6vw, 36px); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); }
 /* AI-native tile headings and the case card titles share one size */
-.ipb-t h3, .stk-t { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; }
+.ipb-t h3, .stk-t, .q-dc-t { margin: 0; font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--q-sans); letter-spacing: -.03em; }
 .ipb-t h3 { color: var(--ink); }
 .ipb-d { margin: 0; font: 400 var(--fs-body)/1.55 var(--q-sans); color: var(--ink-2); }
 .ipb-n .cs-card { --cs-pad: clamp(18px, 1.8vw, 24px); flex: 1; justify-content: flex-end; margin-top: 8px; padding: var(--cs-pad); border-radius: var(--r-md); background: none; box-shadow: inset 0 0 0 1px var(--line); }
@@ -1021,7 +1021,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .q-dc:nth-child(3) .q-dc-front { background: var(--dc-scrim), radial-gradient(60% 60% at 50% 0%, var(--au-pink) 10%, transparent 70%), radial-gradient(50% 55% at 100% 90%, var(--au-blue) 10%, transparent 70%), var(--c-accent); }
 .q-dc-shine { position: absolute; inset: 0; pointer-events: none; opacity: var(--dc-on); transition: opacity .4s; background: radial-gradient(circle at var(--dc-x) var(--dc-y), var(--wh-a40), transparent 55%); mix-blend-mode: soft-light; }
 .q-dc-q { position: relative; margin: 0 0 auto; max-width: 24ch; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--wh-a70); }
-.q-dc-t { position: relative; margin: 0; font: 600 var(--fs-h3)/var(--lh-h3) var(--q-sans); letter-spacing: var(--ls-h3); }
+.q-dc-t { position: relative; }
 .q-dc-btn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .q-dc-btn:focus { outline: none; }
 .q-dc:has(.q-dc-btn:focus-visible) .q-dc-face { outline: 2px solid var(--c-accent); outline-offset: 3px; }
