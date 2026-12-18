@@ -1074,3 +1074,10 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
     animation: engagement-glint 1.5s cubic-bezier(.33,0,.67,1) 1 both;
   }
 }
+
+/* 3D Model: keep the card lift and keyboard focus without edge effects. */
+html[data-hero="3d"] .q-dc-face,
+html[data-hero="3d"] #engage .hb-en-card { box-shadow: none; }
+html[data-hero="3d"] .q-dc:hover .q-dc-face { box-shadow: 0 30px 60px -30px var(--ink-a40); }
+html[data-hero="3d"] .q-dc-face.glow::after,
+html[data-hero="3d"] #engage .hb-en-card.is-glinting::after { content: none; }
