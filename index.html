@@ -6,7 +6,14 @@
   <title>Cieden — Product design and engineering for AI-ready B2B workflows</title>
   <meta name="description" content="Cieden redesigns complex B2B workflows around AI and proves their economics, reliability and control model in working software before companies commit to scale.">
   <meta name="theme-color" content="#0c0c14">
-  <script>{ const v = new URLSearchParams(location.search).get('hero'); document.documentElement.dataset.hero = ['trees', '3d', 'halftone'].includes(v) ? v : 'code'; }</script>
+  <script>
+    {
+      const requested = new URLSearchParams(location.search).get('hero');
+      const root = document.documentElement;
+      root.dataset.hero = ['3d', 'code', 'trees'].includes(requested) ? requested : 'halftone';
+      root.classList.toggle('hero-preview', ['3d', 'code'].includes(root.dataset.hero));
+    }
+  </script>
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/perf.js"></script>
@@ -56,6 +63,30 @@
     .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
     /* phones: native scroll, so plain CSS sticky pins the hero */
     @media (max-width: 900px) { .hero.hv { position: sticky; top: 0; } }
+    /* The two alternative heroes are single-screen previews. */
+    html.hero-preview, .hero-preview body { overflow: hidden; overscroll-behavior: none; }
+    .hero-preview #main > .hv ~ *, .hero-preview .ftr, .hero-preview .hv-mouse { display: none; }
+    .hero-preview .hero.hv {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      padding-bottom: max(76px, calc(60px + env(safe-area-inset-bottom)));
+    }
+    .hero-preview .hv-switch { bottom: max(16px, env(safe-area-inset-bottom)); }
+    @media (max-width: 900px) {
+      .hero-preview .hv-copy { flex: none; }
+      .hero-preview .hv-copy h1 { font-size: min(var(--fs-display), 4.5dvh); margin-bottom: 12px; }
+      .hero-preview .hv-copy .hero-lead { margin-bottom: 18px; }
+      .hero-preview .hero.hv .hero-scene { flex: 1 1 0; height: auto; margin: 0; }
+    }
+    @media (max-height: 540px) {
+      .hero-preview .hv-copy h1 { font-size: clamp(18px, 5dvh, 30px); margin-bottom: 8px; }
+      .hero-preview .hv-copy .hero-lead { font-size: 14px; line-height: 1.25; margin-bottom: 10px; }
+      html[data-hero="3d"].hero-preview .hero.hv { flex-direction: row; align-items: center; }
+      .hero-preview .hero.hv .hero-scene { align-self: stretch; }
+      html[data-hero="3d"].hero-preview .hv-copy { width: 58%; }
+      html[data-hero="3d"].hero-preview .hv-copy h1 { white-space: normal; }
+    }
     .contact .contact-in { display: block; text-align: center; }
     .contact .contact-copy { max-width: 720px; margin-inline: auto; }
     .contact .h2, .contact .lead { text-wrap: balance; margin-inline: auto; }
@@ -134,7 +165,7 @@
       </form>
       <a class="hv-mouse" href="#services" aria-label="Scroll down"><span></span></a>
     </div>
-    <!-- Hero variants for review: ?hero=halftone, ?hero=3d, ?hero=trees. Eden is the default. Only the chosen variant's script is downloaded. -->
+    <!-- Halftone is the full homepage. Eden and 3D are hero previews. -->
     <script>
       (() => {
         const v = document.documentElement.dataset.hero;
@@ -148,7 +179,10 @@
         s.src = v === 'code' ? 'assets/js/hero-v1.js?v=eden-aligned' : 'assets/js/hero-' + v + '.js';
         s.fetchPriority = 'high';
         if (v !== 'code') s.type = 'module';
-        document.body.appendChild(s);
+        if (document.documentElement.classList.contains('hero-preview')) {
+          // Wait until the sections are detached so mobile artwork never fades against a hidden sibling.
+          document.addEventListener('DOMContentLoaded', () => document.body.appendChild(s), { once: true });
+        } else document.body.appendChild(s);
         // temporary review switcher: delete this block, the .hv-switch styles and the unused variants once one hero is chosen
         const nav = document.createElement('nav');
         nav.className = 'hv-switch';
@@ -577,7 +611,12 @@
 </div></div>
 
 
-<!-- ========== BOOKING DIALOG (opened from the booking pills and navigation) ========== -->
+<script>
+  // Remove offscreen content before deferred page scripts set up scrolling and animations.
+  if (document.documentElement.classList.contains('hero-preview')) {
+    document.querySelectorAll('#main > .hv ~ *, #smooth-content > .ftr').forEach(el => el.remove());
+  }
+</script>
 
 <script src="assets/vendor/gsap/gsap.min.js" defer></script>
 <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
