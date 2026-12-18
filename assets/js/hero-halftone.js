@@ -38,13 +38,16 @@ const heroArtCode = () => {
 
     function draw(dt) {
       time += dt * .22;
-      const follow = 1 - Math.exp(-dt * 11);
+      const follow = 1 - Math.exp(-dt * 8);
       mouse.x += (mouse.tx - mouse.x) * follow;
       mouse.y += (mouse.ty - mouse.y) * follow;
-      mouse.strength += (mouse.target - mouse.strength) * follow;
+      mouse.strength += (mouse.target - mouse.strength) * (1 - Math.exp(-dt * (mouse.target ? 6 : 3.8)));
       ctx.clearRect(0, 0, width, height);
       const scale = Math.max(height, width * .54);
-      const radius = Math.max(95, Math.min(245, scale * .24));
+      const radius = Math.max(115, Math.min(320, scale * .32));
+      // Bounded lag gives the folds a little inertia even on fast pointer moves.
+      const dragX = Math.tanh((mouse.tx - mouse.x) / radius);
+      const dragY = Math.tanh((mouse.ty - mouse.y) / radius);
       const size = tile / (cv.width / width);
       const middle = box ? box.y + box.h / 2 - progress * 60 : height / 2;
       const half = box ? box.h / 2 : height * .32;
@@ -57,21 +60,23 @@ const heroArtCode = () => {
         for (let x = (row % 2 - 1) * pitch * .5; x < width + pitch; x += pitch) {
           const u = (x - width * .5) / scale;
           const dx = (x - mouse.x) / radius;
-          const bloom = mouse.strength * smooth(1 - dx * dx - dy * dy);
+          const influence = mouse.strength * smooth(1 - dx * dx - dy * dy);
           // Warp the ink field, keeping the printing screen fixed as the folds move through it.
           const a = u + .19 * Math.sin(5 * v + 1.8 * u + t) + .07 * Math.cos(7 * u - 3 * v - t);
           const b = v + .22 * Math.cos(3.9 * a - t * .8) + .09 * Math.sin(6 * a + 4 * v + t);
           const fold = 8 * b + 3 * a + 1.8 * Math.sin(4 * a - 3 * b + t) + .7 * Math.cos(8 * b + t);
-          const wave = .5 + .5 * Math.sin(fold + 1.2 * bloom);
-          const vein = .5 + .5 * Math.cos(3 * fold + 2 * a - t);
+          // Bend the pattern only. Keep the palette, ink range and text mask independent of the pointer.
+          const bend = influence * (.45 * dy - .32 * dx - .38 * dragY - .24 * dragX);
+          const wave = .5 + .5 * Math.sin(fold + bend);
+          const vein = .5 + .5 * Math.cos(3 * (fold + bend) + 2 * a - t);
           const side = Math.abs(x / width - .5) * 2;
           const edge = smooth((side - .28) / .55);
           const contrast = width < 900 ? .42 : .95;
           const mask = top * (1 - .84 * textY * (1 - edge * contrast));
           const ink = (.12 + .64 * wave + .19 * vein * wave) * (.72 + .28 * edge);
-          const level = Math.round((levels - 1) * clamp(mask * (ink + bloom * (.32 + .39 * edge * contrast))));
+          const level = Math.round((levels - 1) * clamp(mask * ink));
           if (level < 4) continue;
-          const warmth = .52 * x / width + .48 * y / height + .14 * Math.sin(fold * .55 + t) + .08 * bloom;
+          const warmth = .52 * x / width + .48 * y / height + .14 * Math.sin(fold * .55 + t);
           const shade = Math.round((shades - 1) * smooth((warmth - .30) / .51));
           ctx.drawImage(atlas, level * tile, shade * tile, tile, tile, x - size / 2, y - size / 2, size, size);
         }
