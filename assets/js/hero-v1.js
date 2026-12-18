@@ -34,19 +34,31 @@ const heroArtCode = () => {
 
     // The print grid stays fixed. Sample the moving branches between pixels
     // so the leaf edges change density continuously even at low speeds.
-    let texture, stride;
-    function tone(u, v) {
-      if (u < 0 || u >= 1 || v < 0 || v >= 1) return 0;
-      const x = u * (stride - 1), y = v * (stride - 1);
-      const ix = Math.floor(x), iy = Math.floor(y);
-      const fx = x - ix, fy = y - iy, i = iy * stride + ix;
-      const a = texture[i] * (1 - fx) + texture[i + 1] * fx;
-      const b = texture[i + stride] * (1 - fx) + texture[i + stride + 1] * fx;
-      return (a * (1 - fy) + b * fy) / 255;
+    // Extract the foreground from the sunset itself. The warm leaves and fruit
+    // separate from the blue sky; below the horizon, restrict the orchard floor.
+    let tones;
+    function prepare(data, w, h) {
+      sunset = data; sw = w; sh = h;
+      tones = new Float32Array(w*h);
+      for (let p = 0; p < tones.length; p++) {
+        const x = (p % w) * 900 / w, y = Math.floor(p/w) * 585 / h;
+        const r = data[4*p], g = data[4*p+1], b = data[4*p+2];
+        if (x < 310) {
+          if (y > 392 || (y > 328 && x > 116)) continue;
+        } else if (x > 615) {
+          if (y > 375 && x > 851) continue;
+          if (y > 410 && (x < 629 || y > 540 ||
+              (x > 667 && y > 512) || (x > 731 && y > 471) || (x > 765 && y > 446))) continue;
+        } else continue;
+        const leaf = smooth((g - b + 3) / 10);
+        const fruit = smooth((r - 1.94*g - 3) / 22);
+        const matte = Math.max(leaf, fruit);
+        tones[p] = matte * Math.pow((.45*r + .45*g + .1*b) / 255, .66);
+      }
     }
 
     function draw(dt) {
-      if (!texture || !width) return;
+      if (!tones || !width) return;
       time += dt * .22;
       const now = performance.now();
       ctx.clearRect(0, 0, width, height);
@@ -64,14 +76,21 @@ const heroArtCode = () => {
           const index = row * columns + col;
           const right = phone ? y > height / 2 : x > width / 2;
           const reach = (right ? width - x : x) / span;
-          const start = phone ? (right ? height - span * .91 : height * .05) : height * .53 - span * .45;
+          const start = phone ? (right ? height - span * .95 : height * .05) : height * .53 - span * (right ? .515 : .45);
           const v = (y - start) / span;
           const wind = 2.8 * t + v * 3 + (right ? 2 : 0);
           const u = (right ? 1 - reach : reach) + reach * .009 * Math.sin(wind);
           const drift = v + reach * .019 * Math.cos(wind + reach * 3);
-          const branch = reach <= .55 && v >= 0 && v <= .9 && (u > (drift < .42 ? .54 : .45)) === right;
-          const luminance = branch ? tone(u, drift) : 0;
-          const reveal = sunset && trail[index] ? smooth((trail[index] - now) / 1100) : 0;
+          // Both states share one UV and one set of interpolation weights.
+          const sx = clamp(right ? .43 + .57*u : .554*u) * (sw - 1);
+          const sy = clamp((right ? .184 : .05) + drift * .79) * (sh - 1);
+          const ix = Math.min(sw - 2, Math.floor(sx)), iy = Math.min(sh - 2, Math.floor(sy));
+          const fx = sx - ix, fy = sy - iy, p = iy * sw + ix;
+          const a = (1-fx)*(1-fy), b0 = fx*(1-fy), c = (1-fx)*fy, e = fx*fy;
+          const vertical = phone && !right ? smooth((v - .775) / .085) : smooth((Math.abs(v - .47) - .42) / .07);
+          const mix = Math.max(smooth((reach - .52) / .07), vertical);
+          const luminance = (1-mix) * (tones[p]*a + tones[p+1]*b0 + tones[p+sw]*c + tones[p+sw+1]*e);
+          const reveal = trail[index] ? smooth((trail[index] - now) / 1100) : 0;
           if (!reveal && luminance < .018) continue;
           const edge = smooth((Math.abs(x / width - .5) * 2 - .29) / .32);
           const mask = top * (1 - textY * (.85 - edge * (phone ? .36 : .85)));
@@ -85,17 +104,14 @@ const heroArtCode = () => {
             continue;
           }
 
-          // Register the two orchard boughs to the wider sunset; stretch only the empty sky.
-          const sideX = right ? .43 + .57*u : .554*u;
-          const sideY = (right ? .184 : .05) + drift * .79;
-          const mix = Math.max(smooth((reach - .43) / .12), smooth((Math.abs(v - .47) - .36) / .09));
-          const i = 4 * (Math.round(clamp(sideY) * (sh - 1)) * sw + Math.round(clamp(sideX) * (sw - 1)));
-          // Only sample open sky between the branches, including on portrait screens.
           const skyX = .345 + .31 * clamp(x / width);
           const sky = 4 * (Math.round(clamp(y / height) * (sh - 1)) * sw + Math.round(skyX * (sw - 1)));
-          const r = sunset[i] + mix * (sunset[sky] - sunset[i]);
-          const g = sunset[i+1] + mix * (sunset[sky+1] - sunset[i+1]);
-          const b = sunset[i+2] + mix * (sunset[sky+2] - sunset[i+2]);
+          const channel = k => {
+            const i = 4*p + k, below = i + 4*sw;
+            const value = sunset[i]*a + sunset[i+4]*b0 + sunset[below]*c + sunset[below+4]*e;
+            return value + mix * (sunset[sky+k] - value);
+          };
+          const r = channel(0), g = channel(1), b = channel(2);
           const light = Math.max(r,g,b) / 255;
           const coverage = top * (1 - textY * (.59 - .54 * edge));
           const fill = (.48 + .5 * Math.sqrt(light)) * coverage;
@@ -138,7 +154,7 @@ const heroArtCode = () => {
 
     function tick(now) {
       pending = false;
-      if (!texture || !visible || !width || progress >= 1) return;
+      if (!tones || !visible || !width || progress >= 1) return;
       if (now - previous >= 1000 / fps - 1 || !previous) {
         draw(previous ? Math.min(.08, (now - previous) / 1000) : 0);
         previous = now;
@@ -149,10 +165,6 @@ const heroArtCode = () => {
       if (!pending && visible && width && progress < 1) { pending = true; schedule(tick); }
     }
     return {
-      texture(data, side) {
-        texture = data; stride = side;
-        draw(0); kick();
-      },
       size(w, h, dpr) {
         if (!w || !h) return;
         width = w; height = h;
@@ -168,7 +180,7 @@ const heroArtCode = () => {
       copy(bounds) { box = bounds; },
       visible(value) { visible = value; previous = 0; kick(); },
       progress(value) { progress = value; if (!still) kick(); },
-      sunset(data, w, h) { sunset = data; sw = w; sh = h; },
+      sunset(data, w, h) { prepare(data, w, h); draw(0); kick(); },
       pointer: paint,
       leave() { stroke = null; }
     };
@@ -223,31 +235,16 @@ const heroArtCode = () => {
     send('copy', { x: c.left + c.width / 2 - r.left - w / 2, y: c.top + c.height / 2 - r.top + p * 60 - h / 2, w, h });
     send('size', r.width, r.height, Math.min(devicePixelRatio || 1, lite ? 1.5 : 2));
   };
-  // Decode once, then send just the monochrome channel to the renderer.
-  const source = new Image();
-  source.onload = () => {
-    const side = source.naturalWidth;
+  // One decode also supplies the grayscale still for reduced motion.
+  const scene = new Image();
+  scene.onload = () => {
     const buffer = document.createElement('canvas');
-    buffer.width = buffer.height = side;
-    const ctx = buffer.getContext('2d');
-    ctx.drawImage(source, 0, 0);
-    const pixels = ctx.getImageData(0, 0, side, side).data;
-    const tones = new Uint8Array(side * side);
-    for (let i = 0; i < tones.length; i++) tones[i] = pixels[4 * i];
-    send('texture', tones, side);
+    const w = buffer.width = scene.naturalWidth, h = buffer.height = scene.naturalHeight;
+    const pen = buffer.getContext('2d');
+    pen.drawImage(scene, 0, 0);
+    send('sunset', pen.getImageData(0, 0, w, h).data, w, h);
   };
-  source.src = 'assets/img/hero-apple-light.webp';
-  if (!still) {
-    const scene = new Image();
-    scene.onload = () => {
-      const buffer = document.createElement('canvas');
-      const w = buffer.width = scene.naturalWidth, h = buffer.height = scene.naturalHeight;
-      const pen = buffer.getContext('2d');
-      pen.drawImage(scene, 0, 0);
-      send('sunset', pen.getImageData(0, 0, w, h).data, w, h);
-    };
-    scene.src = 'assets/img/hero-eden-sunset.webp';
-  }
+  scene.src = 'assets/img/hero-eden-sunset.webp';
   size();
   addEventListener('resize', size);
   addEventListener('DOMContentLoaded', size);
