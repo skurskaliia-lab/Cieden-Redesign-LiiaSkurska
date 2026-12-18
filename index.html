@@ -36,7 +36,7 @@
     html[data-hero="3d"] .hero.hv { --hero-bg: var(--c-ink); background: var(--c-ink); align-items: flex-start; text-align: left; }
     @media (min-width: 901px) { html[data-hero="3d"] .hero.hv { padding-bottom: calc(var(--pill-top) + var(--pill-h)); } }
     html[data-hero="3d"] .hv-copy { max-width: none; padding: 0 var(--side); }
-    html[data-hero="3d"] .hv-copy h1, html[data-hero="3d"] .hv-copy .hero-lead, html[data-hero="3d"] .hero-book { margin-left: 0; }
+    html[data-hero="3d"] .hv-copy h1, html[data-hero="3d"] .hv-copy .hero-lead, html[data-hero="3d"] .hv-copy .hero-book { margin-left: 0; }
     html[data-hero="3d"] .hv-copy h1 { white-space: nowrap; }
     html[data-hero="3d"] .hv-mouse { display: none; }
     @media (max-width: 900px) { html[data-hero="3d"] .hv-copy h1 { white-space: normal; } html[data-hero="3d"] .hero-scene { align-self: stretch; } }
@@ -52,6 +52,10 @@
     .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
     /* phones: native scroll, so plain CSS sticky pins the hero */
     @media (max-width: 900px) { .hero.hv { position: sticky; top: 0; } }
+    .contact .hero-book { align-self: center; margin-block: 0; }
+    @media (max-width: 900px) {
+      .contact .hero-book { margin-inline: 0; }
+    }
   </style>
 </head>
 <body class="qv">
@@ -554,32 +558,13 @@
         </div>
       </div>
 
-      <form class="cform" novalidate>
-        <fieldset class="sit">
-          <legend>Which situation is yours? <span>(optional)</span></legend>
-          <label><input type="radio" name="situation" value="Product grew too complex"><span>Product grew too complex</span></label>
-          <label><input type="radio" name="situation" value="New platform"><span>New platform</span></label>
-          <label><input type="radio" name="situation" value="Internal system"><span>Internal system</span></label>
-          <label><input type="radio" name="situation" value="Adding AI features"><span>Adding AI features</span></label>
-          <label><input type="radio" name="situation" value="Something else"><span>Something else</span></label>
-        </fieldset>
-        <div class="fields">
-          <label class="fld"><span>Name</span><input name="name" autocomplete="name" placeholder="Jane Cooper" required></label>
-          <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></label>
+      <form class="hero-book" novalidate>
+        <div class="hero-book-row">
+          <label class="sr-only" for="contactName">Your name</label>
+          <input id="contactName" name="name" autocomplete="name" placeholder="Your name" required>
+          <button class="btn btn-dark hero-book-go" type="submit">Book a call</button>
         </div>
-        <label class="fld"><span>What are you building or fixing?</span><textarea name="message" rows="3" placeholder="A few lines about your product and users"></textarea></label>
-        <fieldset class="sit">
-          <legend>How did you hear about us? <span>(optional)</span></legend>
-          <label><input type="radio" name="source" value="Referral from someone I know"><span>Referral from someone I know</span></label>
-          <label><input type="radio" name="source" value="ChatGPT / Perplexity / AI assistant"><span>ChatGPT / Perplexity / AI assistant</span></label>
-          <label><input type="radio" name="source" value="Google search"><span>Google search</span></label>
-          <label><input type="radio" name="source" value="Clutch"><span>Clutch</span></label>
-          <label><input type="radio" name="source" value="LinkedIn"><span>LinkedIn</span></label>
-          <label><input type="radio" name="source" value="Other"><span>Other</span></label>
-        </fieldset>
-        <label class="fld" hidden><span>Where did you hear about us?</span><input name="source_other" placeholder="A podcast, an event, a newsletter..."></label>
         <p class="form-err" role="alert" hidden></p>
-        <button class="btn btn-ghost-light" type="submit">Send project details<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
       </form>
     </div>
   </section>
@@ -618,7 +603,7 @@
 </div></div>
 
 
-<!-- ========== BOOKING DIALOG (opened from the hero email pill) ========== -->
+<!-- ========== BOOKING DIALOG (opened from the booking pills and navigation) ========== -->
 
 <script src="assets/vendor/gsap/gsap.min.js" defer></script>
 <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
@@ -628,6 +613,6 @@
 <script src="assets/js/home-b-q.js?v=challenge-glow" defer></script>
 <script src="assets/js/orbit.js" defer></script>
 <script src="assets/js/globe.js" defer></script>
-<script src="assets/js/booking.js" defer></script>
+<script src="assets/js/booking.js?v=contact-pill" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* The booking dialog (day -> time -> details -> done), opened by the hero "Your name + Book a call" pill on the home page
+/* The booking dialog (day -> time -> details -> done), opened by the hero and contact "Your name + Book a call" pills on the home page
    and by the "Book a call" button of the navbar on every page. The markup lives here, so each page only loads this file.
    There is no scheduling backend: the confirmed request opens the visitor's mail app, like the other forms. */
 (() => {
@@ -70,7 +70,7 @@
   </div>
 </dialog>`;
   document.body.insertAdjacentHTML('beforeend', DIALOG);
-  const dlg = $('#bk'), hero = $('.hero-book');
+  const dlg = $('#bk');
 
   const MAIL = 'hello@cieden.com';
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -228,10 +228,10 @@
   $('.bk-close', dlg).addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
-  /* ---------- hero pill (home page) ---------- */
-  if (hero) {
-    const input = $('input', hero), hErr = $('.form-err', hero);
-    hero.addEventListener('submit', (e) => {
+  /* ---------- booking pills (home page) ---------- */
+  for (const pill of $$('.hero-book')) {
+    const input = $('input', pill), hErr = $('.form-err', pill);
+    pill.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = input.value.trim().replace(/\s+/g, ' ');
       input.setAttribute('aria-invalid', String(!name));
