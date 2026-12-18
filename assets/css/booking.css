@@ -115,3 +115,46 @@ html:is([data-hero="halftone"], [data-hero="3d"]) .hv-copy .hero-book-go {
   --b-bg: var(--c-ink);
   --b-line: color-mix(in srgb, var(--ink-40) 55%, transparent);
 }
+
+/* One rotating brand gradient for both project CTA layouts. */
+@property --cta-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes cta-ring-turn {
+  to { --cta-angle: 1turn; }
+}
+.contact .hero-book-row,
+.contact .cform .fld input[name="name"] {
+  --cta-surface: var(--c-white);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--cta-surface), var(--cta-surface)) padding-box,
+    conic-gradient(from var(--cta-angle, 0deg), var(--aurora-ring)) border-box;
+}
+.contact .hero-book-row {
+  /* Account for the new border within the original 52px pill. */
+  padding: 3px;
+  box-shadow: none;
+}
+.contact .cform .fld input[name="name"] {
+  --cta-surface: var(--c-ink);
+  border-radius: var(--r-full);
+  padding: 8px 14px 9px;
+  min-width: 0;
+}
+.contact .hero-book-row:focus-within,
+.contact .cform .fld input[name="name"]:focus {
+  outline: 2px solid var(--c-white);
+  outline-offset: 3px;
+}
+.contact .cform .fld input[name="name"][aria-invalid="true"] {
+  border-color: var(--c-purple);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-perf="lite"]) .contact .hero-book-row,
+  html:not([data-perf="lite"]) .contact .cform .fld input[name="name"]:not([aria-invalid="true"]) {
+    animation: cta-ring-turn 5s linear infinite;
+  }
+}
