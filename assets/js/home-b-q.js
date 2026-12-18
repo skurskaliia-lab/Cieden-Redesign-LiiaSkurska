@@ -72,6 +72,21 @@
     });
   });
 
+  // Reveal the gradient and its white text together, from the cursor entry point.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.svc-pill').forEach(link => {
+      const fill = document.createElement('span');
+      fill.className = 'svc-fill';
+      fill.setAttribute('aria-hidden', 'true');
+      fill.textContent = link.textContent;
+      link.appendChild(fill);
+      link.addEventListener('pointerenter', event => {
+        const rect = link.getBoundingClientRect();
+        link.style.setProperty('--entry', `${event.clientX - rect.left}px ${event.clientY - rect.top}px`);
+      });
+    });
+  }
+
   /* ---------- glowing edge: the border slice facing the pointer lights up and eases round after it
      (vanilla port of the GlowingEffect pattern: proximity 64px, spread 40deg, 2s ease-out turn) ---------- */
   const glows = $$('.glow');
@@ -90,7 +105,7 @@
         const r = el.getBoundingClientRect(), st = state.get(el);
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const near = px > r.left - PROXIMITY && px < r.right + PROXIMITY && py > r.top - PROXIMITY && py < r.bottom + PROXIMITY;
-        const on = el.classList.contains('svc-pill') ? el.matches(':hover') : near && Math.hypot(px - cx, py - cy) >= 0.5 * Math.min(r.width, r.height) * INACTIVE;
+        const on = near && Math.hypot(px - cx, py - cy) >= 0.5 * Math.min(r.width, r.height) * INACTIVE;
         el.style.setProperty('--glow-on', on ? '1' : '0');
         if (on) {
           const target = Math.atan2(py - cy, px - cx) * 180 / Math.PI + 90;

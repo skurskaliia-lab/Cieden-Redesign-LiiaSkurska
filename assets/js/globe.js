@@ -6,8 +6,7 @@
   const sec = document.querySelector('.gl');
   if (!sec) return;
   const cv = sec.querySelector('.gl-cv'), ctx = cv.getContext('2d');
-  const card = sec.querySelector('.gl-card'), q = card.querySelector('.gl-q'), av = card.querySelector('.gl-av');
-  const nm = card.querySelector('.gl-wt b'), rl = card.querySelector('.gl-wt span'), lc = card.querySelector('.gl-loc');
+  const template = sec.querySelector('.gl-card');
   const count = sec.querySelector('.wb-count'), bar = sec.querySelector('.wb-track i');
   const reduce = document.documentElement.dataset.perf === 'lite' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RAD = Math.PI / 180, DWELL = 6500, PAUSE = 14000, TAU = Math.PI * 2;
@@ -57,17 +56,18 @@
   Object.entries(PINS).forEach(([k, p]) => { const v = []; vec(p[0], p[1], v); p.push(v); });
 
   // ---- reviews, in the order they are shown (see below)
-  const all = [...sec.querySelectorAll('.gl-all li')].map(li => {
+  const all = [...sec.querySelectorAll('.gl-all li[data-img]')].map(li => {
     const t = s => (li.querySelector(s) || {}).textContent || '';
     return { c: li.dataset.c, img: li.dataset.img, q: li.querySelector('blockquote').textContent.trim(), n: t('.n'), r: t('.r'), l: t('.l') };
   });
   const regions = Object.keys(PINS).sort((a, b) => PINS[a][1] - PINS[b][1]);
-  const sweep = [];
-  for (let round = 0; sweep.length < all.length; round++) regions.forEach(k => { const m = all.filter(r => r.c === k)[round]; if (m) sweep.push(m); });
-  // the first five reviews have a photo; after that photo and text-only reviews alternate for as long as photos last
-  const photos = sweep.filter(r => r.img), plain = sweep.filter(r => !r.img);
-  const seq = photos.splice(0, 5);
-  while (photos.length || plain.length) { if (plain.length) seq.push(plain.shift()); if (photos.length) seq.push(photos.shift()); }
+  const seq = [];
+  // Visit each region once before repeating locations with several clients.
+  const groups = regions.map(k => all.filter(r => r.c === k));
+  for (let round = 0; groups.some(group => group[round]); round++) {
+    for (const group of groups) if (group[round]) seq.push(group[round]);
+  }
+  if (!seq.length) return;
 
   // ---- state
   let w = 0, h = 0, dpr = 1, ink = '28,28,31', visible = false, lon0 = 0, lat0 = 0.4, last = 0, nextAt = 0, cur = -1;
@@ -85,24 +85,27 @@
   const portraits = new Map(), featured = new Map();
   let preview = -1, pausedAt = 0, hoverAt = 0, lastDraw = 0;
   const emphasis = new Map();
-  seq.forEach((review, i) => {
-    if (!review.img) return;
+  // All reviews share one grid cell. Even hidden cards size the row as fonts and widths change.
+  const cards = seq.map((review, i) => {
+    const card = template.cloneNode(true);
+    card.querySelector('.gl-q').textContent = review.q;
+    card.querySelector('.gl-wt b').textContent = review.n;
+    card.querySelector('.gl-wt span').textContent = review.r;
+    card.querySelector('.gl-loc').textContent = review.l;
     if (!featured.has(review.c)) featured.set(review.c, i);
     const image = new Image();
     image.onload = () => { if ((reduce || preview >= 0) && cur >= 0) draw(performance.now()); };
     image.src = `assets/img/reviews/avatars/${review.img}.webp`;
     portraits.set(i, image);
+    image.alt = '';
+    image.width = image.height = 44;
+    card.querySelector('.gl-av').appendChild(image);
+    return card;
   });
+  template.replaceWith(...cards);
 
   function renderCard(i) {
-    const r = seq[i];
-    card.classList.remove('is-in'); void card.offsetWidth;
-    q.textContent = r.q;
-    nm.textContent = r.n || r.r; rl.textContent = r.n ? r.r : ''; lc.textContent = r.l;
-    av.textContent = r.n ? r.n.split(' ').map(s => s[0]).slice(0, 2).join('') : '';
-    av.classList.toggle('is-anon', !r.n);
-    if (r.img) { const im = new Image(); im.src = `assets/img/reviews/avatars/${r.img}.webp`; im.alt = ''; im.width = im.height = 44; av.textContent = ''; av.appendChild(im); }
-    card.classList.add('is-in');
+    cards.forEach((card, index) => card.classList.toggle('is-in', index === i));
     count.innerHTML = `<b>${i + 1}</b> / ${seq.length}`;
   }
 
@@ -110,7 +113,7 @@
     cur = (i + seq.length) % seq.length;
     hold = 0;
     const r = seq[cur]; active = r.c;
-    if (r.img) featured.set(active, cur);
+    featured.set(active, cur);
     preview = -1;
     bar.style.animationPlayState = 'running';
     renderCard(cur);
