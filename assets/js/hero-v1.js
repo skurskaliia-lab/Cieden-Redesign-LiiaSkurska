@@ -1,12 +1,13 @@
 // Self-contained so the existing offscreen worker and main-thread fallback share one renderer.
 const heroArtCode = () => {
-  const heroArt = (cv, { still, fps, purple }) => {
+  const heroArt = (cv, { still, fps }) => {
     const ctx = cv.getContext('2d');
     const schedule = typeof requestAnimationFrame === 'function'
       ? f => requestAnimationFrame(f) : f => setTimeout(() => f(performance.now()), 1000 / fps);
     let width = 0, height = 0, pitch = 0, box, progress = 0, visible = true;
     let pending = false, previous = 0, time = 0;
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, target: 0 };
+    let sunset, sw, sh, stroke, trail, columns;
+    const brush = () => Math.min(290, Math.max(130, Math.min(width, height) * .34));
     const clamp = x => Math.max(0, Math.min(1, x));
     const smooth = x => { const t = clamp(x); return t * t * (3 - 2 * t); };
 
@@ -22,8 +23,8 @@ const heroArtCode = () => {
       const pen = atlas.getContext('2d');
       for (let i = 1; i < levels; i++) {
         const density = i / (levels - 1);
-        const light = .24 * smooth((density - .58) / .42);
-        const rgb = purple.map(c => Math.round(c + (255 - c) * light));
+        const grey = Math.round(88 + 122 * density);
+        const rgb = [grey, grey, grey];
         pen.fillStyle = 'rgba(' + rgb.join(',') + ',' + (.55 + .45 * smooth(density / .55)) + ')';
         pen.beginPath();
         pen.arc(tile * (i + .5), tile / 2, pitch * dpr * .51 * density, 0, 2 * Math.PI);
@@ -47,13 +48,8 @@ const heroArtCode = () => {
     function draw(dt) {
       if (!texture || !width) return;
       time += dt * .22;
-      const follow = 1 - Math.exp(-dt * 11);
-      mouse.x += (mouse.tx - mouse.x) * follow;
-      mouse.y += (mouse.ty - mouse.y) * follow;
-      mouse.strength += (mouse.target - mouse.strength) * follow;
+      const now = performance.now();
       ctx.clearRect(0, 0, width, height);
-      const scale = Math.max(height, width * .54);
-      const radius = Math.max(95, Math.min(245, scale * .24));
       const size = tile / (cv.width / width);
       const middle = box ? box.y + box.h / 2 - progress * 60 : height / 2;
       const half = box ? box.h / 2 : height * .32;
@@ -62,40 +58,82 @@ const heroArtCode = () => {
       const span = Math.min(width * (phone ? .96 : .69), height * (phone ? .45 : 1.12));
       const spacing = pitch * .866;
       for (let row = 0, y = 0; y < height + pitch; row++, y += spacing) {
-        const dy = (y - mouse.y) / radius;
         const top = smooth(y / Math.min(140, height * .18));
         const textY = smooth((half + height * .06 - Math.abs(y - middle)) / (height * .2));
-        for (const right of [false, true]) {
+        for (let col = 0, x = row % 2 * pitch / 2; x < width + pitch; col++, x += pitch) {
+          const index = row * columns + col;
+          const right = phone ? y > height / 2 : x > width / 2;
+          const reach = (right ? width - x : x) / span;
           const start = phone ? (right ? height - span * .91 : height * .05) : height * .53 - span * .45;
           const v = (y - start) / span;
-          if (v < 0 || v > .9) continue;
           const wind = 2.8 * t + v * 3 + (right ? 2 : 0);
-          const sway = .009 * Math.sin(wind);
-          const first = right ? Math.floor((width - span * .55) / pitch) : 0;
-          const end = right ? width + pitch : span * .55;
-          for (let x = (first + (row % 2) * .5) * pitch; x < end; x += pitch) {
-            const reach = (right ? width - x : x) / span;
-            const u = (right ? 1 - reach : reach) + reach * sway;
-            const drift = v + reach * .019 * Math.cos(wind + reach * 3);
-            // Follow the black gap between the two boughs in the source.
-            if ((u > (drift < .42 ? .54 : .45)) !== right) continue;
-            const luminance = tone(u, drift);
-            if (luminance < .018) continue;
-            const dx = (x - mouse.x) / radius;
-            const bloom = mouse.strength * smooth(1 - dx * dx - dy * dy);
-            const edge = smooth((Math.abs(x / width - .5) * 2 - .29) / .32);
-            const mask = top * (1 - textY * (.85 - edge * (phone ? .36 : .85)));
-            const fold = 9 * drift + u * 4 + 1.7 * Math.sin(6*u - 4*drift + t);
-            const flow = Math.sin(fold + 1.3 * Math.cos(5*drift + t) - t * 2 + bloom);
-            const ink = Math.sqrt(luminance);
-            // Leave headroom in the highlights and keep deep shadows intact.
-            const density = ink * .94 + ink * (1 - ink) * (.55 * flow + .46 * bloom + .16);
-            const level = Math.round((levels - 1) * clamp(mask * density));
-            if (level < 4) continue;
-            ctx.drawImage(atlas, level * tile, 0, tile, tile, x - size / 2, y - size / 2, size, size);
+          const u = (right ? 1 - reach : reach) + reach * .009 * Math.sin(wind);
+          const drift = v + reach * .019 * Math.cos(wind + reach * 3);
+          const branch = reach <= .55 && v >= 0 && v <= .9 && (u > (drift < .42 ? .54 : .45)) === right;
+          const luminance = branch ? tone(u, drift) : 0;
+          const reveal = sunset && trail[index] ? smooth((trail[index] - now) / 1100) : 0;
+          if (!reveal && luminance < .018) continue;
+          const edge = smooth((Math.abs(x / width - .5) * 2 - .29) / .32);
+          const mask = top * (1 - textY * (.85 - edge * (phone ? .36 : .85)));
+          const fold = 9 * drift + u * 4 + 1.7 * Math.sin(6*u - 4*drift + t);
+          const flow = Math.sin(fold + 1.3 * Math.cos(5*drift + t) - t * 2);
+          const ink = Math.sqrt(luminance);
+          const density = mask * (ink * .94 + ink * (1 - ink) * (.55 * flow + .16));
+          const level = Math.round((levels - 1) * clamp(density));
+          if (!reveal) {
+            if (level >= 4) ctx.drawImage(atlas, level * tile, 0, tile, tile, x - size / 2, y - size / 2, size, size);
+            continue;
           }
+
+          // Register the two orchard boughs to the wider sunset; stretch only the empty sky.
+          const sideX = right ? .43 + .57*u : .554*u;
+          const sideY = (right ? .184 : .05) + drift * .79;
+          const mix = Math.max(smooth((reach - .43) / .12), smooth((Math.abs(v - .47) - .36) / .09));
+          const i = 4 * (Math.round(clamp(sideY) * (sh - 1)) * sw + Math.round(clamp(sideX) * (sw - 1)));
+          // Only sample open sky between the branches, including on portrait screens.
+          const skyX = .345 + .31 * clamp(x / width);
+          const sky = 4 * (Math.round(clamp(y / height) * (sh - 1)) * sw + Math.round(skyX * (sw - 1)));
+          const r = sunset[i] + mix * (sunset[sky] - sunset[i]);
+          const g = sunset[i+1] + mix * (sunset[sky+1] - sunset[i+1]);
+          const b = sunset[i+2] + mix * (sunset[sky+2] - sunset[i+2]);
+          const light = Math.max(r,g,b) / 255;
+          const coverage = top * (1 - textY * (.59 - .54 * edge));
+          const fill = (.48 + .5 * Math.sqrt(light)) * coverage;
+          const d = density + (fill - density) * reveal;
+          if (d < .06) continue;
+          const grey = (88 + 122 * density) * (1 - reveal);
+          const tint = reveal * (1.55 - .5 * light);
+          ctx.fillStyle = 'rgb(' + Math.round(grey+r*tint) + ',' + Math.round(grey+g*tint) + ',' + Math.round(grey+b*tint) + ')';
+          ctx.beginPath();
+          ctx.arc(x, y, pitch * .51 * d, 0, 2*Math.PI);
+          ctx.fill();
         }
       }
+    }
+
+    // Stamp an expiry time per dot along the movement segment, never on a stationary pointer.
+    function paint(x, y) {
+      if (!trail || still) return;
+      const now = performance.now(), radius = brush(), spacing = pitch * .866;
+      const from = stroke && now - stroke.time < 120 ? stroke : { x, y };
+      const dx = x - from.x, dy = y - from.y, len = dx*dx + dy*dy;
+      if (stroke && x === stroke.x && y === stroke.y) return;
+      stroke = { x, y, time: now };
+      const begin = Math.max(0, Math.floor((Math.min(y, from.y)-radius)/spacing));
+      const end = Math.min(height+pitch, Math.max(y, from.y)+radius);
+      const left = Math.max(0, Math.floor((Math.min(x, from.x)-radius)/pitch));
+      const limit = Math.min(width+pitch, Math.max(x, from.x)+radius);
+      for (let row = begin; row*spacing < end; row++) {
+        for (let col = left; col*pitch < limit; col++) {
+          const a = (col + row%2*.5)*pitch - from.x, b = row*spacing - from.y;
+          const f = len ? clamp((a*dx + b*dy)/len) : 0;
+          const dist = Math.hypot(a-f*dx, b-f*dy) / radius;
+          if (dist >= 1) continue;
+          const i = row*columns + col;
+          trail[i] = Math.max(trail[i], now + 1300 * (1 - dist*dist));
+        }
+      }
+      kick();
     }
 
     function tick(now) {
@@ -121,17 +159,18 @@ const heroArtCode = () => {
         pitch = Math.max(2.6, Math.min(w / 240, Math.sqrt(w * h / 52000)));
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        columns = Math.ceil(w / pitch) + 2;
+        trail = new Float64Array(columns * (Math.ceil(h / (pitch * .866)) + 3));
+        stroke = null;
         buildDots(dpr);
         draw(0); kick();
       },
       copy(bounds) { box = bounds; },
       visible(value) { visible = value; previous = 0; kick(); },
       progress(value) { progress = value; if (!still) kick(); },
-      pointer(x, y) {
-        if (mouse.strength < .01) { mouse.x = x; mouse.y = y; }
-        mouse.tx = x; mouse.ty = y; mouse.target = 1; kick();
-      },
-      leave() { mouse.target = 0; kick(); }
+      sunset(data, w, h) { sunset = data; sw = w; sh = h; },
+      pointer: paint,
+      leave() { stroke = null; }
     };
   };
 
@@ -153,9 +192,7 @@ const heroArtCode = () => {
   const canWorker = !!(cv.transferControlToOffscreen && window.Worker && window.OffscreenCanvas);
   // phones animate only when the drawing runs in a worker, so scrolling never waits for it
   const still = reduced || (mobile && !canWorker);
-  const accent = getComputedStyle(hero).getPropertyValue('--c-purple').trim();
-  const purple = (accent.match(/^#[0-9a-f]{6}$/i) ? accent : '#651fff').slice(1).match(/../g).map(c => parseInt(c, 16));
-  const opts = { still, purple, fps: lite ? 20 : 30 };
+  const opts = { still, fps: lite ? 20 : 30 };
 
   let send;
   if (canWorker) {
@@ -200,6 +237,17 @@ const heroArtCode = () => {
     send('texture', tones, side);
   };
   source.src = 'assets/img/hero-apple-light.webp';
+  if (!still) {
+    const scene = new Image();
+    scene.onload = () => {
+      const buffer = document.createElement('canvas');
+      const w = buffer.width = scene.naturalWidth, h = buffer.height = scene.naturalHeight;
+      const pen = buffer.getContext('2d');
+      pen.drawImage(scene, 0, 0);
+      send('sunset', pen.getImageData(0, 0, w, h).data, w, h);
+    };
+    scene.src = 'assets/img/hero-eden-sunset.webp';
+  }
   size();
   addEventListener('resize', size);
   addEventListener('DOMContentLoaded', size);
