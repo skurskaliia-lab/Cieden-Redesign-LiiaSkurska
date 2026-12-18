@@ -99,18 +99,18 @@ html:has(.bk[open]) { overflow: hidden; }
 }
 [data-perf="lite"] .bk *, [data-perf="lite"] .hero-book * { transition: none !important; }
 
-/* Halftone hero only. The existing dot animation expands in --b-fg. */
-html[data-hero="halftone"] .hv-copy .hero-book-row {
+/* Halftone and 3D heroes. The existing dot animation expands in --b-fg. */
+html:is([data-hero="halftone"], [data-hero="3d"]) .hv-copy .hero-book-row {
   background: transparent;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-40) 30%, transparent);
   color-scheme: dark;
 }
-html[data-hero="halftone"] .hv-copy .hero-book-row:focus-within {
+html:is([data-hero="halftone"], [data-hero="3d"]) .hv-copy .hero-book-row:focus-within {
   box-shadow: inset 0 0 0 1px var(--ink-40);
 }
-html[data-hero="halftone"] .hv-copy .hero-book input { color: var(--c-white); }
-html[data-hero="halftone"] .hv-copy .hero-book input::placeholder { color: var(--ink-40); opacity: 1; }
-html[data-hero="halftone"] .hv-copy .hero-book-go {
+html:is([data-hero="halftone"], [data-hero="3d"]) .hv-copy .hero-book input { color: var(--c-white); }
+html:is([data-hero="halftone"], [data-hero="3d"]) .hv-copy .hero-book input::placeholder { color: var(--ink-40); opacity: 1; }
+html:is([data-hero="halftone"], [data-hero="3d"]) .hv-copy .hero-book-go {
   --b-fg: var(--c-white);
   --b-bg: var(--c-ink);
   --b-line: color-mix(in srgb, var(--ink-40) 55%, transparent);
