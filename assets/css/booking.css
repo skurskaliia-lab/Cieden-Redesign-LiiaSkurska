@@ -105,6 +105,9 @@ html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-40) 30%, transparent);
   color-scheme: dark;
 }
+html[data-hero="code"] .hv-copy .hero-book-row {
+  background: color-mix(in srgb, var(--hero-bg) 82%, transparent);
+}
 html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .hero-book-row:focus-within {
   box-shadow: inset 0 0 0 1px var(--ink-40);
 }
