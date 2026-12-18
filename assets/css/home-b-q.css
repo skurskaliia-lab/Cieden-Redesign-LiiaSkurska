@@ -566,7 +566,7 @@ body::after {
   .gl-who { flex-wrap: wrap; }
   .gl-loc { margin: 0; padding: 0; flex-basis: 100%; text-align: left; }
 }
-/* ---------- Our Services: three endless rows of service links and project pictures, the middle row runs the other way ---------- */
+/* ---------- Our Services: three endless rows of service links and icons, the middle row runs the other way ---------- */
 .svc-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 /* Allow for fractional scroll positions and the 4px focus outline. */
 .svc-row { display: flex; min-width: 0; padding-block: 4px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -576,8 +576,9 @@ body::after {
 .svc-row.svc-rev.is-run .svc-set { animation-direction: reverse; }
 .svc-row.is-run:hover .svc-set { animation-play-state: paused; }
 @keyframes svc-run { to { transform: translateX(-100%); } }
-.svc-pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: var(--r-full); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); color: var(--q-ink); font: 400 var(--fs-body)/var(--lh-body) var(--q-sans); white-space: nowrap; text-decoration: none; transition: background .25s, color .25s, box-shadow .25s; }
-.svc-pill:hover, .svc-pill:focus-visible { background: var(--c-purple); color: #fff; box-shadow: none; }
+.svc-pill { position: relative; display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: var(--r-full); background: var(--c-white); box-shadow: inset 0 0 0 1px var(--line); color: var(--q-ink); font: 400 var(--fs-body)/var(--lh-body) var(--q-sans); white-space: nowrap; text-decoration: none; }
+.svc-pill.glow:not(:hover)::after { opacity: 0; }
+.svc-pill.glow:focus-visible::after { opacity: 1; }
 .svc-pill:focus-visible { outline: 2px solid var(--q-ink); outline-offset: 2px; }
 .svc-img { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--ink-10); }
 .svc-icon { display: grid; place-items: center; color: var(--q-ink); }
