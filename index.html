@@ -52,10 +52,13 @@
     .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
     /* phones: native scroll, so plain CSS sticky pins the hero */
     @media (max-width: 900px) { .hero.hv { position: sticky; top: 0; } }
-    .contact .hero-book { align-self: center; margin-block: 0; }
-    @media (max-width: 900px) {
-      .contact .hero-book { margin-inline: 0; }
-    }
+    .contact .contact-in { display: block; text-align: center; }
+    .contact .contact-copy { max-width: 720px; margin-inline: auto; }
+    .contact .h2, .contact .lead { text-wrap: balance; margin-inline: auto; }
+    .contact .hero-book { margin: clamp(24px, 3vw, 36px) auto 0; }
+    .contact .hero-book .form-err { position: static; padding: 0; text-align: center; }
+    .contact .people { justify-content: center; }
+    .contact .people a { white-space: nowrap; }
   </style>
 </head>
 <body class="qv">
@@ -514,8 +517,16 @@
   <section id="contact" class="contact">
     <div class="wrap contact-in">
       <div class="contact-copy">
-        <h2 class="h2">Let’s talk <span class="ppl" aria-hidden="true"><span class="ppl-a" data-who="Yuriy Mykhasyak" data-role="CEO"><img src="assets/img/team/yuriy-mykhasyak.webp" alt="" width="64" height="64"></span><span class="ppl-a" data-who="Anastasiya Mudryk" data-role="Head of PM/BA"><img src="assets/img/team/anastasiya-mudryk.webp" alt="" width="64" height="64"></span><span class="ppl-a" data-who="Iryna Serednia" data-role="Design Director"><img src="assets/img/team/iryna-serednia.webp" alt="" width="64" height="64"></span><span class="ppl-chip"><b></b><i></i></span></span> about your project</h2>
+        <h2 class="h2">Let’s talk <span class="ppl" aria-hidden="true"><span class="ppl-a" data-who="Yuriy Mykhasyak" data-role="CEO"><img src="assets/img/team/yuriy-mykhasyak.webp" alt="" width="64" height="64"></span><span class="ppl-a" data-who="Anastasiya Mudryk" data-role="Head of PM/BA"><img src="assets/img/team/anastasiya-mudryk.webp" alt="" width="64" height="64"></span><span class="ppl-a" data-who="Iryna Serednia" data-role="Design Director"><img src="assets/img/team/iryna-serednia.webp" alt="" width="64" height="64"></span><span class="ppl-chip"><b></b><i></i></span></span><br>about your project</h2>
         <p class="lead">We study your product before the call and come with a first phase to discuss.</p>
+        <form class="hero-book" novalidate>
+          <div class="hero-book-row">
+            <label class="sr-only" for="contactName">Your name</label>
+            <input id="contactName" name="name" autocomplete="name" placeholder="Your name" required>
+            <button class="btn btn-dark hero-book-go" type="submit">Book a call</button>
+          </div>
+          <p class="form-err" role="alert" hidden></p>
+        </form>
         <div class="people">
           <div>
             <b class="people-who">Yuriy Mykhasyak, CEO, Anastasiya Mudryk, Head of PM/BA, or Iryna Serednia, Design Director, will meet you</b>
@@ -523,15 +534,6 @@
           </div>
         </div>
       </div>
-
-      <form class="hero-book" novalidate>
-        <div class="hero-book-row">
-          <label class="sr-only" for="contactName">Your name</label>
-          <input id="contactName" name="name" autocomplete="name" placeholder="Your name" required>
-          <button class="btn btn-dark hero-book-go" type="submit">Book a call</button>
-        </div>
-        <p class="form-err" role="alert" hidden></p>
-      </form>
     </div>
   </section>
 
