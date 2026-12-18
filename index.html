@@ -6,7 +6,7 @@
   <title>Cieden — Product design and engineering for AI-ready B2B workflows</title>
   <meta name="description" content="Cieden redesigns complex B2B workflows around AI and proves their economics, reliability and control model in working software before companies commit to scale.">
   <meta name="theme-color" content="#0c0c14">
-  <script>{ const v = new URLSearchParams(location.search).get('hero'); document.documentElement.dataset.hero = v === 'trees' || v === '3d' ? v : 'code'; }</script>
+  <script>{ const v = new URLSearchParams(location.search).get('hero'); document.documentElement.dataset.hero = ['trees', '3d', 'halftone'].includes(v) ? v : 'code'; }</script>
   <link rel="preload" href="assets/fonts/gilroy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/gilroy-600.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/js/perf.js"></script>
@@ -48,9 +48,9 @@
     /* temporary review switcher */
     .hv-switch { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-full); background: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
     .hv-switch a { padding: 6px 12px; border-radius: var(--r-full); font-size: var(--fs-small); font-weight: 600; color: var(--c-white); text-decoration: none; }
-    @media (max-width: 360px) {
+    @media (max-width: 460px) {
       .hv-switch { max-width: calc(100vw - 32px); }
-      .hv-switch a { padding-inline: 8px; font-size: 13px; text-align: center; }
+      .hv-switch a { display: grid; place-items: center; padding-inline: 7px; font-size: 13px; text-align: center; text-wrap: balance; }
     }
     .hv-switch a[aria-current] { background: var(--c-white); color: var(--ink); }
     .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
@@ -134,7 +134,7 @@
       </form>
       <a class="hv-mouse" href="#services" aria-label="Scroll down"><span></span></a>
     </div>
-    <!-- Hero variants for review: ?hero=trees, ?hero=3d; without it the code hero shows. Only the chosen variant's script is downloaded. -->
+    <!-- Hero variants for review: ?hero=halftone, ?hero=3d, ?hero=trees. Eden is the default. Only the chosen variant's script is downloaded. -->
     <script>
       (() => {
         const v = document.documentElement.dataset.hero;
@@ -153,7 +153,7 @@
         const nav = document.createElement('nav');
         nav.className = 'hv-switch';
         nav.setAttribute('aria-label', 'Hero variant (review only)');
-        const versions = { '3d': '3D Model version', code: 'Eden version' };
+        const versions = { '3d': '3D Model version', code: 'Eden version', halftone: 'Halftone version' };
         if (versions[v]) document.title = versions[v] + ' | Cieden';
         nav.innerHTML = Object.entries(versions)
           .map(([k, t]) => '<a href="?hero=' + k + '"' + (k === v ? ' aria-current="page"' : '') + '>' + t + '</a>').join('');
