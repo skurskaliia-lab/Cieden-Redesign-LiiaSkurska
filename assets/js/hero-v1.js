@@ -45,7 +45,7 @@ const heroArtCode = () => {
     }
 
     function draw(dt) {
-      if (!width) return;
+      if (!texture || !width) return;
       time += dt * .22;
       const follow = 1 - Math.exp(-dt * 11);
       mouse.x += (mouse.tx - mouse.x) * follow;
@@ -65,44 +65,35 @@ const heroArtCode = () => {
         const dy = (y - mouse.y) / radius;
         const top = smooth(y / Math.min(140, height * .18));
         const textY = smooth((half + height * .06 - Math.abs(y - middle)) / (height * .2));
-        const fy = (y - height * .5) / scale;
-        for (let x = (row % 2) * pitch * .5; x < width + pitch; x += pitch) {
-          const dx = (x - mouse.x) / radius;
-          const bloom = mouse.strength * smooth(1 - dx * dx - dy * dy);
-          const edge = smooth((Math.abs(x / width - .5) * 2 - .29) / .32);
-          const right = phone ? y >= height / 2 : x >= width / 2;
-          const reach = (right ? width - x : x) / span;
+        for (const right of [false, true]) {
           const start = phone ? (right ? height - span * .91 : height * .05) : height * .53 - span * .45;
           const v = (y - start) / span;
-          let density = 0;
-          if (texture && reach <= .55 && v >= 0 && v <= .9) {
-            const wind = 2.8 * t + v * 3 + (right ? 2 : 0);
-            const u = (right ? 1 - reach : reach) + reach * .009 * Math.sin(wind);
+          if (v < 0 || v > .9) continue;
+          const wind = 2.8 * t + v * 3 + (right ? 2 : 0);
+          const sway = .009 * Math.sin(wind);
+          const first = right ? Math.floor((width - span * .55) / pitch) : 0;
+          const end = right ? width + pitch : span * .55;
+          for (let x = (first + (row % 2) * .5) * pitch; x < end; x += pitch) {
+            const reach = (right ? width - x : x) / span;
+            const u = (right ? 1 - reach : reach) + reach * sway;
             const drift = v + reach * .019 * Math.cos(wind + reach * 3);
             // Follow the black gap between the two boughs in the source.
-            const luminance = (u > (drift < .42 ? .54 : .45)) === right ? tone(u, drift) : 0;
-            if (luminance >= .018) {
-              const fold = 9 * drift + u * 4 + 1.7 * Math.sin(6*u - 4*drift + t);
-              const flow = Math.sin(fold + 1.3 * Math.cos(5*drift + t) - t * 2 + bloom);
-              const ink = Math.sqrt(luminance);
-              density = (ink * .94 + ink * (1 - ink) * (.55 * flow + .46 * bloom + .16))
-                * (1 - textY * (.85 - edge * (phone ? .36 : .85)));
-            }
+            if ((u > (drift < .42 ? .54 : .45)) !== right) continue;
+            const luminance = tone(u, drift);
+            if (luminance < .018) continue;
+            const dx = (x - mouse.x) / radius;
+            const bloom = mouse.strength * smooth(1 - dx * dx - dy * dy);
+            const edge = smooth((Math.abs(x / width - .5) * 2 - .29) / .32);
+            const mask = top * (1 - textY * (.85 - edge * (phone ? .36 : .85)));
+            const fold = 9 * drift + u * 4 + 1.7 * Math.sin(6*u - 4*drift + t);
+            const flow = Math.sin(fold + 1.3 * Math.cos(5*drift + t) - t * 2 + bloom);
+            const ink = Math.sqrt(luminance);
+            // Leave headroom in the highlights and keep deep shadows intact.
+            const density = ink * .94 + ink * (1 - ink) * (.55 * flow + .46 * bloom + .16);
+            const level = Math.round((levels - 1) * clamp(mask * density));
+            if (level < 4) continue;
+            ctx.drawImage(atlas, level * tile, 0, tile, tile, x - size / 2, y - size / 2, size, size);
           }
-          // Use the same dot screen in the negative space, never overprint the fruit.
-          if (!density) {
-            const fx = (x - width * .5) / scale;
-            const a = fx + .17 * Math.sin(5 * fy + 2 * fx + t) + .06 * Math.cos(7 * fx - 3 * fy - t);
-            const b = fy + .19 * Math.cos(4 * a - t) + .09 * Math.sin(6 * a + 4 * fy + t);
-            const fold = 10 * b + 3 * a + 1.8 * Math.sin(4 * a - 3 * b + t) + .7 * Math.cos(8 * b + t);
-            const wave = .5 + .5 * Math.sin(fold + .85 * bloom);
-            const ripple = .5 + .5 * Math.cos(3 * fold + 2 * a - t);
-            const strength = 1 - textY * (.63 - .38 * edge);
-            density = strength * (.06 + wave * wave * (.4 + .13 * ripple) + .14 * bloom);
-          }
-          const level = Math.round((levels - 1) * clamp(top * density));
-          if (level < 6) continue;
-          ctx.drawImage(atlas, level * tile, 0, tile, tile, x - size / 2, y - size / 2, size, size);
         }
       }
     }
