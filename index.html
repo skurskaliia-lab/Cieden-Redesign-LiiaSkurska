@@ -54,10 +54,11 @@
     .hv-trees-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     /* temporary review switcher */
     .hv-switch { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-full); background: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
-    .hv-switch a { padding: 6px 12px; border-radius: var(--r-full); font-size: var(--fs-small); font-weight: 600; color: var(--c-white); text-decoration: none; }
+    .hv-switch .hv-home { width: 13px; height: 13px; flex: none; }
+    .hv-switch a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 12px; border-radius: var(--r-full); font-size: var(--fs-small); font-weight: 600; color: var(--c-white); text-decoration: none; }
     @media (max-width: 460px) {
       .hv-switch { max-width: calc(100vw - 32px); }
-      .hv-switch a { display: grid; place-items: center; padding-inline: 7px; font-size: 13px; text-align: center; text-wrap: balance; }
+      .hv-switch a { padding-inline: 7px; font-size: 13px; text-align: center; text-wrap: balance; }
     }
     .hv-switch a[aria-current] { background: var(--c-white); color: var(--ink); }
     .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
@@ -187,10 +188,11 @@
         const nav = document.createElement('nav');
         nav.className = 'hv-switch';
         nav.setAttribute('aria-label', 'Hero variant (review only)');
-        const versions = { '3d': '3D Model version', code: 'Eden version', halftone: 'Halftone version' };
+        const versions = { halftone: 'Halftone version', code: 'Eden version', '3d': '3D Model version' };
+        const home = '<svg class="hv-home" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 8 2l6 5v7h-4V9.5H6V14H2Z"/></svg>';
         if (versions[v]) document.title = versions[v] + ' | Cieden';
         nav.innerHTML = Object.entries(versions)
-          .map(([k, t]) => '<a href="?hero=' + k + '"' + (k === v ? ' aria-current="page"' : '') + '>' + t + '</a>').join('');
+          .map(([k, t]) => '<a href="?hero=' + k + '"' + (k === v ? ' aria-current="page"' : '') + '>' + (k === 'halftone' ? home : '') + '<span>' + t + '</span></a>').join('');
         document.body.appendChild(nav);
       })();
     </script>
