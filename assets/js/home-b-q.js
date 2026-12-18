@@ -1,3 +1,20 @@
+/* Our Services: every row needs to be wider than the screen twice over, so its set of links is repeated; the copies are
+   hidden from assistive tech and skipped by Tab */
+(() => {
+  const rows = [...document.querySelectorAll('.svc-row')];
+  if (!rows.length || document.documentElement.dataset.perf === 'lite') return;
+  rows.forEach(row => {
+    const set = row.querySelector('.svc-set');
+    for (let i = 0; i < 2; i++) {
+      const copy = set.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+      row.appendChild(copy);
+    }
+    row.classList.add('is-run');
+  });
+})();
+
 // home-b (qoves-styled): reveals, challenge tabs, counters, review tabs with map and topics, principles autoplay
 (() => {
   'use strict';
@@ -73,7 +90,7 @@
         const r = el.getBoundingClientRect(), st = state.get(el);
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         const near = px > r.left - PROXIMITY && px < r.right + PROXIMITY && py > r.top - PROXIMITY && py < r.bottom + PROXIMITY;
-        const on = near && Math.hypot(px - cx, py - cy) >= 0.5 * Math.min(r.width, r.height) * INACTIVE;
+        const on = el.classList.contains('svc-pill') ? el.matches(':hover') : near && Math.hypot(px - cx, py - cy) >= 0.5 * Math.min(r.width, r.height) * INACTIVE;
         el.style.setProperty('--glow-on', on ? '1' : '0');
         if (on) {
           const target = Math.atan2(py - cy, px - cx) * 180 / Math.PI + 90;
@@ -190,23 +207,6 @@
       if (active !== card) return;
       active = null; aim(e); cur.classList.remove('on');
     });
-  });
-})();
-
-/* Our Services: every row needs to be wider than the screen twice over, so its set of links is repeated; the copies are
-   hidden from assistive tech and skipped by Tab */
-(() => {
-  const rows = [...document.querySelectorAll('.svc-row')];
-  if (!rows.length || document.documentElement.dataset.perf === 'lite') return;
-  rows.forEach(row => {
-    const set = row.querySelector('.svc-set');
-    for (let i = 0; i < 2; i++) {
-      const copy = set.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
-      row.appendChild(copy);
-    }
-    row.classList.add('is-run');
   });
 })();
 
