@@ -9,7 +9,7 @@
   const card = sec.querySelector('.gl-card'), q = card.querySelector('.gl-q'), av = card.querySelector('.gl-av');
   const nm = card.querySelector('.gl-wt b'), rl = card.querySelector('.gl-wt span'), lc = card.querySelector('.gl-loc');
   const count = sec.querySelector('.wb-count'), bar = sec.querySelector('.wb-track i');
-  const reduce = document.documentElement.dataset.perf === 'lite';
+  const reduce = document.documentElement.dataset.perf === 'lite' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RAD = Math.PI / 180, DWELL = 6500, PAUSE = 14000, TAU = Math.PI * 2;
 
   // region -> [lat, lon, country]
@@ -81,10 +81,21 @@
     ink = (getComputedStyle(sec).color.match(/\d+/g) || [28, 28, 31]).slice(0, 3).join(',');
   }
 
-  function show(i, now) {
-    cur = (i + seq.length) % seq.length;
-    hold = 0;
-    const r = seq[cur]; active = r.c;
+  // One portrait per location. Shared locations follow the selected review.
+  const portraits = new Map(), featured = new Map();
+  let preview = -1, pausedAt = 0, hoverAt = 0, lastDraw = 0;
+  const emphasis = new Map();
+  seq.forEach((review, i) => {
+    if (!review.img) return;
+    if (!featured.has(review.c)) featured.set(review.c, i);
+    const image = new Image();
+    image.onload = () => { if ((reduce || preview >= 0) && cur >= 0) draw(performance.now()); };
+    image.src = `assets/img/reviews/avatars/${review.img}.webp`;
+    portraits.set(i, image);
+  });
+
+  function renderCard(i) {
+    const r = seq[i];
     card.classList.remove('is-in'); void card.offsetWidth;
     q.textContent = r.q;
     nm.textContent = r.n || r.r; rl.textContent = r.n ? r.r : ''; lc.textContent = r.l;
@@ -92,7 +103,17 @@
     av.classList.toggle('is-anon', !r.n);
     if (r.img) { const im = new Image(); im.src = `assets/img/reviews/avatars/${r.img}.webp`; im.alt = ''; im.width = im.height = 44; av.textContent = ''; av.appendChild(im); }
     card.classList.add('is-in');
-    count.innerHTML = `<b>${cur + 1}</b> / ${seq.length}`;
+    count.innerHTML = `<b>${i + 1}</b> / ${seq.length}`;
+  }
+
+  function show(i, now) {
+    cur = (i + seq.length) % seq.length;
+    hold = 0;
+    const r = seq[cur]; active = r.c;
+    if (r.img) featured.set(active, cur);
+    preview = -1;
+    bar.style.animationPlayState = 'running';
+    renderCard(cur);
     bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = reduce ? 'none' : `wb-fill ${(nextAt - now) / 1000}s linear forwards`;
     if (reduce) { lon0 = PINS[active][1] * RAD; lat0 = clampLat(PINS[active][0]); draw(now); }
   }
@@ -190,32 +211,63 @@
     ctx.fillStyle = rim; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     ctx.restore();
 
-    // city markers
+    // Project the same coordinates as the map. Scale and fade at the horizon.
     hits = [];
     let chip = null;
+    const selected = preview >= 0 ? preview : cur;
+    const base = Math.max(14, Math.min(24, R * .084));
+    const pins = [];
+    const ease = reduce ? 1 : 1 - Math.exp(-Math.max(0, now - lastDraw) / 105);
+    lastDraw = now;
     Object.entries(PINS).forEach(([k, p]) => {
+      const i = k === active ? cur : featured.get(k);
+      if (i == null) return;
       const v = p[3], x1 = v[0] * cl + v[2] * sl, z1 = -v[0] * sl + v[2] * cl;
-      const y2 = v[1] * ct - z1 * st, z2 = v[1] * st + z1 * ct;
-      if (z2 <= 0.04) return;
-      const vis = Math.min(1, z2 / 0.25), px = cx + x1 * R, py = cy - y2 * R, on = k === active, r = R * (on ? 0.03 : 0.016);
-      hits.push({ k, x: px, y: py });
-      const ph = ((now / 2200) + (on ? 0 : PINS[k][1] / 360)) % 1;
-      ctx.lineWidth = 1.5;
-      for (let j = 0; j < (on ? 2 : 1); j++) {
-        const t = (ph + j * 0.5) % 1;
-        ctx.strokeStyle = on ? `rgba(${acc},${((1 - t) * 0.7 * vis).toFixed(3)})` : `rgba(${ink},${((1 - t) * 0.22 * vis).toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(px, py, r + t * R * (on ? 0.1 : 0.05), 0, TAU); ctx.stroke();
-      }
-      ctx.save(); ctx.globalAlpha = vis; ctx.shadowColor = `rgba(${ink},.25)`; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1;
-      ctx.fillStyle = on ? `rgb(${acc})` : '#fff'; ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
-      if (on) { ctx.shadowColor = 'transparent'; ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); }
-      ctx.restore();
-      if (on) chip = { x: px, y: py - r - 12, vis };
+      const y2 = v[1] * ct - z1 * st, z = v[1] * st + z1 * ct;
+      if (z <= 0) return;
+      const t = Math.min(1, z / .34), vis = t * t * (3 - 2 * t);
+      const on = i === selected, image = portraits.get(i);
+      const ready = image && image.complete && image.naturalWidth;
+      if (!ready && !on) return;
+      const previous = emphasis.get(i) || 0;
+      const scale = previous + (Number(on) - previous) * ease;
+      emphasis.set(i, scale);
+      const r = ready ? base * (.62 + .38 * z) * (1 + .24 * scale) : 0;
+      pins.push({ i, k, image, on, r, vis, x: cx + x1 * R, y: cy - y2 * R });
     });
+
+    // Keep nearby faces apart without moving the selected city.
+    pins.sort((a, b) => Number(b.on) - Number(a.on));
+    pins.forEach((pin, index) => {
+      for (let n = 0; n < index; n++) {
+        const other = pins[n], dx = pin.x - other.x, dy = pin.y - other.y;
+        const distance = Math.hypot(dx, dy), gap = pin.r + other.r + 5;
+        if (distance >= gap || !distance) continue;
+        pin.x += dx * (gap / distance - 1);
+        pin.y += dy * (gap / distance - 1);
+      }
+    });
+    for (const { i, k, image, on, r, vis, x, y } of pins.reverse()) {
+      if (on) chip = { x, y: y - r - 9, vis };
+      if (!r) continue;
+      if (vis > .28) hits.push({ i, k, x, y, r });
+      ctx.save();
+      ctx.globalAlpha = vis;
+      ctx.shadowColor = `rgba(${ink},.24)`; ctx.shadowBlur = 9 * dpr; ctx.shadowOffsetY = 3 * dpr;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      ctx.shadowColor = 'transparent';
+      if (on) { ctx.lineWidth = 2.5; ctx.strokeStyle = `rgb(${acc})`; ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(x, y, r - 2, 0, TAU); ctx.clip();
+      const size = Math.min(image.naturalWidth, image.naturalHeight);
+      ctx.drawImage(image, (image.naturalWidth - size) / 2, (image.naturalHeight - size) / 2,
+        size, size, x - r, y - r, 2 * r, 2 * r);
+      ctx.restore();
+    }
     if (chip && seq[cur]) {
-      const t = seq[cur].l, fs = 12;
+      const t = seq[selected].l, fs = 12;
       ctx.save(); ctx.globalAlpha = chip.vis; ctx.font = `600 ${fs}px Gilroy, sans-serif`;
-      const tw = ctx.measureText(t).width + 20, bx = Math.min(w - tw - 4, Math.max(4, chip.x - tw / 2)), by = chip.y - 26;
+      const tw = ctx.measureText(t).width + 20, bx = Math.min(w - tw - 4, Math.max(4, chip.x - tw / 2)), by = Math.max(4, chip.y - 26);
       ctx.shadowColor = `rgba(${ink},.2)`; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3; ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.roundRect(bx, by, tw, 26, 13); ctx.fill();
       ctx.shadowColor = 'transparent'; ctx.fillStyle = `rgb(${ink})`; ctx.textBaseline = 'middle'; ctx.fillText(t, bx + 10, by + 13.5);
@@ -225,6 +277,11 @@
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (preview >= 0) {
+      if (now - hoverAt < 650) draw(now);
+      if (visible && !reduce) requestAnimationFrame(frame);
+      return;
+    }
     if (now >= nextAt && !drag) go(cur + 1, now);
     if (drag) { /* the hand is turning it */ }
     else if (now < hold) {                                   // let go: coast, then stay where the user left it
@@ -242,9 +299,21 @@
 
   // ---- input
   const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const near = (x, y) => hits.reduce((b, h) => { const d = Math.hypot(h.x - x, h.y - y); return d < 22 && (!b || d < b.d) ? { k: h.k, d } : b; }, null);
+  const near = (x, y) => hits.reduce((b, h) => { const d = Math.hypot(h.x - x, h.y - y); return d < Math.max(14, h.r) && (!b || d < b.d) ? { k: h.k, i: h.i, d } : b; }, null);
   const region = (x, y) => { for (const k in paths) if (ctx.isPointInPath(paths[k], x, y, 'evenodd')) return k; return null; };
   const hit = (x, y) => { const n = near(x, y); if (n) return n.k; const c = region(x, y); return c ? Object.keys(PINS).find(k => PINS[k][2] === c && seq.some(r => r.c === k)) : null; };
+  function hover(i) {
+    if (preview === i) return;
+    const now = performance.now();
+    if (preview < 0) pausedAt = now;
+    if (i < 0) nextAt += now - pausedAt;
+    hoverAt = now;
+    preview = i;
+    bar.style.animationPlayState = i < 0 ? 'running' : 'paused';
+    renderCard(i < 0 ? cur : i);
+    draw(now);
+  }
+  cv.addEventListener('pointerleave', () => hover(-1));
   // drag to turn the planet: the ball follows the pointer, then coasts and stays where it was left
   cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0, t: performance.now() }; cv.setPointerCapture(e.pointerId); vLon = vLat = 0; });
   cv.addEventListener('pointermove', e => {
@@ -252,20 +321,35 @@
       const now = performance.now(), dt = Math.max(1, now - drag.t) / 1000, dx = e.clientX - drag.x, dy = e.clientY - drag.y, R = Math.min(w, h) * 0.45;
       drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
       if (drag.moved < 4) return;
+      hover(-1);
       const dl = -dx / R, dp = dy / R;
       lon0 += dl; lat0 = Math.max(-1.1, Math.min(1.1, lat0 + dp));
       vLon = vLon * 0.6 + dl / dt * 0.4; vLat = vLat * 0.6 + dp / dt * 0.4;
       nextAt = now + PAUSE; hold = Infinity; cv.style.cursor = 'grabbing';
       if (reduce) draw(now);
-    } else cv.style.cursor = e.pointerType === 'mouse' ? (hit(...at(e)) ? 'pointer' : 'grab') : '';
+    } else if (e.pointerType === 'mouse') {
+      const pos = at(e), pin = near(...pos);
+      cv.style.cursor = pin || hit(...pos) ? 'pointer' : 'grab';
+      hover(pin ? pin.i : -1);
+    }
   });
   const release = e => {
     if (!drag) return;
     const moved = drag.moved >= 4; drag = null; cv.style.cursor = '';
     if (moved) { hold = performance.now() + PAUSE; if (Math.abs(vLon) > 6) vLon = Math.sign(vLon) * 6; if (Math.abs(vLat) > 6) vLat = Math.sign(vLat) * 6; }
-    else { hold = 0; const k = hit(...at(e)); if (k) pick(k); }
+    else {
+      const pos = at(e), pin = near(...pos);
+      if (pin) {
+        const now = performance.now();
+        nextAt = now + PAUSE;
+        show(pin.i, now);
+      } else {
+        const k = hit(...pos);
+        if (k) pick(k);
+      }
+    }
   };
-  cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', () => { drag = null; hold = 0; });
+  cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', () => { hover(-1); drag = null; hold = 0; });
   const step = d => { const now = performance.now(); nextAt = now + PAUSE; show(cur + d, now); };
   sec.querySelector('.gl-prev').addEventListener('click', () => step(-1));
   sec.querySelector('.gl-next').addEventListener('click', () => step(1));
@@ -273,6 +357,7 @@
   new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(cv);
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    if (!visible) hover(-1);
     if (visible && !reduce) { last = performance.now(); nextAt = last + DWELL; requestAnimationFrame(frame); }
   }, { rootMargin: '100px' }).observe(sec);
   resize();
