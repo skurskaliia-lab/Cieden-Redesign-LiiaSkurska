@@ -106,13 +106,16 @@ html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .
   color-scheme: dark;
 }
 html[data-hero="code"] .hv-copy .hero-book-row {
-  background: color-mix(in srgb, var(--hero-bg) 82%, transparent);
+  background: color-mix(in srgb, var(--hero-bg) 74%, transparent);
 }
 html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .hero-book-row:focus-within {
   box-shadow: inset 0 0 0 1px var(--ink-40);
 }
 html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .hero-book input { color: var(--c-white); }
 html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .hero-book input::placeholder { color: var(--ink-40); opacity: 1; }
+html[data-hero="code"] .hv-copy .hero-book input::placeholder {
+  color: color-mix(in srgb, var(--ink-40) 60%, var(--c-white));
+}
 html:is([data-hero="halftone"], [data-hero="3d"], [data-hero="code"]) .hv-copy .hero-book-go {
   --b-fg: var(--c-white);
   --b-bg: var(--c-ink);
