@@ -1,5 +1,4 @@
-/* Our Services: every row needs to be wider than the screen twice over, so its set of links is repeated; the copies are
-   hidden from assistive tech and skipped by Tab */
+/* Repeat the service labels for continuous motion, hiding copies from assistive technology. */
 (() => {
   const rows = [...document.querySelectorAll('.svc-row')];
   if (!rows.length || document.documentElement.dataset.perf === 'lite') return;
@@ -8,7 +7,6 @@
     for (let i = 0; i < 2; i++) {
       const copy = set.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
       row.appendChild(copy);
     }
     row.classList.add('is-run');
@@ -71,21 +69,6 @@
       ['--dc-rx', '--dc-ry', '--dc-s'].forEach(k => card.style.removeProperty(k));
     });
   });
-
-  // Reveal the gradient and its white text together, from the cursor entry point.
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    $$('.svc-pill').forEach(link => {
-      const fill = document.createElement('span');
-      fill.className = 'svc-fill';
-      fill.setAttribute('aria-hidden', 'true');
-      fill.textContent = link.textContent;
-      link.appendChild(fill);
-      link.addEventListener('pointerenter', event => {
-        const rect = link.getBoundingClientRect();
-        link.style.setProperty('--entry', `${event.clientX - rect.left}px ${event.clientY - rect.top}px`);
-      });
-    });
-  }
 
   /* ---------- glowing edge: the border slice facing the pointer lights up and eases round after it
      (vanilla port of the GlowingEffect pattern: proximity 64px, spread 40deg, 2s ease-out turn) ---------- */
