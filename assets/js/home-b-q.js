@@ -56,7 +56,7 @@
     set(false);
     card.addEventListener('click', () => set(!card.classList.contains('is-flipped')));
     if (still || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const MAX_ROT = 14;   // degrees, as in the Depth Card defaults
+    const MAX_ROT = 10;   // degrees per axis
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       card.classList.add('dc-live');
