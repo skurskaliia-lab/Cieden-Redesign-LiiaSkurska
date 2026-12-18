@@ -48,10 +48,6 @@
     /* temporary review switcher */
     .hv-switch { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-full); background: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,.3); }
     .hv-switch a { padding: 6px 12px; border-radius: var(--r-full); font-size: var(--fs-small); font-weight: 600; color: var(--c-white); text-decoration: none; }
-    @media (max-width: 360px) {
-      .hv-switch { max-width: calc(100vw - 32px); }
-      .hv-switch a { padding-inline: 8px; font-size: 13px; text-align: center; }
-    }
     .hv-switch a[aria-current] { background: var(--c-white); color: var(--ink); }
     .hv-switch a:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
     /* phones: native scroll, so plain CSS sticky pins the hero */
@@ -153,7 +149,7 @@
         const nav = document.createElement('nav');
         nav.className = 'hv-switch';
         nav.setAttribute('aria-label', 'Hero variant (review only)');
-        nav.innerHTML = [['3d', '3D Model version'], ['code', 'Eden version']]
+        nav.innerHTML = [['3d', '3D'], ['code', 'Code']]
           .map(([k, t]) => '<a href="?hero=' + k + '"' + (k === v ? ' aria-current="page"' : '') + '>' + t + '</a>').join('');
         document.body.appendChild(nav);
       })();
