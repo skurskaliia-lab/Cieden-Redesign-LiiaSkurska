@@ -578,6 +578,11 @@ body::after {
 .svc-pill:hover, .svc-pill:focus-visible { background: var(--c-purple); color: #fff; box-shadow: none; }
 .svc-pill:focus-visible { outline: 2px solid var(--q-ink); outline-offset: 2px; }
 .svc-img { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--q-card); }
+.svc-icon { display: grid; place-items: center; color: var(--q-ink); }
+.svc-icon svg { width: 46%; height: 46%; fill: currentColor; }
+.svc-icon-white { background: var(--c-white); box-shadow: inset 0 0 0 1px var(--q-line); }
+.svc-icon-grey { background: var(--ink-10); }
+.svc-icon-dark { background: var(--q-ink); color: var(--c-white); }
 .svc-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) {
   .svc-rows { gap: 8px; }
@@ -1019,6 +1024,7 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
 .q-dc:hover .q-dc-face { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -30px var(--ink-a40); }
 
 .q-dc-front { justify-content: flex-end; }
+.q-dc-icon { flex: none; align-self: flex-end; margin-bottom: auto; pointer-events: none; }
 .q-dc-t { position: relative; }
 .q-dc-btn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .q-dc-btn:focus { outline: none; }
