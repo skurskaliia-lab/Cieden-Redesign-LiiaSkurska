@@ -1008,35 +1008,30 @@ html:not(.has-smooth) .stk-card { position: sticky; top: calc(var(--top) + var(-
   opacity: var(--glow-on); transition: opacity .3s ease; }
 
 
-/* product challenge: three depth cards (vanilla port of the Depth Card pattern). The card tilts towards the pointer with a
-   soft shine (--dc-rx/--dc-ry/--dc-x/--dc-y from home-b-q.js), and a click or Enter/Space flips it to the three ways we help. */
+/* Challenge cards share the practice card glow and flip on click, Enter or Space. */
 .q-dcs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.q-dc { --dc-rx: 0deg; --dc-ry: 0deg; --dc-x: 50%; --dc-y: 50%; --dc-s: 1; --dc-on: 0; perspective: 1000px; cursor: pointer; }
+.q-dc { --dc-rx: 0deg; --dc-ry: 0deg; --dc-s: 1; perspective: 1000px; cursor: pointer; }
 .q-dc-tilt { height: 100%; transform-style: preserve-3d; transform: rotateX(var(--dc-rx)) rotateY(var(--dc-ry)) scale(var(--dc-s)); transition: transform .5s var(--q-ease); }
 .q-dc.dc-live .q-dc-tilt { transition-duration: .12s; }
 .q-dc-flip { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .8s var(--q-ease); }
 .q-dc.is-flipped .q-dc-flip { transform: rotateY(180deg); }
-.q-dc-face { grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; gap: 16px; min-height: 340px; padding: 28px; border-radius: var(--r-lg); overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: box-shadow .5s var(--q-ease); }
-.q-dc:hover .q-dc-face { box-shadow: 0 30px 60px -30px var(--ink-a40); }
+.q-dc-face { background: var(--c-white); color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--line); grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; gap: 16px; min-height: 340px; padding: 28px; border-radius: var(--r-lg); overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: box-shadow .5s var(--q-ease); }
+.q-dc:hover .q-dc-face { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -30px var(--ink-a40); }
 
-.q-dc-front { --dc-scrim: linear-gradient(to top, var(--ink-a20), transparent 50%); justify-content: flex-end; color: var(--c-white); background: var(--dc-scrim), var(--aurora); }
-.q-dc-front::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--aurora-grain); }
-.q-dc-shine { position: absolute; inset: 0; pointer-events: none; opacity: var(--dc-on); transition: opacity .4s; background: radial-gradient(circle at var(--dc-x) var(--dc-y), var(--wh-a40), transparent 55%); mix-blend-mode: soft-light; }
+.q-dc-front { justify-content: flex-end; }
 .q-dc-t { position: relative; }
 .q-dc-btn { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .q-dc-btn:focus { outline: none; }
 .q-dc:has(.q-dc-btn:focus-visible) .q-dc-face { outline: 2px solid var(--c-accent); outline-offset: 3px; }
-.q-dc-hint { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--wh-a70); }
+.q-dc-hint { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--q-mute); }
 .q-dc-hint svg { width: 16px; height: 16px; fill: currentColor; transition: transform .5s var(--q-ease); }
 .q-dc:hover .q-dc-hint svg { transform: rotate(-180deg); }
 
-.q-dc-back { transform: rotateY(180deg); background: var(--c-white); color: var(--q-ink); box-shadow: inset 0 0 0 1px var(--line); }
-.q-dc:hover .q-dc-back { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -30px var(--ink-a40); }
+.q-dc-back { transform: rotateY(180deg); }
 .q-dc-k { margin: 0; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--q-mute); }
 .q-dc-list { display: flex; flex-direction: column; gap: 14px; margin: 0 0 auto; padding: 0; list-style: none; }
 .q-dc-list li { display: flex; align-items: center; gap: 14px; font: 600 var(--fs-lead)/var(--lh-lead) var(--q-sans); color: var(--q-ink); }
 .q-dc-list .q-card-ic { flex: none; }
-.q-dc-back .q-dc-hint { color: var(--q-mute); }
 
 @media (max-width: 900px) {
   .q-dcs { grid-template-columns: 1fr; }

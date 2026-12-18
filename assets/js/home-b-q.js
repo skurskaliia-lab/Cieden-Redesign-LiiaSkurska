@@ -47,12 +47,11 @@
       card.classList.add('dc-live');
       card.style.setProperty('--dc-ry', ((x - .5) * 2 * MAX_ROT).toFixed(2) + 'deg');
       card.style.setProperty('--dc-rx', ((.5 - y) * 2 * MAX_ROT).toFixed(2) + 'deg');
-      card.style.setProperty('--dc-x', (x * 100).toFixed(1) + '%'); card.style.setProperty('--dc-y', (y * 100).toFixed(1) + '%');
-      card.style.setProperty('--dc-s', '1.03'); card.style.setProperty('--dc-on', '1');
+      card.style.setProperty('--dc-s', '1.03');
     });
     card.addEventListener('pointerleave', () => {
       card.classList.remove('dc-live');
-      ['--dc-rx', '--dc-ry', '--dc-x', '--dc-y', '--dc-s', '--dc-on'].forEach(k => card.style.removeProperty(k));
+      ['--dc-rx', '--dc-ry', '--dc-s'].forEach(k => card.style.removeProperty(k));
     });
   });
 
