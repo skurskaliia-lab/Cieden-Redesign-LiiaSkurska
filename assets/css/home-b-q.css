@@ -497,11 +497,45 @@ body::after {
 .q-cmp-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .q-cmp-h { padding: 0 0 14px; text-align: center; font-size: var(--fs-h3); font-weight: 600; letter-spacing: var(--ls-h3); line-height: var(--lh-h3); color: var(--ink); }
 .q-cmp-it { display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 16px 22px 16px 16px; border-radius: var(--r-md); background: var(--grey-50); font-size: var(--fs-lead); font-weight: 400; line-height: var(--lh-lead); color: var(--ink); }
-.q-cmp-it.q-cmp-old { color: var(--ink-a70); }
 .q-cmp-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); }
 .q-cmp-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .q-cmp-old .q-cmp-ic { background: var(--c-white); color: var(--mute); box-shadow: inset 0 0 0 1px var(--line); }
 .q-cmp-new .q-cmp-ic { background: var(--ink); color: var(--c-white); }
+
+/* One horizontal sweep across the entire column, clipped to the five rims. */
+@property --cmp-sweep {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+@keyframes comparison-sweep {
+  from { --cmp-sweep: 100%; }
+  to { --cmp-sweep: 0%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-hero="code"], [data-hero="halftone"]):not([data-perf="lite"])
+    .q-cmp-grid:has(> .q-cmp-new:last-child.q-in) {
+    animation: comparison-sweep 1.25s .65s cubic-bezier(.33,0,.67,1) both;
+  }
+  html:is([data-hero="code"], [data-hero="halftone"]):not([data-perf="lite"])
+    .q-cmp-new .q-cmp-ic { position: relative; }
+  html:is([data-hero="code"], [data-hero="halftone"]):not([data-perf="lite"])
+    .q-cmp-new .q-cmp-ic::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 2px;
+    background: linear-gradient(90deg, transparent 34%, var(--au-pink) 43%,
+      var(--c-orange) 49%, var(--au-blue) 54%, var(--c-accent) 59%, transparent 66%)
+      var(--cmp-sweep, 100%) 0 / 300% 100% no-repeat;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
 @media (max-width: 900px) {
   .q-cmp-box { border-radius: var(--r-lg); }
   .q-cmp-grid { grid-template-columns: 1fr; gap: 10px; }
